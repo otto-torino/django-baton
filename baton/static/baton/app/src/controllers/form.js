@@ -4,6 +4,8 @@
 import { controller } from '../core/controllers'
 import Dispatcher from '../core/dispatcher'
 import { $, $$ } from '../core/dom'
+import { t } from '../core/i18n'
+import { icon } from '../core/icons'
 
 // Tabs (Primer UnderlineNav, ARIA tabs): the hash keeps the tab across a
 // "save and continue"; a tab with errors opens first.
@@ -102,5 +104,94 @@ controller('submit-bar', (bar) => {
   requestAnimationFrame(() => {
     first.focus({ preventScroll: true })
     first.closest('.form-row')?.scrollIntoView({ block: 'center' })
+  })
+})
+
+// The number of words and characters under every textarea, updated while
+// writing. Its footer (#<id>_baton_footer) also takes the buttons of the
+// field (AI), on its start side; it follows the width of the textarea.
+const footers = new ResizeObserver((entries) => {
+  for (const entry of entries) {
+    const footer = document.getElementById(`${entry.target.id}_baton_footer`)
+    if (footer && entry.target.offsetWidth) footer.style.width = `${entry.target.offsetWidth}px`
+  }
+})
+
+function updateCounter (textarea) {
+  const counter = document.getElementById(`${textarea.id}_baton_counter`)
+  if (!counter) return
+  // a dash or another sign alone is not a word; characters are code points
+  const words = textarea.value.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length
+  const characters = Array.from(textarea.value).length
+  const lang = document.documentElement.lang || undefined
+  counter.textContent = `${words.toLocaleString(lang)} ${t(words === 1 ? 'countWord' : 'countWords')} · ` +
+    `${characters.toLocaleString(lang)} ${t(characters === 1 ? 'countCharacter' : 'countCharacters')}`
+}
+
+function addCounters (root) {
+  for (const textarea of $$('textarea', root)) {
+    // rich text editors hide their textarea, and count by themselves if they want
+    if (!textarea.id || textarea.style.display === 'none' || textarea.closest('.django-ckeditor-widget')) continue
+    if (!document.getElementById(`${textarea.id}_baton_footer`)) {
+      const footer = document.createElement('div')
+      footer.id = `${textarea.id}_baton_footer`
+      footer.className = 'baton-field-footer'
+      const counter = document.createElement('div')
+      counter.id = `${textarea.id}_baton_counter`
+      counter.className = 'baton-textarea-counter'
+      footer.append(counter)
+      textarea.after(footer)
+    }
+    updateCounter(textarea)
+    footers.observe(textarea)
+  }
+}
+
+controller('submit-bar', (bar) => {
+  const form = bar.closest('form')
+  if (!form) return
+  // the empty forms of the inlines too: their new rows clone the counter
+  addCounters(form)
+  form.addEventListener('input', (event) => {
+    if (event.target instanceof HTMLTextAreaElement) updateCounter(event.target)
+  })
+  document.addEventListener('formset:added', (event) => addCounters(event.target))
+})
+
+// A preview of the images already uploaded (ENABLE_IMAGES_PREVIEW).
+const IMAGE = /\.(jpe?g|png|gif|webp|avif|svg|bmp|tiff?)$/i
+
+controller('submit-bar', (bar, { config }) => {
+  const form = bar.closest('form')
+  if (!form || !config.enableImagesPreview) return
+  for (const upload of $$('.file-upload', form)) {
+    // the AI image input shows its own preview, to set the subject
+    if (upload.querySelector('[data-baton-subject-preview]')) continue
+    const link = upload.querySelector('a[href]')
+    if (!link || !IMAGE.test(link.getAttribute('href').split('?')[0])) continue
+    const image = new Image()
+    image.className = 'baton-image-preview'
+    image.alt = ''
+    image.loading = 'lazy'
+    if (config.imagePreviewWidth) image.style.maxWidth = `${config.imagePreviewWidth}px`
+    // not an image after all: no preview
+    image.addEventListener('error', () => image.replaceWith())
+    image.src = link.href
+    upload.prepend(image)
+  }
+})
+
+// While files upload, an overlay says so (SHOW_MULTIPART_UPLOADING).
+controller('submit-bar', (bar, { config }) => {
+  const form = bar.closest('form')
+  if (!form || !config.showMultipartUploading || form.enctype !== 'multipart/form-data') return
+  form.addEventListener('submit', () => {
+    if (!$$('input[type="file"]', form).some((input) => input.files?.length)) return
+    const overlay = document.createElement('div')
+    overlay.className = 'baton-upload-overlay'
+    overlay.setAttribute('role', 'status')
+    overlay.innerHTML = `<div class="b-panel flex items-center gap-3 px-5 py-4">${icon('loader-circle', 'size-5 animate-spin text-accent')}<span></span></div>`
+    overlay.querySelector('span').textContent = t('uploading')
+    document.body.append(overlay)
   })
 })

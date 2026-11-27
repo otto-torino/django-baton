@@ -181,8 +181,13 @@
   }
 
   /* tabs (Primer UnderlineNav) */
+  /*
+   * the grey line is drawn inside the bar (it scrolls sideways, which clips
+   * what overflows it), so that the line of the selected tab lies on it
+   */
   .b-underline-nav {
-    @apply mb-6 flex gap-2 overflow-x-auto border-b border-line;
+    @apply mb-6 flex gap-2 overflow-x-auto pb-2;
+    box-shadow: inset 0 -1px 0 var(--baton-border);
     scrollbar-width: none;
   }
 
@@ -192,7 +197,8 @@
 
   .b-tab::after {
     content: '';
-    @apply pointer-events-none absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-transparent;
+    /* down to the bottom of the bar: its padding (0.5rem), on the grey line */
+    @apply pointer-events-none absolute inset-x-2 -bottom-2 h-0.5 rounded-full bg-transparent;
   }
 
   .b-tab[aria-selected='true'] {
@@ -201,10 +207,6 @@
 
   .b-tab[aria-selected='true']::after {
     background: #fd8c73;
-  }
-
-  .b-underline-nav {
-    padding-bottom: 0.5rem;
   }
 
   /* the save bar */
@@ -231,6 +233,29 @@
   .baton-submit-bar:has(.baton-unsaved:not([hidden])) .submit-row .deletelink,
   .baton-submit-bar:has(.baton-unsaved:not([hidden])) .submit-row .deletelink-box {
     @apply me-0;
+  }
+
+  /* under a textarea: the buttons of the field (start), the counter (end) */
+  .baton-field-footer {
+    @apply mt-1 flex max-w-full items-center gap-2;
+  }
+
+  .baton-field-footer .baton-field-actions {
+    @apply me-auto flex flex-wrap items-center gap-1;
+  }
+
+  .baton-textarea-counter {
+    @apply ms-auto text-xs whitespace-nowrap text-fg-muted tabular-nums;
+  }
+
+  /* the preview of an uploaded image */
+  .baton-image-preview {
+    @apply mb-2 block h-auto max-h-48 w-auto basis-full rounded-md border border-line bg-muted object-contain;
+  }
+
+  /* while files upload */
+  .baton-upload-overlay {
+    @apply fixed inset-0 z-50 grid place-items-center bg-black/40 backdrop-blur-sm;
   }
 
   /* --- Django's widgets --- */

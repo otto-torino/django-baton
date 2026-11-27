@@ -173,6 +173,7 @@ def baton_config() -> dict[str, Any]:
         "confirmUnsavedChanges": get_config('CONFIRM_UNSAVED_CHANGES'),
         "showMultipartUploading": get_config('SHOW_MULTIPART_UPLOADING'),
         "enableImagesPreview": get_config('ENABLE_IMAGES_PREVIEW'),
+        "imagePreviewWidth": get_config('IMAGE_PREVIEW_WIDTH'),
         "changelistFiltersInModal": get_config('CHANGELIST_FILTERS_IN_MODAL'),
         "changelistFiltersAlwaysOpen": get_config('CHANGELIST_FILTERS_ALWAYS_OPEN'),
         "changelistFiltersForm": get_config('CHANGELIST_FILTERS_FORM'),
