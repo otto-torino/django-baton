@@ -179,15 +179,16 @@ BATON = {
             "type": "title",
             "label": "System",
             "apps": ("auth",),
-            "icon": "lock",
+            "icon": "settings",
         },
         {
             "type": "app",
             "name": "auth",
             "label": "Authentication",
+            "icon": "shield-check",
             "models": (
-                {"name": "user", "label": "Users"},
-                {"name": "group", "label": "Groups"},
+                {"name": "user", "label": "Users", "icon": "user"},
+                {"name": "group", "label": "Groups", "icon": "users"},
             ),
         },
         {
@@ -195,39 +196,42 @@ BATON = {
             "label": "News",
             "apps": ("news",),
             "default_open": True,
-            "icon": "breaking_news_alt_1",
+            "icon": "newspaper",
             "children": [
                 {
                     "type": "free",
                     "label": "Categories",
                     "url": "/admin/news/category/",
                     "re": r"^/admin/news/category/(\d*)?",
-                    "icon": "category"
+                    "icon": "layers",
                 },
-                {"type": "model", "label": "News", "name": "news", "app": "news"},
-                {"type": "model", "label": "Tags", "name": "tag", "app": "news"},
+                {"type": "model", "label": "News", "name": "news", "app": "news", "icon": "newspaper"},
+                {"type": "model", "label": "Tags", "name": "tag", "app": "news", "icon": "tags"},
             ],
         },
         {
             "type": "title",
             "label": "Tools",
-            "icon": "construction",
+            "icon": "wrench",
             "children": [
                 {
                     "type": "free",
                     "label": "Password generator",
                     "url": "https://passwordsgenerator.net/",
                     "perms": ("auth.add_user", "auth.change_user"),
+                    "icon": "key-round",
                 },
                 {
                     "type": "free",
                     "label": "Google search",
                     "url": "http://www.google.it",
+                    "icon": "search",
                 },
                 {
                     "type": "free",
                     "url": "javascript:%s" % help_modal,
                     "label": "Help",
+                    "icon": "circle-help",
                 },
             ],
         },
