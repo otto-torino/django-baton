@@ -21,4 +21,5 @@ django_baton.egg-info/
 .agents
 .claude
 .codex
-CLAUDE.mdbaton/static/baton/app/dist/*.map
+CLAUDE.md
+baton/static/baton/app/dist/*.map
