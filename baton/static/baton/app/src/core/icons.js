@@ -10,6 +10,8 @@ import chevronDown from 'lucide-static/icons/chevron-down.svg?raw'
 import chevronRight from 'lucide-static/icons/chevron-right.svg?raw'
 import circleAlert from 'lucide-static/icons/circle-alert.svg?raw'
 import circleCheck from 'lucide-static/icons/circle-check.svg?raw'
+import ellipsisVertical from 'lucide-static/icons/ellipsis-vertical.svg?raw'
+import gripVertical from 'lucide-static/icons/grip-vertical.svg?raw'
 import info from 'lucide-static/icons/info.svg?raw'
 import loader from 'lucide-static/icons/loader-circle.svg?raw'
 import monitor from 'lucide-static/icons/monitor.svg?raw'
@@ -25,6 +27,8 @@ const sources = {
   'chevron-right': chevronRight,
   'circle-alert': circleAlert,
   'circle-check': circleCheck,
+  'ellipsis-vertical': ellipsisVertical,
+  'grip-vertical': gripVertical,
   info,
   'loader-circle': loader,
   monitor,

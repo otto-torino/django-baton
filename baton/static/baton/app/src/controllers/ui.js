@@ -38,21 +38,27 @@ controller('dialog', (dialog) => {
  * (popovertarget), aligned to its end edge and kept inside the window.
  * data-baton-placement="top" places it above instead.
  */
+export function placePopover (panel, invoker) {
+  const anchor = invoker.getBoundingClientRect()
+  const box = panel.getBoundingClientRect()
+  const gap = 6
+  const margin = 8
+  // what is fixed at the bottom of the window (the save bar) covers the page
+  const bar = document.querySelector('.baton-submit-bar.is-fixed')
+  const bottom = window.innerHeight - margin - (bar ? bar.getBoundingClientRect().height : 0)
+  let top = panel.dataset.batonPlacement === 'top' ? anchor.top - box.height - gap : anchor.bottom + gap
+  if (top + box.height > bottom) top = Math.max(margin, anchor.top - box.height - gap)
+  let left = anchor.right - box.width
+  left = Math.min(Math.max(margin, left), window.innerWidth - box.width - margin)
+  panel.style.top = `${Math.round(top)}px`
+  panel.style.left = `${Math.round(left)}px`
+}
+
 controller('popover', (panel) => {
   panel.addEventListener('toggle', (event) => {
     if (event.newState !== 'open') return
     const invoker = document.querySelector(`[popovertarget="${panel.id}"]`)
-    if (!invoker) return
-    const anchor = invoker.getBoundingClientRect()
-    const box = panel.getBoundingClientRect()
-    const gap = 6
-    const margin = 8
-    let top = panel.dataset.batonPlacement === 'top' ? anchor.top - box.height - gap : anchor.bottom + gap
-    if (top + box.height > window.innerHeight - margin) top = Math.max(margin, anchor.top - box.height - gap)
-    let left = anchor.right - box.width
-    left = Math.min(Math.max(margin, left), window.innerWidth - box.width - margin)
-    panel.style.top = `${Math.round(top)}px`
-    panel.style.left = `${Math.round(left)}px`
+    if (invoker) placePopover(panel, invoker)
   })
 })
 

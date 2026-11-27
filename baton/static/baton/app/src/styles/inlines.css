@@ -1,0 +1,239 @@
+/*
+ * Inlines (see controllers/inlines.js): Django's markup, decorated. A group is
+ * a Box with its heading; stacked rows get a compact header (handle, name and
+ * summary, toggle, menu), tabular rows stay a table, with the handle and the
+ * name in the first cell and the menu in the last one.
+ */
+@layer components {
+  .inline-group {
+    @apply mb-6;
+  }
+
+  .inline-group fieldset.module {
+    @apply mb-0;
+  }
+
+  .inline-group .inline-heading {
+    @apply m-0;
+  }
+
+  /* a collapsible group (Django's collapse class): the summary is the heading */
+  .inline-group fieldset.module > details > summary {
+    @apply flex cursor-pointer list-none items-center gap-2 border-b border-line bg-muted px-4 py-2.5;
+  }
+
+  .inline-group fieldset.module > details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .inline-group fieldset.module > details > summary::before {
+    content: '';
+    @apply size-4 shrink-0 bg-current text-fg-muted transition-transform duration-150;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  .inline-group fieldset.module > details[open] > summary::before {
+    @apply rotate-90;
+  }
+
+  .inline-group fieldset.module > details:not([open]) > summary {
+    @apply border-b-0;
+  }
+
+  .inline-group fieldset.module > details > summary .inline-heading {
+    @apply text-[0.8125rem] font-semibold;
+  }
+
+  /* collapse-entry only: a plain heading, always open */
+  .inline-group details.baton-inline-not-collapsible > summary {
+    @apply pointer-events-none;
+  }
+
+  .inline-group details.baton-inline-not-collapsible > summary::before {
+    display: none;
+  }
+
+  .inline-group > fieldset.module > .errorlist,
+  .inline-group fieldset.module > ul.errorlist.nonform {
+    @apply m-0 border-b border-line bg-danger-subtle px-4 py-2;
+  }
+
+  /* --- stacked --- */
+  .baton-stacked .inline-related {
+    @apply border-b border-line last:border-b-0;
+  }
+
+  .baton-stacked .inline-related.empty-form {
+    display: none;
+  }
+
+  .baton-inline-original-heading:not(td) {
+    display: none;
+  }
+
+  .baton-inline-header {
+    @apply flex items-center gap-1 py-1.5 ps-2 pe-2;
+  }
+
+  .baton-inline-main {
+    @apply flex min-w-0 flex-1 cursor-pointer items-baseline gap-3 rounded-md px-2 py-1.5 text-left hover:bg-hover;
+  }
+
+  .baton-inline-title {
+    @apply min-w-0 shrink-0 truncate;
+  }
+
+  .baton-inline-name {
+    @apply text-sm font-semibold text-fg;
+  }
+
+  .baton-inline-summary {
+    @apply min-w-0 truncate text-xs text-fg-muted;
+  }
+
+  .baton-inline-toggle svg {
+    @apply transition-transform duration-150;
+  }
+
+  .baton-inline-toggle[aria-expanded='true'] svg {
+    @apply rotate-180;
+  }
+
+  .baton-stacked-row.is-collapsed > :not(.baton-inline-header) {
+    display: none;
+  }
+
+  .baton-stacked-row:not(.is-collapsed) > .baton-inline-header {
+    @apply border-b border-line-muted;
+  }
+
+  /* the fieldsets of a stacked row: flat, inside the row */
+  .baton-stacked-row .b-fieldset {
+    @apply m-0 rounded-none border-0 border-b border-line-muted bg-transparent last-of-type:border-b-0;
+  }
+
+  .baton-stacked-row .b-fieldset-header {
+    @apply rounded-none border-b-0 bg-transparent px-4 pt-3 pb-0;
+  }
+
+  .baton-stacked-row .b-fieldset-header .fieldset-heading {
+    @apply text-xs font-semibold text-fg-muted;
+  }
+
+  .baton-stacked-row.is-deleted .baton-inline-name {
+    @apply text-fg-muted line-through;
+  }
+
+  /* --- tabular --- */
+  .baton-tabular fieldset.module {
+    @apply overflow-x-auto;
+  }
+
+  .baton-tabular table {
+    @apply w-full border-collapse text-sm;
+  }
+
+  .baton-tabular thead th {
+    @apply border-b border-line bg-muted px-3 py-2 text-left text-xs font-semibold whitespace-nowrap text-fg-muted;
+  }
+
+  .baton-tabular thead th.required::after {
+    content: ' *';
+    @apply text-danger;
+  }
+
+  .baton-tabular tbody td {
+    @apply border-b border-line-muted px-3 py-2 align-top;
+  }
+
+  .baton-tabular tbody tr:last-child > td {
+    @apply border-b-0;
+  }
+
+  .baton-tabular tbody tr.empty-form {
+    display: none;
+  }
+
+  .baton-tabular td.original {
+    @apply w-px whitespace-nowrap;
+  }
+
+  .baton-tabular td.original > p {
+    display: none;
+  }
+
+  .baton-tabular td.original .baton-inline-handle {
+    @apply me-1 align-middle;
+  }
+
+  .baton-tabular td.original .baton-inline-name {
+    @apply align-middle font-medium;
+  }
+
+  .baton-tabular td input:not([type='checkbox']):not([type='hidden']):not([type='file']),
+  .baton-tabular td select,
+  .baton-tabular td textarea {
+    @apply w-full min-w-32;
+  }
+
+  .baton-tabular td textarea {
+    @apply min-h-16;
+  }
+
+  .baton-tabular .baton-inline-actions {
+    @apply w-px text-right;
+  }
+
+  .baton-tabular td.baton-inline-actions > input[type='checkbox'],
+  .baton-tabular td.baton-inline-actions > label {
+    display: none;
+  }
+
+  .baton-tabular-row.is-deleted > td {
+    @apply bg-danger-subtle/60 text-fg-muted;
+  }
+
+  .baton-tabular-row.is-deleted .baton-inline-name {
+    @apply line-through;
+  }
+
+  .baton-tabular tr.row-form-errors td {
+    @apply bg-danger-subtle px-3 py-2;
+  }
+
+  /* --- shared --- */
+  .baton-inline-handle {
+    @apply cursor-grab active:cursor-grabbing;
+  }
+
+  .baton-inline-order-cell {
+    display: none;
+  }
+
+  /* Django's remove button of the new rows: the menu does it */
+  .inline-deletelink {
+    display: none !important;
+  }
+
+  .baton-inline-row.sortable-ghost {
+    @apply bg-accent-subtle opacity-70;
+  }
+
+  /* the editors in iframes would take the drag events */
+  .is-sorting iframe {
+    pointer-events: none;
+  }
+
+  /* the "add another" of Django */
+  .inline-group .add-row {
+    @apply border-t border-line px-4 py-3;
+  }
+
+  .inline-group tr.add-row td {
+    @apply px-3 py-3;
+  }
+
+  .inline-group .add-row a {
+    @apply b-btn b-btn-sm;
+  }
+}
