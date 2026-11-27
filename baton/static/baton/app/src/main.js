@@ -1,0 +1,66 @@
+/**
+ * Baton, entry point.
+ *
+ * Loaded as a classic script in the <head>: window.Baton exists right away, so
+ * the inline scripts of a project can configure it (hooks, translations,
+ * listeners), and Baton starts by itself once the document is parsed, reading
+ * its configuration from json_script#baton-config.
+ */
+import './styles/baton.css'
+
+import AI from './ai'
+import { controller, mount, setContext } from './core/controllers'
+import Dispatcher from './core/dispatcher'
+import { $, $$, jsonScript } from './core/dom'
+import { icon } from './core/icons'
+import { t } from './core/i18n'
+import detectPage from './core/page'
+import theme from './core/theme'
+
+import './controllers/language-switcher'
+
+const Baton = Object.assign(window.Baton || {}, {
+  revision: BATON_REVISION,
+  initialized: false,
+  config: {},
+  Dispatcher,
+  AI,
+  theme,
+  t,
+  icon,
+  controller,
+  mount,
+  dom: { $, $$ },
+
+  page () {
+    return detectPage()
+  },
+
+  init (config = jsonScript('baton-config', {})) {
+    if (this.initialized) return
+    this.initialized = true
+    this.config = config
+
+    const page = this.detectPageHook ? this.detectPageHook(detectPage) : detectPage()
+    this.currentPage = page
+    document.body.classList.add(`page-${page}`)
+
+    theme.init(config)
+    setContext({ config, page, t, Dispatcher })
+    mount(document)
+
+    // markup added later (a new inline row) gets its behaviour too
+    document.addEventListener('formset:added', (event) => mount(event.target))
+
+    document.body.classList.add('baton-ready')
+    Dispatcher.emit('onReady', { page }, { sticky: true })
+  },
+})
+
+window.Baton = Baton
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => Baton.init())
+} else {
+  Baton.init()
+}

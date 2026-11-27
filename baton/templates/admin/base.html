@@ -1,0 +1,140 @@
+{% load i18n static tz baton_tags %}<!DOCTYPE html>
+{% get_current_language as LANGUAGE_CODE %}{% get_current_language_bidi as LANGUAGE_BIDI %}{% baton_config as baton_conf %}{% baton_i18n as baton_catalog %}
+<html lang="{{ LANGUAGE_CODE|default:"en-us" }}" dir="{{ LANGUAGE_BIDI|yesno:'rtl,ltr,auto' }}" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>{% block title %}{% endblock %}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+{% block blockbots %}<meta name="robots" content="NONE,NOARCHIVE">{% endblock %}
+{{ baton_conf|json_script:"baton-config" }}
+{{ baton_catalog|json_script:"baton-i18n" }}
+<script{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>
+  // the theme before the first paint: forced, chosen (localStorage) or the system one
+  (function () {
+    var root = document.documentElement
+    var config = JSON.parse(document.getElementById('baton-config').textContent)
+    var preference = config.forceTheme
+    try { preference = preference || localStorage.getItem('baton-theme') } catch (e) {}
+    if (preference !== 'light' && preference !== 'dark') preference = 'auto'
+    var dark = preference === 'dark' || (preference === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+    root.setAttribute('data-theme', dark ? 'dark' : 'light')
+    root.setAttribute('data-theme-preference', preference)
+    try { if (localStorage.getItem('baton-density') === 'compact') root.setAttribute('data-density', 'compact') } catch (e) {}
+  })()
+</script>
+<link rel="stylesheet" href="{% static 'baton/app/dist/baton.css' %}"{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>
+{% baton_theme %}
+<script src="{% static 'baton/app/dist/baton.js' %}"{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}></script>
+{% block dark-mode-vars %}{% endblock %}
+{% block extrastyle %}{% endblock %}
+{% block extrahead %}{% endblock %}
+{% block responsive %}{% endblock %}
+</head>
+
+<body class="{% if is_popup %}popup {% endif %}{% block bodyclass %}{% endblock %}"
+  data-admin-utc-offset="{% now "Z" %}"
+  data-admin-server-timezone="{% get_current_timezone as time_zone %}{{ time_zone }}">
+<a href="#content-start" class="sr-only z-50 rounded-md bg-surface px-3 py-2 shadow-lg focus:not-sr-only focus:fixed focus:start-3 focus:top-3">{% translate 'Skip to main content' %}</a>
+
+<div id="container" class="min-h-dvh{% if not is_popup %} lg:grid lg:grid-cols-[var(--spacing-sidebar)_minmax(0,1fr)]{% endif %}">
+
+  {% if not is_popup %}
+  <aside id="baton-sidebar" class="sticky top-0 hidden h-dvh flex-col border-e border-line bg-sidebar lg:flex" aria-label="{% translate 'Sidebar' %}">
+    <div id="branding" class="flex h-14 shrink-0 items-center gap-2 px-4">
+      {% block branding %}{% endblock %}
+    </div>
+
+    <div class="min-h-0 flex-1 overflow-y-auto px-3 py-2">
+      {% block baton_sidebar %}{% endblock %}
+    </div>
+
+    {% block usertools %}
+    {% if has_permission %}
+    <div id="user-tools" class="shrink-0 border-t border-line p-3">
+      <button type="button" class="b-menu-item gap-3" popovertarget="baton-user-menu">
+        <span class="grid size-8 shrink-0 place-items-center rounded-full bg-accent-subtle text-xs font-semibold text-accent-text">{% firstof user.get_short_name user.get_username as baton_user_name %}{{ baton_user_name|slice:":1"|upper }}</span>
+        <span class="min-w-0 flex-1 truncate text-start">
+          {% block welcome-msg %}<strong class="block truncate font-medium">{% firstof user.get_short_name user.get_username %}</strong>{% endblock %}
+        </span>
+        {% baton_icon "chevrons-up-down" "text-fg-subtle" %}
+      </button>
+      <div id="baton-user-menu" popover class="b-panel m-0 w-60 [inset:auto_auto_4.5rem_0.75rem]">
+        {% block userlinks %}
+          {% if site_url %}
+            <a class="b-menu-item" href="{{ site_url }}">{% baton_icon "external-link" %}{% translate 'View site' %}</a>
+          {% endif %}
+          {% if user.is_active and user.is_staff %}
+            {% url 'django-admindocs-docroot' as docsroot %}
+            {% if docsroot %}
+              <a class="b-menu-item" href="{{ docsroot }}">{% baton_icon "book-open" %}{% translate 'Documentation' %}</a>
+            {% endif %}
+          {% endif %}
+          {% if user.has_usable_password %}
+            <a class="b-menu-item" href="{% url 'admin:password_change' %}">{% baton_icon "key-round" %}{% translate 'Change password' %}</a>
+          {% endif %}
+          <hr class="b-separator">
+          <form id="logout-form" method="post" action="{% url 'admin:logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="b-menu-item">{% baton_icon "log-out" %}{% translate 'Log out' %}</button>
+          </form>
+        {% endblock %}
+      </div>
+    </div>
+    {% endif %}
+    {% endblock %}
+  </aside>
+  {% endif %}
+
+  <div class="flex min-h-dvh min-w-0 flex-col">
+    {% if not is_popup %}
+    {% block header %}
+    <header id="header" class="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-3 border-b border-line bg-canvas/85 px-4 backdrop-blur lg:px-8">
+      {% block nav-breadcrumbs %}
+      <nav aria-label="{% translate 'Breadcrumbs' %}" class="min-w-0 flex-1">
+        {% block breadcrumbs %}
+        <ol class="breadcrumbs">
+          <li><a href="{% url 'admin:index' %}">{% translate 'Home' %}</a></li>
+          {% if title %}<li aria-current="page">{{ title }}</li>{% endif %}
+        </ol>
+        {% endblock %}
+      </nav>
+      {% endblock %}
+      {% block nav-global %}{% endblock %}
+    </header>
+    {% endblock %}
+    {% endif %}
+
+    <main id="content-start" class="flex-1 px-4 py-6 lg:px-8" tabindex="-1">
+      {% block messages %}
+        {% if messages %}
+          <ul class="messagelist">{% for message in messages %}
+            <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message|capfirst }}</li>
+          {% endfor %}</ul>
+        {% endif %}
+      {% endblock messages %}
+
+      <div id="content" class="{% block coltype %}colM{% endblock %}">
+        <div class="titles-and-tools mb-6 flex flex-wrap items-start justify-between gap-4">
+          <div class="titles min-w-0">
+            {% block pretitle %}{% endblock %}
+            {% block content_title %}{% if title %}<h1>{{ title }}</h1>{% endif %}{% endblock %}
+            {% block content_subtitle %}{% if subtitle %}<h2 class="mt-1 text-sm font-normal text-fg-muted">{{ subtitle }}</h2>{% endif %}{% endblock %}
+          </div>
+          {% block object-tools %}{% endblock %}
+        </div>
+        {% block content %}
+          {{ content }}
+        {% endblock %}
+        {% block sidebar %}{% endblock %}
+      </div>
+    </main>
+
+    {% if not is_popup %}
+    <footer id="footer" class="px-4 pb-6 lg:px-8">{% block footer %}{% endblock %}</footer>
+    {% endif %}
+  </div>
+</div>
+{% block extrabody %}{% endblock extrabody %}
+</body>
+</html>

@@ -1,45 +1,26 @@
-{% load i18n %}
-{% comment %}
-Hidden language switcher form. It is rendered here (a library template included on
-every admin page via the {% templatetag openblock %} footer {% templatetag closeblock %} tag) so the feature works even when a
-project overrides admin/base_site.html. Baton's Menu.js picks it up by the
-data-baton-language-switcher attribute and turns it into a sidebar dropdown.
-Only rendered when i18n is usable: set_language is reachable and there is more
-than one available language.
-{% endcomment %}
-{% url 'set_language' as baton_set_language_url %}
-{% get_available_languages as BATON_LANGUAGES %}
-{% if baton_set_language_url and BATON_LANGUAGES|length > 1 %}
-    {% get_current_language as BATON_CURRENT_LANGUAGE %}
-    <form action="{{ baton_set_language_url }}" method="post" class="baton-language-switcher d-flex align-items-center justify-content-center" data-baton-language-switcher>
+{% load i18n baton_tags %}
+<div class="site-footer flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-line pt-4 text-xs text-fg-subtle">
+  <p class="m-0">{{ copyright }}</p>
+  <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+    {% url 'set_language' as baton_set_language_url %}
+    {% get_available_languages as BATON_LANGUAGES %}
+    {% if baton_set_language_url and BATON_LANGUAGES|length > 1 %}
+      {% get_current_language as BATON_CURRENT_LANGUAGE %}
+      <form action="{{ baton_set_language_url }}" method="post" class="baton-language-switcher flex items-center gap-2" data-baton-language-switcher data-baton-controller="language-switcher">
         {% csrf_token %}
         <input type="hidden" name="next" value="{% if request %}{{ request.get_full_path }}{% endif %}">
-        <label class="me-2 mb-0" for="baton-language-switcher">{% trans 'Language' %}</label>
-        <select id="baton-language-switcher" name="language" class="form-select form-select-sm w-auto">
-            {% for code, name in BATON_LANGUAGES %}
-                <option value="{{ code }}"{% if code == BATON_CURRENT_LANGUAGE %} selected{% endif %}>{{ name }}</option>
-            {% endfor %}
+        <label for="baton-language-switcher" class="flex items-center gap-1">{% baton_icon "languages" "size-3.5" %}<span class="sr-only">{% translate 'Language' %}</span></label>
+        <select id="baton-language-switcher" name="language" class="cursor-pointer border-0 bg-transparent p-0 text-xs text-fg-muted">
+          {% for code, name in BATON_LANGUAGES %}
+            <option value="{{ code }}"{% if code == BATON_CURRENT_LANGUAGE %} selected{% endif %}>{{ name }}</option>
+          {% endfor %}
         </select>
-    </form>
-{% endif %}
-<div id="footer" class="site-footer">
-    <div class="container-fluid">
-        <div class="row align-items-center">
-            <div class="col-xs-12 col-sm-4 text-center">
-                <p>
-                    <a class="btn btn-light btn-sm" href="{{ support_href }}"><i class="material-symbols-outlined">help</i> {% trans 'Support'%}</a>
-                </p>
-            </div>
-            <div class="col-xs-12 col-sm-4 text-center">
-                <p>
-                    {{ copyright }}
-                </p>
-            </div>
-            <div class="col-xs-12 col-sm-4 text-center">
-                <p>
-                    {{ site_title }} · {% blocktrans %}Developed by {{ powered_by }}{% endblocktrans %}
-                </p>
-            </div>
-        </div>
-    </div>
+        <noscript><button type="submit" class="b-btn b-btn-sm">{% translate 'Change' %}</button></noscript>
+      </form>
+    {% endif %}
+    {% if support_href %}
+      <a href="{{ support_href }}" class="inline-flex items-center gap-1 text-fg-subtle hover:text-fg">{% baton_icon "life-buoy" "size-3.5" %}{% translate 'Support' %}</a>
+    {% endif %}
+    <span>{{ site_title }} · {% blocktranslate %}Developed by {{ powered_by }}{% endblocktranslate %}</span>
+  </div>
 </div>

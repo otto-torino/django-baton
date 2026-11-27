@@ -1,0 +1,25 @@
+"""The strings Baton's JS builds itself, translated by Django.
+
+They reach the page as json_script#baton-i18n (see admin/base.html), so the
+translations of the JS live in the same .po files as the templates'.
+"""
+from __future__ import annotations
+
+from django.utils.functional import Promise
+from django.utils.translation import gettext_lazy as _
+
+CATALOG: dict[str, str | Promise] = {
+    "close": _("Close"),
+    "cancel": _("Cancel"),
+    "confirm": _("Confirm"),
+    "loading": _("Loading…"),
+    "error": _("Something went wrong"),
+    "themeLight": _("Light"),
+    "themeDark": _("Dark"),
+    "themeSystem": _("System"),
+    "theme": _("Theme"),
+}
+
+
+def js_catalog() -> dict[str, str]:
+    return {key: str(value) for key, value in CATALOG.items()}

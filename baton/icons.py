@@ -1,0 +1,96 @@
+"""Inline Lucide icons.
+
+The sprite (baton/icons/lucide.svg) is vendored at build time from the
+lucide-static npm package. Icons are inlined in the markup, so the page needs
+no icon font and no extra request, and only the icons in use reach the browser.
+"""
+from __future__ import annotations
+
+import re
+from functools import lru_cache
+from pathlib import Path
+
+from django.utils.html import escape
+from django.utils.safestring import SafeString, mark_safe
+
+SPRITE = Path(__file__).parent / "icons" / "lucide.svg"
+FALLBACK = "circle-dashed"
+
+_SYMBOL = re.compile(r'<symbol id="([^"]+)"[^>]*>(.*?)</symbol>', re.S)
+
+# Material Symbols names used by Baton < 6 menus, mapped onto Lucide, so an
+# existing MENU keeps meaningful icons. Any other name is tried as is (with
+# underscores turned into dashes) before falling back.
+ALIASES: dict[str, str] = {
+    "account_circle": "circle-user",
+    "add": "plus",
+    "article": "file-text",
+    "breaking_news": "newspaper",
+    "breaking_news_alt_1": "newspaper",
+    "build": "wrench",
+    "category": "shapes",
+    "dashboard": "layout-dashboard",
+    "delete": "trash-2",
+    "description": "file-text",
+    "edit": "pencil",
+    "event": "calendar",
+    "folder": "folder",
+    "group": "users",
+    "groups": "users",
+    "help": "circle-help",
+    "home": "house",
+    "image": "image",
+    "label": "tag",
+    "language": "globe",
+    "link": "link",
+    "list": "list",
+    "local_offer": "tag",
+    "mail": "mail",
+    "manage_accounts": "user-cog",
+    "people": "users",
+    "person": "user",
+    "photo": "image",
+    "photo_library": "images",
+    "public": "globe",
+    "receipt": "receipt",
+    "schedule": "clock",
+    "search": "search",
+    "security": "shield",
+    "settings": "settings",
+    "shopping_cart": "shopping-cart",
+    "store": "store",
+    "supervisor_account": "users",
+    "tag": "tag",
+    "video_library": "video",
+    "videocam": "video",
+}
+
+
+@lru_cache(maxsize=1)
+def _symbols() -> dict[str, str]:
+    try:
+        text = SPRITE.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return {}
+    return {name: " ".join(body.split()) for name, body in _SYMBOL.findall(text)}
+
+
+def resolve_icon(name: str | None) -> str:
+    """The Lucide name to use for a (possibly Material or unknown) icon name."""
+    symbols = _symbols()
+    if name:
+        for candidate in (name, ALIASES.get(name, ""), name.replace("_", "-")):
+            if candidate and candidate in symbols:
+                return candidate
+    return FALLBACK
+
+
+def render_icon(name: str | None, css_class: str = "", label: str | None = None) -> SafeString:
+    """An inline svg for the icon, decorative unless a label is given."""
+    body = _symbols().get(resolve_icon(name), "")
+    classes = " ".join(filter(None, ["b-icon", css_class]))
+    if label:
+        a11y = f'role="img" aria-label="{escape(label)}"'
+    else:
+        a11y = 'aria-hidden="true"'
+    return mark_safe(f'<svg class="{escape(classes)}" viewBox="0 0 24 24" {a11y}>{body}</svg>')

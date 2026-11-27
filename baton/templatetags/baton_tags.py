@@ -23,6 +23,8 @@ from baton.models import BatonTheme
 
 from ..config import get_config
 from ..ai import AIModels
+from ..i18n import js_catalog
+from ..icons import render_icon
 
 register = template.Library()
 
@@ -66,6 +68,18 @@ def replace_retired_model(name: str, model: str) -> str:
         stacklevel=2,
     )
     return replacement
+
+@register.simple_tag
+def baton_icon(name: str | None, css_class: str = "", label: str | None = None) -> str:
+    """{% baton_icon "house" "size-5" %}: an inline Lucide icon (see baton/icons.py)."""
+    return render_icon(name, css_class, label)
+
+
+@register.simple_tag
+def baton_i18n() -> dict[str, str]:
+    """The translated strings of the JS, for json_script#baton-i18n."""
+    return js_catalog()
+
 
 @register.simple_tag
 def baton_search_fields(cl: Any) -> list[str]:

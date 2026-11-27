@@ -1,0 +1,65 @@
+@layer base {
+  html {
+    font-family: var(--baton-font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-canvas text-fg text-sm/6;
+  }
+
+  h1 {
+    @apply text-xl font-semibold tracking-tight text-fg;
+  }
+
+  h2 {
+    @apply text-base font-semibold text-fg;
+  }
+
+  h3 {
+    @apply text-sm font-semibold text-fg;
+  }
+
+  a {
+    @apply text-accent-text underline-offset-2 hover:underline;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--baton-font-mono);
+    @apply text-[0.8125rem];
+  }
+
+  ::selection {
+    background: color-mix(in oklch, var(--baton-accent) 25%, transparent);
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  /* thin scrollbars, visible on hover only where it matters */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--baton-border-strong) transparent;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

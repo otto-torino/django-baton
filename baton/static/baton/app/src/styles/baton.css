@@ -1,0 +1,13 @@
+@import 'tailwindcss' source(none);
+
+/* the classes Tailwind generates are the ones used by Baton's templates and JS */
+@source '../../../../../templates';
+@source '../';
+
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+
+@import './theme.css';
+@import './base.css';
+@import './components.css';
+@import './compat.css';

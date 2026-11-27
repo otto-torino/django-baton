@@ -1,0 +1,268 @@
+/*
+ * Compatibility with Django's admin markup.
+ *
+ * Baton does not load Django's base.css any more. Two things keep working
+ * without it:
+ * - Django's widgets (calendar, SelectFilter, related lookups, autocomplete)
+ *   and third-party admin pages read Django's CSS variables: they are mapped
+ *   onto Baton's tokens here, in light and dark;
+ * - pages rendered by other apps (import-export, filer, mptt, admindocs, a
+ *   project's own templates) use Django's classic classes (.module, .button,
+ *   .submit-row, .aligned…): they get a baseline in the new design.
+ */
+
+:root {
+  --primary: var(--baton-accent);
+  --secondary: var(--baton-accent);
+  --accent: var(--baton-accent);
+  --primary-fg: var(--baton-accent-fg);
+
+  --body-fg: var(--baton-fg);
+  --body-bg: var(--baton-surface);
+  --body-quiet-color: var(--baton-fg-muted);
+  --body-medium-color: var(--baton-fg-muted);
+  --body-loud-color: var(--baton-fg);
+
+  --header-color: var(--baton-fg);
+  --header-branding-color: var(--baton-fg);
+  --header-bg: var(--baton-surface);
+  --header-link-color: var(--baton-fg);
+
+  --breadcrumbs-fg: var(--baton-fg-muted);
+  --breadcrumbs-link-fg: var(--baton-fg-muted);
+  --breadcrumbs-bg: transparent;
+
+  --link-fg: var(--baton-accent-text);
+  --link-hover-color: var(--baton-accent-hover);
+  --link-selected-fg: var(--baton-accent);
+
+  --hairline-color: var(--baton-border);
+  --border-color: var(--baton-border-strong);
+
+  --error-fg: var(--baton-danger);
+
+  --message-debug-bg: var(--baton-muted);
+  --message-info-bg: color-mix(in oklch, var(--baton-info) 12%, var(--baton-surface));
+  --message-success-bg: color-mix(in oklch, var(--baton-success) 12%, var(--baton-surface));
+  --message-warning-bg: color-mix(in oklch, var(--baton-warning) 14%, var(--baton-surface));
+  --message-error-bg: color-mix(in oklch, var(--baton-danger) 10%, var(--baton-surface));
+
+  --darkened-bg: var(--baton-muted);
+  --selected-bg: var(--baton-hover);
+  --selected-row: var(--baton-accent-subtle);
+
+  --button-fg: var(--baton-accent-fg);
+  --button-bg: var(--baton-accent);
+  --button-hover-bg: var(--baton-accent-hover);
+  --default-button-bg: var(--baton-accent);
+  --default-button-hover-bg: var(--baton-accent-hover);
+  --close-button-bg: var(--baton-fg-subtle);
+  --close-button-hover-bg: var(--baton-fg-muted);
+  --delete-button-bg: var(--baton-danger);
+  --delete-button-hover-bg: color-mix(in oklch, var(--baton-danger), black 12%);
+
+  --object-tools-fg: var(--baton-fg);
+  --object-tools-bg: var(--baton-surface);
+  --object-tools-hover-bg: var(--baton-hover);
+
+  --font-family-primary: var(--baton-font-sans);
+  --font-family-monospace: var(--baton-font-mono);
+}
+
+@layer components {
+  /*
+   * breadcrumbs: Django >= 6.0 renders an <ol>, older templates (and many
+   * third-party ones) a <div> of links separated by &rsaquo;
+   */
+  .breadcrumbs {
+    @apply m-0 flex min-w-0 list-none items-center gap-1.5 overflow-hidden p-0 text-[0.8125rem] whitespace-nowrap text-fg-muted;
+  }
+
+  .breadcrumbs a {
+    @apply text-fg-muted no-underline hover:text-fg;
+  }
+
+  ol.breadcrumbs li {
+    @apply flex min-w-0 items-center gap-1.5;
+  }
+
+  ol.breadcrumbs li + li::before {
+    content: '/';
+    @apply text-fg-subtle/70;
+  }
+
+  .breadcrumbs [aria-current='page'],
+  ol.breadcrumbs li:last-child {
+    @apply truncate font-medium text-fg;
+  }
+
+  /* modules: a card with an optional caption */
+  .module {
+    @apply mb-6 overflow-hidden rounded-lg border border-line bg-surface shadow-xs;
+  }
+
+  .module > h2,
+  .module > caption,
+  .module > table > caption {
+    @apply border-b border-line bg-muted px-4 py-2.5 text-left text-[0.8125rem] font-semibold text-fg;
+  }
+
+  .module > table,
+  .module table {
+    @apply w-full;
+  }
+
+  /* tables (third-party listings, object history, admindocs) */
+  #content table:not([class*='b-']) {
+    @apply border-collapse text-sm;
+  }
+
+  #content table:not([class*='b-']) th,
+  #content table:not([class*='b-']) td {
+    @apply border-b border-line px-4 py-2 text-left align-top;
+  }
+
+  #content table:not([class*='b-']) thead th {
+    @apply bg-muted text-xs font-medium text-fg-muted;
+  }
+
+  #content table:not([class*='b-']) tr:last-child > td {
+    @apply border-b-0;
+  }
+
+  /* buttons */
+  .button,
+  input[type='submit'],
+  input[type='button'],
+  .submit-row input,
+  a.button {
+    @apply inline-flex h-control cursor-pointer items-center justify-center gap-2 rounded-md border border-line bg-surface px-3 text-sm font-medium text-fg no-underline shadow-xs transition-colors hover:bg-hover hover:no-underline;
+  }
+
+  .button.default,
+  input[type='submit'].default,
+  .submit-row input.default {
+    @apply border-transparent bg-accent text-accent-fg hover:bg-accent-hover;
+  }
+
+  .deletelink,
+  a.deletelink {
+    @apply inline-flex h-control items-center rounded-md px-3 text-sm font-medium text-danger no-underline hover:bg-danger-subtle hover:no-underline;
+  }
+
+  .submit-row {
+    @apply my-6 flex flex-wrap items-center justify-end gap-2;
+  }
+
+  .submit-row .deletelink-box {
+    @apply me-auto;
+  }
+
+  /* object tools: the actions next to a page title */
+  ul.object-tools {
+    @apply m-0 flex list-none flex-wrap items-center gap-2 p-0;
+  }
+
+  ul.object-tools a {
+    @apply inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-surface px-2.5 text-[0.8125rem] font-medium text-fg no-underline shadow-xs hover:bg-hover hover:no-underline;
+  }
+
+  ul.object-tools a.addlink {
+    @apply border-transparent bg-accent text-accent-fg hover:bg-accent-hover;
+  }
+
+  /* classic forms */
+  #content input[type='text']:not([class*='b-']),
+  #content input[type='password']:not([class*='b-']),
+  #content input[type='email']:not([class*='b-']),
+  #content input[type='url']:not([class*='b-']),
+  #content input[type='number']:not([class*='b-']),
+  #content input[type='tel']:not([class*='b-']),
+  #content input[type='search']:not([class*='b-']),
+  #content input[type='date']:not([class*='b-']),
+  #content input[type='time']:not([class*='b-']),
+  #content input[type='datetime-local']:not([class*='b-']),
+  #content select:not([multiple]):not([class*='b-']),
+  #content textarea:not([class*='b-']) {
+    @apply b-input w-auto max-w-full;
+  }
+
+  #content textarea:not([class*='b-']) {
+    @apply h-auto min-h-24 py-2;
+  }
+
+  #content select[multiple]:not([class*='b-']) {
+    @apply rounded-md border border-line-strong bg-surface p-1 text-sm text-fg;
+  }
+
+  .form-row {
+    @apply border-b border-line px-4 py-3 last:border-b-0;
+  }
+
+  .aligned label {
+    @apply b-label;
+  }
+
+  .help,
+  p.help,
+  div.help {
+    @apply b-help mt-1;
+  }
+
+  .required label,
+  label.required {
+    @apply font-semibold;
+  }
+
+  /* errors */
+  .errornote {
+    @apply mb-4 rounded-md border border-danger/30 bg-danger-subtle px-4 py-3 text-sm font-medium text-danger;
+  }
+
+  ul.errorlist {
+    @apply m-0 mt-1 list-none p-0 text-[0.8125rem] font-medium text-danger;
+  }
+
+  /* messages, when they are not toasts */
+  ul.messagelist {
+    @apply m-0 mb-4 flex list-none flex-col gap-2 p-0;
+  }
+
+  ul.messagelist li {
+    @apply rounded-md border border-line bg-surface px-4 py-3 text-sm;
+  }
+
+  ul.messagelist li.success {
+    @apply border-success/30 bg-success-subtle;
+  }
+
+  ul.messagelist li.warning {
+    @apply border-warning/40 bg-warning-subtle;
+  }
+
+  ul.messagelist li.error {
+    @apply border-danger/30 bg-danger-subtle;
+  }
+
+  ul.messagelist li.info,
+  ul.messagelist li.debug {
+    @apply border-info/30 bg-info-subtle;
+  }
+
+  /* misc helpers Django templates rely on */
+  .clear {
+    clear: both;
+  }
+
+  .small,
+  .quiet {
+    @apply text-xs text-fg-muted;
+  }
+
+  .viewlink,
+  .addlink,
+  .changelink,
+  .inlineviewlink {
+    @apply no-underline;
+  }
+}

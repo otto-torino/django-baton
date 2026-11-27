@@ -1,0 +1,101 @@
+/*
+ * Reusable components, as `b-*` classes: the templates combine them with
+ * Tailwind utilities. They are utilities (`@utility`), so variants such as
+ * `md:` or `hover:` apply to them too.
+ */
+
+/* icons: inline Lucide svgs rendered by {% baton_icon %} or icon() */
+@utility b-icon {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* buttons */
+@utility b-btn {
+  @apply inline-flex h-control shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md border px-3 text-sm font-medium whitespace-nowrap no-underline transition-colors select-none hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-50;
+  @apply border-line bg-surface text-fg shadow-xs hover:bg-hover;
+}
+
+@utility b-btn-primary {
+  @apply border-transparent bg-accent text-accent-fg hover:bg-accent-hover;
+}
+
+@utility b-btn-ghost {
+  @apply border-transparent bg-transparent text-fg-muted shadow-none hover:bg-hover hover:text-fg;
+}
+
+@utility b-btn-danger {
+  @apply border-transparent bg-danger text-white hover:bg-danger/90;
+}
+
+@utility b-btn-danger-ghost {
+  @apply border-transparent bg-transparent text-danger shadow-none hover:bg-danger-subtle;
+}
+
+@utility b-btn-sm {
+  @apply h-8 gap-1.5 px-2.5 text-[0.8125rem];
+}
+
+@utility b-btn-icon {
+  @apply w-control px-0;
+}
+
+/* form controls */
+@utility b-input {
+  @apply block h-control w-full min-w-0 rounded-md border border-line-strong bg-surface px-3 text-sm text-fg shadow-xs transition-[border-color,box-shadow] placeholder:text-fg-subtle focus:border-accent focus:ring-3 focus:ring-ring focus:outline-none disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-70 aria-invalid:border-danger;
+}
+
+@utility b-textarea {
+  @apply b-input h-auto min-h-24 py-2;
+}
+
+@utility b-select {
+  @apply b-input appearance-none bg-no-repeat pr-9;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 15 5 5 5-5'/%3E%3Cpath d='m7 9 5-5 5 5'/%3E%3C/svg%3E");
+  background-position: right 0.625rem center;
+  background-size: 0.875rem;
+}
+
+@utility b-checkbox {
+  @apply size-4 shrink-0 cursor-pointer rounded-[0.3rem] border-line-strong accent-accent;
+}
+
+@utility b-label {
+  @apply text-[0.8125rem] font-medium text-fg;
+}
+
+@utility b-help {
+  @apply text-xs/5 text-fg-muted;
+}
+
+/* containers */
+@utility b-card {
+  @apply rounded-lg border border-line bg-surface shadow-xs;
+}
+
+@utility b-badge {
+  @apply inline-flex h-5 items-center gap-1 rounded-full border border-line bg-muted px-2 text-xs font-medium whitespace-nowrap text-fg-muted;
+}
+
+@utility b-kbd {
+  @apply inline-flex h-5 min-w-5 items-center justify-center rounded border border-line bg-muted px-1 font-sans text-[0.6875rem] font-medium text-fg-muted;
+}
+
+/* floating panels: dropdowns, popovers, flyouts */
+@utility b-panel {
+  @apply rounded-lg border border-line bg-surface p-1 text-sm text-fg shadow-lg;
+}
+
+@utility b-menu-item {
+  @apply flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm text-fg no-underline hover:bg-hover hover:no-underline focus-visible:bg-hover focus-visible:outline-none;
+}
+
+@utility b-separator {
+  @apply my-1 h-px border-0 bg-line;
+}

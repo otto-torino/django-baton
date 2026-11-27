@@ -1,0 +1,49 @@
+/**
+ * The Lucide icons the JS needs, bundled as inline svg strings.
+ *
+ * Icons in the templates come from the {% baton_icon %} tag instead; this list
+ * stays small on purpose. icon(name) returns the same markup as the tag.
+ */
+import alertTriangle from 'lucide-static/icons/triangle-alert.svg?raw'
+import check from 'lucide-static/icons/check.svg?raw'
+import chevronDown from 'lucide-static/icons/chevron-down.svg?raw'
+import chevronRight from 'lucide-static/icons/chevron-right.svg?raw'
+import circleAlert from 'lucide-static/icons/circle-alert.svg?raw'
+import circleCheck from 'lucide-static/icons/circle-check.svg?raw'
+import info from 'lucide-static/icons/info.svg?raw'
+import loader from 'lucide-static/icons/loader-circle.svg?raw'
+import monitor from 'lucide-static/icons/monitor.svg?raw'
+import moon from 'lucide-static/icons/moon.svg?raw'
+import search from 'lucide-static/icons/search.svg?raw'
+import sun from 'lucide-static/icons/sun.svg?raw'
+import x from 'lucide-static/icons/x.svg?raw'
+
+const sources = {
+  'triangle-alert': alertTriangle,
+  check,
+  'chevron-down': chevronDown,
+  'chevron-right': chevronRight,
+  'circle-alert': circleAlert,
+  'circle-check': circleCheck,
+  info,
+  'loader-circle': loader,
+  monitor,
+  moon,
+  search,
+  sun,
+  x,
+}
+
+const cache = new Map()
+
+function body (svg) {
+  return svg.slice(svg.indexOf('>', svg.indexOf('<svg')) + 1, svg.lastIndexOf('</svg>')).trim()
+}
+
+export function icon (name, className = '') {
+  if (!cache.has(name)) cache.set(name, sources[name] ? body(sources[name]) : '')
+  const classes = ['b-icon', className].filter(Boolean).join(' ')
+  return `<svg class="${classes}" viewBox="0 0 24 24" aria-hidden="true">${cache.get(name)}</svg>`
+}
+
+export default icon

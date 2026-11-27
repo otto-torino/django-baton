@@ -1,0 +1,86 @@
+# Migrating from Baton 5 to Baton 6
+
+Baton 6 is a rewrite of the admin UI: a new design, server-rendered markup
+(Baton now overrides Django's admin templates), Tailwind CSS instead of
+Bootstrap, and no jQuery in Baton's own code. This file lists every change a
+project may have to act on. It grows with the rewrite.
+
+## Requirements
+
+- Django 5.2 or later.
+
+## Templates
+
+- Everything Baton needs (stylesheet, script, configuration, theme) is in
+  `admin/base.html`. A project's `admin/base_site.html` no longer loads
+  `baton/app/dist/baton.min.js`, `baton/js_snippets/init_baton.js`, the
+  Material Symbols font, the theme script or `{% baton_theme %}`: it extends
+  Baton's one and fills only the blocks it changes:
+
+  ```django
+  {% extends "admin/base_site.html" %}
+  {% block extrahead %}
+    {{ block.super }}
+    <script>/* your Baton hooks */</script>
+  {% endblock %}
+  ```
+
+  (A template can extend the template with its own name: Django resolves it to
+  the next one, Baton's.)
+- `init_baton.js` is gone: Baton starts by itself once the page is parsed.
+- The `baton-startup-overlay` and the hidden-until-ready body are gone: the page
+  is styled from the first paint.
+- `admin/base.html` keeps Django's blocks (`branding`, `usertools`,
+  `welcome-msg`, `userlinks`, `nav-global`, `breadcrumbs`, `messages`,
+  `pretitle`, `content_title`, `content_subtitle`, `object-tools`, `content`,
+  `sidebar`, `footer`, `extrastyle`, `extrahead`, `extrabody`), but `stylesheet`,
+  `stylesheet_rtl`, `dark-mode-vars`, `responsive` and `nav-sidebar` no longer
+  output anything: Django's admin stylesheets are not loaded.
+- `userlinks` is rendered inside the user menu of the sidebar: links in it get
+  the `b-menu-item` class to look like the others.
+
+## Styles and theming
+
+- Bootstrap is gone, and with it every Bootstrap class in Baton's markup.
+- `baton/static/baton/css/root.css` and its ~146 `--bs-baton-*` variables are
+  gone. The theme is now a short list of `--baton-*` variables, redefined by a
+  project to change the look (in light and dark, see
+  `baton/static/baton/app/src/styles/theme.css`):
+
+  | Variable | What it sets |
+  |---|---|
+  | `--baton-accent`, `--baton-accent-fg` | the brand color and the text on it |
+  | `--baton-radius` | the corner radius scale |
+  | `--baton-font-sans`, `--baton-font-mono` | the fonts |
+  | `--baton-canvas`, `--baton-surface`, `--baton-muted`, `--baton-hover` | backgrounds |
+  | `--baton-border`, `--baton-border-strong` | borders |
+  | `--baton-fg`, `--baton-fg-muted`, `--baton-fg-subtle` | text |
+  | `--baton-sidebar-bg`, `--baton-sidebar-fg`, `--baton-sidebar-active-bg`, `--baton-sidebar-active-fg` | the sidebar |
+  | `--baton-success`, `--baton-warning`, `--baton-danger`, `--baton-info` | status colors |
+
+  For the dark theme, redefine them under `:root[data-theme='dark']`.
+- A `BatonTheme` stored in the database is added *on top of* Baton's styles
+  instead of replacing `root.css`: it only needs the variables it changes.
+- The theme attribute is `html[data-theme]` (light or dark, the resolved
+  value), as in Django, instead of `html[data-bs-theme]`. The user's choice
+  (`light`, `dark` or `auto`) stays in `localStorage['baton-theme']` and is
+  mirrored in `html[data-theme-preference]`.
+- Icons are Lucide icons, inlined as svg with `{% baton_icon "name" %}`, instead
+  of the Material Symbols font loaded from Google. The common Material names of
+  Baton 5 menus are mapped (see `baton/icons.py`); others fall back to a
+  placeholder icon.
+- Fonts (Inter, JetBrains Mono) are self-hosted: Baton makes no request to
+  Google any more.
+
+## JavaScript
+
+- `baton.min.js` is now `baton/app/dist/baton.js`, with `baton.css` next to it.
+- `Baton.jQuery` and `window.bootstrap` are gone. Django's own jQuery is still
+  there for its widgets, as `django.jQuery`.
+- `Baton.Dispatcher` keeps `register(event, callback)` and `emit(event, data)`.
+  A callback registered after `onReady` fired runs right away.
+- `Baton.init()` is called by Baton itself; calling it again does nothing.
+- `Baton.translations` overrides any string of Baton's JS by key, as before;
+  the strings themselves are now translated by Django (`baton/i18n.py`).
+- Page types: `changehistory`, `delete_confirmation` and `app_index` join the
+  list; `filer` (never returned) is gone.
