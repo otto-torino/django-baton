@@ -126,6 +126,7 @@
     @apply bg-muted text-xs font-medium text-fg-muted;
   }
 
+  #content table:not([class*='b-']) tr:last-child > th,
   #content table:not([class*='b-']) tr:last-child > td {
     @apply border-b-0;
   }
@@ -145,7 +146,7 @@
     @apply border-transparent bg-accent text-accent-fg hover:bg-accent-hover;
   }
 
-  .deletelink,
+  /* the delete link of a form; the same class marks deletions in lists */
   a.deletelink {
     @apply inline-flex h-control items-center rounded-md px-3 text-sm font-medium text-danger no-underline hover:bg-danger-subtle hover:no-underline;
   }
@@ -249,7 +250,78 @@
     @apply border-info/30 bg-info-subtle;
   }
 
+  /*
+   * Two-column pages (coltype colMS, e.g. the dashboard): the content on the
+   * left, Django's #content-related column (recent actions) on the right on
+   * wide screens, below it otherwise.
+   */
+  #content.colMS {
+    @apply xl:grid xl:grid-cols-[minmax(0,1fr)_20rem] xl:items-start xl:gap-x-8;
+  }
+
+  #content.colMS > .titles-and-tools {
+    @apply col-span-full;
+  }
+
+  #content.colMS > #content-related {
+    @apply mt-6 xl:sticky xl:top-20 xl:col-start-2 xl:row-start-2 xl:mt-0;
+  }
+
+  /* recent actions: what was added, changed or deleted, newest first */
+  #recent-actions-module > h3 {
+    @apply px-4 pt-3 pb-1 text-xs font-medium text-fg-subtle;
+  }
+
+  #recent-actions-module > p {
+    @apply px-4 pt-1 pb-4 text-sm text-fg-muted;
+  }
+
+  ul.actionlist {
+    @apply m-0 list-none px-2 pt-1 pb-2;
+  }
+
+  ul.actionlist li {
+    @apply relative grid grid-cols-[0.5rem_minmax(0,1fr)] items-baseline gap-x-3 rounded-md px-2 py-1.5 text-sm text-fg;
+  }
+
+  ul.actionlist li::before {
+    content: '';
+    @apply row-span-2 size-2 -translate-y-px self-center rounded-full bg-fg-subtle;
+  }
+
+  ul.actionlist li.addlink::before {
+    @apply bg-success;
+  }
+
+  ul.actionlist li.changelink::before {
+    @apply bg-accent;
+  }
+
+  ul.actionlist li.deletelink::before {
+    @apply bg-danger;
+  }
+
+  ul.actionlist li.deletelink {
+    @apply text-fg-muted;
+  }
+
+  ul.actionlist li > a {
+    @apply truncate font-medium text-fg hover:text-accent-text;
+  }
+
+  ul.actionlist li > br {
+    display: none;
+  }
+
+  ul.actionlist li > .mini {
+    @apply col-start-2 truncate text-xs text-fg-subtle no-underline;
+  }
+
   /* misc helpers Django templates rely on */
+  .visually-hidden {
+    @apply sr-only;
+  }
+
   .clear {
     clear: both;
   }
