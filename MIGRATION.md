@@ -122,3 +122,25 @@ project may have to act on. It grows with the rewrite.
   the strings themselves are now translated by Django (`baton/i18n.py`).
 - Page types: `changehistory`, `delete_confirmation` and `app_index` join the
   list; `filer` (never returned) is gone.
+
+## Change form
+
+- The form is rendered by Baton's templates (`admin/change_form.html` extends
+  Django's and redefines its blocks; `admin/includes/fieldset.html`,
+  `baton/fieldline.html`): fieldsets are boxes, each field has its label
+  above. The tabs are rendered by the server, with the same classes as before
+  (`baton-tabs-init`, `baton-tab-fs-*`, `baton-tab-inline-*`,
+  `baton-tab-group-*`, `order-N`, `tab-fs-none`) and the same ids in the hash
+  (`#main-tab`, `#fs-content`…). `order-N` is the position of the main tab.
+- New: `baton_tab_icons` on the ModelAdmin, a Lucide icon per tab, keyed as
+  the tabs (`{"main-tab": "file-text", "inline-attachments": "paperclip"}`), or
+  a `tab-icon-NAME` class on the fieldset of a tab.
+- New: the versions of a field in several languages (django-modeltranslation)
+  share a row, one column per language. `BATON['GROUP_TRANSLATED_FIELDS'] =
+  False` keeps one row each.
+- The form includes (`baton_form_includes`, `baton_form_object_tools_include`)
+  are rendered by the templates, no longer moved by JS; object tools includes
+  are `<li>` items.
+- The save bar is sticky at the bottom (`CHANGEFORM_FIXED_SUBMIT_ROW`) and
+  shows when the form has unsaved changes; Ctrl+S / Cmd+S saves and continues.
+- `onTabChanged` gets `{ tabId, panel }`; `onTabsReady` gets `{ tabs }`.

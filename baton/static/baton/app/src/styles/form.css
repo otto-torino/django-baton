@@ -66,6 +66,19 @@
     @apply min-w-56 flex-1;
   }
 
+  /* the versions of a field in several languages, side by side */
+  .b-translated-row {
+    @apply grid grid-cols-[repeat(auto-fit,minmax(18rem,1fr))] border-b border-line-muted last:border-b-0;
+  }
+
+  .b-fieldset .b-translated-row > .form-row {
+    @apply min-w-0 border-b-0;
+  }
+
+  .b-translated-row > .form-row + .form-row {
+    @apply border-s border-line-muted;
+  }
+
   .b-field {
     @apply flex min-w-0 flex-col gap-1.5;
   }

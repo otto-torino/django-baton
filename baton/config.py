@@ -25,6 +25,7 @@ default_config: dict[str, Any] = {
     "CHANGELIST_FILTERS_ALWAYS_OPEN": False,
     "CHANGELIST_FILTERS_FORM": False,
     "CHANGEFORM_FIXED_SUBMIT_ROW": True,
+    "GROUP_TRANSLATED_FIELDS": True,
     "MENU_ALWAYS_COLLAPSED": False,
     "MESSAGES_TOASTS": False,
     "GRAVATAR_DEFAULT_IMG": "retro",

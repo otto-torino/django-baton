@@ -107,6 +107,14 @@ class NewsAdmin(BatonListPerPageMixin, ImportExportModelAdmin, TranslationAdmin)
         "published",
     )
     baton_cl_hidden_columns = ("datetime",)
+    baton_tab_icons = {
+        "main-tab": "calendar",
+        "fs-content": "file-text",
+        "fs-flags": "flag",
+        "group-fs-attachments--inline-attachments": "paperclip",
+        "group-fs-videos--inline-videos": "video",
+        "inline-news-activity-content_type-object_id": "activity",
+    }
     list_filter = (
         TitleFilter,
         ("category", admin.RelatedOnlyFieldListFilter),

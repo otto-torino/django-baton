@@ -49,7 +49,7 @@ itself differs between Django versions, Baton redefines only its blocks.
     <div class="b-underline-nav" role="tablist" aria-label="{% translate 'Sections of the form' %}">
       {% for tab in layout.tabs %}
         <button type="button" role="tab" class="b-tab" id="tab-{{ tab.id }}" aria-controls="{{ tab.id }}" data-baton-tab="{{ tab.id }}" aria-selected="{{ forloop.first|yesno:'true,false' }}"{% if not forloop.first %} tabindex="-1"{% endif %}>
-          <span>{{ tab.label }}</span>
+          {% if tab.icon %}{% baton_icon tab.icon "text-fg-muted" %}{% endif %}<span>{{ tab.label }}</span>
           {% if tab.errors %}<span class="b-badge bg-danger-subtle text-danger" title="{% translate 'Errors' %}">{{ tab.errors }}</span>{% endif %}
         </button>
       {% endfor %}

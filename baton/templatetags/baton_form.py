@@ -9,6 +9,8 @@ from django.utils.html import format_html
 from django.utils.safestring import SafeString
 from django.utils.text import capfirst
 
+from ..config import get_config
+
 register = template.Library()
 
 
@@ -24,6 +26,8 @@ class Tab(TypedDict):
     label: str
     items: list[TabItem]
     errors: int
+    # a Lucide icon next to the label, optional
+    icon: str | None
 
 
 class FormLayout(TypedDict):
@@ -120,6 +124,20 @@ def baton_form_layout(adminform: Any, inline_admin_formsets: Any) -> FormLayout:
             return _inline_label(item["formset"])
         return str(item["fieldset"].name or "")
 
+    icons = getattr(getattr(adminform, "model_admin", None), "baton_tab_icons", None) or {}
+
+    def icon_for(tab_id: str, items: list[TabItem]) -> str | None:
+        """baton_tab_icons of the ModelAdmin, or a tab-icon-NAME class of a fieldset of the tab."""
+        if icons.get(tab_id):
+            return str(icons[tab_id])
+        for item in items:
+            if item["kind"] != "fieldset":
+                continue
+            for cls in _classes(item["fieldset"]):
+                if cls.startswith("tab-icon-"):
+                    return cls[len("tab-icon-"):]
+        return None
+
     def errors_for(items: list[TabItem]) -> int:
         return sum(_inline_errors(i["formset"]) if i["kind"] == "inline" else _fieldset_errors(i["fieldset"]) for i in items)
 
@@ -136,7 +154,7 @@ def baton_form_layout(adminform: Any, inline_admin_formsets: Any) -> FormLayout:
                 used_fieldsets.add(item["index"])
             else:
                 tabbed_inlines.append(item["formset"].formset.prefix)
-        tabs.append({"id": spec, "label": label_for(items[0]), "items": items, "errors": errors_for(items)})
+        tabs.append({"id": spec, "label": label_for(items[0]), "items": items, "errors": errors_for(items), "icon": icon_for(spec, items)})
 
     top: list[TabItem] = []
     main_items: list[TabItem] = []
@@ -153,6 +171,8 @@ def baton_form_layout(adminform: Any, inline_admin_formsets: Any) -> FormLayout:
         "label": str(fieldsets[init_index].name or ""),
         "items": main_items,
         "errors": errors_for(main_items),
+        # the init fieldset first: its tab-icon-NAME is the one of the main tab
+        "icon": icon_for("main-tab", [{"kind": "fieldset", "fieldset": fieldsets[init_index], "index": init_index}, *main_items]),
     }
     tabs.insert(min(main_order, len(tabs)), main)
     return {"tabs": tabs, "top": top, "tabbed_inlines": tabbed_inlines}
@@ -192,3 +212,51 @@ def baton_label(field: Any) -> SafeString:
     if getattr(field, "is_checkbox", False):
         classes.append("vCheckboxLabel")
     return bound.label_tag(attrs={"class": " ".join(classes)}, label_suffix="")
+
+
+class FieldsetRow(TypedDict):
+    lines: list[Any]
+    # the lines are the versions of one field in several languages
+    translated: bool
+
+
+def _translation_of(line: Any) -> tuple[str, str] | None:
+    """(original field, language) when the line is one translated field."""
+    try:
+        from modeltranslation.fields import TranslationField
+    except Exception:  # noqa: BLE001 - not installed, or not configured
+        return None
+    fields = list(getattr(line, "fields", []) or [])
+    if len(fields) != 1:
+        return None
+    model = getattr(getattr(line.form, "_meta", None), "model", None)
+    if model is None:
+        return None
+    try:
+        field = model._meta.get_field(fields[0])
+    except Exception:  # noqa: BLE001 - a readonly or form-only field
+        return None
+    if not isinstance(field, TranslationField):
+        return None
+    return field.translated_field.name, field.language
+
+
+@register.simple_tag
+def baton_fieldset_rows(fieldset: Any) -> list[FieldsetRow]:
+    """The lines of a fieldset, the translations of a field (modeltranslation)
+    grouped in one row, unless BATON['GROUP_TRANSLATED_FIELDS'] is False."""
+    lines = list(fieldset)
+    if not get_config("GROUP_TRANSLATED_FIELDS"):
+        return [{"lines": [line], "translated": False} for line in lines]
+    rows: list[FieldsetRow] = []
+    current: str | None = None
+    for line in lines:
+        info = _translation_of(line)
+        original = info[0] if info else None
+        if original and original == current and rows:
+            rows[-1]["lines"].append(line)
+            rows[-1]["translated"] = True
+        else:
+            rows.append({"lines": [line], "translated": False})
+        current = original
+    return rows
