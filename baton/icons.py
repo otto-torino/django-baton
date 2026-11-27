@@ -66,13 +66,27 @@ ALIASES: dict[str, str] = {
 }
 
 
+_ALIAS = re.compile(r'^<use href="#([^"]+)"\s*/>$')
+
+
 @lru_cache(maxsize=1)
 def _symbols() -> dict[str, str]:
     try:
         text = SPRITE.read_text(encoding="utf-8")
     except FileNotFoundError:
         return {}
-    return {name: " ".join(body.split()) for name, body in _SYMBOL.findall(text)}
+    symbols = {name: " ".join(body.split()) for name, body in _SYMBOL.findall(text)}
+    # some symbols are aliases of others (<use href="#other"/>): an inline svg
+    # cannot point to a symbol that is not in the page, so take its drawing
+    for name, body in symbols.items():
+        target = body
+        for _ in range(5):
+            match = _ALIAS.match(target)
+            if not match or match.group(1) not in symbols:
+                break
+            target = symbols[match.group(1)]
+        symbols[name] = target
+    return symbols
 
 
 def resolve_icon(name: str | None) -> str:

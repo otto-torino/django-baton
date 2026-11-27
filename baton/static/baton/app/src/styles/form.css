@@ -1,0 +1,326 @@
+/*
+ * The change form: fieldsets as Primer Boxes, fields with the label above,
+ * tabs as an UnderlineNav, the save bar, and Django's widgets (widgets.css is
+ * loaded, with Django's variables mapped onto Baton's tokens in compat.css).
+ */
+@layer components {
+  /* the form: a readable width, as GitHub's settings pages */
+  .change-form #content-main {
+    @apply max-w-5xl;
+  }
+
+  /* fieldsets */
+  .b-fieldset {
+    @apply b-card mb-6 min-w-0 overflow-visible p-0;
+  }
+
+  .b-fieldset-header {
+    @apply flex items-center gap-2 rounded-t-md border-b border-line bg-muted px-4 py-3;
+  }
+
+  .b-fieldset-header .fieldset-heading {
+    @apply m-0 text-sm font-semibold;
+  }
+
+  .b-fieldset details > summary.b-fieldset-header {
+    @apply cursor-pointer list-none;
+  }
+
+  .b-fieldset details > summary.b-fieldset-header::before {
+    content: '';
+    @apply size-4 shrink-0 bg-current text-fg-muted transition-transform duration-150;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  .b-fieldset details[open] > summary.b-fieldset-header::before {
+    @apply rotate-90;
+  }
+
+  .b-fieldset details:not([open]) > summary.b-fieldset-header {
+    @apply rounded-b-md border-b-0;
+  }
+
+  .b-fieldset > .description,
+  .b-fieldset details > .description {
+    @apply m-0 border-b border-line-muted px-4 py-3 text-sm text-fg-muted;
+  }
+
+  .b-fieldset-body {
+    @apply flex flex-col;
+  }
+
+  /* rows: one field, or several side by side */
+  .b-fieldset .form-row {
+    @apply border-b border-line-muted px-4 py-4 last:border-b-0;
+  }
+
+  .b-fieldset .form-row.hidden {
+    display: none;
+  }
+
+  .b-fieldset .form-multiline {
+    @apply flex flex-wrap gap-x-6 gap-y-4;
+  }
+
+  .b-fieldset .form-multiline > .fieldBox {
+    @apply min-w-56 flex-1;
+  }
+
+  .b-field {
+    @apply flex min-w-0 flex-col gap-1.5;
+  }
+
+  .b-field-label {
+    @apply b-label block;
+  }
+
+  .b-field-label.required::after {
+    content: ' *';
+    @apply text-danger;
+  }
+
+  .b-field-control {
+    @apply flex min-w-0 flex-wrap items-center gap-2;
+  }
+
+  .b-field .help {
+    @apply b-help m-0;
+  }
+
+  .b-field .help p {
+    @apply m-0;
+  }
+
+  .b-field .readonly {
+    @apply min-h-control py-1.5 text-sm wrap-break-word text-fg;
+  }
+
+  .b-field-group {
+    @apply m-0 min-w-0 border-0 p-0;
+  }
+
+  /* checkboxes: the box, then the label beside it */
+  .b-field .checkbox {
+    @apply flex items-center gap-2;
+  }
+
+  .b-field .checkbox input[type='checkbox'] {
+    @apply b-checkbox;
+  }
+
+  .b-field .checkbox .b-field-label {
+    @apply font-normal;
+  }
+
+  /* controls */
+  .b-field-control > input.vTextField,
+  .b-field-control > input.vURLField,
+  .b-field-control > input[type='email'],
+  .b-field-control > input[type='url'],
+  .b-field-control > select:not([multiple]) {
+    @apply max-w-2xl flex-1;
+  }
+
+  .b-field-control > textarea,
+  .b-field-control > .vLargeTextField {
+    @apply w-full flex-1 basis-full;
+  }
+
+  .b-field-control > input.vIntegerField,
+  .b-field-control > input.vBigIntegerField,
+  .b-field-control > input.vPositiveIntegerField {
+    @apply w-40;
+  }
+
+  .b-field-control ul:not([class]),
+  .b-field-control ul[id] {
+    @apply m-0 flex list-none flex-col gap-1.5 p-0;
+  }
+
+  .b-field-control ul label {
+    @apply flex items-center gap-2 text-sm;
+  }
+
+  .b-field-control input[type='radio'],
+  .b-field-control input[type='checkbox'] {
+    @apply b-checkbox;
+  }
+
+  /* errors */
+  .b-fieldset .form-row.errors {
+    @apply bg-danger-subtle/40;
+  }
+
+  .b-fieldset .errors input:not([type='checkbox']):not([type='radio']),
+  .b-fieldset .errors select,
+  .b-fieldset .errors textarea {
+    @apply border-danger;
+  }
+
+  .b-fieldset ul.errorlist {
+    @apply order-last m-0 flex list-none flex-col gap-0.5 p-0 text-xs font-medium text-danger;
+  }
+
+  #content-main form > div > ul.errorlist.nonfield,
+  .errornote + ul.errorlist {
+    @apply mb-4 rounded-md border border-danger/30 bg-danger-subtle px-4 py-3 text-sm;
+  }
+
+  /* includes of the ModelAdmin (baton_form_includes) */
+  .baton-form-include-above,
+  .baton-form-include-below {
+    @apply px-4 py-3;
+  }
+
+  .baton-form-include-top {
+    @apply mb-3;
+  }
+
+  .baton-form-include-bottom {
+    @apply mt-3;
+  }
+
+  /* tabs (Primer UnderlineNav) */
+  .b-underline-nav {
+    @apply mb-6 flex gap-2 overflow-x-auto border-b border-line;
+    scrollbar-width: none;
+  }
+
+  .b-tab {
+    @apply relative flex shrink-0 cursor-pointer items-center gap-2 rounded-md px-2 py-2 text-sm whitespace-nowrap text-fg hover:bg-hover;
+  }
+
+  .b-tab::after {
+    content: '';
+    @apply pointer-events-none absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-transparent;
+  }
+
+  .b-tab[aria-selected='true'] {
+    @apply font-semibold;
+  }
+
+  .b-tab[aria-selected='true']::after {
+    background: #fd8c73;
+  }
+
+  .b-underline-nav {
+    padding-bottom: 0.5rem;
+  }
+
+  /* the save bar */
+  .baton-submit-bar {
+    @apply mt-6 flex flex-wrap items-center gap-3;
+  }
+
+  .baton-submit-bar.is-fixed {
+    @apply sticky bottom-0 z-20 -mx-4 border-t border-line bg-canvas/95 px-4 py-3 backdrop-blur lg:-mx-8 lg:px-8;
+  }
+
+  .baton-submit-bar .submit-row {
+    @apply m-0 flex flex-1 flex-wrap items-center justify-end gap-2;
+  }
+
+  .baton-submit-bar .submit-row .deletelink {
+    @apply b-btn b-btn-danger me-auto;
+  }
+
+  .baton-submit-bar .submit-row .deletelink-box {
+    @apply m-0 me-auto;
+  }
+
+  .baton-submit-bar:has(.baton-unsaved:not([hidden])) .submit-row .deletelink,
+  .baton-submit-bar:has(.baton-unsaved:not([hidden])) .submit-row .deletelink-box {
+    @apply me-0;
+  }
+
+  /* --- Django's widgets --- */
+
+  /* date and time: the inputs with their shortcuts */
+  .b-field p.datetime {
+    @apply m-0 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-fg-muted;
+  }
+
+  .b-field p.datetime br {
+    display: none;
+  }
+
+  .datetimeshortcuts {
+    @apply ms-2 inline-flex items-center gap-1 text-xs text-fg-muted;
+  }
+
+  .datetimeshortcuts a {
+    @apply font-medium;
+  }
+
+  /* the note on the timezone, added by Django's script: under the field */
+  .b-field-control > .timezonewarning {
+    @apply order-last m-0 basis-full text-xs text-fg-muted;
+  }
+
+  input.vDateField {
+    @apply w-36!;
+  }
+
+  input.vTimeField {
+    @apply w-28!;
+  }
+
+  /* the add / change / view / delete links of related fields */
+  .related-widget-wrapper {
+    @apply flex max-w-2xl flex-1 items-center gap-1;
+  }
+
+  .related-widget-wrapper > select,
+  .related-widget-wrapper > .select2 {
+    @apply min-w-0 flex-1;
+  }
+
+  .related-widget-wrapper-link {
+    @apply grid size-8 shrink-0 place-items-center rounded-md opacity-70 hover:bg-hover hover:opacity-100;
+  }
+
+  .related-widget-wrapper-link img {
+    @apply size-3.5;
+  }
+
+  :root[data-theme='dark'] .related-widget-wrapper-link img {
+    filter: invert(0.85);
+  }
+
+  /* filter_horizontal / filter_vertical */
+  .selector {
+    @apply max-w-3xl flex-1;
+  }
+
+  .selector select[multiple] {
+    @apply rounded-none border-0 bg-surface;
+  }
+
+  .selector-available,
+  .selector-chosen {
+    @apply overflow-hidden rounded-md border border-line;
+  }
+
+  .selector-available-title,
+  .selector-chosen-title {
+    @apply border-b border-line bg-muted text-fg;
+  }
+
+  /* file inputs */
+  .b-field-control p.file-upload {
+    @apply m-0 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-fg-muted;
+  }
+
+  .b-field-control p.file-upload br {
+    @apply basis-full;
+    content: '';
+  }
+
+  .b-field-control input[type='file'] {
+    @apply text-sm text-fg-muted file:me-3 file:cursor-pointer file:rounded-md file:border file:border-btn-line file:bg-btn file:px-3 file:py-1 file:text-sm file:font-medium file:text-fg hover:file:bg-btn-hover;
+  }
+
+  .clearable-file-input {
+    @apply inline-flex items-center gap-1.5;
+  }
+}

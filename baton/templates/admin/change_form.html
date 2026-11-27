@@ -1,56 +1,119 @@
-{% extends 'admin/change_form.html' %}
-{% load baton_tags %}
+{% extends "admin/change_form.html" %}
+{% comment %}
+Extends Django's own change form (the next template with this name): the form
+itself differs between Django versions, Baton redefines only its blocks.
+{% endcomment %}
+{% load i18n admin_urls admin_modify static baton_tags baton_form %}
 
-{% block content %}{{ block.super }}
+{% block extrastyle %}
+  <link rel="stylesheet" href="{% static 'admin/css/widgets.css' %}"{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>
+{% endblock %}
 
-{% baton_ai_credentials_configured as baton_ai_ready %}
+{% block content_title %}
+  <div class="min-w-0">
+    <p class="m-0 mb-1 text-sm text-fg-muted">{{ opts.verbose_name|capfirst }}</p>
+    <h1 class="m-0 text-2xl/tight font-normal wrap-break-word">
+      {% if add %}{% blocktranslate with name=opts.verbose_name %}Add {{ name }}{% endblocktranslate %}
+      {% elif original %}{{ original|truncatewords:"18" }} <span class="font-light text-fg-muted">#{{ original.pk }}</span>
+      {% else %}{{ title }}{% endif %}
+    </h1>
+  </div>
+{% endblock %}
 
-{% for template, field, position in adminform.model_admin.baton_form_includes %}
-    <template id="template-{{ field }}" data-position="{{ position }}">
-        <div id='template-{{ field }}-container' class="baton-form-include baton-form-include-{{ position }}">
-            {% include template %}
-        </div>
-    </template>
+{% block content_subtitle %}{% endblock %}
+
+{% block object-tools %}
+{% with include=adminform.model_admin.baton_form_object_tools_include %}
+{% if change and not is_popup or include %}
+  <ul class="object-tools">
+    {% if include and include.1 == 'left' %}{% include include.0 %}{% endif %}
+    {% if change and not is_popup %}
+      {% block object-tools-items %}
+        {% change_form_object_tools %}
+      {% endblock %}
+    {% endif %}
+    {% if include and include.1 != 'left' %}{% include include.0 %}{% endif %}
+  </ul>
+{% endif %}
+{% endwith %}
+{% endblock %}
+
+{% block field_sets %}
+{% baton_form_layout adminform inline_admin_formsets as layout %}
+{% baton_form_includes adminform.model_admin as form_includes %}
+{% if layout.tabs %}
+  {% for item in layout.top %}
+    {% include "admin/includes/fieldset.html" with fieldset=item.fieldset heading_level=2 prefix="fieldset" id_prefix=0 id_suffix=item.index %}
+  {% endfor %}
+  <div class="baton-tabs" data-baton-controller="tabs">
+    <div class="b-underline-nav" role="tablist" aria-label="{% translate 'Sections of the form' %}">
+      {% for tab in layout.tabs %}
+        <button type="button" role="tab" class="b-tab" id="tab-{{ tab.id }}" aria-controls="{{ tab.id }}" data-baton-tab="{{ tab.id }}" aria-selected="{{ forloop.first|yesno:'true,false' }}"{% if not forloop.first %} tabindex="-1"{% endif %}>
+          <span>{{ tab.label }}</span>
+          {% if tab.errors %}<span class="b-badge bg-danger-subtle text-danger" title="{% translate 'Errors' %}">{{ tab.errors }}</span>{% endif %}
+        </button>
+      {% endfor %}
+    </div>
+    {% for tab in layout.tabs %}
+      <div role="tabpanel" class="tab-pane" id="{{ tab.id }}" aria-labelledby="tab-{{ tab.id }}"{% if tab.errors %} data-errors{% endif %}{% if not forloop.first %} hidden{% endif %}>
+        {% for item in tab.items %}
+          {% if item.kind == 'fieldset' %}
+            {% include "admin/includes/fieldset.html" with fieldset=item.fieldset heading_level=2 prefix="fieldset" id_prefix=0 id_suffix=item.index %}
+          {% else %}
+            {% include item.formset.opts.template with inline_admin_formset=item.formset %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  {% for fieldset in adminform %}
+    {% include "admin/includes/fieldset.html" with heading_level=2 prefix="fieldset" id_prefix=0 id_suffix=forloop.counter0 %}
+  {% endfor %}
+{% endif %}
+{% endblock %}
+
+{% block inline_field_sets %}
+{% baton_form_layout adminform inline_admin_formsets as layout %}
+{% for inline_admin_formset in inline_admin_formsets %}
+  {% if inline_admin_formset.formset.prefix not in layout.tabbed_inlines %}
+    {% include inline_admin_formset.opts.template %}
+  {% endif %}
 {% endfor %}
+{% endblock %}
 
-{% if adminform.model_admin.baton_form_object_tools_include %}
-    <template id="template-object-tools" data-position="{{ adminform.model_admin.baton_form_object_tools_include.1 }}">
-        {% include adminform.model_admin.baton_form_object_tools_include.0 %}
-    </template>
-{% endif %}
+{% block submit_buttons_bottom %}
+  {% baton_config_value 'CHANGEFORM_FIXED_SUBMIT_ROW' as fixed_submit_row %}
+  <div class="baton-submit-bar{% if fixed_submit_row %} is-fixed{% endif %}" data-baton-controller="submit-bar">
+    <span class="baton-unsaved me-auto flex items-center gap-2 text-sm text-fg-muted" hidden>
+      <span class="size-2 rounded-full bg-warning" aria-hidden="true"></span>{% translate 'Unsaved changes' %}
+    </span>
+    {% submit_row %}
+  </div>
+{% endblock %}
 
+{% block admin_change_form_document_ready %}
+{{ block.super }}
+{% baton_ai_credentials_configured as baton_ai_ready %}
 {% if adminform.model_admin.baton_summarize_fields and baton_ai_ready %}
-    {% for field, items in adminform.model_admin.baton_summarize_fields.items %}
-        {% for item in items %}
-            <script{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>
-                Baton.Dispatcher.register('onReady', function () {
-                    Baton.AI.addSummarization('{{ field }}', {{ item|to_json|safe }});
-                })
-            </script>
-        {% endfor %}
-    {% endfor %}
+  {% for field, items in adminform.model_admin.baton_summarize_fields.items %}{% for item in items %}
+    <script{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>
+      Baton.Dispatcher.register('onReady', function () { Baton.AI.addSummarization('{{ field }}', {{ item|to_json|safe }}) })
+    </script>
+  {% endfor %}{% endfor %}
 {% endif %}
-
 {% if adminform.model_admin.baton_vision_fields and baton_ai_ready %}
-    {% for field, items in adminform.model_admin.baton_vision_fields.items %}
-        {% for item in items %}
-            <script{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>
-                Baton.Dispatcher.register('onReady', function () {
-                    Baton.AI.addVision('{{ field }}', {{ item|to_json|safe }});
-                })
-            </script>
-        {% endfor %}
-    {% endfor %}
+  {% for field, items in adminform.model_admin.baton_vision_fields.items %}{% for item in items %}
+    <script{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>
+      Baton.Dispatcher.register('onReady', function () { Baton.AI.addVision('{{ field }}', {{ item|to_json|safe }}) })
+    </script>
+  {% endfor %}{% endfor %}
 {% endif %}
-
 {% if adminform.model_admin.baton_tag_suggestion_fields and baton_ai_ready %}
-    {% for field, item in adminform.model_admin.baton_tag_suggestion_fields.items %}
-        <script{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>
-            Baton.Dispatcher.register('onReady', function () {
-                Baton.AI.addTagSuggestions('{{ field }}', {{ item|to_json|safe }}, '{{ opts.app_label }}', '{{ opts.model_name }}');
-            })
-        </script>
-    {% endfor %}
+  {% for field, item in adminform.model_admin.baton_tag_suggestion_fields.items %}
+    <script{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>
+      Baton.Dispatcher.register('onReady', function () { Baton.AI.addTagSuggestions('{{ field }}', {{ item|to_json|safe }}, '{{ opts.app_label }}', '{{ opts.model_name }}') })
+    </script>
+  {% endfor %}
 {% endif %}
-
 {% endblock %}

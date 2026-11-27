@@ -23,6 +23,7 @@ import './controllers/shell'
 import './controllers/language-switcher'
 import './controllers/changelist'
 import './controllers/sortable'
+import './controllers/form'
 
 const Baton = Object.assign(window.Baton || {}, {
   revision: BATON_REVISION,

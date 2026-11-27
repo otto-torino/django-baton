@@ -1,0 +1,58 @@
+{% load baton_form %}{% comment %}
+A fieldset as a Box: heading and description on top, then one row per line,
+each field with its label above, then the help and the errors. Django's
+classes (module, aligned, form-row, fieldBox, field-NAME, errors) stay, for the
+projects and the scripts that rely on them. The includes of the ModelAdmin
+(baton_form_includes) are placed around the rows of their fields.
+{% endcomment %}<fieldset class="module aligned b-fieldset {{ fieldset.classes }}"{% if fieldset.name %} aria-labelledby="{{ prefix }}-{{ id_prefix }}-{{ id_suffix }}-heading"{% endif %}>
+  {% if fieldset.name %}
+    {% if fieldset.is_collapsible %}<details><summary class="b-fieldset-header">{% else %}<div class="b-fieldset-header">{% endif %}
+      <h{{ heading_level|default:2 }} id="{{ prefix }}-{{ id_prefix }}-{{ id_suffix }}-heading" class="fieldset-heading">{{ fieldset.name }}</h{{ heading_level|default:2 }}>
+    {% if fieldset.is_collapsible %}</summary>{% else %}</div>{% endif %}
+  {% endif %}
+  {% if fieldset.description %}
+    <div class="description">{{ fieldset.description|safe }}</div>
+  {% endif %}
+  <div class="b-fieldset-body">
+  {% for line in fieldset %}
+    {% baton_line_includes form_includes line 'above' as includes_above %}
+    {% for template in includes_above %}<div class="baton-form-include baton-form-include-above">{% include template %}</div>{% endfor %}
+    <div class="form-row{% if not line.fields|length == 1 %} flex-container form-multiline{% endif %}{% if not line.has_visible_field %} hidden{% endif %}{% for field in line %}{% if field.field.name %} field-{{ field.field.name }}{% endif %}{% endfor %}{% if line.errors %} errors{% endif %}">
+      {% baton_line_includes form_includes line 'top' as includes_top %}
+      {% for template in includes_top %}<div class="baton-form-include baton-form-include-top">{% include template %}</div>{% endfor %}
+      {% for field in line %}
+        {% if field.is_fieldset %}<fieldset class="b-field-group"{% if field.field.help_text %} aria-describedby="{{ field.field.id_for_label }}_helptext"{% endif %}><legend class="b-field-label">{{ field.field.label }}</legend>{% endif %}
+        <div class="flex-container b-field{% if not field.is_readonly and field.errors or line.fields|length == 1 and line.errors %} errors{% endif %}{% if not line.fields|length == 1 %} fieldBox{% if field.field.name %} field-{{ field.field.name }}{% endif %}{% if field.field.is_hidden %} hidden{% endif %}{% endif %}{% if field.is_checkbox %} checkbox-row{% endif %}">
+          {% if field.is_checkbox %}
+            <div class="checkbox">{{ field.field }}{{ field|baton_label }}</div>
+          {% else %}
+            {% if not field.is_fieldset %}{{ field|baton_label }}{% endif %}
+            <div class="b-field-control">
+              {% if field.is_readonly %}
+                <div class="readonly">{{ field.contents }}</div>
+              {% else %}
+                {{ field.field }}
+              {% endif %}
+              {% baton_line_includes form_includes line 'right' as includes_right %}
+              {% if forloop.last %}{% for template in includes_right %}<div class="baton-form-include baton-form-include-right">{% include template %}</div>{% endfor %}{% endif %}
+            </div>
+          {% endif %}
+          {% if field.field.help_text %}
+            <div class="help{% if field.field.is_hidden %} hidden{% endif %}"{% if field.field.id_for_label %} id="{{ field.field.id_for_label }}_helptext"{% endif %}>
+              <div>{{ field.field.help_text|safe }}</div>
+            </div>
+          {% endif %}
+          {% if line.fields|length == 1 %}{{ line.errors }}{% endif %}
+          {% if not line.fields|length == 1 and not field.is_readonly %}{{ field.errors }}{% endif %}
+        </div>
+        {% if field.is_fieldset %}</fieldset>{% endif %}
+      {% endfor %}
+      {% baton_line_includes form_includes line 'bottom' as includes_bottom %}
+      {% for template in includes_bottom %}<div class="baton-form-include baton-form-include-bottom">{% include template %}</div>{% endfor %}
+    </div>
+    {% baton_line_includes form_includes line 'below' as includes_below %}
+    {% for template in includes_below %}<div class="baton-form-include baton-form-include-below">{% include template %}</div>{% endfor %}
+  {% endfor %}
+  </div>
+  {% if fieldset.name and fieldset.is_collapsible %}</details>{% endif %}
+</fieldset>
