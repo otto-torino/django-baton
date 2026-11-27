@@ -18,6 +18,11 @@ CATALOG: dict[str, str | Promise] = {
     "themeDark": _("Dark"),
     "themeSystem": _("System"),
     "theme": _("Theme"),
+    "notifications": _("Notifications"),
+    "sortNotOrdered": _("Rows can be dragged only when the list is ordered by"),
+    "sortReset": _("Order by it"),
+    "sortUnsaved": _("Save the changes in the list before reordering it"),
+    "sortError": _("The order could not be saved"),
 }
 
 

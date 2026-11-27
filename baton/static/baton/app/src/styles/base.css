@@ -1,14 +1,13 @@
 @layer base {
   html {
     font-family: var(--baton-font-sans);
-    font-feature-settings: 'cv11', 'ss01';
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
   body {
-    @apply bg-canvas text-fg text-sm/6;
+    @apply bg-canvas text-sm/normal text-fg;
   }
 
   h1 {
@@ -24,7 +23,7 @@
   }
 
   a {
-    @apply text-accent-text underline-offset-2 hover:underline;
+    @apply text-link no-underline underline-offset-2 hover:underline;
   }
 
   code,
@@ -36,11 +35,11 @@
   }
 
   ::selection {
-    background: color-mix(in oklch, var(--baton-accent) 25%, transparent);
+    background: var(--baton-accent-subtle);
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-accent;
+    @apply outline-2 -outline-offset-2 outline-ring;
   }
 
   /* thin scrollbars, visible on hover only where it matters */

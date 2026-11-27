@@ -1,10 +1,9 @@
 /*
- * Design tokens.
+ * Design tokens, after GitHub's Primer: light, and dark "dimmed".
  *
- * The public, overridable surface is the short list of --baton-* variables on
- * :root (see MIGRATION.md / docs): a project changes the accent, the radius or
- * the sidebar by redefining them, in a stylesheet or with a BatonTheme. Every
- * other color is derived from them or from the neutral scale, in light and dark.
+ * The public, overridable surface is the list of --baton-* variables on :root
+ * (see MIGRATION.md / docs): a project changes the primary action, the accent,
+ * the radius or the sidebar by redefining them. The rest is derived.
  *
  * html[data-theme] holds the *resolved* theme (light | dark), set before the
  * first paint by the inline script in admin/base.html; it is the attribute
@@ -12,82 +11,115 @@
  */
 
 :root {
-  /* brand */
-  --baton-accent: oklch(0.546 0.215 262.9);
-  --baton-accent-fg: oklch(0.985 0 0);
-  --baton-radius: 0.5rem;
-  --baton-font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --baton-font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  /* brand: the primary action (green, as GitHub's), the accent (links, focus, selection) */
+  --baton-primary: #1f883d;
+  --baton-primary-hover: #1c8139;
+  --baton-primary-fg: #ffffff;
+  --baton-accent: #0969da;
+  --baton-accent-fg: #ffffff;
+  --baton-radius: 0.375rem;
+  --baton-font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+  --baton-font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
 
   /* surfaces */
-  --baton-canvas: oklch(0.985 0.002 264);
-  --baton-surface: oklch(1 0 0);
-  --baton-muted: oklch(0.967 0.003 264);
-  --baton-hover: oklch(0.945 0.004 264);
-  --baton-border: oklch(0.922 0.004 264);
-  --baton-border-strong: oklch(0.87 0.006 264);
+  --baton-canvas: #ffffff;
+  --baton-surface: #ffffff;
+  --baton-muted: #f6f8fa;
+  --baton-inset: #f6f8fa;
+  --baton-hover: #818b981a;
+  --baton-selected: #818b9826;
+  --baton-border: #d1d9e0;
+  --baton-border-muted: #d1d9e0b3;
+  --baton-border-strong: #d1d9e0;
+
+  /* buttons */
+  --baton-btn-bg: #f6f8fa;
+  --baton-btn-hover: #eff2f5;
+  --baton-btn-border: #d1d9e0;
 
   /* text */
-  --baton-fg: oklch(0.21 0.006 264);
-  --baton-fg-muted: oklch(0.45 0.01 264);
-  --baton-fg-subtle: oklch(0.6 0.01 264);
+  --baton-fg: #1f2328;
+  --baton-fg-muted: #59636e;
+  --baton-fg-subtle: #818b98;
+  --baton-link: #0969da;
 
   /* sidebar */
-  --baton-sidebar-bg: oklch(0.975 0.002 264);
-  --baton-sidebar-fg: var(--baton-fg-muted);
-  --baton-sidebar-active-bg: var(--baton-surface);
+  --baton-sidebar-bg: #ffffff;
+  --baton-sidebar-fg: var(--baton-fg);
+  --baton-sidebar-active-bg: var(--baton-selected);
   --baton-sidebar-active-fg: var(--baton-fg);
 
   /* status */
-  --baton-success: oklch(0.6 0.15 155);
-  --baton-warning: oklch(0.72 0.16 70);
-  --baton-danger: oklch(0.58 0.22 27);
-  --baton-info: oklch(0.6 0.14 240);
+  --baton-success: #1a7f37;
+  --baton-success-subtle: #dafbe1;
+  --baton-warning: #9a6700;
+  --baton-warning-subtle: #fff8c5;
+  --baton-danger: #d1242f;
+  --baton-danger-emphasis: #cf222e;
+  --baton-danger-subtle: #ffebe9;
+  --baton-info: #0969da;
+  --baton-info-subtle: #ddf4ff;
+  --baton-accent-subtle: #ddf4ff;
+  --baton-accent-text: #0969da;
 
-  /* derived */
-  --baton-accent-hover: color-mix(in oklch, var(--baton-accent), black 12%);
-  --baton-accent-subtle: color-mix(in oklch, var(--baton-accent) 10%, var(--baton-surface));
-  --baton-accent-text: color-mix(in oklch, var(--baton-accent), black 10%);
-  --baton-ring: color-mix(in oklch, var(--baton-accent) 45%, transparent);
-  --baton-shadow-color: oklch(0.2 0.01 264 / 0.08);
+  --baton-counter-bg: #818b981f;
+  --baton-shadow-color: #1f232826;
+  --baton-ring: #0969da;
 
   /* density: the height of controls and table rows */
-  --baton-control-h: 2.25rem;
-  --baton-row-py: 0.625rem;
+  --baton-control-h: 2rem;
+  --baton-row-py: 0.5rem;
 
   color-scheme: light;
 }
 
 :root[data-density='compact'] {
-  --baton-control-h: 2rem;
-  --baton-row-py: 0.375rem;
+  --baton-control-h: 1.75rem;
+  --baton-row-py: 0.3125rem;
 }
 
+/* GitHub's dark dimmed */
 :root[data-theme='dark'] {
-  --baton-accent: oklch(0.623 0.188 259.8);
-  --baton-canvas: oklch(0.155 0.004 264);
-  --baton-surface: oklch(0.19 0.005 264);
-  --baton-muted: oklch(0.225 0.006 264);
-  --baton-hover: oklch(0.255 0.007 264);
-  --baton-border: oklch(0.27 0.007 264);
-  --baton-border-strong: oklch(0.34 0.008 264);
+  --baton-primary: #347d39;
+  --baton-primary-hover: #46954a;
+  --baton-accent: #316dca;
+  --baton-link: #478be6;
 
-  --baton-fg: oklch(0.96 0.003 264);
-  --baton-fg-muted: oklch(0.72 0.008 264);
-  --baton-fg-subtle: oklch(0.56 0.01 264);
+  --baton-canvas: #212830;
+  --baton-surface: #212830;
+  --baton-muted: #262c36;
+  --baton-inset: #151b23;
+  --baton-hover: #656c761a;
+  --baton-selected: #656c7633;
+  --baton-border: #3d444d;
+  --baton-border-muted: #3d444db3;
+  --baton-border-strong: #3d444d;
 
-  --baton-sidebar-bg: oklch(0.165 0.004 264);
-  --baton-sidebar-active-bg: var(--baton-muted);
+  --baton-btn-bg: #2a313c;
+  --baton-btn-hover: #2f3742;
+  --baton-btn-border: #3d444d;
 
-  --baton-success: oklch(0.7 0.15 155);
-  --baton-warning: oklch(0.8 0.15 75);
-  --baton-danger: oklch(0.68 0.19 25);
-  --baton-info: oklch(0.7 0.13 240);
+  --baton-fg: #d1d7e0;
+  --baton-fg-muted: #9198a1;
+  --baton-fg-subtle: #656c76;
 
-  --baton-accent-hover: color-mix(in oklch, var(--baton-accent), white 12%);
-  --baton-accent-subtle: color-mix(in oklch, var(--baton-accent) 18%, var(--baton-surface));
-  --baton-accent-text: color-mix(in oklch, var(--baton-accent), white 25%);
-  --baton-shadow-color: oklch(0 0 0 / 0.4);
+  --baton-sidebar-bg: #212830;
+
+  --baton-success: #57ab5a;
+  --baton-success-subtle: #46954a26;
+  --baton-warning: #c69026;
+  --baton-warning-subtle: #ae7c1426;
+  --baton-danger: #e5534b;
+  --baton-danger-emphasis: #c93c37;
+  --baton-danger-subtle: #e5534b1a;
+  --baton-info: #478be6;
+  --baton-info-subtle: #4184e426;
+  --baton-accent-subtle: #4184e426;
+  --baton-accent-text: #478be6;
+
+  --baton-counter-bg: #656c7633;
+  --baton-shadow-color: #01040966;
+  --baton-ring: #316dca;
 
   color-scheme: dark;
 }
@@ -97,20 +129,31 @@
   --color-canvas: var(--baton-canvas);
   --color-surface: var(--baton-surface);
   --color-muted: var(--baton-muted);
+  --color-inset: var(--baton-inset);
   --color-hover: var(--baton-hover);
+  --color-selected: var(--baton-selected);
   --color-line: var(--baton-border);
+  --color-line-muted: var(--baton-border-muted);
   --color-line-strong: var(--baton-border-strong);
+
+  --color-btn: var(--baton-btn-bg);
+  --color-btn-hover: var(--baton-btn-hover);
+  --color-btn-line: var(--baton-btn-border);
 
   --color-fg: var(--baton-fg);
   --color-fg-muted: var(--baton-fg-muted);
   --color-fg-subtle: var(--baton-fg-subtle);
+  --color-link: var(--baton-link);
 
+  --color-primary: var(--baton-primary);
+  --color-primary-hover: var(--baton-primary-hover);
+  --color-primary-fg: var(--baton-primary-fg);
   --color-accent: var(--baton-accent);
   --color-accent-fg: var(--baton-accent-fg);
-  --color-accent-hover: var(--baton-accent-hover);
   --color-accent-subtle: var(--baton-accent-subtle);
   --color-accent-text: var(--baton-accent-text);
   --color-ring: var(--baton-ring);
+  --color-counter: var(--baton-counter-bg);
 
   --color-sidebar: var(--baton-sidebar-bg);
   --color-sidebar-fg: var(--baton-sidebar-fg);
@@ -118,29 +161,30 @@
   --color-sidebar-active-fg: var(--baton-sidebar-active-fg);
 
   --color-success: var(--baton-success);
-  --color-success-subtle: color-mix(in oklch, var(--baton-success) 12%, var(--baton-surface));
+  --color-success-subtle: var(--baton-success-subtle);
   --color-warning: var(--baton-warning);
-  --color-warning-subtle: color-mix(in oklch, var(--baton-warning) 14%, var(--baton-surface));
+  --color-warning-subtle: var(--baton-warning-subtle);
   --color-danger: var(--baton-danger);
-  --color-danger-subtle: color-mix(in oklch, var(--baton-danger) 10%, var(--baton-surface));
+  --color-danger-emphasis: var(--baton-danger-emphasis);
+  --color-danger-subtle: var(--baton-danger-subtle);
   --color-info: var(--baton-info);
-  --color-info-subtle: color-mix(in oklch, var(--baton-info) 12%, var(--baton-surface));
+  --color-info-subtle: var(--baton-info-subtle);
 
   --font-sans: var(--baton-font-sans);
   --font-mono: var(--baton-font-mono);
 
-  --radius-sm: calc(var(--baton-radius) * 0.6);
+  --radius-sm: calc(var(--baton-radius) * 0.67);
   --radius-md: var(--baton-radius);
   --radius-lg: calc(var(--baton-radius) * 1.5);
   --radius-xl: calc(var(--baton-radius) * 2);
 
-  --shadow-xs: 0 1px 2px var(--baton-shadow-color);
-  --shadow-sm: 0 1px 3px var(--baton-shadow-color), 0 1px 2px -1px var(--baton-shadow-color);
-  --shadow-lg: 0 10px 30px -8px var(--baton-shadow-color), 0 4px 10px -6px var(--baton-shadow-color);
+  --shadow-xs: 0 1px 0 0 #1f23280a;
+  --shadow-sm: 0 1px 1px 0 #1f23280f, 0 1px 3px 0 #1f23281a;
+  --shadow-lg: 0 0 0 1px var(--baton-border), 0 6px 12px -3px var(--baton-shadow-color), 0 6px 18px 0 var(--baton-shadow-color);
 
   --spacing-control: var(--baton-control-h);
-  --spacing-sidebar: 16rem;
-  --spacing-rail: 3.75rem;
+  --spacing-sidebar: 18rem;
+  --spacing-rail: 3.5rem;
 }
 
 /* `dark:` follows the resolved theme, not only the system preference */

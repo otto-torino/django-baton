@@ -1,24 +1,20 @@
-{% load i18n %}
-<h3>{% blocktrans with filter_title=title %} By {{ filter_title }} {% endblocktrans %}</h3>
-<ul class="multiple-choice">
-{% for choice in choices %}
-    {% if choice.reset %}
+{% load i18n baton_tags %}
+{# several values at once: each choice adds itself to the selection, or removes itself #}
+<section class="baton-filter border-b border-line py-4 last:border-b-0">
+  <h3 class="b-filter-title">{{ title|capfirst }}</h3>
+  <ul class="b-filter-choices multiple-choice">
+    {% for choice in choices %}
+      {% if not choice.reset %}
         <li{% if choice.selected %} class="selected"{% endif %}>
-            <a href="{{ choice.query_string|iriencode }}" title="{{ choice.display }}">{{ choice.display }}</a>
+          <a href="{% if choice.selected %}{{ choice.exclude_query_string|iriencode }}{% else %}{{ choice.include_query_string|iriencode }}{% endif %}"{% if choice.selected %} aria-current="true"{% endif %}>
+            <span class="b-filter-check">{% if choice.selected %}{% baton_icon "check" "size-3" %}{% endif %}</span>
+            <span class="flex-1 truncate">{{ choice.display }}</span>
+          </a>
         </li>
-    {% endif %}
-{% endfor %}
-{% for choice in choices %}
-    {% if not choice.reset %}
-        <li class="d-flex align-items-center{% if choice.selected %} selected{% endif %}">
-          <a href="{{ choice.query_string|iriencode }}" title="{{ choice.display }}" class="d-inline-block me-2">{{ choice.display }}</a>
-          {% if choice.selected and choice.exclude_query_string %}
-            <a class="small" href="{{ choice.exclude_query_string|iriencode }}" class="d-inline-block"> <span class="material-symbols-outlined">remove</i></a>
-          {% endif %}
-          {% if not choice.selected and choice.include_query_string %}
-          <a class="small" href="{{ choice.include_query_string|iriencode }}" class="d-inline-block"> <i class="material-symbols-outlined">add</i></a>
-          {% endif %}
-        </li>
-    {% endif %}
-{% endfor %}
-</ul>
+      {% endif %}
+    {% endfor %}
+  </ul>
+  {% for choice in choices %}
+    {% if choice.reset and not choice.selected %}<a href="{{ choice.query_string|iriencode }}" class="mt-2 inline-block text-xs font-medium text-fg-muted hover:text-fg">{% translate 'Reset' %}</a>{% endif %}
+  {% endfor %}
+</section>

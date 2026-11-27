@@ -49,11 +49,13 @@ project may have to act on. It grows with the rewrite.
 
   | Variable | What it sets |
   |---|---|
-  | `--baton-accent`, `--baton-accent-fg` | the brand color and the text on it |
+  | `--baton-primary`, `--baton-primary-hover`, `--baton-primary-fg` | the primary action (green, as GitHub's) |
+  | `--baton-accent`, `--baton-link` | links, focus and selection (blue) |
   | `--baton-radius` | the corner radius scale |
-  | `--baton-font-sans`, `--baton-font-mono` | the fonts |
-  | `--baton-canvas`, `--baton-surface`, `--baton-muted`, `--baton-hover` | backgrounds |
-  | `--baton-border`, `--baton-border-strong` | borders |
+  | `--baton-font-sans`, `--baton-font-mono` | the fonts (the system ones by default) |
+  | `--baton-canvas`, `--baton-surface`, `--baton-muted`, `--baton-hover`, `--baton-selected` | backgrounds |
+  | `--baton-btn-bg`, `--baton-btn-hover`, `--baton-btn-border` | buttons |
+  | `--baton-border`, `--baton-border-muted` | borders |
   | `--baton-fg`, `--baton-fg-muted`, `--baton-fg-subtle` | text |
   | `--baton-sidebar-bg`, `--baton-sidebar-fg`, `--baton-sidebar-active-bg`, `--baton-sidebar-active-fg` | the sidebar |
   | `--baton-success`, `--baton-warning`, `--baton-danger`, `--baton-info` | status colors |
@@ -69,8 +71,28 @@ project may have to act on. It grows with the rewrite.
   of the Material Symbols font loaded from Google. The common Material names of
   Baton 5 menus are mapped (see `baton/icons.py`); others fall back to a
   placeholder icon.
-- Fonts (Inter, JetBrains Mono) are self-hosted: Baton makes no request to
-  Google any more.
+- The look follows GitHub's Primer, light and dark "dimmed", with the system
+  fonts: Baton makes no request to Google any more.
+- Templates of a project (includes, custom pages) can use the `b-*` components
+  (`b-btn`, `b-btn-primary`, `b-input`, `b-card`, `b-badge`, `b-tag`…) and a
+  documented set of Tailwind utilities that Baton's stylesheet always contains
+  (see the `@source inline` lines of `src/styles/baton.css`); other Tailwind
+  classes exist only if Baton happens to use them.
+
+## Changelist
+
+- `CHANGELIST_FILTERS_IN_MODAL`, `CHANGELIST_FILTERS_ALWAYS_OPEN` and
+  `CHANGELIST_FILTERS_FORM` are gone: the filters are in a side drawer, which
+  opens again after each choice, and the active filters show above the list as
+  chips that remove them.
+- Long filters (more than 8 choices) become a select. `MultipleChoiceListFilter`
+  works as a list of checkboxes.
+- The bulk actions are in a bar that appears while rows are selected.
+- The changelist includes (`baton_cl_includes`, `baton_cl_filters_includes`,
+  `baton_cl_object_tools_include`) are rendered by the template, no longer
+  moved by JS. Object tools includes are `<li>` items of the object tools list.
+- `baton_cl_rows_attributes`: the `table-success`, `table-info`,
+  `table-warning` and `table-danger` classes of Baton 5 still color the rows.
 
 ## JavaScript
 

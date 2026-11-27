@@ -1,7 +1,8 @@
 /*
- * Reusable components, as `b-*` classes: the templates combine them with
- * Tailwind utilities. They are utilities (`@utility`), so variants such as
- * `md:` or `hover:` apply to them too.
+ * Reusable components, as `b-*` classes, after GitHub's Primer (Button,
+ * TextInput, Counter, Label, Box, ActionList, Overlay). The templates combine
+ * them with Tailwind utilities. They are utilities (`@utility`), so variants
+ * such as `md:` or `hover:` apply to them too.
  */
 
 /* icons: inline Lucide svgs rendered by {% baton_icon %} or icon() */
@@ -16,14 +17,22 @@
   stroke-linejoin: round;
 }
 
-/* buttons */
+/* buttons (Primer Button) */
 @utility b-btn {
-  @apply inline-flex h-control shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md border px-3 text-sm font-medium whitespace-nowrap no-underline transition-colors select-none hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-50;
-  @apply border-line bg-surface text-fg shadow-xs hover:bg-hover;
+  @apply inline-flex h-control shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md border px-3 text-sm/5 font-medium whitespace-nowrap no-underline transition-colors duration-75 select-none hover:no-underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50;
+  @apply border-btn-line bg-btn text-fg shadow-xs hover:bg-btn-hover;
+
+  & .b-icon {
+    @apply text-fg-muted;
+  }
 }
 
 @utility b-btn-primary {
-  @apply border-transparent bg-accent text-accent-fg hover:bg-accent-hover;
+  @apply border-black/15 bg-primary text-primary-fg hover:bg-primary-hover dark:border-white/10;
+
+  & .b-icon {
+    @apply text-primary-fg;
+  }
 }
 
 @utility b-btn-ghost {
@@ -31,71 +40,151 @@
 }
 
 @utility b-btn-danger {
-  @apply border-transparent bg-danger text-white hover:bg-danger/90;
-}
+  @apply text-danger hover:border-danger-emphasis hover:bg-danger-emphasis hover:text-white;
 
-@utility b-btn-danger-ghost {
-  @apply border-transparent bg-transparent text-danger shadow-none hover:bg-danger-subtle;
+  & .b-icon {
+    @apply text-current;
+  }
 }
 
 @utility b-btn-sm {
-  @apply h-8 gap-1.5 px-2.5 text-[0.8125rem];
+  @apply h-7 gap-1 px-2 text-xs/5;
 }
 
 @utility b-btn-icon {
   @apply w-control px-0;
 }
 
-/* form controls */
+/* form controls (Primer TextInput, Select, Checkbox) */
 @utility b-input {
-  @apply block h-control w-full min-w-0 rounded-md border border-line-strong bg-surface px-3 text-sm text-fg shadow-xs transition-[border-color,box-shadow] placeholder:text-fg-subtle focus:border-accent focus:ring-3 focus:ring-ring focus:outline-none disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-70 aria-invalid:border-danger;
+  @apply block h-control w-full min-w-0 rounded-md border border-line bg-canvas px-3 text-sm text-fg shadow-xs transition-[border-color] placeholder:text-fg-subtle focus:border-accent focus:outline-2 focus:-outline-offset-1 focus:outline-accent disabled:cursor-not-allowed disabled:bg-muted disabled:text-fg-muted aria-invalid:border-danger;
 }
 
 @utility b-textarea {
-  @apply b-input h-auto min-h-24 py-2;
+  @apply b-input h-auto min-h-24 py-1.5;
 }
 
 @utility b-select {
-  @apply b-input appearance-none bg-no-repeat pr-9;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 15 5 5 5-5'/%3E%3Cpath d='m7 9 5-5 5 5'/%3E%3C/svg%3E");
-  background-position: right 0.625rem center;
-  background-size: 0.875rem;
+  @apply b-input appearance-none bg-no-repeat pr-8;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23818b98'%3E%3Cpath d='m4.074 9.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.043 9H4.251a.25.25 0 0 0-.177.427Zm0-1.957L7.47 4.073a.25.25 0 0 1 .354 0L11.22 7.47a.25.25 0 0 1-.177.426H4.251a.25.25 0 0 1-.177-.426Z'/%3E%3C/svg%3E");
+  background-position: right 0.5rem center;
+  background-size: 1rem;
 }
 
 @utility b-checkbox {
-  @apply size-4 shrink-0 cursor-pointer rounded-[0.3rem] border-line-strong accent-accent;
+  @apply size-4 shrink-0 cursor-pointer rounded-[0.1875rem] accent-accent;
 }
 
 @utility b-label {
-  @apply text-[0.8125rem] font-medium text-fg;
+  @apply text-sm font-semibold text-fg;
 }
 
 @utility b-help {
   @apply text-xs/5 text-fg-muted;
 }
 
-/* containers */
+/* containers (Primer Box) */
 @utility b-card {
-  @apply rounded-lg border border-line bg-surface shadow-xs;
+  @apply rounded-md border border-line bg-surface;
 }
 
+@utility b-card-header {
+  @apply flex items-center gap-3 rounded-t-md border-b border-line bg-muted px-4 py-3 text-sm font-semibold text-fg;
+}
+
+/* Primer Counter: a number next to a title or a tab */
 @utility b-badge {
-  @apply inline-flex h-5 items-center gap-1 rounded-full border border-line bg-muted px-2 text-xs font-medium whitespace-nowrap text-fg-muted;
+  @apply inline-flex h-[1.125rem] min-w-5 items-center justify-center rounded-full bg-counter px-1.5 text-xs/none font-medium whitespace-nowrap text-fg tabular-nums;
+}
+
+/* Primer Label: a short outlined tag */
+@utility b-tag {
+  @apply inline-flex h-5 items-center rounded-full border border-line px-2 text-xs/none font-medium whitespace-nowrap text-fg-muted;
 }
 
 @utility b-kbd {
-  @apply inline-flex h-5 min-w-5 items-center justify-center rounded border border-line bg-muted px-1 font-sans text-[0.6875rem] font-medium text-fg-muted;
+  @apply inline-flex h-5 min-w-5 items-center justify-center rounded-md border border-line bg-transparent px-1 font-sans text-[0.6875rem] font-medium text-fg-muted shadow-[inset_0_-1px_0_var(--baton-border)];
 }
 
-/* floating panels: dropdowns, popovers, flyouts */
+/* chips: active filters, date hierarchy */
+@utility b-chip {
+  @apply inline-flex h-7 items-center gap-1.5 rounded-full border border-btn-line bg-btn px-3 text-xs font-medium whitespace-nowrap text-fg no-underline transition-colors duration-75 hover:bg-btn-hover hover:no-underline;
+}
+
+@utility b-chip-active {
+  @apply border-accent bg-accent-subtle text-accent-text hover:bg-accent-subtle;
+}
+
+/* side panel, a <dialog> opened with showModal() */
+@utility b-drawer {
+  @apply fixed inset-y-0 end-0 start-auto m-0 flex h-dvh max-h-none w-[min(22rem,100vw)] max-w-none flex-col border-0 border-s border-line bg-surface p-0 text-fg shadow-lg;
+  translate: 0 0;
+  transition:
+    translate 200ms cubic-bezier(0.33, 1, 0.68, 1),
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
+
+  &:not([open]) {
+    display: none;
+    translate: 100% 0;
+  }
+
+  @starting-style {
+    &[open] {
+      translate: 100% 0;
+    }
+  }
+
+  &::backdrop {
+    background: #1f232866;
+  }
+}
+
+/* list filters (Primer ActionList, single and multiple selection) */
+@utility b-filter-title {
+  @apply mb-1.5 text-xs font-semibold text-fg-muted;
+}
+
+@utility b-filter-choices {
+  @apply m-0 flex list-none flex-col gap-px p-0;
+
+  & a {
+    @apply -mx-2 flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-sm text-fg no-underline hover:bg-hover hover:no-underline;
+  }
+
+  & li.selected > a {
+    @apply bg-selected font-semibold;
+  }
+}
+
+@utility b-filter-check {
+  @apply grid size-4 shrink-0 place-items-center rounded-[0.1875rem] border border-line bg-canvas;
+
+  li.selected & {
+    @apply border-transparent bg-accent text-accent-fg;
+  }
+}
+
+/* floating panels: dropdowns, popovers, flyouts (Primer Overlay) */
 @utility b-panel {
-  @apply rounded-lg border border-line bg-surface p-1 text-sm text-fg shadow-lg;
+  @apply rounded-xl border-0 bg-surface p-2 text-sm text-fg shadow-lg dark:bg-[#2a313c];
 }
 
+/* a [popover] panel positioned by the popover controller */
+@utility b-popover {
+  @apply b-panel fixed m-0;
+  inset: auto;
+}
+
+/* Primer ActionList item */
 @utility b-menu-item {
   @apply flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm text-fg no-underline hover:bg-hover hover:no-underline focus-visible:bg-hover focus-visible:outline-none;
+
+  & .b-icon {
+    @apply text-fg-muted;
+  }
 }
 
 @utility b-separator {
-  @apply my-1 h-px border-0 bg-line;
+  @apply -mx-2 my-2 h-px border-0 bg-line-muted;
 }

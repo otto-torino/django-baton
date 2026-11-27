@@ -1,52 +1,175 @@
-{% extends 'admin/change_list.html' %}
-{% load baton_tags %}
-{% block content %}{{ block.super }}
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls static admin_list baton_tags baton_list %}
 
-{% if cl.search_fields %}
-    {% baton_search_fields cl as search_field_labels %}
-    {{ search_field_labels|json_script:"baton-search-fields" }}
+{% block title %}{% if cl.formset and cl.formset.errors %}{% translate "Error:" %} {% endif %}{{ block.super }}{% endblock %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  {% if cl.formset %}<link rel="stylesheet" href="{% static 'admin/css/widgets.css' %}"{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>{% endif %}
+  {{ media.css }}
+{% endblock %}
+
+{% block extrahead %}
+  {{ block.super }}
+  {% if cl.formset or action_form %}<script src="{% url 'admin:jsi18n' %}"{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}></script>{% endif %}
+  {{ media.js }}
+{% endblock %}
+
+{% block bodyclass %}{{ block.super }} app-{{ opts.app_label }} model-{{ opts.model_name }} change-list{% endblock %}
+
+{% if not is_popup %}
+{% block breadcrumbs %}
+<ol class="breadcrumbs">
+  <li><a href="{% url 'admin:index' %}">{% translate 'Home' %}</a></li>
+  <li><a href="{% url 'admin:app_list' app_label=cl.opts.app_label %}">{{ cl.opts.app_config.verbose_name }}</a></li>
+  <li aria-current="page">{{ cl.opts.verbose_name_plural|capfirst }}</li>
+</ol>
+{% endblock %}
 {% endif %}
 
-{% if cl.model_admin.list_per_page_choices %}
-    {{ cl.model_admin.list_per_page_choices|json_script:"baton-page-size-choices" }}
-    {{ cl.list_per_page|json_script:"baton-page-size-current" }}
-    {{ cl.can_show_all|json_script:"baton-page-size-can-show-all" }}
-    {{ cl.show_all|json_script:"baton-page-size-show-all" }}
-{% endif %}
+{% block coltype %}{% endblock %}
 
-{% if cl.model_admin.baton_cl_hidden_columns %}
-    {{ cl.model_admin.baton_cl_hidden_columns|json_script:"baton-hidden-columns" }}
-{% endif %}
+{% block content_title %}
+  <h1 class="flex items-center gap-2.5">
+    {{ cl.opts.verbose_name_plural|capfirst }}
+    <span class="b-badge tabular-nums" title="{% blocktranslate count counter=cl.full_result_count %}{{ counter }} in total{% plural %}{{ counter }} in total{% endblocktranslate %}">{% if cl.show_full_result_count %}{{ cl.full_result_count }}{% else %}{{ cl.result_count }}{% endif %}</span>
+  </h1>
+{% endblock %}
 
-{% for template, position in cl.model_admin.baton_cl_includes %}
-    <template data-type="include" data-position="{{ position }}">
-        <div class="baton-cl-include baton-cl-include-{{ position }}">
-            {% include template %}
+{% block object-tools %}
+  {% with include=cl.model_admin.baton_cl_object_tools_include %}
+  <ul class="object-tools">
+    {% if include and include.1 == 'left' %}{% include include.0 %}{% endif %}
+    {% block object-tools-items %}
+      {% change_list_object_tools %}
+    {% endblock %}
+    {% if include and include.1 != 'left' %}{% include include.0 %}{% endif %}
+  </ul>
+  {% endwith %}
+{% endblock %}
+
+{% block content %}
+{% baton_active_filters cl as active_filters %}
+<div id="content-main">
+  {% if cl.formset and cl.formset.errors %}
+    <p class="errornote">
+      {% blocktranslate count counter=cl.formset.total_error_count %}Please correct the error below.{% plural %}Please correct the errors below.{% endblocktranslate %}
+    </p>
+    {{ cl.formset.non_form_errors }}
+  {% endif %}
+
+  <div id="changelist" class="{% if cl.has_filters %}filtered{% endif %}" data-baton-controller="changelist">
+    {% for template, position in cl.model_admin.baton_cl_includes %}{% if position == 'top' %}<div class="baton-cl-include baton-cl-include-top mb-4">{% include template %}</div>{% endif %}{% endfor %}
+
+    {# toolbar: search, filters, date hierarchy #}
+    <div class="changelist-toolbar mb-3 flex flex-wrap items-center gap-2">
+      {% block search %}{% search_form cl %}{% endblock %}
+      <div class="ms-auto flex items-center gap-2">
+        {% if cl.result_count %}
+          <button type="button" class="b-btn changelist-columns-toggler" popovertarget="baton-columns" hidden>
+            {% baton_icon "columns-3" %}<span class="max-sm:sr-only">{% translate 'Columns' %}</span>
+          </button>
+          <div id="baton-columns" popover class="b-popover w-60" data-baton-controller="popover">
+            <p class="m-0 px-2 pt-1.5 pb-1 text-xs font-medium text-fg-subtle">{% translate 'Visible columns' %}</p>
+            <div class="columns-toggle-list flex flex-col"></div>
+          </div>
+        {% endif %}
+        {% if cl.has_filters %}
+          <button type="button" class="b-btn changelist-filter-toggler" data-baton-open="changelist-filter" aria-haspopup="dialog">
+            {% baton_icon "list-filter" %}
+            {% translate 'Filter' %}
+            {% if active_filters %}<span class="grid h-5 min-w-5 place-items-center rounded-full bg-accent px-1 text-[0.6875rem] font-semibold text-accent-fg tabular-nums">{{ active_filters|length }}</span>{% endif %}
+          </button>
+        {% endif %}
+      </div>
+    </div>
+
+    {% block date_hierarchy %}{% if cl.date_hierarchy %}{% date_hierarchy cl %}{% endif %}{% endblock %}
+
+    {% if active_filters or cl.query %}
+      <div class="changelist-active-filters mb-3 flex flex-wrap items-center gap-2" aria-label="{% translate 'Active filters' %}">
+        {% if cl.query %}
+          <a class="b-chip" href="{% baton_clear_search_url cl %}" title="{% translate 'Clear search' %}">
+            <span class="text-fg-muted">{% translate 'Search' %}:</span> “{{ cl.query }}” {% baton_icon "x" "size-3.5 text-fg-subtle" %}
+          </a>
+        {% endif %}
+        {% for filter in active_filters %}
+          <a class="b-chip" href="{{ filter.remove_url }}" title="{% translate 'Remove this filter' %}">
+            <span class="text-fg-muted">{{ filter.title|capfirst }}:</span> {{ filter.value }} {% baton_icon "x" "size-3.5 text-fg-subtle" %}
+          </a>
+        {% endfor %}
+        {% if active_filters %}
+          <a href="{% baton_clear_filters_url cl %}" class="px-1 text-xs font-medium text-fg-muted hover:text-fg">{% translate 'Clear all filters' %}</a>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% for template, position in cl.model_admin.baton_cl_includes %}{% if position == 'above' %}<div class="baton-cl-include baton-cl-include-above mb-4">{% include template %}</div>{% endif %}{% endfor %}
+
+    <form id="changelist-form" method="post"{% if cl.formset and cl.formset.is_multipart %} enctype="multipart/form-data"{% endif %} novalidate>{% csrf_token %}
+      {% if cl.formset %}<div>{{ cl.formset.management_form }}</div>{% endif %}
+
+      <div class="b-card overflow-hidden">
+        {% block result_list %}
+          {% if cl.result_count %}
+            {% result_list cl %}
+          {% else %}
+            <div class="changelist-empty flex flex-col items-center gap-3 px-6 py-16 text-center">
+              <span class="grid size-11 place-items-center rounded-full bg-muted text-fg-subtle">{% baton_icon "inbox" "size-5" %}</span>
+              {% if cl.query or active_filters %}
+                <p class="m-0 font-medium">{% blocktranslate with name=cl.opts.verbose_name_plural %}No {{ name }} match{% endblocktranslate %}</p>
+                <p class="m-0 text-fg-muted">{% translate 'Try another search, or remove some filters.' %}</p>
+                <a class="b-btn b-btn-sm mt-1" href="?{% if is_popup %}_popup=1{% endif %}">{% translate 'Clear search and filters' %}</a>
+              {% else %}
+                <p class="m-0 font-medium">{% blocktranslate with name=cl.opts.verbose_name_plural %}No {{ name }} yet{% endblocktranslate %}</p>
+              {% endif %}
+            </div>
+          {% endif %}
+          {% if action_form and cl.show_admin_actions and cl.result_count %}{% admin_actions %}{% endif %}
+        {% endblock %}
+        {% block pagination %}
+          <div class="changelist-footer flex flex-wrap items-center gap-3 border-t border-line px-4 py-2.5">
+            <div class="min-w-0 flex-1">{% pagination cl %}</div>
+            {% if cl.formset and cl.result_count %}<input type="submit" name="_save" class="default" value="{% translate 'Save' %}">{% endif %}
+          </div>
+        {% endblock %}
+      </div>
+    </form>
+
+    {% for template, position in cl.model_admin.baton_cl_includes %}{% if position == 'below' %}<div class="baton-cl-include baton-cl-include-below mt-4">{% include template %}</div>{% endif %}{% endfor %}
+    {% for template, position in cl.model_admin.baton_cl_includes %}{% if position == 'bottom' %}<div class="baton-cl-include baton-cl-include-bottom mt-4">{% include template %}</div>{% endif %}{% endfor %}
+
+    {% block filters %}
+      {% if cl.has_filters %}
+      <dialog id="changelist-filter" class="b-drawer" aria-labelledby="changelist-filter-header" data-baton-controller="dialog filters-drawer">
+        <div class="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-line px-5">
+          <h2 id="changelist-filter-header" class="text-base">{% translate 'Filter' %}</h2>
+          <button type="button" class="b-btn b-btn-ghost b-btn-icon b-btn-sm" data-baton-close aria-label="{% translate 'Close' %}">{% baton_icon "x" %}</button>
         </div>
-    </template>
-{% endfor %}
+        <div class="min-h-0 flex-1 overflow-y-auto px-5 py-2">
+          {% for template, position in cl.model_admin.baton_cl_filters_includes %}{% if position == 'top' %}<div class="baton-cl-filters-include py-4">{% include template %}</div>{% endif %}{% endfor %}
+          {% for spec in cl.filter_specs %}{% admin_list_filter cl spec %}{% endfor %}
+          {% for template, position in cl.model_admin.baton_cl_filters_includes %}{% if position == 'bottom' %}<div class="baton-cl-filters-include py-4">{% include template %}</div>{% endif %}{% endfor %}
+        </div>
+        <div id="changelist-filter-extra-actions" class="flex shrink-0 items-center justify-between gap-3 border-t border-line px-5 py-3">
+          {% if cl.is_facets_optional %}
+            {% if cl.add_facets %}<a href="{{ cl.remove_facet_link }}" class="hidelink text-xs font-medium text-fg-muted hover:text-fg">{% translate "Hide counts" %}</a>
+            {% else %}<a href="{{ cl.add_facet_link }}" class="viewlink text-xs font-medium text-fg-muted hover:text-fg">{% translate "Show counts" %}</a>{% endif %}
+          {% else %}<span></span>{% endif %}
+          {% if cl.has_active_filters %}
+            <a id="changelist-filter-clear" href="{{ cl.clear_all_filters_qs }}" class="b-btn b-btn-sm">{% translate "Clear all filters" %}</a>
+          {% endif %}
+        </div>
+      </dialog>
+      {% endif %}
+    {% endblock %}
+  </div>
+</div>
 
-{% for template, position in cl.model_admin.baton_cl_filters_includes %}
-    <template data-type="filters-include" data-position="{{ position }}">
-        {% include template %}
-    </template>
-{% endfor %}
-
-{% if cl.model_admin.baton_cl_object_tools_include %}
-    <template id="template-cl-object-tools" data-position="{{ cl.model_admin.baton_cl_object_tools_include.1 }}">
-        {% include cl.model_admin.baton_cl_object_tools_include.0 %}
-    </template>
-{% endif %}
-
+{% if cl.search_fields %}{% baton_search_fields cl as search_field_labels %}{{ search_field_labels|json_script:"baton-search-fields" }}{% endif %}
+{% if cl.model_admin.baton_cl_hidden_columns %}{{ cl.model_admin.baton_cl_hidden_columns|json_script:"baton-hidden-columns" }}{% endif %}
 {% call_model_admin_method model_admin=cl.model_admin method='baton_cl_sortable' cl=cl as sortable %}
-{% if sortable %}
-    {{ sortable|json_script:"baton-sortable" }}
-{% endif %}
-
-{% call_model_admin_method model_admin=cl.model_admin method='baton_cl_rows_attributes' cl=cl as data %}
-{% if data %}
-    <template data-type="attributes">
-        {{ data|safe }}
-    </template>
-{% endif %}
+{% if sortable %}{{ sortable|json_script:"baton-sortable" }}{% endif %}
+{% call_model_admin_method model_admin=cl.model_admin method='baton_cl_rows_attributes' cl=cl as rows_attributes %}
+{% if rows_attributes %}<script type="application/json" id="baton-rows-attributes">{{ rows_attributes|safe }}</script>{% endif %}
 {% endblock %}

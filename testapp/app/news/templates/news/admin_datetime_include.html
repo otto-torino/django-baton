@@ -1,3 +1,4 @@
-<p class="alert alert-info">
-<i class="material-symbols-outlined">info</i> this datetime field is just used for internal reasons
+{% load baton_tags %}
+<p class="m-0 flex items-center gap-2 rounded-md bg-info-subtle px-3 py-2 text-[0.8125rem] text-fg">
+  {% baton_icon "info" "text-info" %} This datetime field is just used for internal reasons
 </p>

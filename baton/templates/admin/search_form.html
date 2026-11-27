@@ -1,0 +1,22 @@
+{% load i18n baton_tags %}
+{% if cl.search_fields %}
+{% baton_search_fields cl as search_field_labels %}
+<div id="toolbar" class="w-full min-w-0 sm:w-80">
+  <form id="changelist-search" method="get" role="search" aria-label="{% blocktranslate with name=cl.opts.verbose_name_plural %}Search {{ name }}{% endblocktranslate %}" data-baton-controller="changelist-search">
+    <label for="searchbar" class="sr-only">{% blocktranslate with name=cl.opts.verbose_name_plural %}Search {{ name }}{% endblocktranslate %}</label>
+    <div class="relative">
+      <span class="pointer-events-none absolute inset-y-0 start-3 flex items-center text-fg-subtle">{% baton_icon "search" %}</span>
+      <input type="search" name="{{ search_var }}" value="{{ cl.query }}" id="searchbar" class="b-input ps-9 pe-9" autocomplete="off"
+        placeholder="{% blocktranslate with name=cl.opts.verbose_name_plural %}Search {{ name }}…{% endblocktranslate %}"
+        {% if search_field_labels %}title="{% translate 'Search in' %}: {{ search_field_labels|join:', ' }}"{% endif %}
+        {% if cl.search_help_text %}aria-describedby="searchbar_helptext"{% endif %}>
+      <kbd class="b-kbd pointer-events-none absolute end-2.5 top-1/2 -translate-y-1/2" data-baton-search-hint aria-hidden="true">/</kbd>
+    </div>
+    {% for pair in cl.params.items %}
+      {% if pair.0 != search_var and pair.0 != 'p' %}<input type="hidden" name="{{ pair.0 }}" value="{{ pair.1 }}">{% endif %}
+    {% endfor %}
+    <button type="submit" class="sr-only">{% translate 'Search' %}</button>
+  </form>
+  {% if cl.search_help_text %}<p class="b-help mt-1" id="searchbar_helptext">{{ cl.search_help_text }}</p>{% endif %}
+</div>
+{% endif %}

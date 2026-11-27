@@ -1,0 +1,24 @@
+{% load i18n baton_tags %}
+{# Django's actions.js drives the selection (counter, select across, clear): its classes stay. #}
+<div class="actions baton-actions-bar" data-baton-controller="actions-bar" role="region" aria-label="{% translate 'Actions on the selected rows' %}">
+  {% block actions %}
+    {% block actions-counter %}
+    {% if actions_selection_counter %}
+      <span class="action-counter font-medium tabular-nums" data-actions-icnt="{{ cl.result_list|length }}" aria-live="polite" aria-atomic="true">{{ selection_note }}</span>
+      {% if cl.result_count != cl.result_list|length %}
+        <span class="all hidden font-medium">{{ selection_note_all }}</span>
+        <span class="question hidden"><a role="button" href="#">{% blocktranslate with cl.result_count as total_count %}Select all {{ total_count }} {{ module_name }}{% endblocktranslate %}</a></span>
+        <span class="clear hidden"><a role="button" href="#">{% translate "Clear selection" %}</a></span>
+      {% endif %}
+    {% endif %}
+    {% endblock %}
+    <span class="h-5 w-px bg-line" aria-hidden="true"></span>
+    {% block actions-form %}
+      {% for field in action_form %}{% if field.label %}<label class="flex items-center gap-2"><span class="sr-only">{{ field.label }}</span>{{ field }}</label>{% else %}{{ field }}{% endif %}{% endfor %}
+    {% endblock %}
+    {% block actions-submit %}
+      <button type="submit" class="b-btn b-btn-primary b-btn-sm" name="index" value="{{ action_index|default:0 }}">{% translate "Run" %}</button>
+    {% endblock %}
+    <button type="button" class="b-btn b-btn-ghost b-btn-icon b-btn-sm" data-baton-deselect title="{% translate 'Deselect all' %}" aria-label="{% translate 'Deselect all' %}">{% baton_icon "x" %}</button>
+  {% endblock %}
+</div>

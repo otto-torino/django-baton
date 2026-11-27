@@ -1,0 +1,209 @@
+/*
+ * The changelist. The cells of #result_list are rendered by Django (items of
+ * result_list), so they are styled from here rather than with classes.
+ */
+@layer components {
+  #result_list {
+    @apply w-full border-collapse text-sm;
+  }
+
+  #result_list thead th {
+    @apply border-b border-line bg-muted px-3 py-2 text-left text-xs font-semibold whitespace-nowrap text-fg-muted;
+  }
+
+  #result_list thead th .sort-link {
+    @apply inline-flex items-center gap-1 text-fg-muted no-underline hover:text-fg hover:no-underline;
+  }
+
+  #result_list thead th .sort-hint {
+    @apply opacity-0 transition-opacity;
+  }
+
+  #result_list thead th:hover .sort-hint {
+    @apply opacity-60;
+  }
+
+  #result_list thead th.sorted .sort-link {
+    @apply text-fg;
+  }
+
+  #result_list thead th .sortremove {
+    @apply grid size-4 place-items-center rounded text-fg-subtle opacity-0 hover:bg-hover hover:text-fg;
+  }
+
+  #result_list thead th:hover .sortremove,
+  #result_list thead th .sortremove:focus-visible {
+    @apply opacity-100;
+  }
+
+  #result_list tbody td,
+  #result_list tbody th {
+    @apply border-b border-line px-3 py-(--baton-row-py) text-left align-middle font-normal;
+  }
+
+  #result_list tbody tr:last-child > td,
+  #result_list tbody tr:last-child > th {
+    @apply border-b-0;
+  }
+
+  #result_list tbody tr {
+    @apply transition-colors duration-75 hover:bg-muted;
+  }
+
+  #result_list tbody tr.selected {
+    @apply bg-accent-subtle;
+  }
+
+  /* the first column links to the object */
+  #result_list tbody th a,
+  #result_list tbody td:first-of-type:not(.action-checkbox) a {
+    @apply font-semibold text-fg no-underline hover:text-link hover:underline;
+  }
+
+  #result_list .action-checkbox-column,
+  #result_list .action-checkbox {
+    @apply w-10 ps-4 pe-0;
+  }
+
+  #result_list input[type='checkbox'] {
+    @apply b-checkbox align-middle;
+  }
+
+  #result_list td img[src*='icon-'] {
+    @apply inline-block size-4;
+  }
+
+  /* list_editable fields */
+  #result_list td input:not([type='checkbox']):not([type='hidden']),
+  #result_list td select {
+    @apply b-input h-8 w-auto max-w-56 text-[0.8125rem];
+  }
+
+  #result_list td .errorlist {
+    @apply mt-1;
+  }
+
+  .row-form-errors td {
+    @apply bg-danger-subtle;
+  }
+
+  /* columns hidden by the user or by baton_cl_hidden_columns */
+  #result_list .col-hidden {
+    display: none;
+  }
+
+  /* row variants (baton_cl_rows_attributes) */
+  #result_list tbody tr.row-success {
+    @apply bg-success-subtle;
+  }
+
+  #result_list tbody tr.row-info {
+    @apply bg-info-subtle;
+  }
+
+  #result_list tbody tr.row-warning {
+    @apply bg-warning-subtle;
+  }
+
+  #result_list tbody tr.row-danger {
+    @apply bg-danger-subtle;
+  }
+
+  /* rows ordered by dragging (BatonSortableMixin) */
+  .baton-cl-sort-handle {
+    @apply grid size-7 cursor-grab place-items-center rounded-md text-fg-subtle hover:bg-hover hover:text-fg active:cursor-grabbing disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent;
+  }
+
+  #result_list tbody tr.baton-sort-ghost {
+    @apply bg-accent-subtle opacity-60;
+  }
+
+  /* pagination: Django renders the page numbers (paginator_number) */
+  .paginator a,
+  .paginator .this-page {
+    @apply grid h-8 min-w-8 place-items-center rounded-md px-2 font-medium text-fg-muted tabular-nums no-underline hover:bg-hover hover:text-fg hover:no-underline;
+  }
+
+  .paginator .this-page {
+    @apply bg-accent text-accent-fg hover:bg-accent;
+  }
+
+  .paginator li:not(:has(a, span)) {
+    @apply px-1 text-fg-subtle;
+  }
+
+  /* the bulk actions bar, shown while rows are selected */
+  .baton-actions-bar {
+    @apply fixed bottom-6 left-1/2 z-40 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 flex-wrap items-center gap-3 rounded-xl border border-line bg-surface py-2 ps-4 pe-2 text-sm shadow-lg transition-[opacity,translate] duration-200;
+  }
+
+  .baton-actions-bar:not([data-active]) {
+    @apply pointer-events-none translate-y-4 opacity-0;
+  }
+
+  .baton-actions-bar select {
+    @apply b-select h-8 w-auto text-[0.8125rem];
+  }
+
+  .baton-actions-bar .question a,
+  .baton-actions-bar .clear a {
+    @apply text-[0.8125rem] font-medium;
+  }
+
+  @media (min-width: 64rem) {
+    .baton-actions-bar {
+      /* centred on the content, not on the window with the sidebar */
+      left: calc(50% + var(--spacing-sidebar) / 2);
+    }
+  }
+
+  /* the search field shows its "/" shortcut only while idle */
+  #searchbar:focus + [data-baton-search-hint],
+  #searchbar:not(:placeholder-shown) + [data-baton-search-hint] {
+    @apply hidden;
+  }
+
+  /* django-admin-rangefilter, inside the filters drawer */
+  .b-drawer .admindatefilter {
+    @apply border-b border-line py-4 last:border-b-0;
+  }
+
+  .b-drawer .admindatefilter h3,
+  .b-drawer details > summary {
+    @apply b-filter-title cursor-pointer;
+  }
+
+  .b-drawer .admindatefilter form,
+  .b-drawer .admindatefilter p {
+    @apply m-0 flex flex-col gap-2;
+  }
+
+  .b-drawer .admindatefilter input[type='text'],
+  .b-drawer .admindatefilter input[type='date'] {
+    @apply b-input;
+  }
+
+  .b-drawer .admindatefilter .controls {
+    @apply flex gap-2;
+  }
+
+  .b-drawer .admindatefilter input[type='submit'],
+  .b-drawer .admindatefilter input[type='reset'],
+  .b-drawer .admindatefilter .button {
+    @apply b-btn b-btn-sm;
+  }
+
+  .b-drawer .admindatefilter input[type='submit'] {
+    @apply b-btn-primary;
+  }
+
+  /* a generic Django filter that is not ours (a third-party template) */
+  .b-drawer #changelist-filter-content > h3,
+  .b-drawer > div > h3 {
+    @apply b-filter-title mt-4;
+  }
+
+  .b-drawer > div > ul:not([class]) {
+    @apply b-filter-choices;
+  }
+}

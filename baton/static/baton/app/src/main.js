@@ -16,8 +16,12 @@ import { icon } from './core/icons'
 import { t } from './core/i18n'
 import detectPage from './core/page'
 import theme from './core/theme'
+import { notify } from './core/toasts'
 
+import './controllers/ui'
 import './controllers/language-switcher'
+import './controllers/changelist'
+import './controllers/sortable'
 
 const Baton = Object.assign(window.Baton || {}, {
   revision: BATON_REVISION,
@@ -31,6 +35,8 @@ const Baton = Object.assign(window.Baton || {}, {
   controller,
   mount,
   dom: { $, $$ },
+  // a toast for the outcome of a request, as the ones of the admin messages
+  notify,
 
   page () {
     return detectPage()

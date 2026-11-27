@@ -3,11 +3,24 @@
 /* the classes Tailwind generates are the ones used by Baton's templates and JS */
 @source '../../../../../templates';
 @source '../';
+/* markup built in Python (the sortable column of admin.py, icons) */
+@source '../../../../../*.py';
 
-@import '@fontsource-variable/inter/wght.css';
-@import '@fontsource-variable/jetbrains-mono/wght.css';
+/*
+ * Utilities guaranteed to a project's own templates (includes, custom pages):
+ * Tailwind only generates the classes it finds in Baton's sources, so these
+ * are generated in any case. Together with the b-* components they are the
+ * documented toolkit for templates outside Baton.
+ */
+@source inline('{,sm:,md:,lg:}{flex,inline-flex,grid,block,inline-block,hidden,flex-col,flex-row,flex-wrap,items-start,items-center,items-end,justify-start,justify-between,justify-center,justify-end,shrink-0,flex-1,grow,truncate,w-full,min-w-0}');
+@source inline('{,sm:,md:,lg:}grid-cols-{1,2,3,4}');
+@source inline('{m,mt,mb,ms,me,mx,my,p,pt,pb,ps,pe,px,py,gap,gap-x,gap-y}-{0,0.5,1,1.5,2,3,4,5,6,8}');
+@source inline('{text,bg,border}-{fg,fg-muted,fg-subtle,link,primary,accent,accent-text,accent-subtle,success,success-subtle,warning,warning-subtle,danger,danger-subtle,info,info-subtle,surface,muted,canvas,line,line-strong}');
+@source inline('text-{xs,sm,base,lg,xl,left,center,right} font-{normal,medium,semibold} rounded-{sm,md,lg,xl,full} border border-{t,b,s,e} size-{3.5,4,5,6,8,10,12} list-disc list-decimal');
+
 
 @import './theme.css';
 @import './base.css';
 @import './components.css';
 @import './compat.css';
+@import './changelist.css';

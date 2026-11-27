@@ -12,10 +12,10 @@
  */
 
 :root {
-  --primary: var(--baton-accent);
+  --primary: var(--baton-primary);
   --secondary: var(--baton-accent);
   --accent: var(--baton-accent);
-  --primary-fg: var(--baton-accent-fg);
+  --primary-fg: var(--baton-primary-fg);
 
   --body-fg: var(--baton-fg);
   --body-bg: var(--baton-surface);
@@ -32,9 +32,9 @@
   --breadcrumbs-link-fg: var(--baton-fg-muted);
   --breadcrumbs-bg: transparent;
 
-  --link-fg: var(--baton-accent-text);
-  --link-hover-color: var(--baton-accent-hover);
-  --link-selected-fg: var(--baton-accent);
+  --link-fg: var(--baton-link);
+  --link-hover-color: var(--baton-link);
+  --link-selected-fg: var(--baton-link);
 
   --hairline-color: var(--baton-border);
   --border-color: var(--baton-border-strong);
@@ -42,24 +42,24 @@
   --error-fg: var(--baton-danger);
 
   --message-debug-bg: var(--baton-muted);
-  --message-info-bg: color-mix(in oklch, var(--baton-info) 12%, var(--baton-surface));
-  --message-success-bg: color-mix(in oklch, var(--baton-success) 12%, var(--baton-surface));
-  --message-warning-bg: color-mix(in oklch, var(--baton-warning) 14%, var(--baton-surface));
-  --message-error-bg: color-mix(in oklch, var(--baton-danger) 10%, var(--baton-surface));
+  --message-info-bg: var(--baton-info-subtle);
+  --message-success-bg: var(--baton-success-subtle);
+  --message-warning-bg: var(--baton-warning-subtle);
+  --message-error-bg: var(--baton-danger-subtle);
 
   --darkened-bg: var(--baton-muted);
   --selected-bg: var(--baton-hover);
   --selected-row: var(--baton-accent-subtle);
 
-  --button-fg: var(--baton-accent-fg);
-  --button-bg: var(--baton-accent);
-  --button-hover-bg: var(--baton-accent-hover);
-  --default-button-bg: var(--baton-accent);
-  --default-button-hover-bg: var(--baton-accent-hover);
+  --button-fg: var(--baton-primary-fg);
+  --button-bg: var(--baton-primary);
+  --button-hover-bg: var(--baton-primary-hover);
+  --default-button-bg: var(--baton-primary);
+  --default-button-hover-bg: var(--baton-primary-hover);
   --close-button-bg: var(--baton-fg-subtle);
   --close-button-hover-bg: var(--baton-fg-muted);
   --delete-button-bg: var(--baton-danger);
-  --delete-button-hover-bg: color-mix(in oklch, var(--baton-danger), black 12%);
+  --delete-button-hover-bg: var(--baton-danger-emphasis);
 
   --object-tools-fg: var(--baton-fg);
   --object-tools-bg: var(--baton-surface);
@@ -98,7 +98,7 @@
 
   /* modules: a card with an optional caption */
   .module {
-    @apply mb-6 overflow-hidden rounded-lg border border-line bg-surface shadow-xs;
+    @apply b-card mb-6 overflow-hidden;
   }
 
   .module > h2,
@@ -113,21 +113,21 @@
   }
 
   /* tables (third-party listings, object history, admindocs) */
-  #content table:not([class*='b-']) {
+  #content table:not([class*='b-']):not(#result_list) {
     @apply border-collapse text-sm;
   }
 
-  #content table:not([class*='b-']) th,
-  #content table:not([class*='b-']) td {
+  #content table:not([class*='b-']):not(#result_list) th,
+  #content table:not([class*='b-']):not(#result_list) td {
     @apply border-b border-line px-4 py-2 text-left align-top;
   }
 
-  #content table:not([class*='b-']) thead th {
+  #content table:not([class*='b-']):not(#result_list) thead th {
     @apply bg-muted text-xs font-medium text-fg-muted;
   }
 
-  #content table:not([class*='b-']) tr:last-child > th,
-  #content table:not([class*='b-']) tr:last-child > td {
+  #content table:not([class*='b-']):not(#result_list) tr:last-child > th,
+  #content table:not([class*='b-']):not(#result_list) tr:last-child > td {
     @apply border-b-0;
   }
 
@@ -137,13 +137,13 @@
   input[type='button'],
   .submit-row input,
   a.button {
-    @apply inline-flex h-control cursor-pointer items-center justify-center gap-2 rounded-md border border-line bg-surface px-3 text-sm font-medium text-fg no-underline shadow-xs transition-colors hover:bg-hover hover:no-underline;
+    @apply b-btn;
   }
 
   .button.default,
   input[type='submit'].default,
   .submit-row input.default {
-    @apply border-transparent bg-accent text-accent-fg hover:bg-accent-hover;
+    @apply b-btn-primary;
   }
 
   /* the delete link of a form; the same class marks deletions in lists */
@@ -165,11 +165,11 @@
   }
 
   ul.object-tools a {
-    @apply inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-surface px-2.5 text-[0.8125rem] font-medium text-fg no-underline shadow-xs hover:bg-hover hover:no-underline;
+    @apply b-btn;
   }
 
   ul.object-tools a.addlink {
-    @apply border-transparent bg-accent text-accent-fg hover:bg-accent-hover;
+    @apply b-btn-primary;
   }
 
   /* classic forms */
@@ -306,7 +306,7 @@
   }
 
   ul.actionlist li > a {
-    @apply truncate font-medium text-fg hover:text-accent-text;
+    @apply truncate font-medium text-fg hover:text-link;
   }
 
   ul.actionlist li > br {

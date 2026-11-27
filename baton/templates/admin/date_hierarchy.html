@@ -1,0 +1,16 @@
+{% load i18n baton_tags %}
+{% if show %}
+<nav class="toplinks mb-3 flex flex-wrap items-center gap-1.5" aria-labelledby="date-hierarchy-label">
+  <span id="date-hierarchy-label" class="me-1 inline-flex items-center gap-1.5 text-xs font-medium text-fg-muted">{% baton_icon "calendar" "size-3.5" %}{% blocktranslate %}Filter by {{ field_name }}{% endblocktranslate %}</span>
+  {% block date-hierarchy-toplinks %}
+  {% block date-hierarchy-back %}
+    {% if back %}<a href="{{ back.link }}" class="date-back b-chip">{% baton_icon "chevron-left" "size-3.5" %}{{ back.title }}</a>{% endif %}
+  {% endblock %}
+  {% block date-hierarchy-choices %}
+    {% for choice in choices %}
+      {% if choice.link %}<a href="{{ choice.link }}" class="b-chip">{{ choice.title }}</a>{% else %}<span class="b-chip b-chip-active" aria-current="true">{{ choice.title }}</span>{% endif %}
+    {% endfor %}
+  {% endblock %}
+  {% endblock %}
+</nav>
+{% endif %}

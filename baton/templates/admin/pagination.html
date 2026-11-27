@@ -1,0 +1,24 @@
+{% load admin_list i18n baton_list %}
+{% baton_page_sizes cl as page_sizes %}
+<nav class="paginator flex w-full flex-wrap items-center justify-between gap-3 text-[0.8125rem] text-fg-muted" aria-labelledby="pagination">
+  <h2 id="pagination" class="sr-only">{% blocktranslate with name=cl.opts.verbose_name_plural %}Pagination {{ name }}{% endblocktranslate %}</h2>
+  <div class="flex items-center gap-3">
+    <span class="tabular-nums">{{ cl.result_count }} {% if cl.result_count == 1 %}{{ cl.opts.verbose_name }}{% else %}{{ cl.opts.verbose_name_plural }}{% endif %}</span>
+    {% if page_sizes %}
+      <label class="flex items-center gap-2">
+        <span>{% translate 'Rows per page' %}</span>
+        <select class="b-select h-8 w-auto py-0 text-[0.8125rem]" data-baton-controller="navigate-select">
+          {% for choice in page_sizes %}<option value="{{ choice.url }}"{% if choice.selected %} selected{% endif %}>{{ choice.size }}</option>{% endfor %}
+          {% if show_all_url or cl.show_all %}<option value="{{ show_all_url|default:'' }}"{% if cl.show_all %} selected{% endif %}>{% translate 'All' %}</option>{% endif %}
+        </select>
+      </label>
+    {% elif show_all_url %}
+      <a href="{{ show_all_url }}" class="showall font-medium text-fg-muted hover:text-fg">{% translate 'Show all' %}</a>
+    {% endif %}
+  </div>
+  {% if pagination_required %}
+    <ul class="m-0 flex list-none items-center gap-1 p-0">
+      {% for i in page_range %}<li>{% paginator_number cl i %}</li>{% endfor %}
+    </ul>
+  {% endif %}
+</nav>

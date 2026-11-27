@@ -21,6 +21,7 @@ from django.http import HttpRequest, HttpResponseBase, HttpResponseNotAllowed, J
 from django.urls import URLPattern, path
 from django.utils.html import format_html
 from django.utils.translation import gettext as _
+from .icons import render_icon
 from .models import BatonTheme
 
 
@@ -201,11 +202,12 @@ class BatonSortableMixin:
 
         def column(obj: Model) -> str:
             return format_html(
-                '<button type="button" class="btn baton-cl-sort-handle" data-pk="{}" aria-label="{}">'
-                '<span class="material-symbols-outlined" aria-hidden="true">drag_indicator</span>'
-                '</button><span class="baton-cl-sort-value">{}</span>',
+                '<span class="flex items-center gap-2">'
+                '<button type="button" class="baton-cl-sort-handle" data-pk="{}" aria-label="{}">{}</button>'
+                '<span class="baton-cl-sort-value tabular-nums text-fg-subtle">{}</span></span>',
                 obj.pk,
                 _('Drag to reorder; use arrow keys to move'),
+                render_icon('grip-vertical'),
                 getattr(obj, field),
             )
 

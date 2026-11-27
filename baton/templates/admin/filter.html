@@ -1,21 +1,21 @@
 {% load i18n baton_tags %}
-<h3>{% blocktrans with filter_title=title %} By {{ filter_title }} {% endblocktrans %}</h3>
-{% baton_config_value 'CHANGELIST_FILTERS_FORM' as filters_form %}
-{% if filters_form %}
-    <ul style="padding-right: 15px;">
-        <li>
-            <select class="form-select" style="width: 100% !important;">
-                {% for choice in choices %}
-                    <option{% if choice.selected %} selected="selected"{% endif %} value="{{ choice.query_string|iriencode }}">{{ choice.display }}</option>
-                {% endfor %}
-            </select>
-        </li>
-    </ul>
-{% else %}
-    <ul>
-    {% for choice in choices %}
+<section class="baton-filter border-b border-line py-4 last:border-b-0">
+  <h3 class="b-filter-title">{{ title|capfirst }}</h3>
+  {% if choices|length > 8 %}
+    {# a long list becomes a select, navigating on change (no inline handler, CSP-safe) #}
+    <select class="b-select" data-baton-dropdown-filter data-baton-controller="navigate-select" aria-label="{{ title|capfirst }}">
+      {% for choice in choices %}<option value="{{ choice.query_string|iriencode }}"{% if choice.selected %} selected{% endif %}>{{ choice.display }}</option>{% endfor %}
+    </select>
+  {% else %}
+    <ul class="b-filter-choices">
+      {% for choice in choices %}
         <li{% if choice.selected %} class="selected"{% endif %}>
-        <a href="{{ choice.query_string|iriencode }}" title="{{ choice.display }}">{{ choice.display }}</a></li>
-    {% endfor %}
+          <a href="{{ choice.query_string|iriencode }}"{% if choice.selected %} aria-current="true"{% endif %}>
+            <span class="truncate">{{ choice.display }}</span>
+            {% if choice.selected %}{% baton_icon "check" "size-3.5 text-accent" %}{% endif %}
+          </a>
+        </li>
+      {% endfor %}
     </ul>
-{% endif %}
+  {% endif %}
+</section>
