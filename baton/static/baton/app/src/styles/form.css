@@ -198,7 +198,7 @@
   .b-tab::after {
     content: '';
     /* down to the bottom of the bar: its padding (0.5rem), on the grey line */
-    @apply pointer-events-none absolute inset-x-2 -bottom-2 h-0.5 rounded-full bg-transparent;
+    @apply pointer-events-none absolute inset-x-0 -bottom-2 h-0.5 rounded-full bg-transparent;
   }
 
   .b-tab[aria-selected='true'] {
