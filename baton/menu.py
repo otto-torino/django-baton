@@ -1,0 +1,251 @@
+"""The sidebar menu: BATON['MENU'], or the apps of the admin when it is unset.
+
+MenuBuilder resolves the configured voices for a request (only what the user
+may see) into plain dicts. The same structure feeds the sidebar template and
+the JSON of GetAppListJsonView. Each voice:
+
+    type: title | app | model | free
+    label, icon, url (absent for titles and apps without one)
+    re: an optional regex marking a free voice active
+    defaultOpen: bool, children: [voices]
+    active: bool, the voice or one of its children is the current page
+"""
+from __future__ import annotations
+
+import re
+from typing import Any
+
+from django.conf import settings
+from django.contrib.admin import site
+from django.core.exceptions import ImproperlyConfigured
+from django.http import HttpRequest
+from django.utils.translation import get_language_from_path
+
+from .config import get_config
+
+Voice = dict[str, Any]
+
+
+def _path_without_language(path: str) -> str:
+    """The path without the i18n_patterns language prefix, if any."""
+    if not getattr(settings, "USE_I18N", False):
+        return path
+    language = get_language_from_path(path)
+    if language and path.startswith(f"/{language}/"):
+        return path[len(language) + 1 :]
+    return path
+
+
+class MenuBuilder:
+    def __init__(self, request: HttpRequest) -> None:
+        self.request = request
+        self.app_list = site.get_app_list(request)
+        self.apps_dict = self.create_app_list_dict()
+
+    # building
+
+    def build(self) -> list[Voice]:
+        items = get_config("MENU")
+        if not items:
+            return self.get_default_voices()
+        voices: list[Voice] = []
+        for item in items:
+            self.add_voice(voices, item)
+        return voices
+
+    def add_voice(self, voices: list[Voice], item: dict[str, Any]) -> None:
+        voice = None
+        if item.get("type") == "title":
+            voice = self.get_title_voice(item)
+        elif item.get("type") == "app":
+            voice = self.get_app_voice(item)
+        elif item.get("type") == "model":
+            voice = self.get_app_model_voice(item)
+        elif item.get("type") == "free":
+            voice = self.get_free_voice(item)
+        if voice:
+            voices.append(voice)
+
+    def _children(self, item: dict[str, Any]) -> list[Voice]:
+        children: list[Voice] = []
+        for child in item.get("children", []) or []:
+            self.add_voice(children, child)
+        return children
+
+    def _visible(self, item: dict[str, Any]) -> bool:
+        if item.get("perms", None):
+            return self.check_user_permission(item.get("perms", []))
+        if item.get("apps", None):
+            return self.check_apps_permission(item.get("apps", []))
+        return True
+
+    def get_title_voice(self, item: dict[str, Any]) -> Voice | None:
+        if not self._visible(item):
+            return None
+        return {
+            "type": "title",
+            "label": item.get("label", ""),
+            "icon": item.get("icon", None),
+            "defaultOpen": item.get("default_open", False),
+            "children": self._children(item),
+        }
+
+    def get_free_voice(self, item: dict[str, Any]) -> Voice | None:
+        if not self._visible(item):
+            return None
+        return {
+            "type": "free",
+            "label": item.get("label", ""),
+            "icon": item.get("icon", None),
+            "url": item.get("url", None),
+            "re": item.get("re", None),
+            "defaultOpen": item.get("default_open", False),
+            "children": self._children(item),
+        }
+
+    def get_app_voice(self, item: dict[str, Any]) -> Voice | None:
+        app_name = item.get("name")
+        if app_name is None:
+            raise ImproperlyConfigured("App menu voices must have a name key")
+        if not self.check_apps_permission([app_name]):
+            return None
+        children: list[Voice] = []
+        if item.get("models", None) is None:
+            for model in self.apps_dict[app_name]["models"].values():
+                children.append({"type": "model", "label": model.get("name", ""), "url": model.get("admin_url", "")})
+        else:
+            for model_item in item.get("models", []):
+                voice = self.get_model_voice(app_name, model_item)
+                if voice:
+                    children.append(voice)
+        return {
+            "type": "app",
+            "label": item.get("label", ""),
+            "icon": item.get("icon", None),
+            "defaultOpen": item.get("default_open", False),
+            "children": children,
+        }
+
+    def get_app_model_voice(self, app_model_item: dict[str, Any]) -> Voice | None:
+        if app_model_item.get("name", None) is None:
+            raise ImproperlyConfigured("Model menu voices must have a name key")
+        app = app_model_item.get("app")
+        if app is None:
+            raise ImproperlyConfigured("Model menu voices must have an app key")
+        return self.get_model_voice(app, app_model_item)
+
+    def get_model_voice(self, app: str, model_item: dict[str, Any]) -> Voice | None:
+        name = model_item.get("name")
+        if name is None:
+            raise ImproperlyConfigured("Model menu voices must have a name key")
+        if not self.check_model_permission(app, name):
+            return None
+        return {
+            "type": "model",
+            "label": model_item.get("label", ""),
+            "icon": model_item.get("icon", None),
+            "url": self.apps_dict[app]["models"][name]["admin_url"],
+        }
+
+    def get_default_voices(self) -> list[Voice]:
+        """The apps of the admin and their models, when MENU is not set."""
+        voices = []
+        for app in self.app_list:
+            children = [
+                {"type": "model", "label": model.get("name", ""), "url": model.get("admin_url", "")}
+                for model in app.get("models", [])
+            ]
+            voices.append({"type": "app", "label": app.get("name", ""), "url": app.get("app_url", ""), "children": children})
+        return voices
+
+    # permissions
+
+    def create_app_list_dict(self) -> dict[str, Any]:
+        d = {}
+        for app in self.app_list:
+            models = {model.get("object_name").lower(): model for model in app.get("models", [])}
+            d[app.get("app_label").lower()] = {
+                "app_url": app.get("app_url", ""),
+                "app_label": app.get("app_label"),
+                "models": models,
+            }
+        return d
+
+    def check_user_permission(self, perms: list[str]) -> bool:
+        return any(self.request.user.has_perm(perm) for perm in perms)
+
+    def check_apps_permission(self, apps: list[str]) -> bool:
+        """app_list lists only the apps the user can view."""
+        return any(app in self.apps_dict for app in apps)
+
+    def check_model_permission(self, app: str, model: str) -> bool:
+        return bool(self.apps_dict.get(app, False)) and model in self.apps_dict[app]["models"]
+
+
+def is_voice_active(voice: Voice, path: str) -> bool:
+    """Whether a voice (not its children) points to the current page."""
+    bare = _path_without_language(path)
+    pattern = voice.get("re")
+    if pattern:
+        try:
+            return bool(re.search(pattern, bare) or re.search(pattern, path))
+        except re.error:
+            return False
+    url = voice.get("url")
+    if not url or not isinstance(url, str) or not url.startswith("/"):
+        return False
+    if url.rstrip("/") in ("", "/admin") or url == _admin_index_url(path):
+        # the index is active on itself only, not on every admin page
+        return path == url or bare == url
+    return path.startswith(url) or bare.startswith(url)
+
+
+def _admin_index_url(path: str) -> str:
+    from django.urls import reverse
+
+    try:
+        return reverse("admin:index")
+    except Exception:
+        return ""
+
+
+def mark_active(voices: list[Voice], path: str) -> bool:
+    """Set `active` on the voices of the current page and on their ancestors."""
+    any_active = False
+    for voice in voices:
+        children_active = mark_active(voice.get("children", []) or [], path)
+        voice["active"] = children_active or is_voice_active(voice, path)
+        voice["open"] = voice["active"] or bool(voice.get("defaultOpen"))
+        any_active = any_active or voice["active"]
+    return any_active
+
+
+def group_by_title(voices: list[Voice]) -> list[Voice]:
+    """Sections for the sidebar.
+
+    A title without children heads the voices that follow it, up to the next
+    title (as in Baton 5); a title with children is a section of its own. The
+    voices before the first title make a section without heading.
+    """
+    sections: list[Voice] = []
+    current: Voice | None = None
+    for voice in voices:
+        if voice["type"] == "title":
+            current = {**voice, "items": list(voice.get("children", []) or [])}
+            sections.append(current)
+            if current["items"]:
+                # it has its own voices: what follows does not belong to it
+                current = None
+            continue
+        if current is None:
+            current = {"type": "section", "label": "", "icon": None, "items": [], "active": False}
+            sections.append(current)
+        current["items"].append(voice)
+        current["active"] = current.get("active") or voice.get("active", False)
+    return sections
+
+
+def sidebar_menu(request: HttpRequest) -> list[Voice]:
+    voices = MenuBuilder(request).build()
+    mark_active(voices, request.path)
+    return group_by_title(voices)

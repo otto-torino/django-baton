@@ -9,7 +9,7 @@ wants to change, and calls {{ block.super }} in extrahead if it adds to it.
 {% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_("Django site admin") }}{% endblock %}
 
 {% block branding %}
-  <a id="site-name" href="{% url 'admin:index' %}" class="flex min-w-0 items-center gap-2 truncate font-semibold text-fg no-underline hover:no-underline">
+  <a id="site-name" href="{% url 'admin:index' %}">
     {{ site_header|default:_("Django administration") }}
   </a>
 {% endblock %}

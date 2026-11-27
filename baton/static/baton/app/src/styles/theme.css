@@ -43,6 +43,11 @@
   --baton-fg-subtle: #818b98;
   --baton-link: #0969da;
 
+  /* header: full width, a step more intense than the page */
+  --baton-header-bg: #f6f8fa;
+  --baton-header-fg: var(--baton-fg);
+  --baton-header-h: 3.5rem;
+
   /* sidebar */
   --baton-sidebar-bg: #ffffff;
   --baton-sidebar-fg: var(--baton-fg);
@@ -103,6 +108,7 @@
   --baton-fg-muted: #9198a1;
   --baton-fg-subtle: #656c76;
 
+  --baton-header-bg: #151b23;
   --baton-sidebar-bg: #212830;
 
   --baton-success: #57ab5a;
@@ -155,6 +161,8 @@
   --color-ring: var(--baton-ring);
   --color-counter: var(--baton-counter-bg);
 
+  --color-header: var(--baton-header-bg);
+  --color-header-fg: var(--baton-header-fg);
   --color-sidebar: var(--baton-sidebar-bg);
   --color-sidebar-fg: var(--baton-sidebar-fg);
   --color-sidebar-active: var(--baton-sidebar-active-bg);
@@ -183,6 +191,10 @@
   --shadow-lg: 0 0 0 1px var(--baton-border), 0 6px 12px -3px var(--baton-shadow-color), 0 6px 18px 0 var(--baton-shadow-color);
 
   --spacing-control: var(--baton-control-h);
+}
+
+/* emitted on :root too (not inline): the layout reads them with var() */
+@theme {
   --spacing-sidebar: 18rem;
   --spacing-rail: 3.5rem;
 }

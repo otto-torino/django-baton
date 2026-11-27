@@ -10,17 +10,20 @@
 {{ baton_conf|json_script:"baton-config" }}
 {{ baton_catalog|json_script:"baton-i18n" }}
 <script{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>
-  // the theme before the first paint: forced, chosen (localStorage) or the system one
+  // before the first paint: the theme (forced, chosen or the system one), the
+  // density and the collapsed sidebar, so that nothing jumps on load
   (function () {
     var root = document.documentElement
     var config = JSON.parse(document.getElementById('baton-config').textContent)
-    var preference = config.forceTheme
-    try { preference = preference || localStorage.getItem('baton-theme') } catch (e) {}
+    var get = function (key) { try { return localStorage.getItem(key) } catch (e) { return null } }
+    var preference = config.forceTheme || get('baton-theme')
     if (preference !== 'light' && preference !== 'dark') preference = 'auto'
     var dark = preference === 'dark' || (preference === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)
     root.setAttribute('data-theme', dark ? 'dark' : 'light')
     root.setAttribute('data-theme-preference', preference)
-    try { if (localStorage.getItem('baton-density') === 'compact') root.setAttribute('data-density', 'compact') } catch (e) {}
+    if (get('baton-density') === 'compact') root.setAttribute('data-density', 'compact')
+    var sidebar = get('baton-sidebar')
+    if (sidebar === 'collapsed' || (sidebar === null && config.menuAlwaysCollapsed)) root.setAttribute('data-sidebar', 'collapsed')
   })()
 </script>
 <link rel="stylesheet" href="{% static 'baton/app/dist/baton.css' %}"{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>
@@ -37,75 +40,102 @@
   data-admin-server-timezone="{% get_current_timezone as time_zone %}{{ time_zone }}">
 <a href="#content-start" class="sr-only z-50 rounded-md bg-surface px-3 py-2 shadow-lg focus:not-sr-only focus:fixed focus:start-3 focus:top-3">{% translate 'Skip to main content' %}</a>
 
-<div id="container" class="min-h-dvh{% if not is_popup %} lg:grid lg:grid-cols-[var(--spacing-sidebar)_minmax(0,1fr)]{% endif %}">
-
+<div id="container">
   {% if not is_popup %}
-  <aside id="baton-sidebar" class="sticky top-0 hidden h-dvh flex-col border-e border-line bg-sidebar lg:flex" aria-label="{% translate 'Sidebar' %}">
-    <div id="branding" class="flex h-14 shrink-0 items-center gap-2 px-4">
+  {% block header %}
+  <header id="header" class="sticky top-0 z-40 flex h-(--baton-header-h) items-center gap-3 border-b border-line bg-header px-4 text-header-fg">
+    {% if has_permission %}
+      <button type="button" class="b-btn b-btn-icon lg:hidden" data-baton-sidebar-open aria-controls="baton-sidebar" aria-label="{% translate 'Open the menu' %}">{% baton_icon "menu" %}</button>
+    {% endif %}
+    <div id="branding" class="flex min-w-0 shrink-0 items-center">
       {% block branding %}{% endblock %}
     </div>
-
-    <div class="min-h-0 flex-1 overflow-y-auto px-3 py-2">
-      {% block baton_sidebar %}{% endblock %}
-    </div>
-
-    {% block usertools %}
-    {% if has_permission %}
-    <div id="user-tools" class="shrink-0 border-t border-line p-3">
-      <button type="button" class="b-menu-item gap-3" popovertarget="baton-user-menu">
-        <span class="grid size-8 shrink-0 place-items-center rounded-full bg-accent-subtle text-xs font-semibold text-accent-text">{% firstof user.get_short_name user.get_username as baton_user_name %}{{ baton_user_name|slice:":1"|upper }}</span>
-        <span class="min-w-0 flex-1 truncate text-start">
-          {% block welcome-msg %}<strong class="block truncate font-medium">{% firstof user.get_short_name user.get_username %}</strong>{% endblock %}
-        </span>
-        {% baton_icon "chevrons-up-down" "text-fg-subtle" %}
-      </button>
-      <div id="baton-user-menu" popover class="b-panel m-0 w-60 [inset:auto_auto_4.5rem_0.75rem]">
-        {% block userlinks %}
-          {% if site_url %}
-            <a class="b-menu-item" href="{{ site_url }}">{% baton_icon "external-link" %}{% translate 'View site' %}</a>
-          {% endif %}
-          {% if user.is_active and user.is_staff %}
-            {% url 'django-admindocs-docroot' as docsroot %}
-            {% if docsroot %}
-              <a class="b-menu-item" href="{{ docsroot }}">{% baton_icon "book-open" %}{% translate 'Documentation' %}</a>
-            {% endif %}
-          {% endif %}
-          {% if user.has_usable_password %}
-            <a class="b-menu-item" href="{% url 'admin:password_change' %}">{% baton_icon "key-round" %}{% translate 'Change password' %}</a>
-          {% endif %}
-          <hr class="b-separator">
-          <form id="logout-form" method="post" action="{% url 'admin:logout' %}">
-            {% csrf_token %}
-            <button type="submit" class="b-menu-item">{% baton_icon "log-out" %}{% translate 'Log out' %}</button>
-          </form>
-        {% endblock %}
-      </div>
-    </div>
-    {% endif %}
+    {% block nav-breadcrumbs %}
+    <nav aria-label="{% translate 'Breadcrumbs' %}" class="min-w-0 flex-1 max-sm:hidden">
+      {% block breadcrumbs %}
+      <ol class="breadcrumbs">
+        <li><a href="{% url 'admin:index' %}">{% translate 'Home' %}</a></li>
+        {% if title %}<li aria-current="page">{{ title }}</li>{% endif %}
+      </ol>
+      {% endblock %}
+    </nav>
     {% endblock %}
-  </aside>
+    <div class="ms-auto flex shrink-0 items-center gap-2">
+      {% block nav-global %}{% endblock %}
+      {% block usertools %}
+      {% if has_permission %}
+      <div id="user-tools">
+        {% firstof user.get_short_name user.get_username as baton_user_name %}
+        <button type="button" class="grid size-8 cursor-pointer place-items-center rounded-full border border-line bg-accent-subtle text-xs font-semibold text-accent-text hover:brightness-95" popovertarget="baton-user-menu" aria-label="{% translate 'Account' %}" title="{{ baton_user_name }}">
+          {{ baton_user_name|slice:":1"|upper }}
+        </button>
+        <div id="baton-user-menu" popover class="b-popover w-64" data-baton-controller="popover user-menu">
+          <div class="flex items-center gap-3 px-2 pt-1 pb-2">
+            <span class="grid size-8 shrink-0 place-items-center rounded-full bg-accent-subtle text-xs font-semibold text-accent-text">{{ baton_user_name|slice:":1"|upper }}</span>
+            <span class="min-w-0">
+              {% block welcome-msg %}<strong class="block truncate font-semibold">{{ baton_user_name }}</strong>{% endblock %}
+              {% if user.email %}<span class="block truncate text-xs text-fg-muted">{{ user.email }}</span>{% endif %}
+            </span>
+          </div>
+          <hr class="b-separator">
+          {% block userlinks %}
+            {% if site_url %}
+              <a class="b-menu-item" href="{{ site_url }}">{% baton_icon "external-link" %}{% translate 'View site' %}</a>
+            {% endif %}
+            {% if user.is_active and user.is_staff %}
+              {% url 'django-admindocs-docroot' as docsroot %}
+              {% if docsroot %}
+                <a class="b-menu-item" href="{{ docsroot }}">{% baton_icon "book-open" %}{% translate 'Documentation' %}</a>
+              {% endif %}
+            {% endif %}
+            {% if user.has_usable_password %}
+              <a class="b-menu-item" href="{% url 'admin:password_change' %}">{% baton_icon "key-round" %}{% translate 'Change password' %}</a>
+            {% endif %}
+            {% if not baton_conf.forceTheme %}
+              <hr class="b-separator">
+              <p class="m-0 px-2 pt-1 pb-1 text-xs font-semibold text-fg-muted">{% translate 'Theme' %}</p>
+              <div class="flex gap-1 px-1" role="radiogroup" aria-label="{% translate 'Theme' %}">
+                <button type="button" class="b-theme-choice" data-baton-theme="light" role="radio">{% baton_icon "sun" %}{% translate 'Light' %}</button>
+                <button type="button" class="b-theme-choice" data-baton-theme="dark" role="radio">{% baton_icon "moon" %}{% translate 'Dark' %}</button>
+                <button type="button" class="b-theme-choice" data-baton-theme="auto" role="radio">{% baton_icon "monitor" %}{% translate 'System' %}</button>
+              </div>
+            {% endif %}
+            <hr class="b-separator">
+            <form id="logout-form" method="post" action="{% url 'admin:logout' %}">
+              {% csrf_token %}
+              <button type="submit" class="b-menu-item">{% baton_icon "log-out" %}{% translate 'Log out' %}</button>
+            </form>
+          {% endblock %}
+        </div>
+      </div>
+      {% endif %}
+      {% endblock %}
+    </div>
+  </header>
+  {% endblock %}
   {% endif %}
 
-  <div class="flex min-h-dvh min-w-0 flex-col">
-    {% if not is_popup %}
-    {% block header %}
-    <header id="header" class="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-3 border-b border-line bg-canvas/85 px-4 backdrop-blur lg:px-8">
-      {% block nav-breadcrumbs %}
-      <nav aria-label="{% translate 'Breadcrumbs' %}" class="min-w-0 flex-1">
-        {% block breadcrumbs %}
-        <ol class="breadcrumbs">
-          <li><a href="{% url 'admin:index' %}">{% translate 'Home' %}</a></li>
-          {% if title %}<li aria-current="page">{{ title }}</li>{% endif %}
-        </ol>
-        {% endblock %}
-      </nav>
-      {% endblock %}
-      {% block nav-global %}{% endblock %}
-    </header>
-    {% endblock %}
+  <div id="main" class="flex min-h-[calc(100dvh-var(--baton-header-h))]">
+    {% if not is_popup and has_permission %}
+    <aside id="baton-sidebar" class="baton-sidebar" aria-label="{% translate 'Sidebar' %}" data-baton-controller="sidebar">
+      <div class="baton-sidebar-scroll">
+        {% block baton_menu %}{% baton_menu %}{% endblock %}
+      </div>
+      <div class="baton-sidebar-footer">
+        <button type="button" class="b-nav-item max-lg:hidden" data-baton-sidebar-toggle aria-controls="baton-sidebar" aria-expanded="true" title="{% translate 'Collapse sidebar' %}">
+          <span class="b-nav-icon">{% baton_icon "panel-left-close" "baton-sidebar-collapse-icon" %}{% baton_icon "panel-left-open" "baton-sidebar-expand-icon" %}</span>
+          <span class="b-nav-label">{% translate 'Collapse sidebar' %}</span>
+        </button>
+        <button type="button" class="b-nav-item lg:hidden" data-baton-sidebar-close>
+          <span class="b-nav-icon">{% baton_icon "x" %}</span>
+          <span class="b-nav-label">{% translate 'Close the menu' %}</span>
+        </button>
+      </div>
+    </aside>
+    <div class="baton-sidebar-backdrop lg:hidden" data-baton-sidebar-close aria-hidden="true"></div>
     {% endif %}
 
-    <main id="content-start" class="flex-1 px-4 py-6 lg:px-8" tabindex="-1">
+    <main id="content-start" class="min-w-0 flex-1 px-4 py-6 lg:px-8" tabindex="-1">
       {% block messages %}
         {% if messages %}
           <ul class="messagelist">{% for message in messages %}
@@ -129,11 +159,11 @@
         {% block sidebar %}{% endblock %}
       </div>
     </main>
-
-    {% if not is_popup %}
-    <footer id="footer" class="px-4 pb-6 lg:px-8">{% block footer %}{% endblock %}</footer>
-    {% endif %}
   </div>
+
+  {% if not is_popup %}
+  <footer id="footer" class="border-t border-line px-4 py-6 lg:px-8">{% block footer %}{% endblock %}</footer>
+  {% endif %}
 </div>
 {% block extrabody %}{% endblock extrabody %}
 </body>

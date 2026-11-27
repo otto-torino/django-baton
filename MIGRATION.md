@@ -36,8 +36,24 @@ project may have to act on. It grows with the rewrite.
   `sidebar`, `footer`, `extrastyle`, `extrahead`, `extrabody`), but `stylesheet`,
   `stylesheet_rtl`, `dark-mode-vars`, `responsive` and `nav-sidebar` no longer
   output anything: Django's admin stylesheets are not loaded.
-- `userlinks` is rendered inside the user menu of the sidebar: links in it get
-  the `b-menu-item` class to look like the others.
+- The layout follows GitHub's: a full-width header (brand, breadcrumbs, the
+  user menu behind the avatar), the sidebar under it, the footer full-width
+  below the content.
+- `userlinks` is rendered inside the user menu (the avatar in the header):
+  links in it get the `b-menu-item` class to look like the others.
+- The sidebar menu is rendered by the server, in the `baton_menu` block
+  (`{% baton_menu %}`): no request after the page load, and `onMenuReady` fires
+  with `onReady`. Django's `nav-sidebar` block is not used (Django's index
+  empties it).
+- The sidebar collapses to a rail of icons with the button at its bottom; the
+  choice is stored in `localStorage['baton-sidebar']`. `MENU_ALWAYS_COLLAPSED`
+  now only sets the default, until the user chooses.
+- `COLLAPSABLE_USER_AREA`, `GRAVATAR_ENABLED` and `GRAVATAR_DEFAULT_IMG` are
+  gone: the avatar shows the initial of the user.
+- `MENU` voices: the icons are Lucide names (Material ones of Baton 5 are
+  mapped where possible). A top-level voice without an icon gets one by its
+  type. `GetAppListJsonView` still returns the menu as JSON, built by
+  `baton.menu.MenuBuilder`; its `get_menu` hook is gone.
 
 ## Styles and theming
 

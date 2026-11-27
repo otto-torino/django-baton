@@ -23,4 +23,5 @@
 @import './base.css';
 @import './components.css';
 @import './compat.css';
+@import './nav.css';
 @import './changelist.css';

@@ -33,7 +33,7 @@ Obiettivo: una nuova major (Baton 6) con lo stile di **GitHub** (il design syste
 
 **Ordine di esecuzione** (aggiornato il 2026-11-27): l'admin deve restare usabile a ogni passo, quindi dopo la Fase 0 vengono prima le pagine di lavoro, poi la navigazione: 0 → 3 (changelist) → 4 (changeform e inline) → 1 (shell e navigazione) → 2 (command palette) → 5 → 6 → 7.
 
-Stato: Fase 0 completata; Fase 3 in corso.
+Stato: Fase 0 completata; Fase 3 (changelist) fatta salvo i test e2e; Fase 1 avviata (guscio, menu, sidebar collassabile, menu utente); prossima: Fase 4.
 
 ### Fase 0 – Fondamenta
 - Vite + Tailwind v4 in `baton/static/baton/app/` (rimozione di webpack, sass, babel, bootstrap, jquery, style-loader dal `package.json`; ESLint flat config aggiornato). Dev server Vite con lo stesso flusso di `npm run dev` (Vite + `runserver`).
@@ -42,7 +42,7 @@ Stato: Fase 0 completata; Fase 3 in corso.
 - File `MIGRATION.md` nel repo, aggiornato a ogni fase con ogni cambio incompatibile (chiavi config, classi, eventi, API JS).
 
 ### Fase 1 – Shell e navigazione
-- Layout: sidebar fissa a sinistra (brand, ricerca/⌘K, menu, area utente in fondo), topbar leggera con breadcrumbs e azioni pagina, contenuto a larghezza massima leggibile; su mobile la sidebar diventa un drawer.
+- Layout come GitHub: **header a tutta larghezza** in alto, di un colore più intenso del resto (brand, breadcrumbs come contesto, ricerca ⌘K, avatar con il menu utente a destra); sotto, **sidebar** sticky con il menu e in fondo il pulsante **"Collapse sidebar"** (rail di icone); **footer a tutta larghezza** dopo il contenuto, sotto la viewport; su mobile la sidebar diventa un drawer aperto dal pulsante nell'header.
 - Sidebar: gruppi (voci `title`) come sezioni con intestazione piccola, voci con icona, sottomenu espandibili, stato attivo chiaro, **rail a icone** collassata (stato in localStorage) con tooltip e flyout, **Preferiti** (pin di un modello o di una pagina, in localStorage) e **Recenti** (ultimi oggetti visitati).
 - Area utente: avatar con iniziali (Gravatar opzionale), menu con tema, lingua, cambio password, logout (POST corretto, senza il finto `<a>` di oggi).
 - Toast (riscrittura di `Messages.js` con lo stesso `Baton.notify(level, message)`), messaggi inline come banner quando non sono toast.

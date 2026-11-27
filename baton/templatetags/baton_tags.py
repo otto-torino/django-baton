@@ -25,6 +25,7 @@ from ..config import get_config
 from ..ai import AIModels
 from ..i18n import js_catalog
 from ..icons import render_icon
+from ..menu import sidebar_menu
 
 register = template.Library()
 
@@ -73,6 +74,15 @@ def replace_retired_model(name: str, model: str) -> str:
 def baton_icon(name: str | None, css_class: str = "", label: str | None = None) -> str:
     """{% baton_icon "house" "size-5" %}: an inline Lucide icon (see baton/icons.py)."""
     return render_icon(name, css_class, label)
+
+
+@register.inclusion_tag("baton/menu.html", takes_context=True)
+def baton_menu(context: Context) -> dict[str, Any]:
+    """The sidebar menu, with the voice of the current page active."""
+    request = context.get("request")
+    if request is None or not getattr(request, "user", None) or not request.user.is_active:
+        return {"sections": []}
+    return {"sections": sidebar_menu(request)}
 
 
 @register.simple_tag

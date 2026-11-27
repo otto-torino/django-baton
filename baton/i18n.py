@@ -19,6 +19,8 @@ CATALOG: dict[str, str | Promise] = {
     "themeSystem": _("System"),
     "theme": _("Theme"),
     "notifications": _("Notifications"),
+    "collapseSidebar": _("Collapse sidebar"),
+    "expandSidebar": _("Expand sidebar"),
     "sortNotOrdered": _("Rows can be dragged only when the list is ordered by"),
     "sortReset": _("Order by it"),
     "sortUnsaved": _("Save the changes in the list before reordering it"),

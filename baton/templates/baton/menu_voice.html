@@ -1,0 +1,24 @@
+{% load baton_tags %}
+<li class="baton-menu-voice {{ voice.type }}{% if voice.active %} is-active{% endif %}">
+  {% if voice.children %}
+    <details class="baton-menu-branch"{% if voice.open %} open{% endif %}>
+      <summary class="b-nav-item" title="{{ voice.label }}">
+        {% if not nested %}<span class="b-nav-icon">{% if voice.icon %}{% baton_icon voice.icon %}{% elif voice.type == 'app' %}{% baton_icon "folder" %}{% else %}{% baton_icon "list" %}{% endif %}</span>{% endif %}
+        <span class="b-nav-label">{{ voice.label }}</span>
+        {% baton_icon "chevron-down" "b-nav-chevron size-3.5" %}
+      </summary>
+      <ul class="b-nav-children">
+        <li class="b-nav-flyout-title" aria-hidden="true">{{ voice.label }}</li>
+        {% if voice.url %}
+          <li class="baton-menu-voice"><a class="b-nav-item" href="{{ voice.url }}"><span class="b-nav-label">{{ voice.label }}</span></a></li>
+        {% endif %}
+        {% for child in voice.children %}{% include "baton/menu_voice.html" with voice=child nested=True %}{% endfor %}
+      </ul>
+    </details>
+  {% else %}
+    <a class="b-nav-item" href="{{ voice.url|default:'#' }}"{% if voice.active %} aria-current="page"{% endif %} title="{{ voice.label }}"{% if voice.url and voice.url|slice:':4' == 'http' %} target="_blank" rel="noopener"{% endif %}>
+      {% if not nested %}<span class="b-nav-icon">{% if voice.icon %}{% baton_icon voice.icon %}{% elif voice.type == 'model' %}{% baton_icon "table-2" %}{% else %}{% baton_icon "link-2" %}{% endif %}</span>{% elif voice.icon %}<span class="b-nav-icon">{% baton_icon voice.icon %}</span>{% endif %}
+      <span class="b-nav-label">{{ voice.label }}</span>
+    </a>
+  {% endif %}
+</li>

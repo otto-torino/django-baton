@@ -1,0 +1,223 @@
+/*
+ * The shell: header, sidebar and its menu, after GitHub's layout.
+ *
+ * - the sidebar sits under the header, sticky, and collapses (lg and up) to a
+ *   rail of icons: html[data-sidebar=collapsed]; the voices with children open
+ *   as flyouts there;
+ * - below lg it is a drawer: html[data-sidebar-mobile=open].
+ */
+:root {
+  /* the width the sidebar takes now, for what is centered on the content */
+  --baton-sidebar-current: var(--spacing-sidebar);
+}
+
+:root[data-sidebar='collapsed'] {
+  --baton-sidebar-current: var(--spacing-rail);
+}
+
+@layer components {
+  /* brand: SITE_HEADER may carry a light and a dark logo */
+  #branding #site-name {
+    @apply flex min-w-0 items-center gap-2 truncate text-sm font-semibold text-header-fg no-underline hover:no-underline;
+  }
+
+  #branding img {
+    @apply max-h-8 w-auto;
+  }
+
+  :root[data-theme='dark'] #branding .baton-logo-light,
+  :root:not([data-theme='dark']) #branding .baton-logo-dark {
+    display: none;
+  }
+
+  /* breadcrumbs in the header, after the brand */
+  #header .breadcrumbs::before {
+    content: '/';
+    @apply text-fg-subtle;
+  }
+
+  /* sidebar */
+  .baton-sidebar {
+    @apply sticky top-(--baton-header-h) z-30 flex h-[calc(100dvh-var(--baton-header-h))] w-(--spacing-sidebar) shrink-0 flex-col border-e border-line bg-sidebar transition-[width] duration-200;
+  }
+
+  .baton-sidebar-scroll {
+    @apply min-h-0 flex-1 overflow-y-auto px-3 py-4;
+  }
+
+  .baton-sidebar-footer {
+    @apply shrink-0 border-t border-line px-3 py-2;
+  }
+
+  .baton-sidebar-expand-icon {
+    display: none;
+  }
+
+  /* group headings (title voices) */
+  .b-nav-heading {
+    @apply m-0 mb-1 flex cursor-default items-center justify-between gap-2 px-2 py-1 text-xs font-semibold text-fg-muted;
+  }
+
+  summary.b-nav-heading {
+    @apply cursor-pointer list-none rounded-md hover:bg-hover;
+  }
+
+  .b-nav-list,
+  .b-nav-children {
+    @apply m-0 flex list-none flex-col gap-px p-0;
+  }
+
+  .b-nav-children {
+    @apply mt-px;
+  }
+
+  .b-nav-children > .baton-menu-voice > .b-nav-item,
+  .b-nav-children > .baton-menu-voice > details > .b-nav-item {
+    @apply ps-9;
+  }
+
+  .b-nav-flyout-title {
+    display: none;
+  }
+
+  /* Primer NavList item */
+  .b-nav-item {
+    @apply relative flex w-full cursor-pointer list-none items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm text-fg no-underline hover:bg-hover hover:no-underline;
+  }
+
+  .b-nav-item::-webkit-details-marker,
+  .b-nav-heading::-webkit-details-marker {
+    display: none;
+  }
+
+  .b-nav-icon {
+    @apply grid size-4 shrink-0 place-items-center text-fg-muted;
+  }
+
+  .b-nav-label {
+    @apply min-w-0 flex-1 truncate;
+  }
+
+  .b-nav-chevron {
+    @apply shrink-0 text-fg-muted transition-transform duration-150;
+  }
+
+  details:not([open]) > summary .b-nav-chevron {
+    @apply -rotate-90;
+  }
+
+  /* the current page: a bar on the start edge, as GitHub's */
+  .b-nav-item[aria-current='page'] {
+    @apply bg-selected font-semibold;
+  }
+
+  .b-nav-item[aria-current='page']::before {
+    content: '';
+    @apply absolute top-1/2 -start-2 h-6 w-1 -translate-y-1/2 rounded-md bg-accent;
+  }
+
+  .b-nav-item[aria-current='page'] .b-nav-icon {
+    @apply text-fg;
+  }
+
+  /* the branch holding the current page, when closed */
+  .baton-menu-voice.is-active > details:not([open]) > summary {
+    @apply font-semibold;
+  }
+
+  /* theme choice in the user menu */
+  .b-theme-choice {
+    @apply flex flex-1 cursor-pointer flex-col items-center gap-1 rounded-md border border-transparent px-1 py-2 text-xs text-fg-muted hover:bg-hover hover:text-fg;
+  }
+
+  .b-theme-choice[aria-checked='true'] {
+    @apply border-accent bg-accent-subtle text-fg;
+  }
+
+  /* --- collapsed: a rail of icons (lg and up) --- */
+  @media (min-width: 64rem) {
+    :root[data-sidebar='collapsed'] .baton-sidebar {
+      @apply w-(--spacing-rail);
+    }
+
+    :root[data-sidebar='collapsed'] .baton-sidebar-scroll {
+      @apply overflow-visible px-2;
+    }
+
+    :root[data-sidebar='collapsed'] .baton-sidebar-footer {
+      @apply px-2;
+    }
+
+    :root[data-sidebar='collapsed'] .baton-sidebar .b-nav-label,
+    :root[data-sidebar='collapsed'] .baton-sidebar .b-nav-chevron {
+      @apply sr-only;
+    }
+
+    :root[data-sidebar='collapsed'] .baton-sidebar .b-nav-item {
+      @apply justify-center px-0;
+    }
+
+    :root[data-sidebar='collapsed'] .baton-sidebar-collapse-icon {
+      display: none;
+    }
+
+    :root[data-sidebar='collapsed'] .baton-sidebar-expand-icon {
+      display: block;
+    }
+
+    /* the headings become separators */
+    :root[data-sidebar='collapsed'] .baton-sidebar .b-nav-heading {
+      @apply pointer-events-none my-2 h-px p-0 text-[0] bg-line-muted;
+    }
+
+    /* no separator before the first voice */
+    :root[data-sidebar='collapsed'] .baton-menu-section:first-child > .b-nav-heading,
+    :root[data-sidebar='collapsed'] .baton-menu-section:first-child > details > .b-nav-heading {
+      display: none;
+    }
+
+    /* the children of a voice: a flyout next to the rail */
+    :root[data-sidebar='collapsed'] .baton-menu-branch {
+      @apply relative;
+    }
+
+    :root[data-sidebar='collapsed'] .baton-menu-branch > .b-nav-children {
+      @apply b-panel absolute start-[calc(100%+0.75rem)] top-0 z-50 w-56;
+    }
+
+    :root[data-sidebar='collapsed'] .baton-menu-branch > .b-nav-children .b-nav-label {
+      @apply not-sr-only;
+    }
+
+    :root[data-sidebar='collapsed'] .baton-menu-branch > .b-nav-children .b-nav-item {
+      @apply justify-start px-2;
+    }
+
+    :root[data-sidebar='collapsed'] .b-nav-flyout-title {
+      @apply block px-2 pt-1 pb-1.5 text-xs font-semibold text-fg-muted;
+    }
+
+    :root[data-sidebar='collapsed'] .baton-menu-voice.is-active > details > summary {
+      @apply bg-selected;
+    }
+  }
+
+  /* --- below lg: a drawer --- */
+  @media (max-width: 63.999rem) {
+    .baton-sidebar {
+      @apply fixed inset-y-0 start-0 top-0 z-50 h-dvh w-[min(20rem,85vw)] -translate-x-full shadow-lg transition-transform duration-200 rtl:translate-x-full;
+    }
+
+    :root[data-sidebar-mobile='open'] .baton-sidebar {
+      @apply translate-x-0;
+    }
+
+    .baton-sidebar-backdrop {
+      @apply pointer-events-none fixed inset-0 z-40 bg-black/40 opacity-0 transition-opacity duration-200;
+    }
+
+    :root[data-sidebar-mobile='open'] .baton-sidebar-backdrop {
+      @apply pointer-events-auto opacity-100;
+    }
+  }
+}
