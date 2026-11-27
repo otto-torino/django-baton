@@ -83,6 +83,19 @@
   @apply text-xs/5 text-fg-muted;
 }
 
+/* the icon of the page (its menu voice) next to the title */
+@utility b-page-icon {
+  @apply grid size-8 shrink-0 place-items-center rounded-md border border-line bg-muted text-fg-muted;
+}
+
+@utility b-page-icon-sm {
+  @apply size-5 rounded-sm border-0 bg-transparent;
+
+  & .b-icon {
+    @apply size-4;
+  }
+}
+
 /* containers (Primer Box) */
 @utility b-card {
   @apply rounded-md border border-line bg-surface;

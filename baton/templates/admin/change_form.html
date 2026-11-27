@@ -11,7 +11,7 @@ itself differs between Django versions, Baton redefines only its blocks.
 
 {% block content_title %}
   <div class="min-w-0">
-    <p class="m-0 mb-1 text-sm text-fg-muted">{{ opts.verbose_name|capfirst }}</p>
+    <p class="m-0 mb-1 flex items-center gap-1.5 text-sm text-fg-muted">{% baton_page_icon as page_icon %}{% if page_icon %}<span class="b-page-icon b-page-icon-sm">{{ page_icon }}</span>{% endif %}{{ opts.verbose_name|capfirst }}</p>
     <h1 class="m-0 text-2xl/tight font-normal wrap-break-word">
       {% if add %}{% blocktranslate with name=opts.verbose_name %}Add {{ name }}{% endblocktranslate %}
       {% elif original %}{{ original|truncatewords:"18" }} <span class="font-light text-fg-muted">#{{ original.pk }}</span>

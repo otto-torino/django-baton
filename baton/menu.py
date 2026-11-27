@@ -245,7 +245,49 @@ def group_by_title(voices: list[Voice]) -> list[Voice]:
     return sections
 
 
+def _active_voices(request: HttpRequest) -> list[Voice]:
+    """The voices of the menu, with the active ones marked, once per request."""
+    cached = getattr(request, "_baton_menu", None)
+    if cached is None:
+        cached = MenuBuilder(request).build()
+        mark_active(cached, request.path)
+        setattr(request, "_baton_menu", cached)
+    return cached
+
+
 def sidebar_menu(request: HttpRequest) -> list[Voice]:
-    voices = MenuBuilder(request).build()
-    mark_active(voices, request.path)
-    return group_by_title(voices)
+    return group_by_title(_active_voices(request))
+
+
+# the icon of a voice without one, as the sidebar shows it
+DEFAULT_ICONS = {"app": "folder", "model": "table-2", "free": "link-2"}
+
+
+def page_icon(request: HttpRequest) -> str | None:
+    """The icon of the menu voice of the current page.
+
+    The icon set in MENU, or the one the sidebar shows for its type; a nested
+    voice without an icon takes the one of the voice holding it.
+    """
+
+    def find(voices: list[Voice], parent: Voice | None) -> tuple[Voice, Voice | None] | None:
+        for voice in voices:
+            if not voice.get("active") or voice.get("type") == "title":
+                continue
+            deeper = find(voice.get("children", []) or [], voice)
+            return deeper or (voice, parent)
+        # titles group voices: look inside the active one
+        for voice in voices:
+            if voice.get("active") and voice.get("type") == "title":
+                return find(voice.get("children", []) or [], None)
+        return None
+
+    found = find(_active_voices(request), None)
+    if not found:
+        return None
+    voice, parent = found
+    if voice.get("icon"):
+        return str(voice["icon"])
+    if parent is not None:
+        return str(parent.get("icon") or DEFAULT_ICONS.get(parent.get("type", ""), "folder"))
+    return DEFAULT_ICONS.get(voice.get("type", ""))

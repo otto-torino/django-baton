@@ -25,7 +25,7 @@ from ..config import get_config
 from ..ai import AIModels
 from ..i18n import js_catalog
 from ..icons import render_icon
-from ..menu import sidebar_menu
+from ..menu import page_icon, sidebar_menu
 
 register = template.Library()
 
@@ -83,6 +83,16 @@ def baton_menu(context: Context) -> dict[str, Any]:
     if request is None or not getattr(request, "user", None) or not request.user.is_active:
         return {"sections": []}
     return {"sections": sidebar_menu(request)}
+
+
+@register.simple_tag(takes_context=True)
+def baton_page_icon(context: Context) -> str:
+    """The icon of the menu voice of the current page, rendered, or nothing."""
+    request = context.get("request")
+    if request is None or not getattr(request, "user", None) or not request.user.is_active:
+        return ""
+    name = page_icon(request)
+    return render_icon(name, "size-5") if name else ""
 
 
 @register.simple_tag

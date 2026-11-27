@@ -31,6 +31,7 @@
 
 {% block content_title %}
   <h1 class="flex items-center gap-2.5">
+    {% baton_page_icon as page_icon %}{% if page_icon %}<span class="b-page-icon">{{ page_icon }}</span>{% endif %}
     {{ cl.opts.verbose_name_plural|capfirst }}
     <span class="b-badge tabular-nums" title="{% blocktranslate count counter=cl.full_result_count %}{{ counter }} in total{% plural %}{{ counter }} in total{% endblocktranslate %}">{% if cl.show_full_result_count %}{{ cl.full_result_count }}{% else %}{{ cl.result_count }}{% endif %}</span>
   </h1>
