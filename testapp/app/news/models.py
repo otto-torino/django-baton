@@ -13,18 +13,18 @@ class Activity(models.Model):
     UP_VOTE = 'U'
     DOWN_VOTE = 'D'
     ACTIVITY_TYPES = (
-        (FAVORITE, 'Favorite'),
-        (LIKE, 'Like'),
-        (UP_VOTE, 'Up Vote'),
-        (DOWN_VOTE, 'Down Vote'),
+        (FAVORITE, _('Favorite')),
+        (LIKE, _('Like')),
+        (UP_VOTE, _('Up Vote')),
+        (DOWN_VOTE, _('Down Vote')),
     )
 
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
-    activity_type = models.CharField(max_length=1, choices=ACTIVITY_TYPES)
-    date = models.DateTimeField(auto_now_add=True)
-    image = BatonAiImageField(upload_to='activity/img', alt_field='image_alt', subject_location_field='image_subject_location', null=True, blank=True)
-    image_alt = models.CharField('image alt', max_length=50, blank=True, null=True)
-    image_subject_location = models.CharField('image subject location', max_length=7, blank=True, null=True, default='50,50')
+    user = models.ForeignKey(User, verbose_name=_('user'), on_delete=models.CASCADE)
+    activity_type = models.CharField(_('activity type'), max_length=1, choices=ACTIVITY_TYPES)
+    date = models.DateTimeField(_('date'), auto_now_add=True)
+    image = BatonAiImageField(_('image'), upload_to='activity/img', alt_field='image_alt', subject_location_field='image_subject_location', null=True, blank=True)
+    image_alt = models.CharField(_('image alt'), max_length=50, blank=True, null=True)
+    image_subject_location = models.CharField(_('image subject location'), max_length=7, blank=True, null=True, default='50,50')
 
     # Below the mandatory fields for generic relation
     content_type = models.ForeignKey(ContentType, on_delete=models.CASCADE)
@@ -37,10 +37,10 @@ class Activity(models.Model):
 
 
 class Category(models.Model):
-    name = models.CharField('name', max_length=50)
-    position = models.PositiveIntegerField('position', default=1)
+    name = models.CharField(_('name'), max_length=50)
+    position = models.PositiveIntegerField(_('position'), default=1)
     # edited with TinyMCE in the admin: an example of an editor adapter
-    description = models.TextField('description', blank=True)
+    description = models.TextField(_('description'), blank=True)
 
     class Meta:
         ordering = ('position', 'pk')
@@ -52,7 +52,7 @@ class Category(models.Model):
 
 
 class Tag(models.Model):
-    name = models.CharField('name', max_length=80, unique=True)
+    name = models.CharField(_('name'), max_length=80, unique=True)
 
     class Meta:
         verbose_name = _("tag")
@@ -64,10 +64,10 @@ class Tag(models.Model):
 
 class News(models.Model):
     class Status(models.IntegerChoices):
-        DRAFT = 1, "draft"
-        REVIEWED = 2, "reviewed"
-        READY = 3, "ready"
-        ARCHIVED = 4, "archived"
+        DRAFT = 1, _("draft")
+        REVIEWED = 2, _("reviewed")
+        READY = 3, _("ready")
+        ARCHIVED = 4, _("archived")
 
     category = models.ForeignKey(
         Category,
@@ -75,25 +75,25 @@ class News(models.Model):
         on_delete=models.CASCADE,
         related_name='news',
     )
-    date = models.DateField('date')
-    datetime = models.DateTimeField('datetime', blank=True, null=True, help_text='insert date')
-    title = models.CharField('title', max_length=50, help_text='please insert a cool title')
-    link = models.URLField('link', blank=True, null=True)
-    image = BatonAiImageField(upload_to='news/img', alt_field='image_alt', subject_location_field='image_subject_location', null=True, blank=True)
-    image_alt = models.CharField('image alt', max_length=50, blank=True, null=True)
-    image_subject_location = models.CharField('image subject location', max_length=7, blank=True, null=True, default='50,50')
+    date = models.DateField(_('date'))
+    datetime = models.DateTimeField(_('datetime'), blank=True, null=True, help_text=_('insert date'))
+    title = models.CharField(_('title'), max_length=50, help_text=_('please insert a cool title'))
+    link = models.URLField(_('link'), blank=True, null=True)
+    image = BatonAiImageField(_('image'), upload_to='news/img', alt_field='image_alt', subject_location_field='image_subject_location', null=True, blank=True)
+    image_alt = models.CharField(_('image alt'), max_length=50, blank=True, null=True)
+    image_subject_location = models.CharField(_('image subject location'), max_length=7, blank=True, null=True, default='50,50')
     # Editor.js fields, used to test django-baton AI integration with django-editor-js.
     # `body` is translatable (translation + correction); `body_summary` is a
     # summarization target (set via Baton AI).
-    body = EditorJSField('body', blank=True, null=True)
-    body_summary = EditorJSField('body summary', blank=True, null=True)
+    body = EditorJSField(_('body'), blank=True, null=True)
+    body_summary = EditorJSField(_('body summary'), blank=True, null=True)
     tags = models.ManyToManyField(Tag, verbose_name=_('tags'), blank=True)
-    share = models.BooleanField(default=False)
-    published = models.BooleanField(default=False)
-    attachments_summary = models.TextField('attachments summary', blank=True)
-    videos_summary = models.TextField('videos summary', blank=True)
+    share = models.BooleanField(_('share'), default=False)
+    published = models.BooleanField(_('published'), default=False)
+    attachments_summary = models.TextField(_('attachments summary'), blank=True)
+    videos_summary = models.TextField(_('videos summary'), blank=True)
     favorites = GenericRelation(Activity)
-    status = models.IntegerField(choices=Status.choices, blank=True, null=True)
+    status = models.IntegerField(_('status'), choices=Status.choices, blank=True, null=True)
 
     class Meta:
         verbose_name = _("article")
@@ -110,9 +110,9 @@ class Attachment(models.Model):
         on_delete=models.CASCADE,
         related_name='attachments',
     )
-    file = models.FileField(upload_to='news/img')
-    caption = models.TextField()
-    position = models.PositiveIntegerField(default=0)
+    file = models.FileField(_('file'), upload_to='news/img')
+    caption = models.TextField(_('caption'))
+    position = models.PositiveIntegerField(_('position'), default=0)
 
     class Meta:
         verbose_name = _("attachment")
@@ -130,11 +130,11 @@ class Video(models.Model):
         on_delete=models.CASCADE,
         related_name='videos',
     )
-    code = models.CharField('video code', max_length=50)
-    caption = models.TextField()
-    author_email = models.EmailField(blank=True, null=True)
+    code = models.CharField(_('video code'), max_length=50)
+    caption = models.TextField(_('caption'))
+    author_email = models.EmailField(_('author email'), blank=True, null=True)
     # the order of the stacked inline, set by dragging its rows
-    position = models.PositiveIntegerField(default=0)
+    position = models.PositiveIntegerField(_('position'), default=0)
 
     class Meta:
         verbose_name = _("video")

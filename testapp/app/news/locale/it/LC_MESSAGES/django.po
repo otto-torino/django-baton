@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: baton testapp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 13:54+0000\n"
+"POT-Creation-Date: 2026-11-30 14:42+0000\n"
 "PO-Revision-Date: 2026-11-30 12:00+0100\n"
 "Last-Translator: \n"
 "Language-Team: it\n"
@@ -13,6 +13,110 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: admin.py:34 models.py:80
+msgid "title"
+msgstr "titolo"
+
+#: admin.py:71
+msgid "Code"
+msgstr "Codice"
+
+#: admin.py:77
+msgid "Meta"
+msgstr "Metadati"
+
+#: admin.py:101 models.py:96
+msgid "status"
+msgstr "stato"
+
+#: admin.py:148
+msgid "Mark as published"
+msgstr "Segna come pubblicati"
+
+#: admin.py:154
+msgid "Dates"
+msgstr "Date"
+
+#: admin.py:169 admin.py:184
+msgid "This is a description text"
+msgstr "Questo è un testo di descrizione"
+
+#: admin.py:173
+msgid "Main"
+msgstr "Principale"
+
+#: admin.py:188
+msgid "Media"
+msgstr "Media"
+
+#: admin.py:199
+msgid "Flags"
+msgstr "Opzioni"
+
+#: admin.py:206
+msgid "Set sharing and publishing options"
+msgstr "Imposta le opzioni di condivisione e di pubblicazione"
+
+#: admin.py:210
+msgid "Attachments"
+msgstr "Allegati"
+
+#: admin.py:214
+msgid "Add as many attachments as you want"
+msgstr "Aggiungi tutti gli allegati che vuoi"
+
+#: admin.py:218
+msgid "Videos"
+msgstr "Video"
+
+#: admin.py:222
+msgid "Add as many videos as you want"
+msgstr "Aggiungi tutti i video che vuoi"
+
+#: admin.py:310 models.py:47 models.py:74
+msgid "category"
+msgstr "categoria"
+
+#: models.py:16
+msgid "Favorite"
+msgstr "Preferito"
+
+#: models.py:17
+msgid "Like"
+msgstr "Mi piace"
+
+#: models.py:18
+msgid "Up Vote"
+msgstr "Voto positivo"
+
+#: models.py:19
+msgid "Down Vote"
+msgstr "Voto negativo"
+
+#: models.py:22
+msgid "user"
+msgstr "utente"
+
+#: models.py:23
+msgid "activity type"
+msgstr "tipo di attività"
+
+#: models.py:24 models.py:78
+msgid "date"
+msgstr "data"
+
+#: models.py:25 models.py:82
+msgid "image"
+msgstr "immagine"
+
+#: models.py:26 models.py:83
+msgid "image alt"
+msgstr "testo alternativo"
+
+#: models.py:27 models.py:84
+msgid "image subject location"
+msgstr "posizione del soggetto"
+
 #: models.py:35
 msgid "activity"
 msgstr "attività"
@@ -21,9 +125,17 @@ msgstr "attività"
 msgid "activities"
 msgstr "attività"
 
-#: models.py:47 models.py:74
-msgid "category"
-msgstr "categoria"
+#: models.py:40 models.py:55
+msgid "name"
+msgstr "nome"
+
+#: models.py:41 models.py:115 models.py:137
+msgid "position"
+msgstr "posizione"
+
+#: models.py:43
+msgid "description"
+msgstr "descrizione"
 
 #: models.py:48
 msgid "categories"
@@ -37,6 +149,62 @@ msgstr "tag"
 msgid "tags"
 msgstr "tag"
 
+#: models.py:67
+msgid "draft"
+msgstr "bozza"
+
+#: models.py:68
+msgid "reviewed"
+msgstr "revisionato"
+
+#: models.py:69
+msgid "ready"
+msgstr "pronto"
+
+#: models.py:70
+msgid "archived"
+msgstr "archiviato"
+
+#: models.py:79
+msgid "datetime"
+msgstr "data e ora"
+
+#: models.py:79
+msgid "insert date"
+msgstr "inserisci la data"
+
+#: models.py:80
+msgid "please insert a cool title"
+msgstr "inserisci un bel titolo"
+
+#: models.py:81
+msgid "link"
+msgstr "link"
+
+#: models.py:88
+msgid "body"
+msgstr "corpo"
+
+#: models.py:89
+msgid "body summary"
+msgstr "riassunto del corpo"
+
+#: models.py:91
+msgid "share"
+msgstr "condividi"
+
+#: models.py:92
+msgid "published"
+msgstr "pubblicato"
+
+#: models.py:93
+msgid "attachments summary"
+msgstr "riepilogo degli allegati"
+
+#: models.py:94
+msgid "videos summary"
+msgstr "riepilogo dei video"
+
 #: models.py:99 models.py:109 models.py:129
 msgid "article"
 msgstr "articolo"
@@ -45,6 +213,14 @@ msgstr "articolo"
 msgid "articles"
 msgstr "articoli"
 
+#: models.py:113
+msgid "file"
+msgstr "file"
+
+#: models.py:114 models.py:134
+msgid "caption"
+msgstr "didascalia"
+
 #: models.py:118
 msgid "attachment"
 msgstr "allegato"
@@ -52,6 +228,14 @@ msgstr "allegato"
 #: models.py:119
 msgid "attachments"
 msgstr "allegati"
+
+#: models.py:133
+msgid "video code"
+msgstr "codice del video"
+
+#: models.py:135
+msgid "author email"
+msgstr "email dell'autore"
 
 #: models.py:140
 msgid "video"

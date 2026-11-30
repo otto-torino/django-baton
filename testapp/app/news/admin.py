@@ -4,6 +4,7 @@ from django.contrib import admin
 from django.db import models
 from tinymce.widgets import TinyMCE
 from django.utils.safestring import mark_safe
+from django.utils.translation import gettext_lazy as _
 from django.contrib.contenttypes.admin import GenericStackedInline
 from baton.admin import InputFilter, MultipleChoiceListFilter, BatonListPerPageMixin, BatonSortableMixin
 from rangefilter.filters import DateRangeFilter
@@ -30,7 +31,7 @@ IN_LIST_AND_FORM = (
 
 class TitleFilter(InputFilter):
     parameter_name = "title"
-    title = "title"
+    title = _("title")
 
     def queryset(self, request, queryset):
         if self.value() is not None:
@@ -67,13 +68,13 @@ class VideosInline(admin.StackedInline):
     extra = 1
     fieldsets = (
         (
-            "Code",
+            _("Code"),
             {
                 "fields": ("code",),
             },
         ),
         (
-            "Meta",
+            _("Meta"),
             {
                 "fields": (
                     "caption",
@@ -97,7 +98,7 @@ class ActivitiesInline(GenericStackedInline):
 
 
 class StatusListFilter(MultipleChoiceListFilter):
-    title = "Status"
+    title = _("status")
     parameter_name = "status__in"
 
     def lookups(self, request, model_admin):
@@ -144,13 +145,13 @@ class NewsAdmin(BatonListPerPageMixin, ImportExportModelAdmin, TranslationAdmin)
     date_hierarchy = "date"
     actions = ["make_published"]
 
-    @admin.action(description="Mark as published", **IN_LIST_AND_FORM)
+    @admin.action(description=_("Mark as published"), **IN_LIST_AND_FORM)
     def make_published(self, request, queryset):
         queryset.update(published=True)
 
     fieldsets = (
         (
-            "Dates",
+            _("Dates"),
             {
                 "fields": (
                     "date",
@@ -165,11 +166,11 @@ class NewsAdmin(BatonListPerPageMixin, ImportExportModelAdmin, TranslationAdmin)
                     "baton-tab-group-fs-videos--inline-videos",
                     "baton-tab-inline-news-activity-content_type-object_id",
                 ),
-                "description": "This is a description text",
+                "description": _("This is a description text"),
             },
         ),
         (
-            "Main",
+            _("Main"),
             {
                 "fields": (
                     ("category", "link"),
@@ -180,11 +181,11 @@ class NewsAdmin(BatonListPerPageMixin, ImportExportModelAdmin, TranslationAdmin)
                     "status",
                 ),
                 "classes": ("tab-fs-content",),
-                "description": "This is a description text",
+                "description": _("This is a description text"),
             },
         ),
         (
-            "Media",
+            _("Media"),
             {
                 "fields": (
                     "image",
@@ -195,30 +196,30 @@ class NewsAdmin(BatonListPerPageMixin, ImportExportModelAdmin, TranslationAdmin)
             },
         ),
         (
-            "Flags",
+            _("Flags"),
             {
                 "fields": (
                     "share",
                     "published",
                 ),
                 "classes": ("tab-fs-flags",),
-                "description": "Set sharing and publishing options",
+                "description": _("Set sharing and publishing options"),
             },
         ),
         (
-            "Attachments",
+            _("Attachments"),
             {
                 "fields": ("attachments_summary",),
                 "classes": ("tab-fs-attachments",),
-                "description": "Add as many attachments as you want",
+                "description": _("Add as many attachments as you want"),
             },
         ),
         (
-            "Videos",
+            _("Videos"),
             {
                 "fields": ("videos_summary",),
                 "classes": ("tab-fs-videos",),
-                "description": "Add as many videos as you want",
+                "description": _("Add as many videos as you want"),
             },
         ),
     )
@@ -306,7 +307,7 @@ class NewsAdmin(BatonListPerPageMixin, ImportExportModelAdmin, TranslationAdmin)
             % (instance.id, str(instance.category))
         )
 
-    get_category.short_description = "category"
+    get_category.short_description = _("category")
 
     def baton_cl_rows_attributes(self, request, cl):
         data = {}
