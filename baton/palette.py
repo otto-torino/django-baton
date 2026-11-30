@@ -89,27 +89,31 @@ def palette_data(request: HttpRequest) -> PaletteData:
                     "keywords": f"{name} new create",
                 })
 
+    # the objects the user changed lately (an anonymous user has none)
+    user_pk = request.user.pk
     entries = (
-        LogEntry.objects.filter(user_id=request.user.pk)
+        LogEntry.objects.filter(user_id=user_pk)
         .exclude(action_flag=DELETION)
         .select_related("content_type")
         .order_by("-action_time")[:40]
+        if user_pk is not None
+        else LogEntry.objects.none()
     )
     recent: set[tuple[int | None, str | None]] = set()
     for entry in entries:
         key = (entry.content_type_id, entry.object_id)
         if key in recent:
             continue
-        url = entry.get_admin_url()
-        if not url:
+        admin_url = entry.get_admin_url()
+        if not admin_url:
             continue
         recent.add(key)
-        changelist = next((page for page in icons if norm(url).startswith(page)), "")
+        changelist = next((page for page in icons if norm(admin_url).startswith(page)), "")
         items.append({
             "group": "recent",
             "label": entry.object_repr,
             "detail": str(capfirst(entry.content_type.name)) if entry.content_type else "",
-            "url": url,
+            "url": admin_url,
             "icon": icons.get(changelist, render_icon("history")),
         })
         if len(recent) >= RECENT:
