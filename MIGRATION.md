@@ -253,6 +253,10 @@ project may have to act on. It grows with the rewrite.
   the label (in a `.baton-field-label-row`), no longer inside it; the summary
   button sits in the footer of the target field (`.baton-field-actions`); the
   other buttons go in a `.baton-ai-actions` row after their field.
+- The default `CORRECTION_SELECTORS` leave out the text inputs whose name says
+  they are not prose (`name`, `slug`, `code`, `url`, `email`, `password`: first
+  and last names, usernames…) and the time fields; a field with
+  `spellcheck="false"` never gets the spell check, whatever the selectors.
 - The AI never uses `alert()`: errors, empty answers and missing sources are
   toasts (`Baton.notify`). The full-page spinner is gone: the button that
   started a request spins until the answer.

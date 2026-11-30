@@ -34,12 +34,12 @@ When triggering the correction there are two possible results:
 - the corrected text is the same as the original one: nothing happens, only a green check icon appears near the field
 - the corrected text is different from the original one: a modal is shown with the diff between the original and the corrected text, and the user can decide to use the corrected text.
 
-The default selectors are `textarea` and `input[type=text]:not(.vDateField):not([name=username]):not([name*=subject_location])`, you can change them in the configuration:::
+The default selectors are `textarea` and `input[type=text]:not(.vDateField):not(.vTimeField):not([name*=name]):not([name*=slug]):not([name*=code]):not([name*=url]):not([name*=email]):not([name*=password]):not([name*=subject_location])`, you can change them in the configuration:::
 
     ...
     'AI': {
         'ENABLE_CORRECTIONS': True,
-        'CORRECTION_SELECTORS': ["textarea", "input[type=text]:not(.vDateField):not([name=username]):not([name*=subject_location])"],
+        'CORRECTION_SELECTORS': ["textarea", "input[type=text]:not(.vDateField):not(.vTimeField):not([name*=name]):not([name*=slug]):not([name*=code]):not([name*=url]):not([name*=email]):not([name*=password]):not([name*=subject_location])"],
     },
     ...
 

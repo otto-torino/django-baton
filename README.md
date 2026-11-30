@@ -216,7 +216,7 @@ BATON = {
         'ENABLE_IMAGE_GENERATION': True,
         'CORRECTION_SELECTORS': [
             "textarea",
-            "input[type=text]:not(.vDateField):not([name=username]):not([name*=subject_location])"
+            "input[type=text]:not(.vDateField):not(.vTimeField):not([name*=name]):not([name*=slug]):not([name*=code]):not([name*=url]):not([name*=email]):not([name*=password]):not([name*=subject_location])"
         ],
         "CORRECTIONS_MODEL": AIModels.BATON_GPT_4O,
     },
@@ -319,7 +319,7 @@ Requires `django-modeltranslation`. Enable and set model:
     'CORRECTIONS_MODEL': AIModels.BATON_GPT_4O,
     'CORRECTION_SELECTORS': [
         "textarea",
-        "input[type=text]:not(.vDateField):not([name=username]):not([name*=subject_location])"
+        "input[type=text]:not(.vDateField):not(.vTimeField):not([name*=name]):not([name*=slug]):not([name*=code]):not([name*=url]):not([name*=email]):not([name*=password]):not([name*=subject_location])"
     ],
     # ...
 },

@@ -49,7 +49,7 @@ This is an example of configuration::
             'ENABLE_TRANSLATIONS': True,
             'ENABLE_CORRECTIONS': True,
             'ENABLE_IMAGE_GENERATION': True,
-            'CORRECTION_SELECTORS': ["textarea", "input[type=text]:not(.vDateField):not([name=username]):not([name*=subject_location])"],
+            'CORRECTION_SELECTORS': ["textarea", "input[type=text]:not(.vDateField):not(.vTimeField):not([name*=name]):not([name*=slug]):not([name*=code]):not([name*=url]):not([name*=email]):not([name*=password]):not([name*=subject_location])"],
             'CORRECTIONS_MODEL': AIModels.BATON_GPT_4O,
         },
         'MENU': (
@@ -350,7 +350,7 @@ You can also enable the AI corrections feature:::
     'AI': {
         'ENABLE_CORRECTIONS': True,
         'CORRECTIONS_MODEL': AIModels.BATON_GPT_4O, # default AIModels.BATON_GPT_4O_MINI
-        'CORRECTION_SELECTORS': ["textarea", "input[type=text]:not(.vDateField):not([name=username]):not([name*=subject_location])"],
+        'CORRECTION_SELECTORS': ["textarea", "input[type=text]:not(.vDateField):not(.vTimeField):not([name*=name]):not([name*=slug]):not([name*=code]):not([name*=url]):not([name*=email]):not([name*=password]):not([name*=subject_location])"],
     },
     # ...
 
@@ -360,7 +360,7 @@ If the corrected text is the same as the original one, a check icon will appear 
 
 the diff between the original and the corrected text. At that point you can decide to use the corrected text just by pressing the confirm button.
 
-The default selectors are ``textarea`` and ``input[type=text]:not(.vDateField):not([name=username]):not([name*=subject_location])``.
+The default selectors are ``textarea`` and ``input[type=text]:not(.vDateField):not(.vTimeField):not([name*=name]):not([name*=slug]):not([name*=code]):not([name*=url]):not([name*=email]):not([name*=password]):not([name*=subject_location])``.
 
 There is another way to trigger the correction in cases the label is not visible: ctrl + left mouse click on the field.
 

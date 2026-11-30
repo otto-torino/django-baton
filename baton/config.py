@@ -7,6 +7,14 @@ from django.conf import settings
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext as _
 
+# the fields of the AI corrections (BATON['AI']['CORRECTION_SELECTORS']): the
+# textareas and the text inputs, but not the ones whose name says they are not
+# prose (names, slugs, codes, urls, emails, passwords) nor dates and times
+DEFAULT_CORRECTION_SELECTORS = [
+    "textarea",
+    "input[type=text]:not(.vDateField):not(.vTimeField):not([name*=name]):not([name*=slug]):not([name*=code]):not([name*=url]):not([name*=email]):not([name*=password]):not([name*=subject_location])",
+]
+
 default_config: dict[str, Any] = {
     "SITE_TITLE": "Baton",
     # baton-logo-light shows in the light theme (the dark logo), baton-logo-dark in the dark one
