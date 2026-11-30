@@ -48,7 +48,10 @@ export function placePopover (panel, invoker) {
   const bottom = window.innerHeight - margin - (bar ? bar.getBoundingClientRect().height : 0)
   let top = panel.dataset.batonPlacement === 'top' ? anchor.top - box.height - gap : anchor.bottom + gap
   if (top + box.height > bottom) top = Math.max(margin, anchor.top - box.height - gap)
-  let left = anchor.right - box.width
+  // aligned to the end of the invoker, or to its start (data-baton-align="start")
+  const rtl = document.documentElement.dir === 'rtl'
+  const start = panel.dataset.batonAlign === 'start'
+  let left = start !== rtl ? anchor.left : anchor.right - box.width
   left = Math.min(Math.max(margin, left), window.innerWidth - box.width - margin)
   panel.style.top = `${Math.round(top)}px`
   panel.style.left = `${Math.round(left)}px`

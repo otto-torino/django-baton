@@ -25,7 +25,7 @@ from ..config import get_config
 from ..ai import AIModels
 from ..i18n import js_catalog
 from ..icons import render_icon
-from ..menu import _path_without_language, page_icon, sidebar_menu, url_icons
+from ..menu import _path_without_language, app_list, page_icon, sidebar_menu, url_icons
 from ..palette import palette_data
 from ..theme import get_theme, theme_css
 
@@ -105,6 +105,32 @@ def baton_model_icon(context: Context, url: str | None, css_class: str = "") -> 
     if request is not None and url and getattr(request, "user", None) and request.user.is_active:
         name = url_icons(request).get(_path_without_language(str(url)))
     return render_icon(name or "table-2", css_class)
+
+
+@register.inclusion_tag('baton/model_switcher.html', takes_context=True)
+def baton_model_switcher(context: Context) -> dict[str, Any]:
+    """The models of the app of the current page, to switch between them (at least two)."""
+    request = context.get("request")
+    opts = context.get("opts")
+    if request is None or opts is None or not getattr(request, "user", None) or not request.user.is_active:
+        return {}
+    app = next((app for app in app_list(request) if app.get("app_label") == getattr(opts, "app_label", None)), None)
+    if app is None:
+        return {}
+    models = [
+        {
+            "label": model.get("name", ""),
+            "url": model["admin_url"],
+            "current": str(model.get("object_name", "")).lower() == getattr(opts, "model_name", None),
+        }
+        for model in app.get("models", [])
+        if model.get("admin_url")
+    ]
+    current = next((model for model in models if model["current"]), None)
+    if current is None or len(models) < 2:
+        return {}
+    # the request: baton_model_icon finds the icons of the menu with it
+    return {"models": models, "current": current, "app": app.get("name", ""), "request": request}
 
 
 @register.simple_tag(takes_context=True)

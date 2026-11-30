@@ -60,6 +60,7 @@
       {% endblock %}
     </nav>
     {% endblock %}
+    {% if has_permission %}{% baton_model_switcher %}{% endif %}
     <div class="ms-auto flex shrink-0 items-center gap-2">
       {% if has_permission %}
       <button type="button" class="baton-palette-trigger" data-baton-open-palette aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">

@@ -1,0 +1,23 @@
+{% load i18n baton_tags %}{% if models %}
+{# the switch between the models of an app, as GitHub's between repositories: the model-switcher controller puts the button beside the model in the breadcrumbs #}
+<button type="button" class="baton-model-switcher-trigger" popovertarget="baton-model-switcher" aria-label="{% translate 'Switch model' %}" title="{% translate 'Switch model' %}" hidden>{% baton_icon "chevron-down" "size-3.5" %}</button>
+<div id="baton-model-switcher" popover class="b-popover baton-model-switcher" data-baton-controller="popover model-switcher" data-baton-align="start" data-baton-model-url="{{ current.url }}" data-baton-model-label="{{ current.label }}">
+  <p class="baton-model-switcher-title">{% translate 'Switch model' %}</p>
+  <div class="relative px-2 pb-2">
+    <span class="pointer-events-none absolute inset-y-0 start-5 flex items-center text-fg-muted">{% baton_icon "search" "size-4" %}</span>
+    <input type="search" class="b-input ps-9" placeholder="{% translate 'Search models' %}" aria-label="{% translate 'Search models' %}" autocomplete="off" spellcheck="false" data-baton-model-switcher-search>
+  </div>
+  <ul class="baton-model-switcher-list" aria-label="{{ app }}">
+    {% for model in models %}
+      <li>
+        <a class="b-menu-item" href="{{ model.url }}"{% if model.current %} aria-current="page"{% endif %} data-baton-model-switcher-item>
+          {% if model.current %}{% baton_icon "check" "size-4 shrink-0" %}{% else %}<span class="size-4 shrink-0"></span>{% endif %}
+          {% baton_model_icon model.url "size-4 shrink-0 text-fg-muted" %}
+          <span class="truncate">{{ model.label }}</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+  <p class="m-0 px-3 py-2 text-sm text-fg-muted" hidden data-baton-model-switcher-empty>{% translate 'No models match' %}</p>
+</div>
+{% endif %}
