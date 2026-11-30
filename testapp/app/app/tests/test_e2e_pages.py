@@ -86,3 +86,21 @@ class TestBatonPages(PlaywrightTestCase):
         page.get_by_role("link", name="Log in again").click()
         self.wait_baton_ready()
         expect(page.locator("#login-form")).to_be_visible()
+
+    def test_admindocs(self):
+        page = self.page
+        self.visit("/en/admin/doc/")
+        expect(page.locator(".b-doc-card")).to_have_count(5)
+        page.locator(".b-doc-card", has_text="Models").click()
+        self.wait_baton_ready()
+        # the page prints its own title: the empty title area of the shell takes no room
+        expect(page.locator(".titles-and-tools")).to_be_hidden()
+        expect(page.locator("#content h1").first).to_have_text("Model documentation")
+
+    def test_a_popup_has_no_shell(self):
+        page = self.page
+        self.visit("/en/admin/news/category/add/?_to_field=id&_popup=1")
+        expect(page.locator("#header")).to_have_count(0)
+        expect(page.locator("#baton-sidebar")).to_have_count(0)
+        expect(page.locator("#footer")).to_have_count(0)
+        expect(page.locator("#category_form input[name=_save]")).to_be_visible()

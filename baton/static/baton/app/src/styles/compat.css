@@ -96,6 +96,16 @@
     @apply truncate font-medium text-fg;
   }
 
+  /*
+   * the title area of the shell, empty when a page (admindocs, other apps)
+   * prints its own h1 in the content: no room taken (its utilities, flex and
+   * mb-6, need the !important)
+   */
+  /* no element in it but the (empty) .titles: one :has, they do not nest */
+  .titles-and-tools:not(:has(:not(.titles))) {
+    @apply hidden!;
+  }
+
   /* modules: a card with an optional caption */
   .module {
     @apply b-card mb-6 overflow-hidden;

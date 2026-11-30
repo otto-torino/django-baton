@@ -30,6 +30,37 @@
     @apply ms-auto;
   }
 
+  /* the index of admindocs */
+  .b-doc-grid {
+    @apply grid gap-4 md:grid-cols-2;
+  }
+
+  .b-doc-card {
+    @apply b-card flex items-start gap-3 p-4 text-fg no-underline hover:border-line-strong hover:bg-muted hover:no-underline;
+  }
+
+  .b-doc-card strong {
+    @apply mb-1 block text-sm font-semibold text-link;
+  }
+
+  .b-doc-card strong + span {
+    @apply block text-sm text-fg-muted;
+  }
+
+  /* admindocs and other pages that put their own h1 in the content */
+  #content > h1,
+  #content-main > h1 {
+    @apply mb-4;
+  }
+
+  #content-main > h2.subhead {
+    @apply mt-0 mb-6 text-sm font-normal text-fg-muted;
+  }
+
+  #content-main > h3 {
+    @apply mt-6 mb-2;
+  }
+
   /* GitHub's "danger zone": a box with a red border */
   .baton-delete {
     @apply max-w-3xl;
