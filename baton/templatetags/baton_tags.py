@@ -290,6 +290,22 @@ def call_model_admin_method(context: Context, **kwargs: Any) -> Any:
         return None
 
 
+@register.filter(is_safe=True, needs_autoescape=True)
+def baton_object_list(value: Any, max_items: Any = None, autoescape: bool = True) -> str:
+    """The nested list of the objects of a delete confirmation.
+
+    Django >= 6.0 truncates it (truncated_unordered_list, with
+    delete_confirmation_max_display); before, it is a plain unordered_list.
+    """
+    try:
+        from django.contrib.admin.templatetags.admin_filters import truncated_unordered_list
+    except ImportError:
+        from django.template.defaultfilters import unordered_list
+
+        return str(unordered_list(value, autoescape=autoescape))
+    return str(truncated_unordered_list(value, max_items, autoescape=autoescape))
+
+
 @register.filter
 def to_json(python_dict: Any) -> str:
     return json.dumps(python_dict)

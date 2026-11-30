@@ -1,0 +1,7 @@
+{% load i18n %}
+<h2 class="sr-only">{% translate "Summary" %}</h2>
+<ul class="baton-delete-summary">
+  {% for model_name, object_count in model_count %}
+    <li class="b-tag gap-1.5"><span>{{ model_name|capfirst }}</span><span class="b-badge">{{ object_count }}</span></li>
+  {% endfor %}
+</ul>

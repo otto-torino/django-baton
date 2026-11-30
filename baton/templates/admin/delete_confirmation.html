@@ -1,8 +1,52 @@
 {% extends "admin/delete_confirmation.html" %}
-{% load static %}
+{% comment %}
+Extends Django's own: a "danger zone" box, the summary as counts, the list of
+the objects folded away (it can be long), the red button to confirm.
+{% endcomment %}
+{% load i18n admin_urls baton_tags %}
+
+{% block content_title %}
+  <h1 class="m-0 text-2xl/tight font-normal wrap-break-word">{% blocktranslate with name=object_name %}Delete the {{ name }} “{{ escaped_object }}”?{% endblocktranslate %}</h1>
+{% endblock %}
 
 {% block content %}
-<div class="delete-confirmation-content">
-    {{ block.super }}
+<div id="content-main" class="baton-delete delete-confirmation-content">
+  {% if perms_lacking %}
+    {% block delete_forbidden %}
+      <div class="baton-danger-box">
+        <p class="m-0">{% blocktranslate %}Deleting the {{ object_name }} “{{ escaped_object }}” would result in deleting related objects, but your account doesn't have permission to delete the following types of objects:{% endblocktranslate %}</p>
+        <ul id="deleted-objects" class="baton-deleted-objects">{{ perms_lacking|baton_object_list:delete_confirmation_max_display }}</ul>
+      </div>
+    {% endblock %}
+  {% elif protected %}
+    {% block delete_protected %}
+      <div class="baton-danger-box">
+        <p class="m-0">{% blocktranslate %}Deleting the {{ object_name }} “{{ escaped_object }}” would require deleting the following protected related objects:{% endblocktranslate %}</p>
+        {% if delete_confirmation_max_display is None or delete_confirmation_max_display > 0 %}
+          <ul id="deleted-objects" class="baton-deleted-objects">{{ protected|baton_object_list:delete_confirmation_max_display }}</ul>
+        {% endif %}
+      </div>
+    {% endblock %}
+  {% else %}
+    {% block delete_confirm %}
+      <div class="baton-danger-box">
+        <p class="m-0">{% blocktranslate %}Are you sure you want to delete the {{ object_name }} “{{ escaped_object }}”? All of the following related items will be deleted:{% endblocktranslate %}</p>
+        {% include "admin/includes/object_delete_summary.html" %}
+        {% if delete_confirmation_max_display is None or delete_confirmation_max_display > 0 %}
+          <details class="baton-deleted-details">
+            <summary>{% translate "Objects" %}</summary>
+            <ul id="deleted-objects" class="baton-deleted-objects">{{ deleted_objects|baton_object_list:delete_confirmation_max_display }}</ul>
+          </details>
+        {% endif %}
+        <form method="post" class="flex flex-wrap items-center gap-2 border-t border-danger/30 pt-4">{% csrf_token %}
+          <input type="hidden" name="post" value="yes">
+          {% if is_popup %}<input type="hidden" name="{{ is_popup_var }}" value="1">{% endif %}
+          {% if to_field %}<input type="hidden" name="{{ to_field_var }}" value="{{ to_field }}">{% endif %}
+          <input type="submit" class="b-btn b-btn-danger" value="{% translate 'Yes, I’m sure' %}">
+          <a role="button" href="#" class="button cancel-link b-btn">{% translate "No, take me back" %}</a>
+        </form>
+      </div>
+    {% endblock %}
+  {% endif %}
 </div>
-{% endblock %}
+{% endblock content %}

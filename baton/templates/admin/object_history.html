@@ -1,0 +1,58 @@
+{% extends "admin/object_history.html" %}
+{% comment %}
+Extends Django's own: the change history as a timeline, newest last, as
+Django lists it.
+{% endcomment %}
+{% load i18n admin_urls baton_tags %}
+
+{% block content_title %}
+  <div class="min-w-0">
+    <p class="m-0 mb-1 text-sm text-fg-muted">{% translate 'History' %}</p>
+    <h1 class="m-0 text-2xl/tight font-normal wrap-break-word">{{ object|truncatewords:"18" }}</h1>
+  </div>
+{% endblock %}
+
+{% block content %}
+<div id="content-main" class="max-w-3xl">
+  <div id="change-history">
+  {% if action_list %}
+    <ol class="baton-timeline">
+      {% for action in action_list %}
+        <li class="baton-timeline-item">
+          <span class="baton-timeline-badge{% if action.is_addition %} is-addition{% elif action.is_deletion %} is-deletion{% endif %}">
+            {% if action.is_addition %}{% baton_icon "plus" "size-3.5" %}{% elif action.is_deletion %}{% baton_icon "trash-2" "size-3.5" %}{% else %}{% baton_icon "pencil" "size-3.5" %}{% endif %}
+          </span>
+          <div class="min-w-0 flex-1 pt-0.5">
+            <p class="m-0 text-sm">
+              <strong class="font-semibold">{{ action.user.get_username }}</strong>{% if action.user.get_full_name %} <span class="text-fg-muted">({{ action.user.get_full_name }})</span>{% endif %}
+              <span class="text-fg-muted">·</span>
+              <time class="text-fg-muted" datetime="{{ action.action_time|date:'c' }}" title="{{ action.action_time|date:'DATETIME_FORMAT' }}">{% blocktranslate with since=action.action_time|timesince %}{{ since }} ago{% endblocktranslate %}</time>
+            </p>
+            <p class="m-0 mt-0.5 text-sm text-fg">{{ action.get_change_message }}</p>
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+    <nav class="paginator mt-4 flex flex-wrap items-center justify-between gap-3 text-[0.8125rem] text-fg-muted" aria-labelledby="pagination">
+      <h2 id="pagination" class="sr-only">{% blocktranslate with name=opts.verbose_name %}Pagination {{ name }} entries{% endblocktranslate %}</h2>
+      {# the history is paginated since Django 4.1 #}
+      <span>{{ action_list.paginator.count }} {% blocktranslate count counter=action_list.paginator.count %}entry{% plural %}entries{% endblocktranslate %}</span>
+      {% if pagination_required %}
+        <ul class="m-0 flex list-none items-center gap-1 p-0">
+        {% for i in page_range %}
+          {% if i == action_list.paginator.ELLIPSIS %}<li>{{ action_list.paginator.ELLIPSIS }}</li>
+          {% elif i == action_list.number %}<li><span class="this-page" aria-current="page">{{ i }}</span></li>
+          {% else %}<li><a role="button" href="?{{ page_var }}={{ i }}">{{ i }}</a></li>{% endif %}
+        {% endfor %}
+        </ul>
+      {% endif %}
+    </nav>
+  {% else %}
+    <div class="b-card flex flex-col items-center gap-3 px-6 py-12 text-center">
+      <span class="grid size-11 place-items-center rounded-full bg-muted text-fg-subtle">{% baton_icon "history" "size-5" %}</span>
+      <p class="m-0 text-fg-muted">{% translate 'This object doesn’t have a change history. It probably wasn’t added via this admin site.' %}</p>
+    </div>
+  {% endif %}
+  </div>
+</div>
+{% endblock %}

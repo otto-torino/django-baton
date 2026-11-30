@@ -1,0 +1,90 @@
+/* The secondary pages: delete confirmations, object history, narrow forms */
+@layer components {
+  /* GitHub's "danger zone": a box with a red border */
+  .baton-delete {
+    @apply max-w-3xl;
+  }
+
+  .baton-danger-box {
+    @apply flex flex-col gap-4 rounded-md border border-danger/50 bg-surface p-4 text-sm;
+  }
+
+  .baton-delete-summary {
+    @apply m-0 flex list-none flex-wrap gap-2 p-0;
+  }
+
+  .baton-deleted-details > summary {
+    @apply inline-flex cursor-pointer list-none items-center gap-1.5 text-sm font-semibold text-fg;
+  }
+
+  .baton-deleted-details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .baton-deleted-details > summary::before {
+    content: '';
+    @apply size-4 shrink-0 bg-current text-fg-muted transition-transform duration-150;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  .baton-deleted-details[open] > summary::before {
+    @apply rotate-90;
+  }
+
+  /* the objects to delete, as a tree */
+  .baton-deleted-objects,
+  .baton-deleted-objects ul {
+    @apply m-0 mt-2 list-none p-0;
+  }
+
+  .baton-deleted-objects ul {
+    @apply ms-2 border-s border-line ps-4;
+  }
+
+  .baton-deleted-objects li {
+    @apply py-0.5 text-[0.8125rem] wrap-break-word text-fg-muted;
+  }
+
+  /* the change history, as a timeline */
+  .baton-timeline {
+    @apply relative m-0 flex list-none flex-col gap-4 p-0;
+  }
+
+  .baton-timeline::before {
+    content: '';
+    @apply absolute top-2 bottom-2 start-3.5 w-0.5 bg-line;
+  }
+
+  .baton-timeline-item {
+    @apply relative flex gap-3;
+  }
+
+  .baton-timeline-badge {
+    @apply relative grid size-7.5 shrink-0 place-items-center rounded-full border-2 border-canvas bg-muted text-fg-muted;
+  }
+
+  .baton-timeline-badge.is-addition {
+    @apply bg-success-subtle text-success;
+  }
+
+  .baton-timeline-badge.is-deletion {
+    @apply bg-danger-subtle text-danger;
+  }
+
+  /* narrow forms (password change): their inputs fill the box */
+  #content .b-form-stack input:not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='submit']) {
+    @apply b-input w-full;
+  }
+
+  #content .b-form-stack [data-baton-controller~='password-toggle'] input {
+    @apply pe-10;
+  }
+
+  .b-form-stack .form-row {
+    @apply border-0 p-0;
+  }
+
+  .b-form-stack .help ul {
+    @apply m-0 list-disc ps-5;
+  }
+}
