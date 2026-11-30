@@ -21,9 +21,8 @@ class TestBatonClFiltersForm(PlaywrightTestCase):
             self.page.wait_for_url(lambda url: "/login/" not in url)
             self.wait_baton_ready()
             self.page.click(".changelist-filter-toggler")
-            # option 0 is "Any date", option 1 is "Today"
-            self.page.locator("#changelist-filter-modal select").select_option(index=1)
-            self.page.click(".modal.show .btn-action")
+            # option 0 is "Any date", option 1 is "Today": choosing it navigates
+            self.page.locator("#changelist-filter select[data-baton-dropdown-filter]").select_option(index=1)
             self.page.wait_for_url(lambda url: "date__gte" in url)
 
             params = parse_qs(urlparse(self.page.url).query)

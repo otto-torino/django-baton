@@ -72,9 +72,9 @@ class TestBatonCsp(PlaywrightTestCase):
             self.wait_baton_ready()
             self.assertTrue(self.page.url.endswith(path), self.page.url)
 
-            # the styles injected by baton.min.js carry the nonce too
+            # baton.css is applied under the policy: the header has its own background
             background = self.page.evaluate(
-                "getComputedStyle(document.querySelector('#content')).backgroundColor"
+                "getComputedStyle(document.querySelector('#header')).backgroundColor"
             )
             self.assertNotEqual(background, "rgba(0, 0, 0, 0)", path)
             # the frames too, once their content has loaded
@@ -103,9 +103,9 @@ class TestBatonCsp(PlaywrightTestCase):
             self.login("/admin/news/news/")
             self.page.wait_for_url(lambda url: "/login/" not in url)
             self.wait_baton_ready()
-            # the filters are moved into a modal
+            # the filters are in a drawer
             self.page.click(".changelist-filter-toggler")
-            self.page.locator("#changelist-filter-modal select[data-baton-dropdown-filter]").select_option(
+            self.page.locator("#changelist-filter select[data-baton-dropdown-filter]").select_option(
                 label="draft"
             )
             self.page.wait_for_url(lambda url: url.endswith("/admin/news/news/?status__exact=1"))

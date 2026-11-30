@@ -207,7 +207,7 @@ class TestBatonSortable(TestCase):
         self.assertEqual(config["url"], self.url)
         self.assertTrue(config["ordered"])
         self.assertTrue(config["can_change"])
-        self.assertContains(response, 'class="btn baton-cl-sort-handle" data-pk="%d"' % self.a.pk)
+        self.assertContains(response, 'class="baton-cl-sort-handle" data-pk="%d"' % self.a.pk)
         self.assertNotContains(response, 'name="form-0-position"')
         # ordered by name, then descending by position: no dragging
         for order in ("1", "-2"):
