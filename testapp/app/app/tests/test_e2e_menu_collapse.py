@@ -54,7 +54,7 @@ class TestBatonMenuCollapse(PlaywrightTestCase):
         page.locator("[data-baton-sidebar-toggle]").click()
         current = page.locator('#baton-menu [aria-current="page"]')
         expect(current).to_be_visible()
-        expect(current).to_have_attribute("title", "News")
+        expect(current).to_have_attribute("title", "Articles")
 
     def test_menu_always_collapsed_is_the_default(self):
         baton = {**settings.BATON, "MENU_ALWAYS_COLLAPSED": True}

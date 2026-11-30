@@ -207,8 +207,9 @@ BATON = {
                     "re": r"^/admin/news/category/(\d*)?",
                     "icon": "layers",
                 },
-                {"type": "model", "label": "News", "name": "news", "app": "news", "icon": "newspaper"},
-                {"type": "model", "label": "Tags", "name": "tag", "app": "news", "icon": "tags"},
+                # no label: the name of the model, translated
+                {"type": "model", "name": "news", "app": "news", "icon": "newspaper"},
+                {"type": "model", "name": "tag", "app": "news", "icon": "tags"},
             ],
         },
         {

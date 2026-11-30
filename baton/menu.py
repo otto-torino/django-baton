@@ -150,11 +150,13 @@ class MenuBuilder:
             raise ImproperlyConfigured("Model menu voices must have a name key")
         if not self.check_model_permission(app, name):
             return None
+        model = self.apps_dict[app]["models"][name]
         return {
             "type": "model",
-            "label": model_item.get("label", ""),
+            # without a label, the name of the model (its verbose_name_plural, translated)
+            "label": model_item.get("label") or model.get("name", ""),
             "icon": model_item.get("icon", None),
-            "url": self.apps_dict[app]["models"][name]["admin_url"],
+            "url": model["admin_url"],
         }
 
     def get_default_voices(self) -> list[Voice]:

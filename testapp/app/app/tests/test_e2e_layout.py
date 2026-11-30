@@ -42,7 +42,7 @@ class TestBatonLayout(PlaywrightTestCase):
         self.wait_baton_ready()
         title = page.locator("#content h1").first
         expect(title).to_contain_text("#1")
-        expect(page.locator(".titles p").first).to_contain_text("News")
+        expect(page.locator(".titles p").first).to_contain_text("Article")
 
     def test_fields_of_a_row_stay_side_by_side(self):
         page = self.login("/admin/news/news/1/change/")

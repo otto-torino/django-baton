@@ -65,7 +65,7 @@ class TestBatonViews(TestCase):
         self.assertEqual(data[1].get("children")[1].get("label"), "Groups")
         self.assertEqual(data[2].get("label"), "News")
         self.assertEqual(data[2].get("children")[0].get("label"), "Categories")
-        self.assertEqual(data[2].get("children")[1].get("label"), "News")
+        self.assertEqual(data[2].get("children")[1].get("label"), "Articles")
         self.assertEqual(data[3].get("label"), "Tools")
         self.assertEqual(data[3].get("children")[1].get("label"), "Google search")
 

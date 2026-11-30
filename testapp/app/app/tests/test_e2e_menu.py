@@ -40,9 +40,9 @@ class TestBatonMenu(PlaywrightTestCase):
         # News is default_open
         news = self.section("News")
         expect(news.locator("details.baton-menu-group")).to_have_attribute("open", "")
-        expect(news.locator(".b-nav-item")).to_have_text(["Categories", "News", "Tags"])
+        expect(news.locator(".b-nav-item")).to_have_text(["Categories", "Articles", "Tags"])
         self.assertTrue(news.get_by_role("link", name="Categories").get_attribute("href").endswith("/admin/news/category/"))
-        self.assertTrue(news.get_by_role("link", name="News").get_attribute("href").endswith("/en/admin/news/news/"))
+        self.assertTrue(news.get_by_role("link", name="Articles").get_attribute("href").endswith("/en/admin/news/news/"))
         # Tools is not: its voices show when it opens
         tools = self.section("Tools")
         password = tools.locator("a", has_text="Password generator")
@@ -58,7 +58,7 @@ class TestBatonMenu(PlaywrightTestCase):
         self.wait_baton_ready()
         current = page.locator('#baton-menu [aria-current="page"]')
         expect(current).to_have_count(1)
-        expect(current).to_have_text("News")
+        expect(current).to_have_text("Articles")
         # a voice of an app: the app opens on it
         page.goto(self.url("/en/admin/auth/user/"))
         self.wait_baton_ready()

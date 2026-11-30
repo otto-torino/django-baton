@@ -18,7 +18,8 @@ class TestBatonPages(PlaywrightTestCase):
     def test_the_apps_as_boxes(self):
         page = self.page
         news = page.locator(".b-app-card.app-news")
-        expect(news.locator(".b-app-model")).to_have_text(["Categories", "News", "Tags"])
+        # the models of an app in the order of Django: by name
+        expect(news.locator(".b-app-model")).to_have_text(["Articles", "Categories", "Tags"])
         expect(news.locator(".model-news .addlink")).to_have_attribute("href", "/en/admin/news/news/add/")
         # the icon of the menu voice of each model
         expect(news.locator(".b-nav-icon svg")).to_have_count(3)

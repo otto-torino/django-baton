@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.models import User
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
@@ -31,8 +32,8 @@ class Activity(models.Model):
     content_object = GenericForeignKey()
 
     class Meta:
-        verbose_name = "activity"
-        verbose_name_plural = "activities"
+        verbose_name = _("activity")
+        verbose_name_plural = _("activities")
 
 
 class Category(models.Model):
@@ -43,8 +44,8 @@ class Category(models.Model):
 
     class Meta:
         ordering = ('position', 'pk')
-        verbose_name = "category"
-        verbose_name_plural = "categories"
+        verbose_name = _("category")
+        verbose_name_plural = _("categories")
 
     def __str__(self):
         return "{0}".format(self.name)
@@ -54,8 +55,8 @@ class Tag(models.Model):
     name = models.CharField('name', max_length=80, unique=True)
 
     class Meta:
-        verbose_name = "tag"
-        verbose_name_plural = "tags"
+        verbose_name = _("tag")
+        verbose_name_plural = _("tags")
 
     def __str__(self):
         return "{0}".format(self.name)
@@ -70,7 +71,7 @@ class News(models.Model):
 
     category = models.ForeignKey(
         Category,
-        verbose_name='category',
+        verbose_name=_('category'),
         on_delete=models.CASCADE,
         related_name='news',
     )
@@ -86,7 +87,7 @@ class News(models.Model):
     # summarization target (set via Baton AI).
     body = EditorJSField('body', blank=True, null=True)
     body_summary = EditorJSField('body summary', blank=True, null=True)
-    tags = models.ManyToManyField(Tag, verbose_name='tags', blank=True)
+    tags = models.ManyToManyField(Tag, verbose_name=_('tags'), blank=True)
     share = models.BooleanField(default=False)
     published = models.BooleanField(default=False)
     attachments_summary = models.TextField('attachments summary', blank=True)
@@ -95,8 +96,8 @@ class News(models.Model):
     status = models.IntegerField(choices=Status.choices, blank=True, null=True)
 
     class Meta:
-        verbose_name = "news"
-        verbose_name_plural = "news"
+        verbose_name = _("article")
+        verbose_name_plural = _("articles")
 
     def __str__(self):
         return '{0}'.format(self.title)
@@ -105,7 +106,7 @@ class News(models.Model):
 class Attachment(models.Model):
     news = models.ForeignKey(
         News,
-        verbose_name='news',
+        verbose_name=_('article'),
         on_delete=models.CASCADE,
         related_name='attachments',
     )
@@ -114,8 +115,8 @@ class Attachment(models.Model):
     position = models.PositiveIntegerField(default=0)
 
     class Meta:
-        verbose_name = "attachment"
-        verbose_name_plural = "attachments"
+        verbose_name = _("attachment")
+        verbose_name_plural = _("attachments")
         ordering = ("position",)
 
     def __str__(self):
@@ -125,7 +126,7 @@ class Attachment(models.Model):
 class Video(models.Model):
     news = models.ForeignKey(
         News,
-        verbose_name='news',
+        verbose_name=_('article'),
         on_delete=models.CASCADE,
         related_name='videos',
     )
@@ -136,8 +137,8 @@ class Video(models.Model):
     position = models.PositiveIntegerField(default=0)
 
     class Meta:
-        verbose_name = "video"
-        verbose_name_plural = "videos"
+        verbose_name = _("video")
+        verbose_name_plural = _("videos")
         ordering = ("position",)
 
     def __str__(self):

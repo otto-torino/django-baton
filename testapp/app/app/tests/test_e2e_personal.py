@@ -54,10 +54,10 @@ class TestBatonPinnedAndRecent(PlaywrightTestCase):
         # it shows: another color, a background (after the transition of the button)
         expect(pin).not_to_have_css("color", muted)
         expect(pin).not_to_have_css("background-color", "rgba(0, 0, 0, 0)")
-        expect(self.section("Pinned").locator(".b-nav-list .b-nav-label")).to_have_text(["News"])
+        expect(self.section("Pinned").locator(".b-nav-list .b-nav-label")).to_have_text(["Articles"])
         # on every page, and in the palette
         self.visit("/en/admin/")
-        expect(self.section("Pinned").locator(".b-nav-list .b-nav-label")).to_have_text(["News"])
+        expect(self.section("Pinned").locator(".b-nav-list .b-nav-label")).to_have_text(["Articles"])
         page.keyboard.press("Control+k")
         expect(page.locator(".b-palette-heading").first).to_have_text("Pinned")
         page.keyboard.press("Escape")
