@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 08:01-0600\n"
+"POT-Creation-Date: 2026-11-30 08:15-0600\n"
 "PO-Revision-Date: 2017-02-12 17:00+0100\n"
 "Last-Translator: Stefano Contini <abidibo@gmail.com>\n"
 "Language-Team: it\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: admin.py:211 i18n.py:46
+#: admin.py:211 i18n.py:47
 msgid "Drag to reorder; use arrow keys to move"
 msgstr "Trascina per riordinare; usa i tasti freccia per spostare"
 
@@ -63,325 +63,329 @@ msgstr ""
 "Trascina il cerchio o clicca sull'immagine per impostare la posizione del "
 "soggetto"
 
-#: i18n.py:12 templates/admin/change_list.html:150
+#: i18n.py:13 templates/admin/change_list.html:150
 #: templates/admin/submit_line.html:10
 msgid "Close"
 msgstr "Chiudi"
 
-#: i18n.py:13
+#: i18n.py:14
 msgid "Cancel"
 msgstr "Annulla"
 
-#: i18n.py:14
+#: i18n.py:15
 msgid "Confirm"
 msgstr "Conferma"
 
-#: i18n.py:15
+#: i18n.py:16
 msgid "Loading…"
 msgstr "Caricamento…"
 
-#: i18n.py:16 templates/baton/ai_stats.html:13
+#: i18n.py:17 templates/baton/ai_stats.html:13
 msgid "Something went wrong"
 msgstr "Qualcosa è andato storto"
 
-#: i18n.py:17 templates/admin/base.html:106
+#: i18n.py:18 templates/admin/base.html:106
 msgid "Light"
 msgstr "Chiaro"
 
-#: i18n.py:18 templates/admin/base.html:107
+#: i18n.py:19 templates/admin/base.html:107
 msgid "Dark"
 msgstr "Scuro"
 
-#: i18n.py:19 templates/admin/base.html:108
+#: i18n.py:20 templates/admin/base.html:108
 msgid "System"
 msgstr "Sistema"
 
-#: i18n.py:20 templates/admin/base.html:104 templates/admin/base.html:105
+#: i18n.py:21 templates/admin/base.html:104 templates/admin/base.html:105
 msgid "Theme"
 msgstr "Tema"
 
-#: i18n.py:21
+#: i18n.py:22
 msgid "Notifications"
 msgstr "Notifiche"
 
-#: i18n.py:22 templates/admin/base.html:135 templates/admin/base.html:137
+#: i18n.py:23 templates/admin/base.html:135 templates/admin/base.html:137
 msgid "Collapse sidebar"
 msgstr "Comprimi la barra laterale"
 
-#: i18n.py:23
+#: i18n.py:24
 msgid "Expand sidebar"
 msgstr "Espandi la barra laterale"
 
-#: i18n.py:24
+#: i18n.py:25
 msgid "word"
 msgstr "parola"
 
-#: i18n.py:25
+#: i18n.py:26
 msgid "words"
 msgstr "parole"
 
-#: i18n.py:26
+#: i18n.py:27
 msgid "character"
 msgstr "carattere"
 
-#: i18n.py:27
+#: i18n.py:28
 msgid "characters"
 msgstr "caratteri"
 
-#: i18n.py:28
+#: i18n.py:29
 msgid "Uploading…"
 msgstr "Caricamento dei file…"
 
-#: i18n.py:29
+#: i18n.py:30
 msgid "Pinned"
 msgstr "Fissati"
 
-#: i18n.py:30
+#: i18n.py:31
 msgid "Recent"
 msgstr "Recenti"
 
-#: i18n.py:31 templates/admin/change_form.html:19
+#: i18n.py:32 templates/admin/change_form.html:19
 #: templates/admin/change_list.html:37
 msgid "Pin to the sidebar"
 msgstr "Fissa nella barra laterale"
 
-#: i18n.py:32
+#: i18n.py:33
 msgid "Unpin"
 msgstr "Togli dalla barra laterale"
 
-#: i18n.py:33
+#: i18n.py:34
 msgid "Pages"
 msgstr "Pagine"
 
-#: i18n.py:34 templates/admin/app_list.html:27
+#: i18n.py:35 templates/admin/app_list.html:27
 msgid "Add"
 msgstr "Aggiungi"
 
-#: i18n.py:35
+#: i18n.py:36
 msgid "Recently changed"
 msgstr "Modificati di recente"
 
-#: i18n.py:36
+#: i18n.py:37
 msgid "Commands"
 msgstr "Comandi"
 
-#: i18n.py:37
+#: i18n.py:38
 msgid "Search results"
 msgstr "Risultati della ricerca"
 
-#: i18n.py:38
+#: i18n.py:39
 msgid "Searching…"
 msgstr "Ricerca in corso…"
 
-#: i18n.py:39
+#: i18n.py:40
 #, python-format
 msgid "No results for “%(query)s”"
 msgstr "Nessun risultato per “%(query)s”"
 
-#: i18n.py:40
+#: i18n.py:41
 msgid "Use the light theme"
 msgstr "Usa il tema chiaro"
 
-#: i18n.py:41
+#: i18n.py:42
 msgid "Use the dark theme"
 msgstr "Usa il tema scuro"
 
-#: i18n.py:42
+#: i18n.py:43
 msgid "Use the theme of the system"
 msgstr "Usa il tema del sistema"
 
-#: i18n.py:43 templates/admin/base.html:91
+#: i18n.py:44 templates/admin/base.html:91
 msgid "View site"
 msgstr "Visualizza il sito"
 
-#: i18n.py:44 templates/admin/base.html:100
+#: i18n.py:45 templates/admin/base.html:100
 msgid "Change password"
 msgstr "Modifica password"
 
-#: i18n.py:45 templates/admin/base.html:114
+#: i18n.py:46 templates/admin/base.html:114
 msgid "Log out"
 msgstr "Annulla l'accesso"
 
-#: i18n.py:47
+#: i18n.py:48
 msgid "Open or close the form"
 msgstr "Apri o chiudi il modulo"
 
-#: i18n.py:48
+#: i18n.py:49
 msgid "Other actions"
 msgstr "Altre azioni"
 
-#: i18n.py:49
+#: i18n.py:50
 msgid "Move up"
 msgstr "Sposta su"
 
-#: i18n.py:50
+#: i18n.py:51
 msgid "Move down"
 msgstr "Sposta giù"
 
-#: i18n.py:51 templates/admin/submit_line.html:6
+#: i18n.py:52 templates/admin/submit_line.html:6
 msgid "Delete"
 msgstr "Cancella"
 
-#: i18n.py:52
+#: i18n.py:53
 msgid "Undo deletion"
 msgstr "Annulla l'eliminazione"
 
-#: i18n.py:53
+#: i18n.py:54
 msgid "Rows can be dragged only when the list is ordered by"
 msgstr "Le righe si possono trascinare solo quando l'elenco è ordinato per"
 
-#: i18n.py:54
+#: i18n.py:55
 msgid "Order by it"
 msgstr "Ordina per questo campo"
 
-#: i18n.py:55
+#: i18n.py:56
 msgid "Save the changes in the list before reordering it"
 msgstr "Salva le modifiche all'elenco prima di riordinarlo"
 
-#: i18n.py:56
+#: i18n.py:57
 msgid "The order could not be saved"
 msgstr "Non è stato possibile salvare l'ordine"
 
-#: i18n.py:57 templates/admin/change_list.html:136
+#: i18n.py:58 templates/admin/change_list.html:136
 #: templates/admin/submit_line.html:15
 msgid "Save"
 msgstr "Salva"
 
-#: i18n.py:58
+#: i18n.py:59
 msgid "Back"
 msgstr "Indietro"
 
-#: i18n.py:60
+#: i18n.py:61
 msgid "There was an error while generating the AI response"
 msgstr ""
 "Si è verificato un errore durante la generazione della risposta dell'AI"
 
-#: i18n.py:61
+#: i18n.py:62
 msgid "The AI returned an empty answer: the field was left as it was"
 msgstr ""
 "L'AI ha restituito una risposta vuota: il campo non è stato modificato"
 
-#: i18n.py:62
+#: i18n.py:63
 msgid "Translate"
 msgstr "Traduci"
 
-#: i18n.py:63
+#: i18n.py:64
 msgid "There is nothing to translate: the translations are already filled in"
 msgstr "Non c'è niente da tradurre: le traduzioni sono già compilate"
 
-#: i18n.py:64
+#: i18n.py:65
 msgid "Check spelling (or Ctrl/Cmd + click on the field)"
 msgstr "Controlla l'ortografia (o Ctrl/Cmd + clic sul campo)"
 
-#: i18n.py:65
+#: i18n.py:66
 msgid "No corrections needed"
 msgstr "Nessuna correzione necessaria"
 
-#: i18n.py:66
+#: i18n.py:67
 msgid "Original"
 msgstr "Originale"
 
-#: i18n.py:67
+#: i18n.py:68
 msgid "Correction"
 msgstr "Correzione"
 
-#: i18n.py:68
+#: i18n.py:69
 msgid "Diff"
 msgstr "Differenze"
 
-#: i18n.py:69
+#: i18n.py:70
 msgid "Use correction"
 msgstr "Usa la correzione"
 
-#: i18n.py:70
+#: i18n.py:71
 msgid "Summarize from"
 msgstr "Riassumi da"
 
-#: i18n.py:71
+#: i18n.py:72
 msgid "Summarize in"
 msgstr "Riassumi in"
 
-#: i18n.py:72
+#: i18n.py:73
 #, python-format
 msgid "To generate “%(target)s”, fill in the field “%(source)s” first"
 msgstr "Per generare “%(target)s”, compila prima il campo “%(source)s”"
 
-#: i18n.py:73
+#: i18n.py:74
 msgid "Words"
 msgstr "Parole"
 
-#: i18n.py:74
+#: i18n.py:75
 msgid "Use a bulleted list"
 msgstr "Usa un elenco puntato"
 
-#: i18n.py:75
+#: i18n.py:76
 msgid "Generate"
 msgstr "Genera"
 
-#: i18n.py:76
+#: i18n.py:77
 msgid "Generate alt text"
 msgstr "Genera il testo alternativo"
 
-#: i18n.py:77
+#: i18n.py:78
 msgid "Choose an image first"
 msgstr "Scegli prima un'immagine"
 
-#: i18n.py:78
+#: i18n.py:79
 #, python-format
 msgid "“%(target)s” is already filled in: empty it to generate a new text"
 msgstr "“%(target)s” è già compilato: svuotalo per generare un nuovo testo"
 
-#: i18n.py:79
+#: i18n.py:80
 msgid "Generate image from AI"
 msgstr "Genera un'immagine con l'AI"
 
-#: i18n.py:80
+#: i18n.py:81
 msgid "There was an error generating the image"
 msgstr "Si è verificato un errore durante la generazione dell'immagine"
 
-#: i18n.py:81
+#: i18n.py:82
 msgid "File name"
 msgstr "Nome del file"
 
-#: i18n.py:82
+#: i18n.py:83
 msgid "Aspect ratio"
 msgstr "Proporzioni"
 
-#: i18n.py:83
+#: i18n.py:84
 msgid "Describe the image content"
 msgstr "Descrivi il contenuto dell'immagine"
 
-#: i18n.py:84
+#: i18n.py:85
 msgid "Use image"
 msgstr "Usa l'immagine"
 
-#: i18n.py:85
+#: i18n.py:86
 msgid "Subject of the image"
 msgstr "Soggetto dell'immagine"
 
-#: i18n.py:86
+#: i18n.py:87
 msgid "Suggest tags"
 msgstr "Suggerisci tag"
 
-#: i18n.py:87
+#: i18n.py:88
 msgid "Tag suggestions"
 msgstr "Tag suggeriti"
 
-#: i18n.py:88
+#: i18n.py:89
 msgid "Existing tags"
 msgstr "Tag esistenti"
 
-#: i18n.py:89
+#: i18n.py:90
 msgid "New tag candidates"
 msgstr "Possibili nuovi tag"
 
-#: i18n.py:90
+#: i18n.py:91
 msgid "No tag suggestions found"
 msgstr "Nessun tag suggerito"
 
-#: i18n.py:91
+#: i18n.py:92
 msgid "Use selected tags"
 msgstr "Usa i tag selezionati"
+
+#: i18n.py:103
+msgid "- Select an option -"
+msgstr "- Seleziona un'opzione -"
 
 #: models.py:16
 msgid "none"
@@ -603,7 +607,7 @@ msgid "Unsaved changes"
 msgstr "Modifiche non salvate"
 
 #: templates/admin/change_form_object_tools.html:5
-#: templates/admin/object_history.html:11
+#: templates/admin/object_history.html:12
 msgid "History"
 msgstr "Storia"
 
@@ -834,23 +838,23 @@ msgstr "Mostra la password"
 msgid "Log in"
 msgstr "Accedi"
 
-#: templates/admin/object_history.html:30
+#: templates/admin/object_history.html:31
 #, python-format
 msgid "%(since)s ago"
 msgstr "%(since)s fa"
 
-#: templates/admin/object_history.html:38
+#: templates/admin/object_history.html:39
 #, python-format
 msgid "Pagination %(name)s entries"
 msgstr "Paginazione della cronologia di %(name)s"
 
-#: templates/admin/object_history.html:40
+#: templates/admin/object_history.html:41
 msgid "entry"
 msgid_plural "entries"
 msgstr[0] "voce"
 msgstr[1] "voci"
 
-#: templates/admin/object_history.html:54
+#: templates/admin/object_history.html:55
 msgid ""
 "This object doesn’t have a change history. It probably wasn’t added via this"
 " admin site."
@@ -997,11 +1001,11 @@ msgstr "Niente da mostrare qui."
 msgid "Switch model"
 msgstr "Cambia modello"
 
-#: templates/baton/model_switcher.html:8
+#: templates/baton/model_switcher.html:10
 msgid "Search models"
 msgstr "Cerca un modello"
 
-#: templates/baton/model_switcher.html:21
+#: templates/baton/model_switcher.html:24
 msgid "No models match"
 msgstr "Nessun modello corrisponde"
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 08:01-0600\n"
+"POT-Creation-Date: 2026-11-30 08:15-0600\n"
 "PO-Revision-Date: 2024-09-12 17:00+0100\n"
 "Last-Translator: Your Name <your.email@example.com>\n"
 "Language-Team: fa\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: admin.py:211 i18n.py:46
+#: admin.py:211 i18n.py:47
 msgid "Drag to reorder; use arrow keys to move"
 msgstr ""
 "برای تغییر ترتیب بکشید؛ برای جابه‌جایی از کلیدهای جهت‌نما استفاده کنید"
@@ -62,323 +62,327 @@ msgstr "منو"
 msgid "Drag the circle or click on the image to set the image subject"
 msgstr "دایره را بکشید یا بر روی تصویر کلیک کنید تا موضوع تصویر تنظیم شود"
 
-#: i18n.py:12 templates/admin/change_list.html:150
+#: i18n.py:13 templates/admin/change_list.html:150
 #: templates/admin/submit_line.html:10
 msgid "Close"
 msgstr "بستن"
 
-#: i18n.py:13
+#: i18n.py:14
 msgid "Cancel"
 msgstr "انصراف"
 
-#: i18n.py:14
+#: i18n.py:15
 msgid "Confirm"
 msgstr "تأیید"
 
-#: i18n.py:15
+#: i18n.py:16
 msgid "Loading…"
 msgstr "در حال بارگذاری…"
 
-#: i18n.py:16 templates/baton/ai_stats.html:13
+#: i18n.py:17 templates/baton/ai_stats.html:13
 msgid "Something went wrong"
 msgstr "مشکلی پیش آمد"
 
-#: i18n.py:17 templates/admin/base.html:106
+#: i18n.py:18 templates/admin/base.html:106
 msgid "Light"
 msgstr "روشن"
 
-#: i18n.py:18 templates/admin/base.html:107
+#: i18n.py:19 templates/admin/base.html:107
 msgid "Dark"
 msgstr "تیره"
 
-#: i18n.py:19 templates/admin/base.html:108
+#: i18n.py:20 templates/admin/base.html:108
 msgid "System"
 msgstr "سیستم"
 
-#: i18n.py:20 templates/admin/base.html:104 templates/admin/base.html:105
+#: i18n.py:21 templates/admin/base.html:104 templates/admin/base.html:105
 msgid "Theme"
 msgstr "پوسته"
 
-#: i18n.py:21
+#: i18n.py:22
 msgid "Notifications"
 msgstr "اعلان‌ها"
 
-#: i18n.py:22 templates/admin/base.html:135 templates/admin/base.html:137
+#: i18n.py:23 templates/admin/base.html:135 templates/admin/base.html:137
 msgid "Collapse sidebar"
 msgstr "جمع کردن نوار کناری"
 
-#: i18n.py:23
+#: i18n.py:24
 msgid "Expand sidebar"
 msgstr "باز کردن نوار کناری"
 
-#: i18n.py:24
+#: i18n.py:25
 msgid "word"
 msgstr "کلمه"
 
-#: i18n.py:25
+#: i18n.py:26
 msgid "words"
 msgstr "کلمه"
 
-#: i18n.py:26
+#: i18n.py:27
 msgid "character"
 msgstr "نویسه"
 
-#: i18n.py:27
+#: i18n.py:28
 msgid "characters"
 msgstr "نویسه"
 
-#: i18n.py:28
+#: i18n.py:29
 msgid "Uploading…"
 msgstr "در حال بارگذاری فایل‌ها…"
 
-#: i18n.py:29
+#: i18n.py:30
 msgid "Pinned"
 msgstr "سنجاق‌شده‌ها"
 
-#: i18n.py:30
+#: i18n.py:31
 msgid "Recent"
 msgstr "اخیر"
 
-#: i18n.py:31 templates/admin/change_form.html:19
+#: i18n.py:32 templates/admin/change_form.html:19
 #: templates/admin/change_list.html:37
 msgid "Pin to the sidebar"
 msgstr "سنجاق کردن به نوار کناری"
 
-#: i18n.py:32
+#: i18n.py:33
 msgid "Unpin"
 msgstr "برداشتن سنجاق"
 
-#: i18n.py:33
+#: i18n.py:34
 msgid "Pages"
 msgstr "صفحه‌ها"
 
-#: i18n.py:34 templates/admin/app_list.html:27
+#: i18n.py:35 templates/admin/app_list.html:27
 msgid "Add"
 msgstr "اضافه کردن"
 
-#: i18n.py:35
+#: i18n.py:36
 msgid "Recently changed"
 msgstr "تغییرات اخیر"
 
-#: i18n.py:36
+#: i18n.py:37
 msgid "Commands"
 msgstr "فرمان‌ها"
 
-#: i18n.py:37
+#: i18n.py:38
 msgid "Search results"
 msgstr "نتایج جستجو"
 
-#: i18n.py:38
+#: i18n.py:39
 msgid "Searching…"
 msgstr "در حال جستجو…"
 
-#: i18n.py:39
+#: i18n.py:40
 #, python-format
 msgid "No results for “%(query)s”"
 msgstr "نتیجه‌ای برای «%(query)s» یافت نشد"
 
-#: i18n.py:40
+#: i18n.py:41
 msgid "Use the light theme"
 msgstr "استفاده از پوستهٔ روشن"
 
-#: i18n.py:41
+#: i18n.py:42
 msgid "Use the dark theme"
 msgstr "استفاده از پوستهٔ تیره"
 
-#: i18n.py:42
+#: i18n.py:43
 msgid "Use the theme of the system"
 msgstr "استفاده از پوستهٔ سیستم"
 
-#: i18n.py:43 templates/admin/base.html:91
+#: i18n.py:44 templates/admin/base.html:91
 msgid "View site"
 msgstr "نمایش وبگاه"
 
-#: i18n.py:44 templates/admin/base.html:100
+#: i18n.py:45 templates/admin/base.html:100
 msgid "Change password"
 msgstr "تغییر گذرواژه"
 
-#: i18n.py:45 templates/admin/base.html:114
+#: i18n.py:46 templates/admin/base.html:114
 msgid "Log out"
 msgstr "خروج"
 
-#: i18n.py:47
+#: i18n.py:48
 msgid "Open or close the form"
 msgstr "باز یا بسته کردن فرم"
 
-#: i18n.py:48
+#: i18n.py:49
 msgid "Other actions"
 msgstr "کارهای دیگر"
 
-#: i18n.py:49
+#: i18n.py:50
 msgid "Move up"
 msgstr "انتقال به بالا"
 
-#: i18n.py:50
+#: i18n.py:51
 msgid "Move down"
 msgstr "انتقال به پایین"
 
-#: i18n.py:51 templates/admin/submit_line.html:6
+#: i18n.py:52 templates/admin/submit_line.html:6
 msgid "Delete"
 msgstr "حذف"
 
-#: i18n.py:52
+#: i18n.py:53
 msgid "Undo deletion"
 msgstr "لغو حذف"
 
-#: i18n.py:53
+#: i18n.py:54
 msgid "Rows can be dragged only when the list is ordered by"
 msgstr "ردیف‌ها را فقط وقتی می‌توان کشید که فهرست مرتب شده باشد بر اساس"
 
-#: i18n.py:54
+#: i18n.py:55
 msgid "Order by it"
 msgstr "مرتب‌سازی بر اساس این فیلد"
 
-#: i18n.py:55
+#: i18n.py:56
 msgid "Save the changes in the list before reordering it"
 msgstr "پیش از تغییر ترتیب، تغییرات فهرست را ذخیره کنید"
 
-#: i18n.py:56
+#: i18n.py:57
 msgid "The order could not be saved"
 msgstr "ذخیرهٔ ترتیب ممکن نشد"
 
-#: i18n.py:57 templates/admin/change_list.html:136
+#: i18n.py:58 templates/admin/change_list.html:136
 #: templates/admin/submit_line.html:15
 msgid "Save"
 msgstr "ذخیره"
 
-#: i18n.py:58
+#: i18n.py:59
 msgid "Back"
 msgstr "بازگشت"
 
-#: i18n.py:60
+#: i18n.py:61
 msgid "There was an error while generating the AI response"
 msgstr "هنگام تولید پاسخ هوش مصنوعی خطایی رخ داد"
 
-#: i18n.py:61
+#: i18n.py:62
 msgid "The AI returned an empty answer: the field was left as it was"
 msgstr "هوش مصنوعی پاسخ خالی برگرداند: فیلد بدون تغییر ماند"
 
-#: i18n.py:62
+#: i18n.py:63
 msgid "Translate"
 msgstr "ترجمه"
 
-#: i18n.py:63
+#: i18n.py:64
 msgid "There is nothing to translate: the translations are already filled in"
 msgstr "چیزی برای ترجمه نیست: ترجمه‌ها از قبل پر شده‌اند"
 
-#: i18n.py:64
+#: i18n.py:65
 msgid "Check spelling (or Ctrl/Cmd + click on the field)"
 msgstr "بررسی املا (یا Ctrl/Cmd + کلیک روی فیلد)"
 
-#: i18n.py:65
+#: i18n.py:66
 msgid "No corrections needed"
 msgstr "نیازی به اصلاح نیست"
 
-#: i18n.py:66
+#: i18n.py:67
 msgid "Original"
 msgstr "متن اصلی"
 
-#: i18n.py:67
+#: i18n.py:68
 msgid "Correction"
 msgstr "اصلاح"
 
-#: i18n.py:68
+#: i18n.py:69
 msgid "Diff"
 msgstr "تفاوت‌ها"
 
-#: i18n.py:69
+#: i18n.py:70
 msgid "Use correction"
 msgstr "استفاده از اصلاح"
 
-#: i18n.py:70
+#: i18n.py:71
 msgid "Summarize from"
 msgstr "خلاصه از"
 
-#: i18n.py:71
+#: i18n.py:72
 msgid "Summarize in"
 msgstr "خلاصه در"
 
-#: i18n.py:72
+#: i18n.py:73
 #, python-format
 msgid "To generate “%(target)s”, fill in the field “%(source)s” first"
 msgstr "برای تولید «%(target)s»، ابتدا فیلد «%(source)s» را پر کنید"
 
-#: i18n.py:73
+#: i18n.py:74
 msgid "Words"
 msgstr "تعداد کلمه‌ها"
 
-#: i18n.py:74
+#: i18n.py:75
 msgid "Use a bulleted list"
 msgstr "استفاده از فهرست نشانه‌دار"
 
-#: i18n.py:75
+#: i18n.py:76
 msgid "Generate"
 msgstr "تولید"
 
-#: i18n.py:76
+#: i18n.py:77
 msgid "Generate alt text"
 msgstr "تولید متن جایگزین"
 
-#: i18n.py:77
+#: i18n.py:78
 msgid "Choose an image first"
 msgstr "ابتدا یک تصویر انتخاب کنید"
 
-#: i18n.py:78
+#: i18n.py:79
 #, python-format
 msgid "“%(target)s” is already filled in: empty it to generate a new text"
 msgstr "«%(target)s» از قبل پر شده است: برای تولید متن جدید آن را خالی کنید"
 
-#: i18n.py:79
+#: i18n.py:80
 msgid "Generate image from AI"
 msgstr "تولید تصویر با هوش مصنوعی"
 
-#: i18n.py:80
+#: i18n.py:81
 msgid "There was an error generating the image"
 msgstr "هنگام تولید تصویر خطایی رخ داد"
 
-#: i18n.py:81
+#: i18n.py:82
 msgid "File name"
 msgstr "نام فایل"
 
-#: i18n.py:82
+#: i18n.py:83
 msgid "Aspect ratio"
 msgstr "نسبت ابعاد"
 
-#: i18n.py:83
+#: i18n.py:84
 msgid "Describe the image content"
 msgstr "محتوای تصویر را توصیف کنید"
 
-#: i18n.py:84
+#: i18n.py:85
 msgid "Use image"
 msgstr "استفاده از تصویر"
 
-#: i18n.py:85
+#: i18n.py:86
 msgid "Subject of the image"
 msgstr "سوژهٔ تصویر"
 
-#: i18n.py:86
+#: i18n.py:87
 msgid "Suggest tags"
 msgstr "پیشنهاد برچسب"
 
-#: i18n.py:87
+#: i18n.py:88
 msgid "Tag suggestions"
 msgstr "برچسب‌های پیشنهادی"
 
-#: i18n.py:88
+#: i18n.py:89
 msgid "Existing tags"
 msgstr "برچسب‌های موجود"
 
-#: i18n.py:89
+#: i18n.py:90
 msgid "New tag candidates"
 msgstr "برچسب‌های جدید پیشنهادی"
 
-#: i18n.py:90
+#: i18n.py:91
 msgid "No tag suggestions found"
 msgstr "برچسبی پیشنهاد نشد"
 
-#: i18n.py:91
+#: i18n.py:92
 msgid "Use selected tags"
 msgstr "استفاده از برچسب‌های انتخاب‌شده"
+
+#: i18n.py:103
+msgid "- Select an option -"
+msgstr "- یک گزینه را انتخاب کنید -"
 
 #: models.py:16
 msgid "none"
@@ -598,7 +602,7 @@ msgid "Unsaved changes"
 msgstr "تغییرات ذخیره‌نشده"
 
 #: templates/admin/change_form_object_tools.html:5
-#: templates/admin/object_history.html:11
+#: templates/admin/object_history.html:12
 msgid "History"
 msgstr "تاریخچه"
 
@@ -827,23 +831,23 @@ msgstr "نمایش گذرواژه"
 msgid "Log in"
 msgstr "ورود"
 
-#: templates/admin/object_history.html:30
+#: templates/admin/object_history.html:31
 #, python-format
 msgid "%(since)s ago"
 msgstr "%(since)s پیش"
 
-#: templates/admin/object_history.html:38
+#: templates/admin/object_history.html:39
 #, python-format
 msgid "Pagination %(name)s entries"
 msgstr "صفحه‌بندی تاریخچهٔ %(name)s"
 
-#: templates/admin/object_history.html:40
+#: templates/admin/object_history.html:41
 msgid "entry"
 msgid_plural "entries"
 msgstr[0] "مورد"
 msgstr[1] "مورد"
 
-#: templates/admin/object_history.html:54
+#: templates/admin/object_history.html:55
 msgid ""
 "This object doesn’t have a change history. It probably wasn’t added via this"
 " admin site."
@@ -987,11 +991,11 @@ msgstr "چیزی برای نمایش وجود ندارد."
 msgid "Switch model"
 msgstr "تغییر مدل"
 
-#: templates/baton/model_switcher.html:8
+#: templates/baton/model_switcher.html:10
 msgid "Search models"
 msgstr "جستجوی مدل"
 
-#: templates/baton/model_switcher.html:21
+#: templates/baton/model_switcher.html:24
 msgid "No models match"
 msgstr "هیچ مدلی یافت نشد"
 

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from django.utils.functional import Promise
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext_noop
 
 CATALOG: dict[str, str | Promise] = {
     "close": _("Close"),
@@ -94,3 +95,10 @@ CATALOG: dict[str, str | Promise] = {
 
 def js_catalog() -> dict[str, str]:
     return {key: str(value) for key, value in CATALOG.items()}
+
+
+# Strings of Django that its catalogs do not translate yet (new in Django 6.1):
+# Baton's catalogs do, as Django looks them up in the catalogs of every app.
+DJANGO_STRINGS = (
+    gettext_noop("- Select an option -"),
+)
