@@ -90,6 +90,7 @@ class TestBatonLayout(PlaywrightTestCase):
         page = self.login("/admin/news/news/1/change/")
         self.wait_baton_ready()
         labels = page.locator("#id_status label")
+        initial = page.locator("#id_status input:checked").get_attribute("id")
         # the options side by side, on one line
         tops = {round(box["y"]) for box in (labels.nth(i).bounding_box() for i in range(labels.count()))}
         self.assertEqual(len(tops), 1)
@@ -98,9 +99,13 @@ class TestBatonLayout(PlaywrightTestCase):
         self.assertTrue(page.locator("#id_status_1").is_checked())
         page.keyboard.press("ArrowRight")
         self.assertTrue(page.locator("#id_status_2").is_checked())
+        # the form as it was: no unsaved changes to stop the next page
+        page.locator(f"label[for={initial}]").click()
 
     def test_a_yes_no_field_is_a_segmented_control(self):
-        page = self.login("/admin/auth/user/1/change/")
+        # the fixture has no pk for its user: each test reloads it with a new one
+        admin = get_user_model().objects.get(username="admin")
+        page = self.login(f"/admin/auth/user/{admin.pk}/change/")
         self.wait_baton_ready()
         box = page.locator("#id_is_staff")
         label = page.locator("label[for=id_is_staff]")
