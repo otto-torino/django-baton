@@ -303,11 +303,22 @@
 
   /* date and time: the inputs with their shortcuts */
   .b-field p.datetime {
-    @apply m-0 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-fg-muted;
+    @apply m-0 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm text-fg-muted;
   }
 
   .b-field p.datetime br {
     display: none;
+  }
+
+  /* the time apart from the date */
+  .b-field p.datetime br + label {
+    @apply ms-3;
+  }
+
+  /* Django gives them a margin under: centred with it, they sat above the buttons */
+  .b-field p.datetime input,
+  .b-field p.date input {
+    @apply m-0!;
   }
 
   .b-field p.date {
@@ -320,8 +331,13 @@
    * field. font-size 0 hides the "&nbsp;|&nbsp;" between them. ! : widgets.css
    * comes later, outside the layers.
    */
+  /* no gap: the hidden separators are flex items too, they would add to it */
   .datetimeshortcuts {
-    @apply ms-0! inline-flex! items-center gap-1 text-[0px]!;
+    @apply ms-0! inline-flex! items-center gap-0 text-[0px]!;
+  }
+
+  .datetimeshortcuts > button {
+    @apply ms-1!;
   }
 
   .datetimeshortcuts > a,
