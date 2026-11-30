@@ -1,0 +1,80 @@
+/* The login (admin/login.html), and the pages without the shell around it */
+@layer components {
+  /*
+   * the page down to the footer: each level fills the one around it (#main
+   * and <main> carry utilities of the shell, hence the !important)
+   */
+  body.login #container {
+    @apply flex min-h-dvh flex-col;
+  }
+
+  body.login #main {
+    @apply min-h-0! flex-1;
+  }
+
+  body.login #content-start {
+    @apply flex flex-col p-0!;
+  }
+
+  body.login #content {
+    @apply flex flex-1 flex-col;
+  }
+
+  /* it has utilities (flex, mb-6) that a component rule would not beat */
+  body.login #content > .titles-and-tools {
+    @apply hidden!;
+  }
+
+  .baton-login {
+    @apply flex flex-1;
+  }
+
+  .baton-login-main {
+    @apply flex flex-1 items-start justify-center px-4 pt-[12vh] pb-12;
+  }
+
+  .baton-login-splash {
+    @apply relative hidden flex-1 overflow-hidden border-e border-line bg-muted lg:block;
+  }
+
+  .baton-login-splash img {
+    @apply absolute inset-0 size-full object-cover;
+  }
+
+  .baton-login-brand {
+    @apply flex items-center gap-2 text-base font-semibold text-fg no-underline hover:no-underline;
+  }
+
+  .baton-login-brand img {
+    @apply max-h-12 w-auto;
+  }
+
+  :root[data-theme='dark'] .baton-login-brand .baton-logo-light,
+  :root:not([data-theme='dark']) .baton-login-brand .baton-logo-dark {
+    display: none;
+  }
+
+  /* stronger than the classic inputs of compat.css (#content input…) */
+  #content #login-form input[type='text'],
+  #content #login-form input[type='password'],
+  #content #login-form input[type='email'] {
+    @apply b-input w-full;
+  }
+
+  #content #login-form [data-baton-controller~='password-toggle'] input {
+    @apply pe-10;
+  }
+
+  .baton-password-hide,
+  [aria-pressed='true'] > .baton-password-show {
+    display: none;
+  }
+
+  [aria-pressed='true'] > .baton-password-hide {
+    display: block;
+  }
+
+  body.login .errornote {
+    @apply mb-4;
+  }
+}

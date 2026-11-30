@@ -8,8 +8,16 @@ class TestBatonLogin(PlaywrightTestCase):
         page = self.page
         page.goto(self.url("/admin/"))
 
-        # login page header
-        self.assertEqual(page.locator("#header").inner_text().strip(), "Baton Test App")
+        # the brand and the title, no shell
+        self.assertEqual(page.locator("#site-name").inner_text().strip(), "Baton Test App")
+        expect(page.locator("h1")).to_have_text("Sign in to Baton Test App")
+        expect(page.locator("#baton-sidebar")).to_have_count(0)
+        # the password shows and hides
+        page.fill("#id_password", "secret")
+        page.click("[data-baton-password-toggle]")
+        expect(page.locator("#id_password")).to_have_attribute("type", "text")
+        page.click("[data-baton-password-toggle]")
+        expect(page.locator("#id_password")).to_have_attribute("type", "password")
 
         expect(page.locator("#id_username")).to_be_visible()
         expect(page.locator("#id_password")).to_be_visible()
@@ -21,3 +29,12 @@ class TestBatonLogin(PlaywrightTestCase):
 
         page.wait_for_url("**/en/admin/")
         self.assertTrue(page.url.endswith("/en/admin/"))
+
+    def test_errors(self):
+        page = self.page
+        page.goto(self.url("/admin/"))
+        page.fill("#id_username", "admin")
+        page.fill("#id_password", "wrong")
+        page.click("input[type=submit]")
+        expect(page.locator(".errornote")).to_be_visible()
+        expect(page.locator("#id_username")).to_have_value("admin")

@@ -62,6 +62,19 @@ controller('popover', (panel) => {
   })
 })
 
+// a button that shows and hides the password of its field
+controller('password-toggle', (wrapper) => {
+  const input = wrapper.querySelector('input')
+  const button = wrapper.querySelector('[data-baton-password-toggle]')
+  if (!input || !button) return
+  button.addEventListener('click', () => {
+    const shown = input.type === 'password'
+    input.type = shown ? 'text' : 'password'
+    button.setAttribute('aria-pressed', String(shown))
+    input.focus()
+  })
+})
+
 controller('navigate-select', (select) => {
   select.addEventListener('change', () => {
     if (select.value) window.location.href = select.value

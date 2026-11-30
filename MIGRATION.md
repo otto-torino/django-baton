@@ -158,3 +158,10 @@ project may have to act on. It grows with the rewrite.
   [{"label", "url", "icon"}]}`); the `icon` of the results is not used.
 - `Baton.palette.register({ label, url | action, group, detail, keywords })`
   adds items of a project; `onPaletteOpen` and `onPaletteRun` are emitted.
+
+## Login
+
+- `admin/login.html` is Baton's: the brand and a title, the form in a box, a
+  button to show the password; with `LOGIN_SPLASH`, its image fills the left
+  half of wide screens. `#id_username`, `#id_password`, `#login-form` and the
+  password reset link stay.

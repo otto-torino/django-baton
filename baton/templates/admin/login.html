@@ -1,0 +1,75 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static baton_tags %}
+{% comment %}
+The login, after GitHub's: the brand and a title on top, the form in a box,
+the primary button the whole width. With LOGIN_SPLASH, its image fills the
+left half of wide screens.
+{% endcomment %}
+
+{% block title %}{% if form.errors %}{% translate "Error:" %} {% endif %}{{ block.super }}{% endblock %}
+{% block extrastyle %}{{ block.super }}{{ form.media.css }}{% endblock %}
+{% block bodyclass %}{{ block.super }} login{% endblock %}
+{% block header %}{% endblock %}
+{% block usertools %}{% endblock %}
+{% block nav-global %}{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block content_title %}{% endblock %}
+
+{% block content %}
+{% baton_config_value 'LOGIN_SPLASH' as splash %}
+<div class="baton-login{% if splash %} has-splash{% endif %}">
+  {% if splash %}
+    <div class="baton-login-splash" aria-hidden="true"><img src="{{ splash }}" alt=""></div>
+  {% endif %}
+  <div class="baton-login-main">
+    <div class="w-full max-w-sm">
+      <div class="mb-6 flex flex-col items-center gap-4 text-center">
+        <a id="site-name" href="{% url 'admin:index' %}" class="baton-login-brand">{{ site_header|default:_("Django administration") }}</a>
+        <h1 class="m-0 text-2xl font-light">{% blocktranslate with name=site_title %}Sign in to {{ name }}{% endblocktranslate %}</h1>
+      </div>
+
+      {% if form.errors and not form.non_field_errors %}
+        <p class="errornote">{% blocktranslate count counter=form.errors.items|length %}Please correct the error below.{% plural %}Please correct the errors below.{% endblocktranslate %}</p>
+      {% endif %}
+      {% for error in form.non_field_errors %}
+        <p class="errornote">{{ error }}</p>
+      {% endfor %}
+      {% if user.is_authenticated %}
+        <p class="errornote">
+          {% blocktranslate trimmed %}
+            You are authenticated as {{ username }}, but are not authorized to
+            access this page. Would you like to login to a different account?
+          {% endblocktranslate %}
+        </p>
+      {% endif %}
+
+      <div id="content-main">
+        <form action="{{ app_path }}" method="post" id="login-form" class="b-card flex flex-col gap-4 p-4">
+          {% csrf_token %}
+          <div class="b-field">
+            <label for="{{ form.username.id_for_label }}" class="b-field-label">{{ form.username.label }}</label>
+            {{ form.username }}
+            {{ form.username.errors }}
+          </div>
+          <div class="b-field">
+            <div class="flex items-baseline justify-between gap-2">
+              <label for="{{ form.password.id_for_label }}" class="b-field-label">{{ form.password.label }}</label>
+              {% url 'admin_password_reset' as password_reset_url %}
+              {% if password_reset_url %}
+                <a href="{{ password_reset_url }}" class="password-reset-link text-xs">{% translate 'Forgotten your login credentials?' %}</a>
+              {% endif %}
+            </div>
+            <div class="relative" data-baton-controller="password-toggle">
+              {{ form.password }}
+              <button type="button" class="b-btn b-btn-ghost b-btn-icon b-btn-sm absolute end-0.5 top-1/2 -translate-y-1/2" data-baton-password-toggle aria-pressed="false" aria-label="{% translate 'Show the password' %}" title="{% translate 'Show the password' %}">{% baton_icon "eye" "baton-password-show" %}{% baton_icon "eye-off" "baton-password-hide" %}</button>
+            </div>
+            {{ form.password.errors }}
+            <input type="hidden" name="next" value="{{ next }}">
+          </div>
+          <input type="submit" class="b-btn b-btn-primary w-full" value="{% translate 'Log in' %}">
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
