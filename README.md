@@ -253,7 +253,7 @@ BATON = {
 
 * `SITE_HEADER`, `COPYRIGHT`, `POWERED_BY`: Safe for HTML content.
 * `SUPPORT_HREF`: URL for a support link.
-* `CONFIRM_UNSAVED_CHANGES` (Default: `True`): Prompts if leaving a dirty form. (*Note: Relies on jQuery `serialize()`, may not detect all changes.*)
+* `CONFIRM_UNSAVED_CHANGES` (Default: `True`): Shows an "unsaved changes" mark in the save bar and prompts if leaving a dirty form. (*Note: compares the values of the fields, so a widget that writes its field only on save is not seen.*)
 * `SHOW_MULTIPART_UPLOADING` (Default: `True`): Shows spinner on multipart form submission.
 * `ENABLE_IMAGES_PREVIEW` (Default: `True`): Displays image previews. Customize with `.baton-image-preview` CSS.
 * `CHANGELIST_FILTERS_IN_MODAL` (Default: `False`): If `True`, filters are in a modal.
@@ -425,11 +425,11 @@ In such case you should implement your own endpoints for the AI features.
 
 ### Automatic Translations
 
-If `ENABLE_TRANSLATIONS` is `True` and `django-modeltranslation` is used, a "Translate" button appears on forms with translatable fields. Supports default fields and CKEditor. See [AI Hooks](#ai-hooks) for other editors.
+If `ENABLE_TRANSLATIONS` is `True` and `django-modeltranslation` is used, a "Translate" button appears on forms with translatable fields. Rich text editors take part through an adapter, see [Rich Text Editors](#rich-text-editors).
 
 ### Corrections
 
-If `ENABLE_CORRECTIONS` is `True`, an icon near text fields (matching `CORRECTION_SELECTORS`) and CKEditor fields triggers AI correction. Differences are shown in a modal.
+If `ENABLE_CORRECTIONS` is `True`, an icon near text fields (matching `CORRECTION_SELECTORS`) and the fields of [rich text editors](#rich-text-editors) triggers AI correction. Differences are shown in a modal.
 
 ### Text Summarization
 
@@ -451,7 +451,7 @@ class MyModelAdmin(admin.ModelAdmin):
     }
 ```
 
-A button appears under each target field (even in another tab than the source) to generate its summary; with an empty source field it shows an alert instead. Parameters (`words`, `useBulletedList`) can be edited in the UI. Supports default fields and CKEditor. See [AI Hooks](#ai-hooks).
+A button appears under each target field (even in another tab than the source) to generate its summary; with an empty source field it shows an alert instead. Parameters (`words`, `useBulletedList`) can be edited in the UI. Rich text editors take part through an adapter, see [Rich Text Editors](#rich-text-editors).
 
 ### Tag Suggestions
 
@@ -562,130 +562,13 @@ Display a widget showing AI feature usage statistics on your admin dashboard. Ad
 
 ![Baton AI Stats Widget](docs/images/baton-ai-stats.png)
 
-### Editor Adapters
+### <a name="rich-text-editors">Rich Text Editors</a>
 
-Django Baton's AI features interact with form fields to get and set values. Native HTML inputs/textareas and fields managed by `django-ckeditor` are supported out of the box. Other rich-text editors plug in through **editor adapters**, and multiple editors can coexist on the same form (e.g. CKEditor *and* another editor).
+Baton AI reads and writes the value of every field it works on. Native inputs and textareas need nothing. A rich text editor keeps its content elsewhere (an iframe, its own model, a JSON of blocks), so it takes part through an **editor adapter**: a small object that tells Baton which fields the editor manages and how to read and write them. Baton has no adapter built in.
 
-> **Already using `dj-editor-js`?** Nothing to configure — it ships its own adapter that self-registers (see [Baton AI + Editor.js](#baton-ai-editor-js) below).
+#### <a name="baton-ai-editor-js">Editor.js (recommended)</a>
 
-An adapter is a plain object implementing this contract:
-
-```js
-const MyEditorAdapter = {
-  name: 'my-editor',
-  // Return the ids of the fields this editor manages
-  getFields() { return Object.keys(window.MyEditor.instances) },
-  // Return the field content (string), or undefined if not owned by this editor
-  getValue(fieldId) { return window.MyEditor.instances[fieldId]?.getContent() },
-  // Set the content; return true if handled, false if not owned
-  setValue(fieldId, value) {
-    const inst = window.MyEditor.instances[fieldId]
-    if (!inst) return false
-    inst.setContent(value)
-    return true
-  },
-  // Render the "correct" checkmark icon near the field; return true if handled
-  setCorrect(fieldId, icon) {
-    const inst = window.MyEditor.instances[fieldId]
-    if (!inst) return false
-    Baton.jQuery(`#${fieldId}`).after(icon)
-    return true
-  },
-  // Optional: the element wrapping the editor, or null if not owned.
-  // The AI buttons of the field (e.g. "Summarize from") go after it
-  getWidget(fieldId) {
-    return window.MyEditor.instances[fieldId]?.container || null
-  },
-  // Optional: a row under the editor, or null if not owned.
-  // The AI buttons of the field go at its start, e.g. beside a counter
-  getFooter(fieldId) {
-    return window.MyEditor.instances[fieldId]?.footer || null
-  },
-}
-```
-
-Register it in your `admin/base_site.html`, **after** `baton.min.js` and **before** `init_baton.js`:
-
-```html
-<script src="{% static 'baton/app/dist/baton.min.js' %}"></script>
-<script>
-  Baton.AI.registerEditorAdapter(MyEditorAdapter)
-</script>
-<script src="{% static 'baton/js_snippets/init_baton.js' %}"></script>
-```
-
-Registered adapters are consulted before the built-in CKEditor adapter, which is consulted last as a fallback.
-
-### AI Hooks (legacy)
-
-> The single-override `*Hook` functions below are **still supported** for backward compatibility, but the [editor adapter](#editor-adapters) API above is recommended for new code. When defined, the legacy hooks are wrapped as a highest-priority adapter that falls through to any registered adapters and to CKEditor, so they coexist with the adapter API.
-
-Place these hook definitions in your `admin/base_site.html` template, **before** the `{% static 'baton/js_snippets/init_baton.js' %}` script tag:
-
-```html
-<script src="{% static 'baton/app/dist/baton.min.js' %}"></script> {# Ensure Baton's main JS is loaded first #}
-<script>
-(function () {
-    // Hook to get a list of all field IDs managed by your custom editor.
-    // Should return an array of strings (field IDs).
-    Baton.AI.getEditorFieldsHook = function () {
-        // Example for a hypothetical 'MyEditor':
-        // if (window.MyEditor && typeof window.MyEditor.getAllInstanceIds === 'function') {
-        //   return window.MyEditor.getAllInstanceIds();
-        // }
-        return []; // Implement for your specific editor
-    };
-
-    // Hook to get the content of a specific editor instance by its field ID.
-    // Should return the string content or null/undefined if fieldId is not an editor field.
-    Baton.AI.getEditorFieldValueHook = function (fieldId) {
-        // Example for 'MyEditor':
-        // if (window.MyEditor && typeof window.MyEditor.getInstance === 'function') {
-        //   const editorInstance = window.MyEditor.getInstance(fieldId);
-        //   return editorInstance ? editorInstance.getContent() : null;
-        // }
-        return null; // Implement for your specific editor
-    };
-
-    // Hook to set the content of a specific editor instance.
-    // Should return true if the fieldId corresponds to an editor and value was set, false otherwise.
-    Baton.AI.setEditorFieldValueHook = function (fieldId, value) {
-        // Example for 'MyEditor':
-        // if (window.MyEditor && typeof window.MyEditor.getInstance === 'function') {
-        //   const editorInstance = window.MyEditor.getInstance(fieldId);
-        //   if (editorInstance) {
-        //     editorInstance.setContent(value);
-        //     return true;
-        //   }
-        // }
-        return false; // Implement for your specific editor
-    };
-
-    // Hook to display a "correct" icon (checkmark) near an editor field.
-    // `iconElement` is a DOM element (the icon) provided by Baton.
-    // Should return true if successful, false otherwise.
-    Baton.AI.setEditorFieldCorrectHook = function (fieldId, iconElement) {
-        // Example for 'MyEditor':
-        // if (window.MyEditor && typeof window.MyEditor.getInstance === 'function') {
-        //   const editorInstance = window.MyEditor.getInstance(fieldId);
-        //   if (editorInstance && editorInstance.getContainer()) {
-        //     // Insert iconElement after the editor's container
-        //     editorInstance.getContainer().parentNode.insertBefore(iconElement, editorInstance.getContainer().nextSibling);
-        //     return true;
-        //   }
-        // }
-        return false; // Implement for your specific editor
-    };
-})();
-</script>
-<script src="{% static 'baton/js_snippets/init_baton.js' %}"></script>
-```
-
-### <a name="baton-ai-editor-js">Baton AI + Editor.js</a>
-
-[Editor.js for Django](https://github.com/otto-torino/django-editor-js) (the `dj-editor-js` package on PyPI, version 0.2.0+) integrates with Baton AI **out of the box, zero-config**. It ships an editor adapter that self-registers on `Baton.AI`, so translation, summarization and correction work on Editor.js fields — coexisting with CKEditor and native fields on the same form.
-
-There is nothing to add to `admin/base_site.html`: the adapter is loaded automatically via the widget's `Media`. Just make sure both apps are installed and the AI credentials are configured:
+[django-editor-js](https://github.com/otto-torino/django-editor-js) (`dj-editor-js` on PyPI) is the editor we recommend with Baton, and the only one that works out of the box: its widget loads its own adapter, so translations, corrections and summaries work on its fields with nothing to configure. Install both apps and enable the AI:
 
 ```python
 INSTALLED_APPS = [
@@ -705,7 +588,139 @@ BATON = {
 }
 ```
 
-Then use an `EditorJSField` on your model (translatable via `django-modeltranslation`, or as a summarization target) and the AI buttons appear as for any other field. Under the hood the adapter converts Editor.js' block JSON to/from HTML so the AI sees clean prose; non-text blocks (images, tables, embeds, ...) are not sent to the AI.
+Then use an `EditorJSField` on your model (translatable with `django-modeltranslation`, or as a summarization target) and the AI buttons appear as for any other field. The adapter converts the blocks of Editor.js to HTML and back, so the AI sees clean prose; blocks without text (images, tables, embeds…) are not sent to the AI.
+
+The editor runs in an iframe that loads the stylesheets of your site (`EDITOR_JS["CSS_FILES"]`), so the content looks as it will on the site. For the same reason it keeps the colors of the site in the dark theme of Baton: if the site is light only, so is the editor.
+
+#### <a name="editor-adapters">Other editors: write an adapter</a>
+
+An adapter is a plain object:
+
+```js
+Baton.AI.registerEditorAdapter({
+  // a label, for debugging
+  name: 'my-editor',
+  // the ids of the fields the editor manages (the ids of their textareas)
+  getFields: () => [],
+  // the content of a field, or undefined if the editor does not manage it
+  getValue: (fieldId) => undefined,
+  // sets the content: true if the editor manages the field, false otherwise
+  setValue: (fieldId, value) => false,
+  // shows the check mark (an Element) of a field found correct: true if handled
+  setCorrect: (fieldId, mark) => false,
+  // optional: the element wrapping the editor, or null; the AI buttons of the field go after it
+  getWidget: (fieldId) => null,
+  // optional: a row under the editor, or null; the AI buttons of the field go at its start
+  getFooter: (fieldId) => null,
+})
+```
+
+Adapters are asked in the order they were registered, and the first one that manages a field answers. The fields are asked for every time, so an editor that starts after Baton, as most do, is seen too.
+
+#### <a name="editor-adapter-loading">Where to load an adapter</a>
+
+Put the adapter in a **static file** and load it with the `Media` of the admin that uses the editor. The testapp does so for TinyMCE, on the description of the categories:
+
+```python
+# news/admin.py
+from tinymce.widgets import TinyMCE
+
+
+@admin.register(Category)
+class CategoryAdmin(admin.ModelAdmin):
+    formfield_overrides = {models.TextField: {"widget": TinyMCE(attrs={"cols": 80, "rows": 12})}}
+
+    class Media:
+        js = ("app/tinymce_baton_adapter.js",)
+```
+
+```js
+// app/static/app/tinymce_baton_adapter.js
+(function () {
+  'use strict'
+
+  const editor = (fieldId) => (window.tinyMCE ? window.tinyMCE.get(fieldId) : null)
+
+  window.Baton.AI.registerEditorAdapter({
+    name: 'tinymce',
+    getFields: () => (window.tinyMCE ? window.tinyMCE.get().map((instance) => instance.id) : []),
+    getValue: (fieldId) => editor(fieldId)?.getContent(),
+    setValue: (fieldId, value) => {
+      if (!editor(fieldId)) return false
+      editor(fieldId).setContent(value)
+      return true
+    },
+    setCorrect: (fieldId, mark) => {
+      if (!editor(fieldId)) return false
+      document.getElementById(fieldId).parentElement.after(mark)
+      return true
+    },
+    getWidget: (fieldId) => (editor(fieldId) ? editor(fieldId).getContainer() : null),
+  })
+})()
+```
+
+Why a static file in the `Media`:
+
+- **It works under a Content Security Policy.** A CSP blocks an inline `<script>` unless it carries the nonce of the request; a static file is allowed by `script-src 'self'`.
+- **It loads only where the editor is.** The other pages neither download it nor register an adapter that would find nothing.
+- **No template to override.** Baton loads its script in the `<head>`, before the `extrahead` block where Django puts the media of the form, so `window.Baton` exists when the file runs.
+- **It loads once.** Django merges the media of a page: an adapter listed by an admin and by its inlines, or by two widgets, is loaded a single time.
+
+If you write the widget of the editor, put the adapter in the `Media` of the widget instead, as django-editor-js does: every form with the widget gets it, and nobody has to remember it. Since such a widget may also be used outside Baton, the file then registers only when Baton is there:
+
+```js
+if (window.Baton?.AI) window.Baton.AI.registerEditorAdapter(adapter)
+```
+
+If the editor is on almost every page, the file can also be loaded for the whole admin, from your `admin/base_site.html` (still as a file, not inline):
+
+```django
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrahead %}
+  {{ block.super }}
+  <script src="{% static 'app/my_editor_baton_adapter.js' %}"></script>
+{% endblock %}
+```
+
+To check that an adapter works, open a form with the editor and ask Baton in the console of the browser:
+
+```js
+Baton.AI.getEditorAdapters().map((adapter) => adapter.name) // ['tinymce']
+Baton.AI.getEditorFields() // ['id_description']
+```
+
+An adapter for django-ckeditor (CKEditor 4), to put in a static file as above:
+
+```js
+(function () {
+  'use strict'
+
+  const instance = (fieldId) => (window.CKEDITOR ? window.CKEDITOR.instances[fieldId] : null)
+  const widget = (fieldId) => (instance(fieldId) ? document.getElementById(fieldId).closest('.django-ckeditor-widget') : null)
+
+  window.Baton.AI.registerEditorAdapter({
+    name: 'ckeditor',
+    getFields: () => (window.CKEDITOR ? Object.keys(window.CKEDITOR.instances) : []),
+    getValue: (fieldId) => instance(fieldId)?.getData(),
+    setValue: (fieldId, value) => {
+      if (!instance(fieldId)) return false
+      instance(fieldId).setData(value)
+      return true
+    },
+    setCorrect: (fieldId, mark) => {
+      if (!widget(fieldId)) return false
+      widget(fieldId).after(mark)
+      return true
+    },
+    getWidget: widget,
+  })
+})()
+```
+
+Baton 5 had `Baton.AI.*Hook` functions for this, defined in an inline script of `admin/base_site.html`: they are gone, see [MIGRATION.md](MIGRATION.md) for how each one becomes a method of an adapter.
 
 ## 📄 <a name="page-detection">Page Detection</a>
 

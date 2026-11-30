@@ -137,7 +137,7 @@ Alert the user when he's leaving a change or add form page without saving change
 
 **Default**: True
 
-.. important:: The check for a dirty form relies on the jQuery serialize method, so it's not 100% safe. Disabled inputs, particular widgets (ckeditor) can not be detected.
+.. important:: The check compares the values of the fields of the form, so it can't see a widget that does not write its value into its field while editing (some rich text editors do it only on save).
 
 Show multipart uploading
 -----------------------
@@ -266,7 +266,7 @@ In such case you should implement your own endpoints for the AI features.
 
 Django Baton can provide you AI assistance in the admin interface. You can enable the translations/corrections features by setting the ``AI`` key in the configuration dictionary. You can also configure here which models to use for each functionality. Please note that different models have different prices, see [Baton site](https://www.baton.sqrt64.it).   
 
-Django Baton supports native fields (input, textarea) and ckeditor (django-ckeditor package) by default, but provides hooks you can use to add support to any other wysiwyg editor, read more in the Baton AI section.
+Django Baton supports native fields (input, textarea) by default; rich text editors take part through editor adapters (django-editor-js brings its own), read more in the Baton AI section.
 
 Available models
 ^^^^^^^^^^^^^^^^^
@@ -354,7 +354,7 @@ You can also enable the AI corrections feature:::
     },
     # ...
 
-In this case near the labels of all fields which satisfy one provided selector, and all ckeditor fields, will appear an icon to trigger the AI correction.
+In this case near the labels of all fields which satisfy one provided selector, and all the fields of rich text editors with an adapter, will appear an icon to trigger the AI correction.
 
 If the corrected text is the same as the original one, a check icon will appear near the field, otherwise a modal is open, showing
 

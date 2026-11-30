@@ -248,6 +248,11 @@ project may have to act on. It grows with the rewrite.
   An adapter may also give `getWidget(fieldId)` / `getFooter(fieldId)`, where
   the buttons of the field go. The icon given to `setCorrect` is an Element (it
   was a jQuery object).
+
+  The hooks lived in an inline script of `admin/base_site.html`; an adapter
+  goes in a static file loaded by the `Media` of the admin (or of the widget)
+  that uses the editor: it works under a CSP, loads only where the editor is
+  and needs no template. See "Rich Text Editors" in the README.
 - Baton has no built-in editor adapter any more: the CKEditor one is gone too.
   django-editor-js works out of the box, as it registers its own adapter
   (`editor_js/js/baton_adapter.js`, loaded with its widget). A project on
