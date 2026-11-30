@@ -275,6 +275,11 @@
     @apply mb-2 block h-auto max-h-48 w-auto basis-full rounded-md border border-line bg-muted object-contain;
   }
 
+  /* the color fields of a BatonTheme: a picker beside the text */
+  .baton-color-picker {
+    @apply ms-2 h-control w-10 shrink-0 cursor-pointer rounded-md border border-line bg-canvas p-1 align-middle;
+  }
+
   /* while files upload */
   .baton-upload-overlay {
     @apply fixed inset-0 z-50 grid place-items-center bg-black/40 backdrop-blur-sm;
@@ -348,6 +353,8 @@
     @apply overflow-hidden rounded-md border border-line;
   }
 
+  /* ! : widgets.css of Django comes later, outside the layers (the chosen title
+     was the accent with the color of the header links) */
   .selector-available-title,
   .selector-chosen-title {
     @apply border-b border-line bg-muted! text-fg!;

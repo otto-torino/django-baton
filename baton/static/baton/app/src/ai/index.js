@@ -842,6 +842,8 @@ const AI = {
   },
 
   isEnabledCorrectionField (field) {
+    // not prose (codes, colors, CSS…): no spell check, from Baton either
+    if (field.getAttribute('spellcheck') === 'false') return false
     return (this.config.ai.correctionSelectors || []).some((selector) => {
       try {
         return field.matches(selector)

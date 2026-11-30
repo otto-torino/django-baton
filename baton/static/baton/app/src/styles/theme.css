@@ -134,6 +134,36 @@
   color-scheme: dark;
 }
 
+/*
+ * A theme (BatonTheme, BATON['THEME']) gives a primary and an accent color:
+ * --baton-theme-* in the <style> of baton/theme.html, the data-baton-* attribute
+ * on <html>. Their shades follow here, for both themes. After the dark block:
+ * same specificity, so these win.
+ */
+:root[data-baton-primary] {
+  --baton-primary: var(--baton-theme-primary);
+  --baton-primary-hover: color-mix(in oklab, var(--baton-theme-primary) 88%, black);
+}
+
+:root[data-baton-primary][data-theme='dark'] {
+  --baton-primary-hover: color-mix(in oklab, var(--baton-theme-primary) 85%, white);
+}
+
+:root[data-baton-accent] {
+  --baton-accent: var(--baton-theme-accent);
+  --baton-link: var(--baton-theme-accent);
+  --baton-ring: var(--baton-theme-accent);
+  --baton-accent-text: var(--baton-theme-accent);
+  --baton-accent-subtle: color-mix(in srgb, var(--baton-theme-accent) 14%, var(--baton-canvas));
+}
+
+/* on a dark background the text of links and of the selection gets lighter */
+:root[data-baton-accent][data-theme='dark'] {
+  --baton-link: color-mix(in oklab, var(--baton-theme-accent) 60%, white);
+  --baton-accent-text: color-mix(in oklab, var(--baton-theme-accent) 60%, white);
+  --baton-accent-subtle: color-mix(in srgb, var(--baton-theme-accent) 22%, transparent);
+}
+
 /* Tailwind utilities (bg-surface, text-fg-muted, border-line, rounded-md…) */
 @theme inline {
   --color-canvas: var(--baton-canvas);

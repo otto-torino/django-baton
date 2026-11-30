@@ -20,7 +20,9 @@ from django.forms import Form
 from django.http import HttpRequest, HttpResponseBase, HttpResponseNotAllowed, JsonResponse
 from django.urls import URLPattern, path
 from django.utils.html import format_html
+from django import forms
 from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
 from .icons import render_icon
 from .models import BatonTheme
 
@@ -357,7 +359,35 @@ class BatonSortableMixin:
         )
 
 
+def _theme_field(name: str, **attrs: str) -> dict[str, str]:
+    # the theme-field controller previews the value on the page while editing
+    return {'data-baton-controller': 'theme-field', 'data-baton-theme-field': name, **attrs}
+
+
+class BatonThemeForm(forms.ModelForm):
+    class Meta:
+        model = BatonTheme
+        fields = '__all__'
+        widgets = {
+            'primary': forms.TextInput(attrs=_theme_field('primary', placeholder='#1f883d', autocomplete='off', spellcheck='false')),
+            'accent': forms.TextInput(attrs=_theme_field('accent', placeholder='#0969da', autocomplete='off', spellcheck='false')),
+            'radius': forms.Select(attrs=_theme_field('radius')),
+            'density': forms.Select(attrs=_theme_field('density')),
+            'font': forms.TextInput(attrs=_theme_field('font', placeholder='Inter, sans-serif', spellcheck='false')),
+            'css': forms.Textarea(attrs={'rows': 12, 'spellcheck': 'false', 'class': 'vLargeTextField font-mono'}),
+        }
+
+
 @admin.register(BatonTheme)
 class BatonThemeAdmin(admin.ModelAdmin):
+    form = BatonThemeForm
     list_display = ('name', 'active')
     list_editable = ('active',)
+    fieldsets = (
+        (None, {'fields': ('name', 'active')}),
+        (gettext_lazy('Look'), {
+            'fields': (('primary', 'accent'), ('radius', 'density'), 'font'),
+            'description': gettext_lazy('The page shows the values while you change them. The empty ones keep the ones of the settings (BATON["THEME"]) or of Baton.'),
+        }),
+        (gettext_lazy('Extra CSS'), {'fields': ('css',)}),
+    )

@@ -29,6 +29,7 @@ import './controllers/form'
 import './controllers/inlines'
 import './controllers/messages'
 import './controllers/image-input'
+import './controllers/theme-field'
 import { palette } from './controllers/palette'
 
 const Baton = Object.assign(window.Baton || {}, {

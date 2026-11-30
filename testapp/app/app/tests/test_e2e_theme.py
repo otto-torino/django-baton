@@ -1,3 +1,5 @@
+from baton.models import BatonTheme
+
 from .utils import PlaywrightTestCase
 
 
@@ -37,3 +39,48 @@ class TestBatonTheme(PlaywrightTestCase):
                 self.assertEqual(page.locator("#site-name img:visible").count(), 1)
                 self.assertTrue(page.locator("#site-name img:visible").get_attribute("src").endswith(logo))
                 context.close()
+
+    def variable(self, page, name):
+        return page.evaluate(f"getComputedStyle(document.documentElement).getPropertyValue('{name}').trim()")
+
+    def test_the_active_theme_applies_in_both_themes(self):
+        # Violet, from the fixture
+        BatonTheme.objects.filter(pk=1).update(active=True)
+        for theme in ("light", "dark"):
+            with self.subTest(theme=theme):
+                context = self.browser.new_context(viewport=self.viewport)
+                context.add_init_script(f"localStorage.setItem('baton-theme', '{theme}')")
+                page = context.new_page()
+                page.goto(self.url("/admin/"))
+                page.fill("#id_username", "admin")
+                page.fill("#id_password", "admin")
+                page.click("input[type=submit]")
+                page.wait_for_selector("body.baton-ready")
+                self.assertEqual(self.variable(page, "--baton-accent"), "#8250df")
+                self.assertEqual(self.variable(page, "--baton-radius"), "0.75rem")
+                # the primary buttons take the color; the links get lighter in the dark theme
+                page.goto(self.url("/admin/news/news/"))
+                page.wait_for_selector("body.baton-ready")
+                self.assertEqual(page.locator(".object-tools a.addlink, .b-btn-primary").first.evaluate("e => getComputedStyle(e).backgroundColor"), "rgb(130, 80, 223)")
+                link = self.variable(page, "--baton-link")
+                self.assertEqual(link == "#8250df", theme == "light", link)
+                context.close()
+
+    def test_the_form_of_a_theme_previews_it(self):
+        page = self.page
+        page.goto(self.url("/admin/baton/batontheme/add/"))
+        self.wait_baton_ready()
+        self.assertNotEqual(self.variable(page, "--baton-accent"), "#8250df")
+        page.fill("#id_accent", "#8250df")
+        page.select_option("#id_radius", "large")
+        page.select_option("#id_density", "compact")
+        self.assertEqual(self.variable(page, "--baton-accent"), "#8250df")
+        self.assertEqual(self.variable(page, "--baton-radius"), "0.75rem")
+        self.assertEqual(page.locator("html").get_attribute("data-density"), "compact")
+        # the picker follows the text, and the text the picker
+        self.assertEqual(page.locator("#id_accent + .baton-color-picker").input_value(), "#8250df")
+        page.locator("#id_primary + .baton-color-picker").fill("#1a7f37")
+        self.assertEqual(page.locator("#id_primary").input_value(), "#1a7f37")
+        self.assertEqual(self.variable(page, "--baton-primary"), "#1a7f37")
+        # no spell check on the fields that are not prose
+        self.assertEqual(page.locator("#correct-id_accent").count(), 0)

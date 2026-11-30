@@ -36,6 +36,8 @@ default_config: dict[str, Any] = {
     "LOGIN_SPLASH": None,
     "SEARCH_FIELD": None,
     "FORCE_THEME": None,
+    # the theme of the admin (baton/theme.py): PRIMARY, ACCENT, RADIUS, DENSITY, FONT, CSS
+    "THEME": None,
     "BATON_CLIENT_ID": None,
     "BATON_CLIENT_SECRET": None,
     "AI": None,

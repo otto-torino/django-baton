@@ -1,1 +1,1 @@
-{% if theme %}<style{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>{{ theme.theme|safe }}</style>{% endif %}
+{% if theme.style %}<style id="baton-theme"{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>{{ theme.style }}</style>{% endif %}

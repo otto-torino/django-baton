@@ -20,7 +20,6 @@ from django.conf import settings
 from django.core.exceptions import FieldDoesNotExist, ImproperlyConfigured
 from django.utils.module_loading import import_string
 
-from baton.models import BatonTheme
 
 from ..config import get_config
 from ..ai import AIModels
@@ -28,6 +27,7 @@ from ..i18n import js_catalog
 from ..icons import render_icon
 from ..menu import _path_without_language, page_icon, sidebar_menu, url_icons
 from ..palette import palette_data
+from ..theme import get_theme, theme_css
 
 register = template.Library()
 
@@ -264,17 +264,13 @@ def baton_ai_credentials_configured() -> bool:
     return bool(get_config('BATON_CLIENT_ID') and get_config('BATON_CLIENT_SECRET'))
 
 
-@register.inclusion_tag('baton/theme.html', takes_context=True)
-def baton_theme(context: Context) -> dict[str, Any]:
-    try:
-        theme = BatonTheme.objects.get(active=True)
-    except:
-        theme = None
-    return {
-        'theme': theme,
-        # the CSP nonce of Django >= 6.0, when its context processor is enabled
-        'csp_nonce': context.get('csp_nonce'),
-    }
+@register.simple_tag
+def baton_theme() -> dict[str, Any]:
+    """The theme of the admin (BATON['THEME'] and the active BatonTheme): its
+    values, for the attributes of <html>, and its <style> (see baton/theme.html)."""
+    theme = get_theme()
+    # the values are validated (baton/theme.py); the extra CSS cannot close the <style>
+    return {**theme, 'style': mark_safe(theme_css(theme))}
 
 @register.inclusion_tag('baton/footer.html', takes_context=True)
 def footer(context: Context) -> dict[str, Any]:

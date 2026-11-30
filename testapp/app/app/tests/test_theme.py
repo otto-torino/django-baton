@@ -1,0 +1,57 @@
+from django.conf import settings
+from django.contrib.auth.models import User
+from django.core.exceptions import ValidationError
+from django.test import TestCase, override_settings
+
+from baton.models import BatonTheme
+from baton.theme import clean, get_theme, theme_css, validate_color
+
+
+class TestBatonTheme(TestCase):
+    def setUp(self):
+        User.objects.create_superuser("theme", "theme@example.com", "theme")
+        self.client.login(username="theme", password="theme")
+
+    def test_colors_are_css_colors(self):
+        for value in ("#0969da", "#fff", "rebeccapurple", "rgb(9 105 218)", "oklch(0.6 0.2 260)"):
+            validate_color(value)
+        for value in ("red; } body { display: none", "</style><script>", "url(x)x", ""):
+            with self.assertRaises(ValidationError, msg=value):
+                validate_color(value)
+
+    def test_invalid_values_are_dropped(self):
+        theme = clean({"primary": "red;}", "accent": "#0969da", "radius": "huge", "density": "compact", "font": "Inter; x{"})
+        self.assertEqual(theme, {"primary": "", "accent": "#0969da", "radius": "", "density": "compact", "font": "", "css": ""})
+
+    def test_the_style_of_a_theme(self):
+        css = theme_css(clean({"accent": "#8250df", "radius": "large", "font": "Inter, sans-serif", "css": "a { color: red } </style>"}))
+        self.assertIn("--baton-theme-accent: #8250df;", css)
+        self.assertIn("--baton-radius: 0.75rem;", css)
+        self.assertIn("--baton-font-sans: Inter, sans-serif;", css)
+        self.assertNotIn("--baton-theme-primary", css)
+        # the extra CSS cannot close the <style>
+        self.assertNotIn("</style>", css)
+
+    def test_the_model_validates_its_colors(self):
+        with self.assertRaises(ValidationError):
+            BatonTheme(name="Broken", accent="red; } body {").full_clean()
+
+    @override_settings(BATON={**settings.BATON, "THEME": {"ACCENT": "#0969da", "RADIUS": "small"}})
+    def test_the_active_theme_replaces_the_settings(self):
+        self.assertEqual(get_theme()["accent"], "#0969da")
+        BatonTheme.objects.create(name="Violet", accent="#8250df", active=True)
+        theme = get_theme()
+        self.assertEqual(theme["accent"], "#8250df")
+        # an empty value keeps the one of the settings
+        self.assertEqual(theme["radius"], "small")
+
+    def test_no_theme_no_style(self):
+        response = self.client.get("/admin/", follow=True)
+        self.assertNotContains(response, 'id="baton-theme"')
+        self.assertNotContains(response, "data-baton-accent")
+
+    def test_the_page_carries_the_active_theme(self):
+        BatonTheme.objects.create(name="Violet", primary="#8250df", accent="#8250df", density="compact", active=True)
+        response = self.client.get("/admin/", follow=True)
+        self.assertContains(response, " data-baton-primary data-baton-accent data-density=\"compact\">")
+        self.assertContains(response, "--baton-theme-accent: #8250df;")
