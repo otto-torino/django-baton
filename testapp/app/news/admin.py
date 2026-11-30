@@ -136,6 +136,8 @@ class NewsAdmin(BatonListPerPageMixin, ImportExportModelAdmin, TranslationAdmin)
     search_fields = ("title",)
     autocomplete_fields = ("category",)
     filter_horizontal = ("tags",)
+    # a group of radios, shown by Baton as a segmented control
+    radio_fields = {"status": admin.HORIZONTAL}
     list_editable = ("published",)
     inlines = [
         AttachmentsInline,

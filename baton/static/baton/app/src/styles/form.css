@@ -173,6 +173,45 @@
     @apply b-checkbox;
   }
 
+  /*
+   * A group of radios (radio_fields, RadioSelect): a segmented control, as
+   * GitHub's. The radios stay, out of sight, for the keyboard and the form;
+   * the chosen option stands out, the focus shows on its segment. Vertical
+   * groups (without .inline) are a column of segments.
+   */
+  /* inline-flex!: Django's .inline class is a utility of Tailwind too (display: inline) */
+  :is(div, ul).radiolist {
+    @apply m-0 inline-flex! max-w-full list-none flex-wrap gap-0.5 rounded-md border border-line bg-muted p-0.5;
+  }
+
+  :is(div, ul).radiolist:not(.inline) {
+    @apply flex-col;
+  }
+
+  :is(div, ul).radiolist > :is(div, li) {
+    @apply m-0 p-0;
+  }
+
+  :is(div, ul).radiolist label {
+    @apply relative flex h-7 cursor-pointer items-center gap-0 rounded-[calc(var(--baton-radius)-0.125rem)] px-3 text-sm font-medium whitespace-nowrap text-fg-muted hover:text-fg;
+  }
+
+  :is(div, ul).radiolist label:has(input:checked) {
+    @apply bg-overlay text-fg shadow-sm ring-1 ring-line;
+  }
+
+  :is(div, ul).radiolist label:has(input:focus-visible) {
+    @apply outline-2 outline-offset-1 outline-ring;
+  }
+
+  :is(div, ul).radiolist label:has(input:disabled) {
+    @apply cursor-not-allowed opacity-50;
+  }
+
+  :is(div, ul).radiolist input[type='radio'] {
+    @apply sr-only;
+  }
+
   /* errors */
   .b-fieldset .form-row.errors {
     @apply bg-danger-subtle/40;

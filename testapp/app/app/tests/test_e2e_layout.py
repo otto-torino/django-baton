@@ -85,3 +85,16 @@ class TestBatonLayout(PlaywrightTestCase):
         box = messages.bounding_box()
         self.assertLessEqual(box["y"] + box["height"], title["y"])
         self.assertTrue(messages.evaluate("ul => !!ul.closest('#content-start')"))
+
+    def test_a_group_of_radios_is_a_segmented_control(self):
+        page = self.login("/admin/news/news/1/change/")
+        self.wait_baton_ready()
+        labels = page.locator("#id_status label")
+        # the options side by side, on one line
+        tops = {round(box["y"]) for box in (labels.nth(i).bounding_box() for i in range(labels.count()))}
+        self.assertEqual(len(tops), 1)
+        # a click on a segment chooses it; the arrows move the choice
+        labels.nth(1).click()
+        self.assertTrue(page.locator("#id_status_1").is_checked())
+        page.keyboard.press("ArrowRight")
+        self.assertTrue(page.locator("#id_status_2").is_checked())
