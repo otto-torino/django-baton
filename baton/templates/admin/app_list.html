@@ -1,0 +1,38 @@
+{% load i18n baton_tags %}
+{% comment %}
+The apps and their models, as boxes (the dashboard and the index of an app):
+each model with the icon of its menu voice, its list, and "Add" when allowed.
+Django's classes (module, app-LABEL, model-NAME, addlink) stay.
+{% endcomment %}
+{% if app_list %}
+  <div class="b-app-grid{% if app_list|length == 1 %} is-single{% endif %}">
+  {% for app in app_list %}
+    <section class="app-{{ app.app_label }} module b-app-card{% if app.app_url in request.path|urlencode %} current-app{% endif %}" aria-labelledby="app-{{ app.app_label }}-title">
+      <div class="b-card-header justify-between">
+        <a href="{{ app.app_url }}" class="section text-fg no-underline hover:text-link hover:underline" id="app-{{ app.app_label }}-title">{{ app.name }}</a>
+        <span class="b-badge" title="{% translate 'Models' %}">{{ app.models|length }}</span>
+      </div>
+      <ul class="b-app-models">
+        {% for model in app.models %}
+          {% with model_name=model.object_name|lower %}
+          <li class="model-{{ model_name }}{% if model.admin_url in request.path|urlencode %} current-model{% endif %}">
+            <span class="b-nav-icon">{% baton_model_icon model.admin_url %}</span>
+            {% if model.admin_url %}
+              <a href="{{ model.admin_url }}" class="b-app-model" id="{{ app.app_label }}-{{ model_name }}"{% if model.admin_url in request.path|urlencode %} aria-current="page"{% endif %}>{{ model.name }}</a>
+            {% else %}
+              <span class="b-app-model" id="{{ app.app_label }}-{{ model_name }}">{{ model.name }}</span>
+            {% endif %}
+            {% if model.view_only %}<span class="b-tag">{% translate 'View' %}</span>{% endif %}
+            {% if model.add_url %}
+              <a href="{{ model.add_url }}" class="addlink b-btn b-btn-ghost b-btn-sm" aria-describedby="{{ app.app_label }}-{{ model_name }}">{% baton_icon "plus" "size-3.5" %}{% translate 'Add' %}</a>
+            {% endif %}
+          </li>
+          {% endwith %}
+        {% endfor %}
+      </ul>
+    </section>
+  {% endfor %}
+  </div>
+{% else %}
+  <div class="b-card px-6 py-12 text-center text-fg-muted">{% translate 'You don’t have permission to view or edit anything.' %}</div>
+{% endif %}

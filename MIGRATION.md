@@ -185,3 +185,14 @@ project may have to act on. It grows with the rewrite.
   Pinned and Recent are closed; the section of the current page is open.
 - `BATON['MENU_SECTIONS_ALWAYS_OPEN'] = True` keeps them all open, as plain
   headings.
+
+## Dashboard and secondary pages
+
+- The dashboard greets the user, under the `INDEX_TITLE`, and shows the apps
+  as boxes (`admin/app_list.html`, used by the index of each app too): each
+  model with the icon of its menu voice and "Add" when allowed. The recent
+  actions stay on the side.
+- The delete confirmations are a "danger zone" box: the summary as counts,
+  the objects folded away, a red button.
+- The change history is a timeline; the password change, its confirmation and
+  the logout page are in the new style (`registration/` templates).

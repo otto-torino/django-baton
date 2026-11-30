@@ -1,0 +1,26 @@
+{% extends "admin/index.html" %}
+{% comment %}
+Extends Django's own dashboard: a greeting, the apps as boxes
+(admin/app_list.html), the recent actions on the side.
+{% endcomment %}
+{% load i18n baton_tags %}
+
+{% block extrastyle %}{% endblock %}
+
+{% block content_title %}
+{% if app_label %}
+  {# the index of an app (Django's app_index.html extends this template) #}
+  <h1 class="m-0 text-2xl/tight font-semibold">{{ title }}</h1>
+{% else %}
+  {% now "G" as hour %}
+  {% firstof user.get_short_name user.get_username as name %}
+  <div class="min-w-0">
+    <p class="m-0 mb-1 text-sm text-fg-muted">{{ title }}</p>
+    <h1 class="m-0 text-2xl/tight font-semibold">
+      {% if hour|add:"0" < 12 %}{% blocktranslate %}Good morning, {{ name }}!{% endblocktranslate %}
+      {% elif hour|add:"0" < 18 %}{% blocktranslate %}Good afternoon, {{ name }}!{% endblocktranslate %}
+      {% else %}{% blocktranslate %}Good evening, {{ name }}!{% endblocktranslate %}{% endif %}
+    </h1>
+  </div>
+{% endif %}
+{% endblock %}

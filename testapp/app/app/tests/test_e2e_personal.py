@@ -24,6 +24,9 @@ class TestBatonPinnedAndRecent(PlaywrightTestCase):
 
     def open_section(self, label):
         self.section(label).locator("summary").click()
+        # remembered on the toggle event, which comes a moment after the click
+        key = label.lower()
+        self.page.wait_for_function(f"JSON.parse(localStorage.getItem('baton-sections') || '{{}}')['{key}'] === true")
 
     def test_recent_pages(self):
         self.visit("/en/admin/news/tag/")
@@ -93,6 +96,8 @@ class TestBatonPinnedAndRecent(PlaywrightTestCase):
         expect(system).to_have_attribute("open", "")
         system.locator(":scope > summary").click()
         expect(system).not_to_have_attribute("open", "")
+        # remembered on the toggle event, which comes a moment after the click
+        page.wait_for_function("JSON.parse(localStorage.getItem('baton-sections') || '{}').system === false")
         self.visit("/en/admin/")
         expect(system).not_to_have_attribute("open", "")
         # the section of the current page opens all the same

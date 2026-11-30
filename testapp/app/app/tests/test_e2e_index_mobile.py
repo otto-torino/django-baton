@@ -28,8 +28,10 @@ class TestBatonIndexMobile(PlaywrightTestCase):
 
     def test_content(self):
         page = self.page
+        # a greeting, with the INDEX_TITLE above it
         page_title = page.locator("#content h1")
-        self.assertEqual(page_title.inner_text().strip(), "Baton administration")
+        self.assertRegex(page_title.inner_text().strip(), r"^Good (morning|afternoon|evening), admin!$")
+        self.assertEqual(page.locator(".titles p").first.inner_text().strip(), "Baton administration")
         self.assertTrue(page_title.is_visible())
         self.assertTrue(page.locator("#recent-actions-module").is_visible())
         self.assertEqual(page.locator("#content-main .module").count(), 3)

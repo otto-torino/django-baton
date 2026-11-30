@@ -86,3 +86,4 @@ jobs:
         app.tests.test_e2e_notify
         app.tests.test_e2e_palette
         app.tests.test_e2e_personal
+        app.tests.test_e2e_pages

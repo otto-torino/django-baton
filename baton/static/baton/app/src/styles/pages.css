@@ -1,5 +1,35 @@
 /* The secondary pages: delete confirmations, object history, narrow forms */
 @layer components {
+  /* the apps and their models (dashboard, app index) */
+  .b-app-grid {
+    @apply grid items-start gap-4 md:grid-cols-2;
+  }
+
+  /* one app (its index): one column */
+  .b-app-grid.is-single {
+    @apply max-w-3xl md:grid-cols-1;
+  }
+
+  .b-app-card.module {
+    @apply m-0;
+  }
+
+  .b-app-models {
+    @apply m-0 list-none p-0;
+  }
+
+  .b-app-models > li {
+    @apply flex min-h-11 items-center gap-3 border-b border-line-muted px-4 py-1.5 last:border-b-0 hover:bg-muted;
+  }
+
+  .b-app-model {
+    @apply min-w-0 flex-1 truncate text-sm font-medium text-fg no-underline hover:text-link hover:underline;
+  }
+
+  .b-app-models .addlink {
+    @apply ms-auto;
+  }
+
   /* GitHub's "danger zone": a box with a red border */
   .baton-delete {
     @apply max-w-3xl;

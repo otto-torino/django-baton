@@ -25,7 +25,7 @@ from ..config import get_config
 from ..ai import AIModels
 from ..i18n import js_catalog
 from ..icons import render_icon
-from ..menu import page_icon, sidebar_menu
+from ..menu import _path_without_language, page_icon, sidebar_menu, url_icons
 from ..palette import palette_data
 
 register = template.Library()
@@ -94,6 +94,16 @@ def baton_page_icon(context: Context) -> str:
         return ""
     name = page_icon(request)
     return render_icon(name, "size-5") if name else ""
+
+
+@register.simple_tag(takes_context=True)
+def baton_model_icon(context: Context, url: str | None, css_class: str = "") -> str:
+    """The icon of the menu voice of a url (a changelist), or a table."""
+    request = context.get("request")
+    name = None
+    if request is not None and url and getattr(request, "user", None) and request.user.is_active:
+        name = url_icons(request).get(_path_without_language(str(url)))
+    return render_icon(name or "table-2", css_class)
 
 
 @register.simple_tag(takes_context=True)

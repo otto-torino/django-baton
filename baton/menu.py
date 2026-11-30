@@ -310,3 +310,27 @@ def page_icon(request: HttpRequest) -> str | None:
     if parent is not None:
         return str(parent.get("icon") or DEFAULT_ICONS.get(parent.get("type", ""), "folder"))
     return DEFAULT_ICONS.get(voice.get("type", ""))
+
+
+def url_icons(request: HttpRequest) -> dict[str, str]:
+    """The icon of each url of the menu (without the language prefix), once per
+    request: the icon of its voice, of the voice holding it, or the default of
+    its type."""
+    cached: dict[str, str] | None = getattr(request, "_baton_url_icons", None)
+    if cached is not None:
+        return cached
+    icons: dict[str, str] = {}
+
+    def walk(voices: list[Voice], inherited: str | None) -> None:
+        for voice in voices:
+            own = voice.get("icon") or None
+            url = voice.get("url")
+            if url and voice.get("type") != "title":
+                fallback = DEFAULT_ICONS.get(str(voice.get("type")), "link-2")
+                icons.setdefault(_path_without_language(str(url)), str(own or inherited or fallback))
+            # the children of a title do not take its icon, the ones of a voice do
+            walk(voice.get("children", []) or [], None if voice.get("type") == "title" else (own or inherited))
+
+    walk(_active_voices(request), None)
+    setattr(request, "_baton_url_icons", icons)
+    return icons

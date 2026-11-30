@@ -16,8 +16,10 @@ class TestBatonIndex(PlaywrightTestCase):
         page = self.page
 
         # page title
+        # a greeting, with the INDEX_TITLE above it
         page_title = page.locator("#content h1")
-        self.assertEqual(page_title.inner_html(), "Baton administration")
+        self.assertRegex(page_title.inner_text().strip(), r"^Good (morning|afternoon|evening), admin!$")
+        self.assertEqual(page.locator(".titles p").first.inner_text().strip(), "Baton administration")
         self.assertTrue(page_title.is_visible())
 
         # recent actions
