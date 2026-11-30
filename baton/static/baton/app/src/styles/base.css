@@ -70,7 +70,8 @@
     vertical-align: middle;
     cursor: pointer;
     border: 1px solid var(--baton-control-border);
-    border-radius: 0.25rem;
+    /* the radius of the theme, as the small elements (radius-sm) */
+    border-radius: calc(var(--baton-radius) * 0.67);
     background-color: var(--baton-canvas);
     transition:
       background-color 0.12s,
