@@ -23,17 +23,13 @@ def admin_change_path():
 class TestBatonLayout(PlaywrightTestCase):
     viewport = {"width": 1400, "height": 900}
 
-    def test_breadcrumbs_show_the_home_icon_once(self):
+    def test_breadcrumbs_in_the_header(self):
         page = self.login("/admin/news/news/1/change/")
         self.wait_baton_ready()
-
-        icons = page.evaluate(
-            """Array.from(document.querySelectorAll('.breadcrumbs a'))
-                .filter(a => getComputedStyle(a, '::before').content.includes('home'))
-                .length"""
-        )
-        self.assertEqual(icons, 1)
-        # Django >= 6.1: no list markers on the crumbs
+        crumbs = page.locator("#header .breadcrumbs li")
+        expect(crumbs.first).to_have_text("Home")
+        expect(crumbs.last).to_have_attribute("aria-current", "page")
+        # Django >= 6.1 renders them as a list: no list markers
         markers = page.evaluate(
             """Array.from(document.querySelectorAll('.breadcrumbs li'))
                 .filter(li => getComputedStyle(li).display === 'list-item')
@@ -41,12 +37,12 @@ class TestBatonLayout(PlaywrightTestCase):
         )
         self.assertEqual(markers, 0)
 
-    def test_title_keeps_its_band(self):
+    def test_the_title_of_a_change_form_is_its_object(self):
         page = self.login("/admin/news/news/1/change/")
         self.wait_baton_ready()
-
         title = page.locator("#content h1").first
-        self.assertEqual(title.evaluate("h1 => getComputedStyle(h1).paddingTop"), "16px")
+        expect(title).to_contain_text("#1")
+        expect(page.locator(".titles p").first).to_contain_text("News")
 
     def test_fields_of_a_row_stay_side_by_side(self):
         page = self.login("/admin/news/news/1/change/")
@@ -75,24 +71,18 @@ class TestBatonLayout(PlaywrightTestCase):
 
         actions = page.locator("#content-main form .actions")
         expect(actions).to_be_visible()
-        tabs = page.locator(".nav-tabs").bounding_box()
+        tabs = page.locator(".b-underline-nav").bounding_box()
         self.assertLess(actions.bounding_box()["y"], tabs["y"])
 
-    def test_messages_stay_below_the_title(self):
-        # Django >= 6.1 wraps the title in .titles-and-tools: the messages
-        # leave the top of the page for the content all the same
+    def test_messages_are_above_the_title(self):
+        # a banner at the top of the content, as GitHub's flash messages
         page = self.login("/admin/news/news/1/change/")
         self.wait_baton_ready()
         page.locator("input[name=_continue]").first.click()
         self.wait_baton_ready()
-
         messages = page.locator(".messagelist")
         expect(messages).to_be_visible()
-        # right below the title, as before Django 6.1
-        self.assertTrue(messages.evaluate("ul => ul.previousElementSibling.matches('#content h1')"))
-        content = page.locator("#content").bounding_box()
+        title = page.locator("#content h1").first.bounding_box()
         box = messages.bounding_box()
-        self.assertGreaterEqual(box["x"], content["x"])
-        # and above the object tools, not under them
-        tools = page.locator(".object-tools").first.bounding_box()
-        self.assertGreaterEqual(tools["y"], box["y"] + box["height"])
+        self.assertLessEqual(box["y"] + box["height"], title["y"])
+        self.assertTrue(messages.evaluate("ul => !!ul.closest('#content-start')"))

@@ -39,8 +39,10 @@ function container () {
 
 export function notify (level, message, { timeout } = {}) {
   const tone = level in ICONS ? level : 'info'
+  // the class of an error is baton-toast-danger, as in Baton 5
+  const variant = tone === 'error' ? 'danger' : tone
   const toast = document.createElement('div')
-  toast.className = `baton-toast baton-toast-${tone} pointer-events-auto flex items-start gap-3 rounded-lg border border-line bg-surface p-3 pe-2 text-sm shadow-lg transition-[opacity,translate] duration-200 starting:translate-y-2 starting:opacity-0`
+  toast.className = `baton-toast baton-toast-${variant} pointer-events-auto flex items-start gap-3 rounded-lg border border-line bg-surface p-3 pe-2 text-sm shadow-lg transition-[opacity,translate] duration-200 starting:translate-y-2 starting:opacity-0`
   toast.setAttribute('role', tone === 'error' || tone === 'danger' ? 'alert' : 'status')
   toast.innerHTML = `
     <span class="mt-0.5 ${TONES[tone]}">${icon(ICONS[tone])}</span>

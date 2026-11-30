@@ -9,6 +9,15 @@
     @apply max-w-5xl;
   }
 
+  /* the admin actions of a change form (Django >= 6.1) */
+  .baton-form-actions {
+    @apply mb-6 flex flex-wrap items-center gap-2;
+  }
+
+  .baton-form-actions select {
+    @apply b-select h-8 w-auto text-[0.8125rem];
+  }
+
   /* fieldsets */
   .b-fieldset {
     @apply b-card mb-6 min-w-0 overflow-visible p-0;

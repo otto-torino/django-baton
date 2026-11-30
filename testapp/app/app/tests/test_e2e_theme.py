@@ -10,7 +10,7 @@ class TestBatonTheme(PlaywrightTestCase):
         self.wait_baton_ready()
 
     def test_theme(self):
-        theme = self.page.locator("html").get_attribute("data-bs-theme")
+        theme = self.page.locator("html").get_attribute("data-theme")
         self.assertIn(theme, ["light", "dark"])
 
     def test_the_scheme_follows_the_theme_not_the_system(self):
@@ -27,7 +27,7 @@ class TestBatonTheme(PlaywrightTestCase):
                 page.click("input[type=submit]")
                 page.wait_for_selector("body.baton-ready")
 
-                self.assertEqual(page.locator("html").get_attribute("data-bs-theme"), theme)
+                self.assertEqual(page.locator("html").get_attribute("data-theme"), theme)
                 self.assertEqual(
                     page.evaluate("getComputedStyle(document.documentElement).colorScheme"),
                     theme,

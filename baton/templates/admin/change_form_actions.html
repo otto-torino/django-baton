@@ -1,0 +1,6 @@
+{% load i18n %}
+{# The admin actions of a change form (Django >= 6.1): in line, above the form, not the bar of the selected rows of a changelist. #}
+<div class="actions baton-form-actions">
+  {% for field in action_form %}{% if field.label %}<label class="flex items-center gap-2"><span class="text-sm text-fg-muted">{{ field.label }}</span>{{ field }}</label>{% else %}{{ field }}{% endif %}{% endfor %}
+  <button type="submit" class="b-btn b-btn-sm" name="index" value="{{ action_index|default:0 }}">{% translate "Run" %}</button>
+</div>

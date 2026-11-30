@@ -138,7 +138,7 @@
     <main id="content-start" class="min-w-0 flex-1 px-4 py-6 lg:px-8" tabindex="-1">
       {% block messages %}
         {% if messages %}
-          <ul class="messagelist">{% for message in messages %}
+          <ul class="messagelist" data-baton-controller="messages">{% for message in messages %}
             <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message|capfirst }}</li>
           {% endfor %}</ul>
         {% endif %}

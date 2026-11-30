@@ -8,8 +8,9 @@ class TestBatonIndex(PlaywrightTestCase):
         self.wait_baton_ready()
 
     def test_navbar(self):
-        site_name = self.page.locator("#site-name a")
-        self.assertEqual(site_name.inner_html(), "Baton Test App")
+        site_name = self.page.locator("#header #site-name")
+        self.assertEqual(site_name.inner_text().strip(), "Baton Test App")
+        self.assertTrue(site_name.get_attribute("href").endswith("/admin/"))
 
     def test_content(self):
         page = self.page
@@ -25,20 +26,11 @@ class TestBatonIndex(PlaywrightTestCase):
         self.assertEqual(page.locator("#content-main .module").count(), 3)
 
     def test_footer(self):
-        links = self.page.locator("#footer .col-sm-4 p")
-        self.assertEqual(links.count(), 3)
+        footer = self.page.locator("#footer .site-footer")
         # support
-        self.assertEqual(
-            links.nth(0).locator("a").get_attribute("href"),
-            "mailto:mail@otto.to.it",
-        )
-        self.assertEqual(links.nth(0).inner_text().strip(), "help Support")
+        support = footer.get_by_role("link", name="Support")
+        self.assertEqual(support.get_attribute("href"), "mailto:mail@otto.to.it")
         # copyright
-        self.assertEqual(
-            links.nth(1).inner_text().strip(), "Copyright © 2026 Otto srl"
-        )
+        self.assertIn("Copyright © 2026 Otto srl", footer.inner_text())
         # powered by
-        self.assertEqual(
-            links.nth(2).inner_text().strip(),
-            "Baton Test App · Developed by Otto srl",
-        )
+        self.assertIn("Baton Test App · Developed by Otto srl", footer.inner_text())
