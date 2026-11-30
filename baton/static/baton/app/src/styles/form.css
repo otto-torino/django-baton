@@ -310,12 +310,138 @@
     display: none;
   }
 
-  .datetimeshortcuts {
-    @apply ms-2 inline-flex items-center gap-1 text-xs text-fg-muted;
+  .b-field p.date {
+    @apply m-0 flex flex-wrap items-center gap-2;
   }
 
-  .datetimeshortcuts a {
-    @apply font-medium;
+  /*
+   * The shortcuts of Django (DateTimeShortcuts): "Today" / "Now" as a small
+   * button, the calendar and the clock as Lucide icons, on the line of the
+   * field. font-size 0 hides the "&nbsp;|&nbsp;" between them. ! : widgets.css
+   * comes later, outside the layers.
+   */
+  .datetimeshortcuts {
+    @apply ms-0! inline-flex! items-center gap-1 text-[0px]!;
+  }
+
+  .datetimeshortcuts > a,
+  .datetimeshortcuts > button {
+    @apply inline-flex! h-8! cursor-pointer items-center rounded-md! border! border-btn-line! bg-btn! px-2.5! text-[0.8125rem]! font-medium text-fg! no-underline! hover:bg-btn-hover!;
+  }
+
+  .datetimeshortcuts > button {
+    @apply w-8! justify-center px-0!;
+  }
+
+  .datetimeshortcuts .date-icon,
+  .datetimeshortcuts .clock-icon {
+    @apply block size-4! bg-current! text-fg-muted;
+    background-image: none !important;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v3'/%3E%3Cpath d='M16 2v3'/%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Cpath d='M3 9h18'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  .datetimeshortcuts .clock-icon {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
+  }
+
+  /*
+   * The calendar and the clock of Django, as Baton's popovers: the month and
+   * its arrows, the days as rounded buttons (today in bold, the chosen one
+   * filled), the times as menu items. ! : widgets.css, later, outside the layers.
+   */
+  .calendarbox {
+    @apply w-72!;
+  }
+
+  .clockbox {
+    @apply w-56!;
+  }
+
+  .calendarbox,
+  .clockbox {
+    @apply z-50 rounded-xl! border-0! bg-surface! p-2! text-start! text-sm! text-fg! shadow-lg! dark:bg-[#2a313c]!;
+  }
+
+  .calendar table {
+    @apply border-separate! border-spacing-0.5 bg-transparent!;
+  }
+
+  .calendar caption,
+  .calendarbox h2,
+  .clockbox h2 {
+    @apply border-0! bg-transparent! px-2! pt-1.5! pb-2! text-sm! font-semibold! text-fg!;
+  }
+
+  .calendarbox h2,
+  .clockbox h2 {
+    @apply text-start!;
+  }
+
+  .calendar caption {
+    @apply text-center!;
+  }
+
+  .calendarbox .calendarnav-previous,
+  .calendarbox .calendarnav-next {
+    @apply top-3.5! size-6! rounded-md bg-fg-muted! hover:bg-fg!;
+    /* Django's sprite would show through the mask */
+    background-image: none !important;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E") center / 1rem no-repeat;
+  }
+
+  .calendarbox .calendarnav-previous {
+    @apply start-3.5!;
+  }
+
+  .calendarbox .calendarnav-next {
+    @apply start-auto! end-3.5!;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
+  }
+
+  .calendar th {
+    @apply border-0! bg-transparent! p-1! text-xs! font-medium! text-fg-muted!;
+  }
+
+  .calendar td {
+    @apply border-0! bg-transparent! p-0! text-sm!;
+  }
+
+  .calendar td a,
+  .timelist a {
+    @apply rounded-md! px-1! py-1.5! text-fg! hover:bg-hover! focus:bg-hover! active:bg-selected!;
+  }
+
+  .calendar td.today a {
+    @apply font-semibold! text-accent-text!;
+  }
+
+  .calendar td.selected a {
+    @apply bg-accent! font-semibold! text-accent-fg!;
+  }
+
+  .calendar td.nonday {
+    @apply bg-transparent!;
+  }
+
+  .timelist a {
+    @apply px-2! text-start!;
+  }
+
+  /* Yesterday | Today | Tomorrow: small buttons, without the bars between them */
+  .calendar-shortcuts {
+    @apply mt-1 flex justify-center gap-1 border-0! border-t! border-line! bg-transparent! pt-2! pb-0! text-[0px]!;
+  }
+
+  .calendar-shortcuts a {
+    @apply rounded-md px-2 py-1 text-xs font-medium text-fg no-underline hover:bg-hover;
+  }
+
+  .calendar-cancel {
+    @apply mt-2! border-0! border-t! border-line! bg-transparent! pt-2! pb-0!;
+  }
+
+  .calendar-cancel a {
+    @apply rounded-md! py-1.5! text-center text-sm! text-fg-muted! no-underline hover:bg-hover! hover:text-fg!;
   }
 
   /* the note on the timezone, added by Django's script: under the field */
