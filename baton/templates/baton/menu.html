@@ -2,9 +2,9 @@
 <nav id="baton-menu" class="baton-menu flex flex-col gap-3" aria-label="{% translate 'Main menu' %}">
   {% for section in sections %}
     <div class="baton-menu-section{% if section.active %} is-active{% endif %}">
-      {% if section.label and section.items and section.children %}
-        {# a title with its own voices: it opens and closes #}
-        <details class="baton-menu-group"{% if section.open %} open{% endif %}>
+      {% if section.label and not always_open %}
+        {# every titled section opens and closes; the browser remembers it #}
+        <details class="baton-menu-group" data-baton-section="{{ section.key }}"{% if section.open %} open{% endif %}>
           <summary class="b-nav-heading" title="{{ section.label }}">
             <span class="b-nav-label">{{ section.label }}</span>
             {% baton_icon "chevron-down" "b-nav-chevron size-3.5" %}

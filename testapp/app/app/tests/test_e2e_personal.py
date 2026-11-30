@@ -1,3 +1,5 @@
+from django.conf import settings
+from django.test import override_settings
 from playwright.sync_api import expect
 
 from .utils import PlaywrightTestCase
@@ -20,10 +22,16 @@ class TestBatonPinnedAndRecent(PlaywrightTestCase):
             has=self.page.locator(".b-nav-heading", has_text=label)
         )
 
+    def open_section(self, label):
+        self.section(label).locator("summary").click()
+
     def test_recent_pages(self):
         self.visit("/en/admin/news/tag/")
         self.visit("/en/admin/news/news/1/change/")
         self.visit("/en/admin/news/news/")
+        # closed at first
+        expect(self.section("Recent").locator("details")).not_to_have_attribute("open", "")
+        self.open_section("Recent")
         # the last ones visited, newest first, without the current page
         recent = self.section("Recent").locator(".b-nav-list .b-nav-label")
         expect(recent).to_have_text(["Glen Hansard", "Tags"])
@@ -37,8 +45,12 @@ class TestBatonPinnedAndRecent(PlaywrightTestCase):
         pin = page.locator("[data-baton-pin]")
         expect(pin).to_be_visible()
         expect(pin).to_have_attribute("aria-pressed", "false")
+        muted = pin.evaluate("b => getComputedStyle(b).color")
         pin.click()
         expect(pin).to_have_attribute("aria-pressed", "true")
+        # it shows: another color, a background (after the transition of the button)
+        expect(pin).not_to_have_css("color", muted)
+        expect(pin).not_to_have_css("background-color", "rgba(0, 0, 0, 0)")
         expect(self.section("Pinned").locator(".b-nav-list .b-nav-label")).to_have_text(["News"])
         # on every page, and in the palette
         self.visit("/en/admin/")
@@ -46,7 +58,11 @@ class TestBatonPinnedAndRecent(PlaywrightTestCase):
         page.keyboard.press("Control+k")
         expect(page.locator(".b-palette-heading").first).to_have_text("Pinned")
         page.keyboard.press("Escape")
-        # unpinned from the sidebar
+        # unpinned from the sidebar, once its section is open; the section
+        # stays as the user left it
+        self.open_section("Pinned")
+        self.visit("/en/admin/")
+        expect(self.section("Pinned").locator("details")).to_have_attribute("open", "")
         voice = self.section("Pinned").locator(".baton-personal-voice")
         voice.hover()
         voice.locator(".baton-unpin").click()
@@ -70,3 +86,25 @@ class TestBatonPinnedAndRecent(PlaywrightTestCase):
         expect(voices).to_have_text(["<b>Tags</b>"])
         self.assertIsNone(page.evaluate("window.hacked"))
         expect(self.section("Pinned").locator("img")).to_have_count(0)
+
+    def test_sections_of_the_menu_are_remembered(self):
+        page = self.page
+        system = page.locator("details.baton-menu-group[data-baton-section=system]")
+        expect(system).to_have_attribute("open", "")
+        system.locator(":scope > summary").click()
+        expect(system).not_to_have_attribute("open", "")
+        self.visit("/en/admin/")
+        expect(system).not_to_have_attribute("open", "")
+        # the section of the current page opens all the same
+        self.visit("/en/admin/auth/user/")
+        expect(system).to_have_attribute("open", "")
+
+    def test_sections_always_open(self):
+        baton = {**settings.BATON, "MENU_SECTIONS_ALWAYS_OPEN": True}
+        with override_settings(BATON=baton):
+            self.visit("/en/admin/news/tag/")
+            self.visit("/en/admin/")
+            page = self.page
+            expect(page.locator("#baton-sidebar details.baton-menu-group")).to_have_count(0)
+            expect(page.locator("#baton-sidebar h2.b-nav-heading").first).to_be_visible()
+            expect(self.section("Recent").get_by_role("link", name="Tags")).to_be_visible()

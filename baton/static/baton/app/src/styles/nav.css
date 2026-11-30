@@ -146,13 +146,16 @@
     @apply opacity-100;
   }
 
-  /* the pin next to the title of a page */
+  /*
+   * the pin next to the title of a page: filled and blue once pinned (the
+   * button has utilities, b-btn-ghost, that a component rule would not beat)
+   */
   .baton-pin[aria-pressed='true'] {
-    @apply text-accent;
+    @apply bg-accent-subtle! text-accent-text!;
   }
 
   .baton-pin[aria-pressed='true'] .b-icon {
-    @apply fill-current text-accent;
+    @apply fill-current! text-accent-text!;
   }
 
   /* theme choice in the user menu */

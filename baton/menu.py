@@ -19,6 +19,7 @@ from django.conf import settings
 from django.contrib.admin import site
 from django.core.exceptions import ImproperlyConfigured
 from django.http import HttpRequest
+from django.utils.text import slugify
 from django.utils.translation import get_language_from_path
 
 from .config import get_config
@@ -241,16 +242,25 @@ def group_by_title(voices: list[Voice]) -> list[Voice]:
     for voice in voices:
         if voice["type"] == "title":
             current = {**voice, "items": list(voice.get("children", []) or [])}
+            # the key of its open state, remembered by the browser
+            current["key"] = slugify(str(voice.get("label") or "")) or f"section-{len(sections)}"
             sections.append(current)
             if current["items"]:
-                # it has its own voices: what follows does not belong to it
+                # it has its own voices: open as default_open says, and what
+                # follows does not belong to it
                 current = None
+            else:
+                # it heads the voices that follow: open, as they always showed
+                current["open"] = True
             continue
         if current is None:
-            current = {"type": "section", "label": "", "icon": None, "items": [], "active": False}
+            current = {"type": "section", "label": "", "icon": None, "items": [], "active": False, "open": True}
             sections.append(current)
         current["items"].append(voice)
         current["active"] = current.get("active") or voice.get("active", False)
+    # the section of the current page is open
+    for section in sections:
+        section["open"] = bool(section.get("open") or section.get("active"))
     return sections
 
 

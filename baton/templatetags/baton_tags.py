@@ -82,8 +82,8 @@ def baton_menu(context: Context) -> dict[str, Any]:
     """The sidebar menu, with the voice of the current page active."""
     request = context.get("request")
     if request is None or not getattr(request, "user", None) or not request.user.is_active:
-        return {"sections": []}
-    return {"sections": sidebar_menu(request)}
+        return {"sections": [], "always_open": False}
+    return {"sections": sidebar_menu(request), "always_open": bool(get_config("MENU_SECTIONS_ALWAYS_OPEN"))}
 
 
 @register.simple_tag(takes_context=True)
@@ -207,6 +207,7 @@ def baton_config() -> dict[str, Any]:
         "changeformFixedSubmitRow": get_config('CHANGEFORM_FIXED_SUBMIT_ROW'),
         "collapsableUserArea": get_config('COLLAPSABLE_USER_AREA'),
         "menuAlwaysCollapsed": get_config('MENU_ALWAYS_COLLAPSED'),
+        "menuSectionsAlwaysOpen": bool(get_config('MENU_SECTIONS_ALWAYS_OPEN')),
         "menuTitle": escapejs(get_config('MENU_TITLE')),
         "messagesToasts": get_config('MESSAGES_TOASTS'),
         "gravatarDefaultImg": get_config('GRAVATAR_DEFAULT_IMG'),

@@ -11,6 +11,7 @@ import Dispatcher from '../core/dispatcher'
 import { $$, jsonScript } from '../core/dom'
 import { t } from '../core/i18n'
 import { icon } from '../core/icons'
+import { sectionOpen } from './shell'
 
 const PINNED = 'baton-pinned'
 const RECENT = 'baton-recent'
@@ -85,22 +86,34 @@ function voice (page, { unpin = false } = {}) {
   return item
 }
 
-function section (label, pages, options) {
+// a section like the ones of the menu: it opens and closes (closed at first,
+// then as the user left it), unless MENU_SECTIONS_ALWAYS_OPEN
+function section (key, label, pages, { alwaysOpen, ...options }) {
   const wrapper = document.createElement('div')
   wrapper.className = 'baton-menu-section'
-  const heading = document.createElement('h2')
+  const heading = document.createElement(alwaysOpen ? 'h2' : 'summary')
   heading.className = 'b-nav-heading'
   heading.title = label
-  heading.innerHTML = '<span class="b-nav-label"></span>'
+  heading.innerHTML = `<span class="b-nav-label"></span>${alwaysOpen ? '' : icon('chevron-down', 'b-nav-chevron size-3.5')}`
   heading.firstChild.textContent = label
   const list = document.createElement('ul')
   list.className = 'b-nav-list'
   list.append(...pages.map((page) => voice(page, options)))
-  wrapper.append(heading, list)
+  if (alwaysOpen) {
+    wrapper.append(heading, list)
+  } else {
+    const details = document.createElement('details')
+    details.className = 'baton-menu-group'
+    details.dataset.batonSection = key
+    details.open = sectionOpen(key, false)
+    details.append(heading, list)
+    wrapper.append(details)
+  }
   return wrapper
 }
 
-controller('personal', (container) => {
+controller('personal', (container, { config }) => {
+  const alwaysOpen = Boolean(config.menuSectionsAlwaysOpen)
   const current = jsonScript('baton-page')
   const here = valid(current) ? current : null
 
@@ -130,9 +143,10 @@ controller('personal', (container) => {
       .filter((page) => page.url !== here?.url && !pinnedUrls.has(page.url))
       .slice(0, SHOW_RECENT)
     container.replaceChildren()
-    if (pinned.length) container.append(section(t('pinned'), pinned, { unpin: true }))
-    if (recent.length) container.append(section(t('recent'), recent))
+    if (pinned.length) container.append(section('pinned', t('pinned'), pinned, { alwaysOpen, unpin: true }))
+    if (recent.length) container.append(section('recent', t('recent'), recent, { alwaysOpen }))
     syncButtons()
+    document.dispatchEvent(new CustomEvent('baton:personal-rendered'))
   }
 
   document.addEventListener('baton:pinned', render)

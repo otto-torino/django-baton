@@ -175,3 +175,13 @@ project may have to act on. It grows with the rewrite.
 - A page takes part when its template renders `json_script#baton-page`
   (`{% baton_page_meta label detail as meta %}{{ meta|json_script:"baton-page" }}`),
   as Baton's changelist and change form do. `onPinnedChange` is emitted.
+
+## Sections of the sidebar
+
+- Every titled section of the sidebar opens and closes (the titles of `MENU`,
+  Pinned and Recent), and the browser remembers how the user left each one
+  (`localStorage['baton-sections']`). At first, a title heading the voices
+  that follow it is open, a title with its own voices follows `default_open`,
+  Pinned and Recent are closed; the section of the current page is open.
+- `BATON['MENU_SECTIONS_ALWAYS_OPEN'] = True` keeps them all open, as plain
+  headings.

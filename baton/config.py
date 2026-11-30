@@ -27,6 +27,7 @@ default_config: dict[str, Any] = {
     "CHANGEFORM_FIXED_SUBMIT_ROW": True,
     "GROUP_TRANSLATED_FIELDS": True,
     "MENU_ALWAYS_COLLAPSED": False,
+    "MENU_SECTIONS_ALWAYS_OPEN": False,
     "MESSAGES_TOASTS": False,
     "GRAVATAR_DEFAULT_IMG": "retro",
     "GRAVATAR_ENABLED": True,
