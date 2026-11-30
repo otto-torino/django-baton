@@ -98,3 +98,19 @@ class TestBatonLayout(PlaywrightTestCase):
         self.assertTrue(page.locator("#id_status_1").is_checked())
         page.keyboard.press("ArrowRight")
         self.assertTrue(page.locator("#id_status_2").is_checked())
+
+    def test_a_yes_no_field_is_a_segmented_control(self):
+        page = self.login("/admin/auth/user/1/change/")
+        self.wait_baton_ready()
+        box = page.locator("#id_is_staff")
+        label = page.locator("label[for=id_is_staff]")
+        # the label above, as the other fields; the control wide enough for "No | Yes"
+        self.assertLess(label.bounding_box()["y"], box.bounding_box()["y"])
+        self.assertGreater(box.bounding_box()["width"], 60)
+        self.assertEqual(box.evaluate("e => getComputedStyle(e, '::after').content"), '"Yes"')
+        # still a checkbox: a click and the space bar change the answer
+        checked = box.is_checked()
+        box.click()
+        self.assertEqual(box.is_checked(), not checked)
+        page.keyboard.press("Space")
+        self.assertEqual(box.is_checked(), checked)

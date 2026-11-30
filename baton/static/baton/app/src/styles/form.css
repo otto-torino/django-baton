@@ -126,17 +126,45 @@
     @apply m-0 min-w-0 border-0 p-0;
   }
 
-  /* checkboxes: the box, then the label beside it */
+  /*
+   * A yes / no field: the label above, as the other fields, and the checkbox
+   * as a segmented control "No | Yes", as the groups of radios. It stays a
+   * checkbox (the space bar, the screen readers, the form); its two segments
+   * are its ::before and ::after, with the words of Django (--baton-no,
+   * --baton-yes, set by admin/base.html).
+   */
   .b-field .checkbox {
-    @apply flex items-center gap-2;
+    @apply flex flex-col-reverse items-start gap-1.5;
   }
 
-  .b-field .checkbox input[type='checkbox'] {
-    @apply b-checkbox;
+  .b-field .checkbox > input[type='checkbox'] {
+    @apply inline-grid! h-8 w-auto min-w-24 cursor-pointer grid-cols-2 gap-0.5 rounded-md! border! border-line! bg-muted! p-0.5;
+    place-content: stretch;
   }
 
-  .b-field .checkbox .b-field-label {
-    @apply font-normal;
+  .b-field .checkbox > input[type='checkbox']::before,
+  .b-field .checkbox > input[type='checkbox']::after {
+    @apply grid h-auto w-auto scale-100 place-items-center rounded-[calc(var(--baton-radius)-0.125rem)] bg-transparent px-3 text-sm font-medium whitespace-nowrap text-fg-muted transition-colors;
+    mask: none;
+    transform: none;
+  }
+
+  .b-field .checkbox > input[type='checkbox']::before {
+    content: var(--baton-no, 'No');
+  }
+
+  .b-field .checkbox > input[type='checkbox']::after {
+    content: var(--baton-yes, 'Yes');
+  }
+
+  /* the current answer stands out */
+  .b-field .checkbox > input[type='checkbox']:not(:checked)::before,
+  .b-field .checkbox > input[type='checkbox']:checked::after {
+    @apply bg-overlay text-fg shadow-sm ring-1 ring-line;
+  }
+
+  .b-field .checkbox > input[type='checkbox']:checked {
+    @apply border-line! bg-muted!;
   }
 
   /* controls */

@@ -28,6 +28,8 @@
 </script>
 <link rel="stylesheet" href="{% static 'baton/app/dist/baton.css' %}"{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>
 {% include "baton/theme.html" with theme=baton_theme %}
+{# the words of the yes / no fields, drawn by the CSS (form.css) #}
+<style{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>:root { --baton-no: "{% translate 'No' %}"; --baton-yes: "{% translate 'Yes' %}"; }</style>
 <script src="{% static 'baton/app/dist/baton.js' %}"{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}></script>
 {% block dark-mode-vars %}{% endblock %}
 {% block extrastyle %}{% endblock %}
