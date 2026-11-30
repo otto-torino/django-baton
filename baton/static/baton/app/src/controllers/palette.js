@@ -13,8 +13,9 @@ import { $, debounce, jsonScript } from '../core/dom'
 import { t } from '../core/i18n'
 import { icon } from '../core/icons'
 import theme from '../core/theme'
+import { pinnedPages } from './personal'
 
-const GROUPS = ['recent', 'pages', 'add', 'commands', 'custom', 'results']
+const GROUPS = ['pinned', 'recent', 'pages', 'add', 'commands', 'custom', 'results']
 const LIMIT = 8
 const registered = []
 
@@ -83,6 +84,7 @@ controller('palette', (dialog) => {
   let request = null
 
   const groupLabel = {
+    pinned: t('pinned'),
     recent: t('paletteRecent'),
     pages: t('palettePages'),
     add: t('paletteAdd'),
@@ -91,7 +93,12 @@ controller('palette', (dialog) => {
     results: t('paletteResults'),
   }
 
-  const allItems = () => [...data.items, ...commands(data.links || {}), ...registered]
+  const allItems = () => [
+    ...pinnedPages().map((page) => ({ ...page, group: 'pinned' })),
+    ...data.items,
+    ...commands(data.links || {}),
+    ...registered,
+  ]
 
   const pick = (query) => {
     const scored = allItems()
@@ -107,7 +114,7 @@ controller('palette', (dialog) => {
       const items = scored.filter(({ item }) => item.group === group)
       if (query) items.sort((a, b) => b.score - a.score)
       // without a query: what was changed lately, the pages, the commands
-      const limit = query ? LIMIT : { recent: 5, pages: 12, add: 0, commands: 10, custom: 10 }[group] ?? LIMIT
+      const limit = query ? LIMIT : { pinned: 8, recent: 5, pages: 12, add: 0, commands: 10, custom: 10 }[group] ?? LIMIT
       if (items.length && limit) groups.push({ group, best: items[0].score, items: items.slice(0, limit).map(({ item }) => item) })
     }
     // with a query, the group of the best match first

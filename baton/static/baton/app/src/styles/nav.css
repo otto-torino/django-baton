@@ -125,6 +125,36 @@
     @apply font-semibold;
   }
 
+  /* pinned and recent pages, above the menu */
+  .baton-personal:not(:empty) {
+    @apply mb-3 flex flex-col gap-3;
+  }
+
+  .baton-personal-voice {
+    @apply relative;
+  }
+
+  .baton-personal-voice > .b-nav-item {
+    @apply pe-8;
+  }
+
+  .baton-unpin {
+    @apply absolute end-1 top-1/2 grid size-6 -translate-y-1/2 cursor-pointer place-items-center rounded-md text-fg-muted opacity-0 hover:bg-hover hover:text-fg focus-visible:opacity-100;
+  }
+
+  .baton-personal-voice:hover > .baton-unpin {
+    @apply opacity-100;
+  }
+
+  /* the pin next to the title of a page */
+  .baton-pin[aria-pressed='true'] {
+    @apply text-accent;
+  }
+
+  .baton-pin[aria-pressed='true'] .b-icon {
+    @apply fill-current text-accent;
+  }
+
   /* theme choice in the user menu */
   .b-theme-choice {
     @apply flex flex-1 cursor-pointer flex-col items-center gap-1 rounded-md border border-transparent px-1 py-2 text-xs text-fg-muted hover:bg-hover hover:text-fg;
@@ -155,6 +185,10 @@
 
     :root[data-sidebar='collapsed'] .baton-sidebar .b-nav-item {
       @apply justify-center px-0;
+    }
+
+    :root[data-sidebar='collapsed'] .baton-unpin {
+      display: none;
     }
 
     :root[data-sidebar='collapsed'] .baton-sidebar-collapse-icon {

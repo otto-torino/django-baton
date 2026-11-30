@@ -165,3 +165,13 @@ project may have to act on. It grows with the rewrite.
   button to show the password; with `LOGIN_SPLASH`, its image fills the left
   half of wide screens. `#id_username`, `#id_password`, `#login-form` and the
   password reset link stay.
+
+## Pinned and recent pages
+
+- The sidebar shows, above the menu, the pages the user pinned (the pin next
+  to the title of a changelist or of a change form) and the last ones they
+  visited. Both are kept by the browser (`localStorage['baton-pinned']`,
+  `localStorage['baton-recent']`); the pinned pages are in the palette too.
+- A page takes part when its template renders `json_script#baton-page`
+  (`{% baton_page_meta label detail as meta %}{{ meta|json_script:"baton-page" }}`),
+  as Baton's changelist and change form do. `onPinnedChange` is emitted.

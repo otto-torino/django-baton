@@ -20,6 +20,7 @@ import { notify } from './core/toasts'
 
 import './controllers/ui'
 import './controllers/shell'
+import './controllers/personal'
 import './controllers/language-switcher'
 import './controllers/changelist'
 import './controllers/sortable'

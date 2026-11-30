@@ -97,6 +97,21 @@ def baton_page_icon(context: Context) -> str:
 
 
 @register.simple_tag(takes_context=True)
+def baton_page_meta(context: Context, label: Any, detail: Any = "") -> dict[str, str]:
+    """What the sidebar remembers of the page (pinned, recent): json_script#baton-page."""
+    request = context.get("request")
+    if request is None or not getattr(request, "user", None) or not request.user.is_active:
+        return {}
+    name = page_icon(request)
+    return {
+        "url": request.path,
+        "label": str(label),
+        "detail": str(detail or ""),
+        "icon": render_icon(name) if name else render_icon("file"),
+    }
+
+
+@register.simple_tag(takes_context=True)
 def baton_palette_data(context: Context) -> dict[str, Any]:
     """What the command palette offers, for json_script#baton-palette-data."""
     request = context.get("request")

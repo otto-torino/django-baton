@@ -15,12 +15,15 @@ itself differs between Django versions, Baton redefines only its blocks.
     <h1 class="m-0 text-2xl/tight font-normal wrap-break-word">
       {% if add %}{% blocktranslate with name=opts.verbose_name %}Add {{ name }}{% endblocktranslate %}
       {% elif original %}{{ original|truncatewords:"18" }} <span class="font-light text-fg-muted">#{{ original.pk }}</span>
+        {% if not is_popup %}<button type="button" class="b-btn b-btn-ghost b-btn-icon b-btn-sm baton-pin align-middle" data-baton-pin aria-pressed="false" title="{% translate 'Pin to the sidebar' %}" aria-label="{% translate 'Pin to the sidebar' %}" hidden>{% baton_icon "pin" %}</button>{% endif %}
       {% else %}{{ title }}{% endif %}
     </h1>
   </div>
 {% endblock %}
 
-{% block content_subtitle %}{% endblock %}
+{% block content_subtitle %}
+  {% if original and not add and not is_popup %}{% baton_page_meta original|truncatechars:60 opts.verbose_name|capfirst as page_meta %}{{ page_meta|json_script:"baton-page" }}{% endif %}
+{% endblock %}
 
 {% block object-tools %}
 {% with include=adminform.model_admin.baton_form_object_tools_include %}

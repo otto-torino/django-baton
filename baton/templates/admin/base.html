@@ -126,6 +126,8 @@
     {% if not is_popup and has_permission %}
     <aside id="baton-sidebar" class="baton-sidebar" aria-label="{% translate 'Sidebar' %}" data-baton-controller="sidebar">
       <div class="baton-sidebar-scroll">
+        {# the pages the user pinned and the last ones visited: kept by the browser #}
+        <div id="baton-personal" class="baton-personal" data-baton-controller="personal"></div>
         {% block baton_menu %}{% baton_menu %}{% endblock %}
       </div>
       <div class="baton-sidebar-footer">

@@ -27,6 +27,7 @@ import keyRound from 'lucide-static/icons/key-round.svg?raw'
 import logOut from 'lucide-static/icons/log-out.svg?raw'
 import panelLeftClose from 'lucide-static/icons/panel-left-close.svg?raw'
 import plus from 'lucide-static/icons/plus.svg?raw'
+import pin from 'lucide-static/icons/pin.svg?raw'
 
 const sources = {
   'triangle-alert': alertTriangle,
@@ -52,6 +53,7 @@ const sources = {
   'log-out': logOut,
   'panel-left-close': panelLeftClose,
   'plus': plus,
+  pin,
 }
 
 const cache = new Map()

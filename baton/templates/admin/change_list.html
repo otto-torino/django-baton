@@ -34,7 +34,9 @@
     {% baton_page_icon as page_icon %}{% if page_icon %}<span class="b-page-icon">{{ page_icon }}</span>{% endif %}
     {{ cl.opts.verbose_name_plural|capfirst }}
     <span class="b-badge tabular-nums" title="{% blocktranslate count counter=cl.full_result_count %}{{ counter }} in total{% plural %}{{ counter }} in total{% endblocktranslate %}">{% if cl.show_full_result_count %}{{ cl.full_result_count }}{% else %}{{ cl.result_count }}{% endif %}</span>
+    <button type="button" class="b-btn b-btn-ghost b-btn-icon b-btn-sm baton-pin" data-baton-pin aria-pressed="false" title="{% translate 'Pin to the sidebar' %}" aria-label="{% translate 'Pin to the sidebar' %}" hidden>{% baton_icon "pin" %}</button>
   </h1>
+  {% if not is_popup %}{% baton_page_meta cl.opts.verbose_name_plural|capfirst cl.opts.app_config.verbose_name as page_meta %}{{ page_meta|json_script:"baton-page" }}{% endif %}
 {% endblock %}
 
 {% block object-tools %}
