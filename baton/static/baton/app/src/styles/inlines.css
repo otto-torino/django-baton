@@ -76,7 +76,7 @@
   }
 
   .baton-inline-main {
-    @apply flex min-w-0 flex-1 cursor-pointer items-baseline gap-3 rounded-md px-2 py-1.5 text-left hover:bg-hover;
+    @apply flex min-w-0 flex-1 cursor-pointer items-baseline gap-3 rounded-md px-2 py-1.5 text-start hover:bg-hover;
   }
 
   .baton-inline-title {
@@ -134,7 +134,7 @@
   }
 
   .baton-tabular thead th {
-    @apply border-b border-line bg-muted px-3 py-2 text-left text-xs font-semibold whitespace-nowrap text-fg-muted;
+    @apply border-b border-line bg-muted px-3 py-2 text-start text-xs font-semibold whitespace-nowrap text-fg-muted;
   }
 
   .baton-tabular thead th.required::after {
@@ -181,7 +181,7 @@
   }
 
   .baton-tabular .baton-inline-actions {
-    @apply w-px text-right;
+    @apply w-px text-end;
   }
 
   .baton-tabular td.baton-inline-actions > input[type='checkbox'],

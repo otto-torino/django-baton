@@ -1,0 +1,27 @@
+/*
+ * Right to left (html[dir='rtl']): the layout follows by itself (logical
+ * properties: ms-, pe-, start-, text-start…); what points somewhere is mirrored
+ * here. Last, so that it wins over the rotations of the other files.
+ */
+@layer components {
+  /* the icons that point somewhere (.b-icon-flip, see DIRECTIONAL in baton/icons.py) */
+  :root[dir='rtl'] .b-icon-flip {
+    scale: -1 1;
+  }
+
+  /* the chevrons of the closed sections of the menu point to the start */
+  :root[dir='rtl'] details:not([open]) > summary .b-nav-chevron {
+    rotate: 90deg;
+  }
+
+  /* the chevrons of fieldsets and inlines: to the start when closed, down when open */
+  :root[dir='rtl'] .inline-group fieldset.module > details > summary::before,
+  :root[dir='rtl'] .b-fieldset details > summary.b-fieldset-header::before {
+    scale: -1 1;
+  }
+
+  :root[dir='rtl'] .inline-group fieldset.module > details[open] > summary::before,
+  :root[dir='rtl'] .b-fieldset details[open] > summary.b-fieldset-header::before {
+    rotate: -90deg;
+  }
+}

@@ -99,10 +99,19 @@ def resolve_icon(name: str | None) -> str:
     return FALLBACK
 
 
+# the icons that point somewhere: mirrored in a right-to-left page (.b-icon-flip)
+DIRECTIONAL = frozenset({
+    "chevron-left", "chevron-right", "chevrons-left", "chevrons-right",
+    "arrow-left", "arrow-right", "panel-left-close", "panel-left-open",
+    "log-out", "log-in", "undo-2", "redo-2", "external-link",
+})
+
+
 def render_icon(name: str | None, css_class: str = "", label: str | None = None) -> SafeString:
     """An inline svg for the icon, decorative unless a label is given."""
-    body = _symbols().get(resolve_icon(name), "")
-    classes = " ".join(filter(None, ["b-icon", css_class]))
+    resolved = resolve_icon(name)
+    body = _symbols().get(resolved, "")
+    classes = " ".join(filter(None, ["b-icon", "b-icon-flip" if resolved in DIRECTIONAL else "", css_class]))
     if label:
         a11y = f'role="img" aria-label="{escape(label)}"'
     else:

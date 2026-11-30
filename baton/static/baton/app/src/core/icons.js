@@ -78,9 +78,12 @@ function body (svg) {
   return svg.slice(svg.indexOf('>', svg.indexOf('<svg')) + 1, svg.lastIndexOf('</svg>')).trim()
 }
 
+// the icons that point somewhere: mirrored in a right-to-left page (as DIRECTIONAL in baton/icons.py)
+const DIRECTIONAL = new Set(['chevron-left', 'chevron-right', 'chevrons-left', 'chevrons-right', 'arrow-left', 'arrow-right', 'panel-left-close', 'panel-left-open', 'log-out', 'log-in', 'undo-2', 'redo-2', 'external-link'])
+
 export function icon (name, className = '') {
   if (!cache.has(name)) cache.set(name, sources[name] ? body(sources[name]) : '')
-  const classes = ['b-icon', className].filter(Boolean).join(' ')
+  const classes = ['b-icon', DIRECTIONAL.has(name) ? 'b-icon-flip' : '', className].filter(Boolean).join(' ')
   return `<svg class="${classes}" viewBox="0 0 24 24" aria-hidden="true">${cache.get(name)}</svg>`
 }
 

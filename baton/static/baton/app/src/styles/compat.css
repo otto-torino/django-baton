@@ -114,7 +114,7 @@
   .module > h2,
   .module > caption,
   .module > table > caption {
-    @apply border-b border-line bg-muted px-4 py-2.5 text-left text-[0.8125rem] font-semibold text-fg;
+    @apply border-b border-line bg-muted px-4 py-2.5 text-start text-[0.8125rem] font-semibold text-fg;
   }
 
   .module > table,
@@ -129,7 +129,7 @@
 
   #content table:not([class*='b-']):not(#result_list) th,
   #content table:not([class*='b-']):not(#result_list) td {
-    @apply border-b border-line px-4 py-2 text-left align-top;
+    @apply border-b border-line px-4 py-2 text-start align-top;
   }
 
   #content table:not([class*='b-']):not(#result_list) thead th {

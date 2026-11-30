@@ -65,10 +65,14 @@
 }
 
 @utility b-select {
-  @apply b-input appearance-none bg-no-repeat pr-8;
+  @apply b-input appearance-none bg-no-repeat pe-8;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23818b98'%3E%3Cpath d='m4.074 9.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.043 9H4.251a.25.25 0 0 0-.177.427Zm0-1.957L7.47 4.073a.25.25 0 0 1 .354 0L11.22 7.47a.25.25 0 0 1-.177.426H4.251a.25.25 0 0 1-.177-.426Z'/%3E%3C/svg%3E");
   background-position: right 0.5rem center;
   background-size: 1rem;
+
+  &:dir(rtl) {
+    background-position: left 0.5rem center;
+  }
 }
 
 @utility b-checkbox {
@@ -191,7 +195,7 @@
 
 /* Primer ActionList item */
 @utility b-menu-item {
-  @apply flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm text-fg no-underline hover:bg-hover hover:no-underline focus-visible:bg-hover focus-visible:outline-none;
+  @apply flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-start text-sm text-fg no-underline hover:bg-hover hover:no-underline focus-visible:bg-hover focus-visible:outline-none;
 
   & .b-icon {
     @apply text-fg-muted;

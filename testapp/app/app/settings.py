@@ -251,9 +251,13 @@ USE_TZ = True
 LANGUAGE_CODE = "en-us"
 
 MODELTRANSLATION_DEFAULT_LANGUAGE = "en"
+# the languages of the content: Persian is only for the interface (RTL)
+MODELTRANSLATION_LANGUAGES = ("en", "it")
 LANGUAGES = (
     ("en", "ENG"),
     ("it", "ITA"),
+    # right to left, to try the RTL layout
+    ("fa", "FAS"),
 )
 
 # Static files (CSS, JavaScript, Images)

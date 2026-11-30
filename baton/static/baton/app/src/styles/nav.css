@@ -114,7 +114,7 @@
 
   /* Primer NavList item */
   .b-nav-item {
-    @apply relative flex w-full cursor-pointer list-none items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm text-fg no-underline hover:bg-hover hover:no-underline;
+    @apply relative flex w-full cursor-pointer list-none items-center gap-2 rounded-md px-2 py-1.5 text-start text-sm text-fg no-underline hover:bg-hover hover:no-underline;
   }
 
   .b-nav-item::-webkit-details-marker,

@@ -5,7 +5,7 @@
   }
 
   .baton-palette-trigger-label {
-    @apply flex-1 truncate text-left max-sm:sr-only;
+    @apply flex-1 truncate text-start max-sm:sr-only;
   }
 
   .b-palette {
