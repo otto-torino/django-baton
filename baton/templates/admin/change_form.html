@@ -16,7 +16,7 @@ itself differs between Django versions, Baton redefines only its blocks.
     <h1 class="m-0 text-2xl/tight font-normal wrap-break-word">
       {% if add %}{% blocktranslate with name=opts.verbose_name %}Add {{ name }}{% endblocktranslate %}
       {% elif original %}{{ original|truncatewords:"18" }} <span class="font-light text-fg-muted">#{{ original.pk }}</span>
-        {% if not is_popup %}<button type="button" class="b-btn b-btn-ghost b-btn-icon b-btn-sm baton-pin align-middle" data-baton-pin aria-pressed="false" title="{% translate 'Pin to the sidebar' %}" aria-label="{% translate 'Pin to the sidebar' %}" hidden>{% baton_icon "pin" %}</button>{% endif %}
+        {% if not is_popup %}<button type="button" class="b-btn b-btn-ghost b-btn-icon b-btn-sm baton-pin align-middle" data-baton-pin aria-pressed="false" title="{% translate 'Pin to the sidebar' %}" aria-label="{% translate 'Pin to the sidebar' %}">{% baton_icon "pin" %}</button>{% endif %}
       {% else %}{{ title }}{% endif %}
     </h1>
   </div>

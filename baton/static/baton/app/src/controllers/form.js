@@ -152,6 +152,18 @@ controller('submit-bar', (bar) => {
   if (!form) return
   // the empty forms of the inlines too: their new rows clone the counter
   addCounters(form)
+  // the rich text editors (TinyMCE…) hide their textarea after Baton has
+  // counted it: their counter goes, they count by themselves if they want
+  window.addEventListener('load', () => {
+    for (const counter of $$('.baton-textarea-counter', form)) {
+      const textarea = document.getElementById(counter.id.replace(/_baton_counter$/, ''))
+      if (textarea?.style.display !== 'none' && textarea?.getAttribute('aria-hidden') !== 'true') continue
+      const footer = counter.parentElement
+      counter.remove()
+      // nothing else in it (the AI buttons): the footer goes too
+      if (footer?.classList.contains('baton-field-footer') && !footer.children.length) footer.remove()
+    }
+  })
   form.addEventListener('input', (event) => {
     if (event.target instanceof HTMLTextAreaElement) updateCounter(event.target)
   })

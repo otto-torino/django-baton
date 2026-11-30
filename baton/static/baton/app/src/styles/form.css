@@ -266,6 +266,16 @@
     @apply mt-1 flex max-w-full items-center gap-2;
   }
 
+  /* the room of the counter under a textarea, kept from the first paint: the
+     page does not move when the JS adds it (mb-5 = mt-1 + the line of the counter) */
+  #content-main textarea {
+    @apply mb-5;
+  }
+
+  #content-main textarea + .baton-field-footer {
+    @apply -mt-4;
+  }
+
   .baton-field-footer .baton-field-actions {
     @apply me-auto flex flex-wrap items-center gap-1;
   }
