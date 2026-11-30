@@ -69,6 +69,8 @@
 
   --baton-counter-bg: #818b981f;
   --baton-shadow-color: #1f232826;
+  /* behind dialogs, drawers and the palette */
+  --baton-backdrop: #1f232866;
   --baton-ring: #0969da;
 
   /* density: the height of controls and table rows */
@@ -125,6 +127,7 @@
 
   --baton-counter-bg: #656c7633;
   --baton-shadow-color: #01040966;
+  --baton-backdrop: #010409b3;
   --baton-ring: #316dca;
 
   color-scheme: dark;

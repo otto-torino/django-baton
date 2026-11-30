@@ -17,7 +17,7 @@
   }
 
   .b-palette::backdrop {
-    background: #1f232866;
+    background: var(--baton-backdrop);
   }
 
   .b-palette-search {
