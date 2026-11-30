@@ -12,8 +12,7 @@
  *
  * The requests go to Baton's own views (baton/views.py), which sign them for the
  * service. Rich text editors take part through editor adapters (see
- * CKEditorAdapter for the contract), registered with registerEditorAdapter, or
- * through the legacy *Hook functions.
+ * CKEditorAdapter for the contract), registered with registerEditorAdapter.
  *
  * Everything put in the page from data (field values, answers, labels) is text,
  * never html.
@@ -1048,29 +1047,9 @@ const AI = {
     return this
   },
 
-  /**
-   * Adapter wrapping the legacy `*Hook` overrides, if any is defined. It is
-   * placed at the head of the chain (highest priority) so existing projects
-   * keep working unchanged, while still falling through to registered adapters
-   * and CKEditor for fields the hooks don't own.
-   */
-  getLegacyHookAdapter () {
-    if (!this.getEditorFieldsHook && !this.getEditorFieldValueHook && !this.setEditorFieldValueHook && !this.setEditorFieldCorrectHook) {
-      return null
-    }
-    return {
-      name: 'legacy-hooks',
-      getFields: () => (this.getEditorFieldsHook ? this.getEditorFieldsHook() || [] : []),
-      getValue: (fieldId) => (this.getEditorFieldValueHook ? this.getEditorFieldValueHook(fieldId) : undefined),
-      setValue: (fieldId, value) => (this.setEditorFieldValueHook ? this.setEditorFieldValueHook(fieldId, value) : false),
-      setCorrect: (fieldId, mark) => (this.setEditorFieldCorrectHook ? this.setEditorFieldCorrectHook(fieldId, mark) : false),
-    }
-  },
-
-  // Effective adapter chain: legacy hooks (if any) -> registered adapters -> CKEditor
+  // the adapter chain: the registered ones, in order, then CKEditor
   getEditorAdapters () {
-    const legacy = this.getLegacyHookAdapter()
-    return [...(legacy ? [legacy] : []), ...this.editorAdapters, CKEditorAdapter]
+    return [...this.editorAdapters, CKEditorAdapter]
   },
 
   /** The ids of the editor fields, asked to the adapters each time (editors start late). */

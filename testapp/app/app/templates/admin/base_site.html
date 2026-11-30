@@ -1,42 +1,32 @@
 {% extends "admin/base_site.html" %}
 {% comment %}
 Extends Baton's own base_site.html (the next template with this name), to show
-how a project adds to it: here the TinyMCE hooks of Baton AI.
+how a project adds to it: here the TinyMCE adapter of Baton AI.
 {% endcomment %}
 
 {% block extrahead %}
   {{ block.super }}
   <script{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>
-    (function () {
-      // Get a list of fieldIds of all the editor managed fields, should return an array of ids
-      Baton.AI.getEditorFieldsHook = function () {
-        return window.tinyMCE ? window.tinyMCE.get().map((f) => f.id) : []
-      }
-
-      // Given a field id return the field value and null or undefined if field id is not an editor field
-      Baton.AI.getEditorFieldValueHook = function (fieldId) {
-        return window.tinyMCE ? window.tinyMCE.get(fieldId)?.getContent() : null
-      }
-
-      // Given a field id and a new value should set the editor field value if it exists and return true,
-      // false if the field is not an editor field
-      Baton.AI.setEditorFieldValueHook = function (fieldId, value) {
-        if (window.tinyMCE && window.tinyMCE.get(fieldId)) {
-          window.tinyMCE.get(fieldId).setContent(value)
-          return true
-        }
-        return false
-      }
-
-      // Given a field id should render the given checkmark icon (an Element) to indicate the field is correct and return true,
-      // false if the field is not an editor field
-      Baton.AI.setEditorFieldCorrectHook = function (fieldId, icon) {
-        if (window.tinyMCE && window.tinyMCE.get(fieldId)) {
-          document.getElementById(fieldId).parentElement.after(icon)
-          return true
-        }
-        return false
-      }
-    })()
+    // TinyMCE takes part in Baton AI through an editor adapter
+    Baton.AI.registerEditorAdapter({
+      name: 'tinymce',
+      // the ids of the fields TinyMCE manages
+      getFields: () => (window.tinyMCE ? window.tinyMCE.get().map((editor) => editor.id) : []),
+      // the value of a field, undefined if TinyMCE does not manage it
+      getValue: (fieldId) => window.tinyMCE?.get(fieldId)?.getContent(),
+      // sets the value of a field: true if TinyMCE manages it, false otherwise
+      setValue: (fieldId, value) => {
+        const editor = window.tinyMCE?.get(fieldId)
+        if (!editor) return false
+        editor.setContent(value)
+        return true
+      },
+      // shows the check mark (an Element) of a field found correct: true if handled
+      setCorrect: (fieldId, mark) => {
+        if (!window.tinyMCE?.get(fieldId)) return false
+        document.getElementById(fieldId).parentElement.after(mark)
+        return true
+      },
+    })
   </script>
 {% endblock extrahead %}

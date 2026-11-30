@@ -224,9 +224,30 @@ project may have to act on. It grows with the rewrite.
 - The AI never uses `alert()`: errors, empty answers and missing sources are
   toasts (`Baton.notify`). The full-page spinner is gone: the button that
   started a request spins until the answer.
-- Editor adapters and the legacy hooks keep their contract, but the icon given
-  to `setCorrect(fieldId, icon)` / `setEditorFieldCorrectHook` is an Element
-  (it was a jQuery object): `widget.after(icon)`.
+- The legacy hooks are gone: rich text editors take part through editor
+  adapters only (`Baton.AI.registerEditorAdapter`, as django-editor-js does).
+  Each hook is a method of the adapter:
+
+  | Baton 5 hook | Adapter method |
+  |---|---|
+  | `Baton.AI.getEditorFieldsHook()` | `getFields()` |
+  | `Baton.AI.getEditorFieldValueHook(fieldId)` | `getValue(fieldId)` |
+  | `Baton.AI.setEditorFieldValueHook(fieldId, value)` | `setValue(fieldId, value)` |
+  | `Baton.AI.setEditorFieldCorrectHook(fieldId, icon)` | `setCorrect(fieldId, icon)` |
+
+  ```js
+  Baton.AI.registerEditorAdapter({
+    name: 'tinymce',
+    getFields: () => tinyMCE.get().map((editor) => editor.id),
+    getValue: (fieldId) => tinyMCE.get(fieldId)?.getContent(),
+    setValue: (fieldId, value) => { const e = tinyMCE.get(fieldId); if (!e) return false; e.setContent(value); return true },
+    setCorrect: (fieldId, icon) => { if (!tinyMCE.get(fieldId)) return false; document.getElementById(fieldId).parentElement.after(icon); return true },
+  })
+  ```
+
+  An adapter may also give `getWidget(fieldId)` / `getFooter(fieldId)`, where
+  the buttons of the field go. The icon given to `setCorrect` is an Element (it
+  was a jQuery object).
 - `Baton.AI.editorFields` is computed on each read, so editors that start
   after Baton are seen too.
 - The AI image input (`BatonAiImageField`) has no inline style or script: the
