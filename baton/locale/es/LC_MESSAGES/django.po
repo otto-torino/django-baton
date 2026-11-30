@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-baton\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 07:36-0600\n"
+"POT-Creation-Date: 2026-11-30 08:01-0600\n"
 "PO-Revision-Date: 2026-11-30 12:00+0100\n"
 "Last-Translator: \n"
 "Language-Team: es\n"
@@ -14,27 +14,43 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
 
-#: admin.py:209 i18n.py:46
+#: admin.py:211 i18n.py:46
 msgid "Drag to reorder; use arrow keys to move"
 msgstr "Arrastra para reordenar; usa las flechas para mover"
 
-#: admin.py:301 admin.py:303 admin.py:306
+#: admin.py:303 admin.py:305 admin.py:308
 msgid "The order is not valid."
 msgstr "El orden no es válido."
 
-#: admin.py:318
+#: admin.py:320
 msgid "The list has changed in the meantime: reload the page."
 msgstr "Mientras tanto la lista ha cambiado: recarga la página."
 
-#: admin.py:330
+#: admin.py:332
 msgid "The order has been saved."
 msgstr "El orden se ha guardado."
 
-#: config.py:14
+#: admin.py:388
+msgid "Look"
+msgstr "Apariencia"
+
+#: admin.py:390
+msgid ""
+"The page shows the values while you change them. The empty ones keep the "
+"ones of the settings (BATON[\"THEME\"]) or of Baton."
+msgstr ""
+"La página muestra los valores mientras los cambias. Los vacíos mantienen los"
+" de los settings (BATON[\"THEME\"]) o los de Baton."
+
+#: admin.py:392
+msgid "Extra CSS"
+msgstr "CSS adicional"
+
+#: config.py:16
 msgid "Site administration"
 msgstr "Sitio administrativo"
 
-#: config.py:15
+#: config.py:17
 msgid "Menu"
 msgstr "Menú"
 
@@ -63,19 +79,19 @@ msgstr "Cargando…"
 msgid "Something went wrong"
 msgstr "Algo ha salido mal"
 
-#: i18n.py:17 templates/admin/base.html:105
+#: i18n.py:17 templates/admin/base.html:106
 msgid "Light"
 msgstr "Claro"
 
-#: i18n.py:18 templates/admin/base.html:106
+#: i18n.py:18 templates/admin/base.html:107
 msgid "Dark"
 msgstr "Oscuro"
 
-#: i18n.py:19 templates/admin/base.html:107
+#: i18n.py:19 templates/admin/base.html:108
 msgid "System"
 msgstr "Sistema"
 
-#: i18n.py:20 templates/admin/base.html:103 templates/admin/base.html:104
+#: i18n.py:20 templates/admin/base.html:104 templates/admin/base.html:105
 msgid "Theme"
 msgstr "Tema"
 
@@ -83,7 +99,7 @@ msgstr "Tema"
 msgid "Notifications"
 msgstr "Notificaciones"
 
-#: i18n.py:22 templates/admin/base.html:134 templates/admin/base.html:136
+#: i18n.py:22 templates/admin/base.html:135 templates/admin/base.html:137
 msgid "Collapse sidebar"
 msgstr "Contraer la barra lateral"
 
@@ -169,15 +185,15 @@ msgstr "Usar el tema oscuro"
 msgid "Use the theme of the system"
 msgstr "Usar el tema del sistema"
 
-#: i18n.py:43 templates/admin/base.html:90
+#: i18n.py:43 templates/admin/base.html:91
 msgid "View site"
 msgstr "Ver el sitio"
 
-#: i18n.py:44 templates/admin/base.html:99
+#: i18n.py:44 templates/admin/base.html:100
 msgid "Change password"
 msgstr "Cambiar contraseña"
 
-#: i18n.py:45 templates/admin/base.html:113
+#: i18n.py:45 templates/admin/base.html:114
 msgid "Log out"
 msgstr "Cerrar sesión"
 
@@ -360,27 +376,108 @@ msgstr "No se ha sugerido ninguna etiqueta"
 msgid "Use selected tags"
 msgstr "Usar las etiquetas seleccionadas"
 
-#: models.py:9
+#: models.py:16
+msgid "none"
+msgstr "ninguno"
+
+#: models.py:17
+msgid "small"
+msgstr "pequeño"
+
+#: models.py:18
+msgid "medium"
+msgstr "mediano"
+
+#: models.py:19
+msgid "large"
+msgstr "grande"
+
+#: models.py:22
+msgid "comfortable"
+msgstr "cómoda"
+
+#: models.py:23
+msgid "compact"
+msgstr "compacta"
+
+#: models.py:26
 msgid "id"
 msgstr "id"
 
-#: models.py:10
+#: models.py:27
 msgid "name"
 msgstr "nombre"
 
-#: models.py:11
-msgid "theme"
-msgstr "tema"
+#: models.py:29
+msgid "primary color"
+msgstr "color primario"
 
-#: models.py:12
+#: models.py:30
+msgid "The main buttons (Save, Add). A CSS color, e.g. #1f883d."
+msgstr ""
+"Los botones principales (Guardar, Añadir). Un color CSS, por ejemplo "
+"#1f883d."
+
+#: models.py:33
+msgid "accent color"
+msgstr "color de acento"
+
+#: models.py:34
+msgid "Links, focus and selection. A CSS color, e.g. #0969da."
+msgstr "Enlaces, foco y selección. Un color CSS, por ejemplo #0969da."
+
+#: models.py:37
+msgid "corner radius"
+msgstr "radio de las esquinas"
+
+#: models.py:38
+msgid "Of buttons, fields and cards; empty for the default (medium)."
+msgstr ""
+"De botones, campos y tarjetas; vacío para el valor predeterminado (mediano)."
+
+#: models.py:41
+msgid "density"
+msgstr "densidad"
+
+#: models.py:42
+msgid "Compact lowers the fields, the buttons and the rows of the lists."
+msgstr ""
+"Compacta reduce la altura de los campos, los botones y las filas de las "
+"listas."
+
+#: models.py:45
+msgid "font"
+msgstr "fuente"
+
+#: models.py:46
+msgid ""
+"A list of font families, e.g. Inter, sans-serif; the project loads the font."
+msgstr ""
+"Una lista de familias tipográficas, por ejemplo Inter, sans-serif; el "
+"proyecto carga la fuente."
+
+#: models.py:49
+msgid "extra CSS"
+msgstr "CSS adicional"
+
+#: models.py:51
+msgid ""
+"Added after the values above, for the rest: other --baton-* variables, also "
+"only in the dark theme (:root[data-theme='dark'])."
+msgstr ""
+"Se añade después de los valores anteriores, para todo lo demás: otras "
+"variables --baton-*, también solo en el tema oscuro (:root[data-"
+"theme='dark'])."
+
+#: models.py:55
 msgid "active"
 msgstr "activo"
 
-#: models.py:24
+#: models.py:67
 msgid "admin theme"
 msgstr "tema del admin"
 
-#: models.py:25
+#: models.py:68
 msgid "admin themes"
 msgstr "temas del admin"
 
@@ -441,43 +538,43 @@ msgstr "Saltar al contenido principal"
 msgid "Open the menu"
 msgstr "Abrir el menú"
 
-#: templates/admin/base.html:67 templates/admin/base.html:182
+#: templates/admin/base.html:68 templates/admin/base.html:183
 msgid "Search or jump to…"
 msgstr "Buscar o ir a…"
 
-#: templates/admin/base.html:76
+#: templates/admin/base.html:77
 msgid "Account"
 msgstr "Cuenta"
 
-#: templates/admin/base.html:95 templates/admin_doc/index.html:7
+#: templates/admin/base.html:96 templates/admin_doc/index.html:7
 msgid "Documentation"
 msgstr "Documentación"
 
-#: templates/admin/base.html:127
+#: templates/admin/base.html:128
 msgid "Sidebar"
 msgstr "Barra lateral"
 
-#: templates/admin/base.html:140
+#: templates/admin/base.html:141
 msgid "Close the menu"
 msgstr "Cerrar el menú"
 
-#: templates/admin/base.html:179
+#: templates/admin/base.html:180
 msgid "Command palette"
 msgstr "Paleta de comandos"
 
-#: templates/admin/base.html:185
+#: templates/admin/base.html:186
 msgid "Results"
 msgstr "Resultados"
 
-#: templates/admin/base.html:187
+#: templates/admin/base.html:188
 msgid "to navigate"
 msgstr "para moverte"
 
-#: templates/admin/base.html:188
+#: templates/admin/base.html:189
 msgid "to open"
 msgstr "para abrir"
 
-#: templates/admin/base.html:189
+#: templates/admin/base.html:190
 msgid "to close"
 msgstr "para cerrar"
 
@@ -896,6 +993,18 @@ msgstr "Menú principal"
 msgid "Nothing to show here."
 msgstr "No hay nada que mostrar aquí."
 
+#: templates/baton/model_switcher.html:3 templates/baton/model_switcher.html:5
+msgid "Switch model"
+msgstr "Cambiar de modelo"
+
+#: templates/baton/model_switcher.html:8
+msgid "Search models"
+msgstr "Buscar un modelo"
+
+#: templates/baton/model_switcher.html:21
+msgid "No models match"
+msgstr "Ningún modelo coincide"
+
 #: templates/registration/logged_out.html:17
 msgid "Logged out"
 msgstr "Sesión terminada"
@@ -929,3 +1038,12 @@ msgstr "Cambiar mi contraseña"
 #, python-format
 msgid "The %(name)s “%(obj)s” was deleted successfully."
 msgstr "El%(name)s “%(obj)s” fue eliminado con éxito."
+
+#: theme.py:32
+msgid "Enter a CSS color, e.g. #0969da or rgb(9 105 218)."
+msgstr "Introduce un color CSS, por ejemplo #0969da o rgb(9 105 218)."
+
+#: theme.py:37
+msgid "Enter a list of font families, e.g. Inter, sans-serif."
+msgstr ""
+"Introduce una lista de familias tipográficas, por ejemplo Inter, sans-serif."

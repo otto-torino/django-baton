@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 07:36-0600\n"
+"POT-Creation-Date: 2026-11-30 08:01-0600\n"
 "PO-Revision-Date: 2024-09-12 17:00+0100\n"
 "Last-Translator: Your Name <your.email@example.com>\n"
 "Language-Team: fa\n"
@@ -17,28 +17,44 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: admin.py:209 i18n.py:46
+#: admin.py:211 i18n.py:46
 msgid "Drag to reorder; use arrow keys to move"
 msgstr ""
 "برای تغییر ترتیب بکشید؛ برای جابه‌جایی از کلیدهای جهت‌نما استفاده کنید"
 
-#: admin.py:301 admin.py:303 admin.py:306
+#: admin.py:303 admin.py:305 admin.py:308
 msgid "The order is not valid."
 msgstr "ترتیب معتبر نیست."
 
-#: admin.py:318
+#: admin.py:320
 msgid "The list has changed in the meantime: reload the page."
 msgstr "فهرست در این فاصله تغییر کرده است: صفحه را دوباره بارگذاری کنید."
 
-#: admin.py:330
+#: admin.py:332
 msgid "The order has been saved."
 msgstr "ترتیب ذخیره شد."
 
-#: config.py:14
+#: admin.py:388
+msgid "Look"
+msgstr "ظاهر"
+
+#: admin.py:390
+msgid ""
+"The page shows the values while you change them. The empty ones keep the "
+"ones of the settings (BATON[\"THEME\"]) or of Baton."
+msgstr ""
+"صفحه مقادیر را هم‌زمان با تغییرشان نشان می‌دهد. مقادیر خالی همان مقادیر "
+"تنظیمات (BATON[\"THEME\"]) یا Baton را نگه می‌دارند."
+
+#: admin.py:392
+msgid "Extra CSS"
+msgstr "CSS اضافی"
+
+#: config.py:16
 msgid "Site administration"
 msgstr "مدیریت سایت"
 
-#: config.py:15
+#: config.py:17
 msgid "Menu"
 msgstr "منو"
 
@@ -67,19 +83,19 @@ msgstr "در حال بارگذاری…"
 msgid "Something went wrong"
 msgstr "مشکلی پیش آمد"
 
-#: i18n.py:17 templates/admin/base.html:105
+#: i18n.py:17 templates/admin/base.html:106
 msgid "Light"
 msgstr "روشن"
 
-#: i18n.py:18 templates/admin/base.html:106
+#: i18n.py:18 templates/admin/base.html:107
 msgid "Dark"
 msgstr "تیره"
 
-#: i18n.py:19 templates/admin/base.html:107
+#: i18n.py:19 templates/admin/base.html:108
 msgid "System"
 msgstr "سیستم"
 
-#: i18n.py:20 templates/admin/base.html:103 templates/admin/base.html:104
+#: i18n.py:20 templates/admin/base.html:104 templates/admin/base.html:105
 msgid "Theme"
 msgstr "پوسته"
 
@@ -87,7 +103,7 @@ msgstr "پوسته"
 msgid "Notifications"
 msgstr "اعلان‌ها"
 
-#: i18n.py:22 templates/admin/base.html:134 templates/admin/base.html:136
+#: i18n.py:22 templates/admin/base.html:135 templates/admin/base.html:137
 msgid "Collapse sidebar"
 msgstr "جمع کردن نوار کناری"
 
@@ -173,15 +189,15 @@ msgstr "استفاده از پوستهٔ تیره"
 msgid "Use the theme of the system"
 msgstr "استفاده از پوستهٔ سیستم"
 
-#: i18n.py:43 templates/admin/base.html:90
+#: i18n.py:43 templates/admin/base.html:91
 msgid "View site"
 msgstr "نمایش وبگاه"
 
-#: i18n.py:44 templates/admin/base.html:99
+#: i18n.py:44 templates/admin/base.html:100
 msgid "Change password"
 msgstr "تغییر گذرواژه"
 
-#: i18n.py:45 templates/admin/base.html:113
+#: i18n.py:45 templates/admin/base.html:114
 msgid "Log out"
 msgstr "خروج"
 
@@ -364,27 +380,102 @@ msgstr "برچسبی پیشنهاد نشد"
 msgid "Use selected tags"
 msgstr "استفاده از برچسب‌های انتخاب‌شده"
 
-#: models.py:9
+#: models.py:16
+msgid "none"
+msgstr "هیچ"
+
+#: models.py:17
+msgid "small"
+msgstr "کوچک"
+
+#: models.py:18
+msgid "medium"
+msgstr "متوسط"
+
+#: models.py:19
+msgid "large"
+msgstr "بزرگ"
+
+#: models.py:22
+msgid "comfortable"
+msgstr "راحت"
+
+#: models.py:23
+msgid "compact"
+msgstr "فشرده"
+
+#: models.py:26
 msgid "id"
 msgstr "شناسه"
 
-#: models.py:10
+#: models.py:27
 msgid "name"
 msgstr "نام"
 
-#: models.py:11
-msgid "theme"
-msgstr "پوسته"
+#: models.py:29
+msgid "primary color"
+msgstr "رنگ اصلی"
 
-#: models.py:12
+#: models.py:30
+msgid "The main buttons (Save, Add). A CSS color, e.g. #1f883d."
+msgstr "دکمه‌های اصلی (ذخیره، افزودن). یک رنگ CSS، مثلاً #1f883d."
+
+#: models.py:33
+msgid "accent color"
+msgstr "رنگ تأکید"
+
+#: models.py:34
+msgid "Links, focus and selection. A CSS color, e.g. #0969da."
+msgstr "پیوندها، تمرکز و انتخاب. یک رنگ CSS، مثلاً #0969da."
+
+#: models.py:37
+msgid "corner radius"
+msgstr "شعاع گوشه‌ها"
+
+#: models.py:38
+msgid "Of buttons, fields and cards; empty for the default (medium)."
+msgstr "برای دکمه‌ها، فیلدها و کارت‌ها؛ خالی برای مقدار پیش‌فرض (متوسط)."
+
+#: models.py:41
+msgid "density"
+msgstr "تراکم"
+
+#: models.py:42
+msgid "Compact lowers the fields, the buttons and the rows of the lists."
+msgstr "حالت فشرده ارتفاع فیلدها، دکمه‌ها و ردیف‌های فهرست‌ها را کم می‌کند."
+
+#: models.py:45
+msgid "font"
+msgstr "قلم"
+
+#: models.py:46
+msgid ""
+"A list of font families, e.g. Inter, sans-serif; the project loads the font."
+msgstr ""
+"فهرستی از خانواده‌های قلم، مثلاً Inter, sans-serif؛ بارگذاری قلم با پروژه "
+"است."
+
+#: models.py:49
+msgid "extra CSS"
+msgstr "CSS اضافی"
+
+#: models.py:51
+msgid ""
+"Added after the values above, for the rest: other --baton-* variables, also "
+"only in the dark theme (:root[data-theme='dark'])."
+msgstr ""
+"پس از مقادیر بالا افزوده می‌شود، برای بقیه: متغیرهای دیگر --baton-*، حتی فقط"
+" در پوستهٔ تیره (:root[data-theme='dark'])."
+
+#: models.py:55
 msgid "active"
 msgstr "فعال"
 
-#: models.py:24
+#: models.py:67
 msgid "admin theme"
 msgstr "پوستهٔ مدیریت"
 
-#: models.py:25
+#: models.py:68
 msgid "admin themes"
 msgstr "پوسته‌های مدیریت"
 
@@ -445,43 +536,43 @@ msgstr "انتقال به محتوای اصلی"
 msgid "Open the menu"
 msgstr "باز کردن منو"
 
-#: templates/admin/base.html:67 templates/admin/base.html:182
+#: templates/admin/base.html:68 templates/admin/base.html:183
 msgid "Search or jump to…"
 msgstr "جستجو یا رفتن به…"
 
-#: templates/admin/base.html:76
+#: templates/admin/base.html:77
 msgid "Account"
 msgstr "حساب کاربری"
 
-#: templates/admin/base.html:95 templates/admin_doc/index.html:7
+#: templates/admin/base.html:96 templates/admin_doc/index.html:7
 msgid "Documentation"
 msgstr "مستندات"
 
-#: templates/admin/base.html:127
+#: templates/admin/base.html:128
 msgid "Sidebar"
 msgstr "ستون کناری"
 
-#: templates/admin/base.html:140
+#: templates/admin/base.html:141
 msgid "Close the menu"
 msgstr "بستن منو"
 
-#: templates/admin/base.html:179
+#: templates/admin/base.html:180
 msgid "Command palette"
 msgstr "پالت فرمان‌ها"
 
-#: templates/admin/base.html:185
+#: templates/admin/base.html:186
 msgid "Results"
 msgstr "نتایج"
 
-#: templates/admin/base.html:187
+#: templates/admin/base.html:188
 msgid "to navigate"
 msgstr "برای جابه‌جایی"
 
-#: templates/admin/base.html:188
+#: templates/admin/base.html:189
 msgid "to open"
 msgstr "برای باز کردن"
 
-#: templates/admin/base.html:189
+#: templates/admin/base.html:190
 msgid "to close"
 msgstr "برای بستن"
 
@@ -892,6 +983,18 @@ msgstr "منوی اصلی"
 msgid "Nothing to show here."
 msgstr "چیزی برای نمایش وجود ندارد."
 
+#: templates/baton/model_switcher.html:3 templates/baton/model_switcher.html:5
+msgid "Switch model"
+msgstr "تغییر مدل"
+
+#: templates/baton/model_switcher.html:8
+msgid "Search models"
+msgstr "جستجوی مدل"
+
+#: templates/baton/model_switcher.html:21
+msgid "No models match"
+msgstr "هیچ مدلی یافت نشد"
+
 #: templates/registration/logged_out.html:17
 msgid "Logged out"
 msgstr "خارج شدید"
@@ -925,3 +1028,11 @@ msgstr "تغییر گذرواژهٔ من"
 #, python-format
 msgid "The %(name)s “%(obj)s” was deleted successfully."
 msgstr "%(name)s·\"%(obj)s\" با موفقیت حذف شد."
+
+#: theme.py:32
+msgid "Enter a CSS color, e.g. #0969da or rgb(9 105 218)."
+msgstr "یک رنگ CSS وارد کنید، مثلاً #0969da یا rgb(9 105 218)."
+
+#: theme.py:37
+msgid "Enter a list of font families, e.g. Inter, sans-serif."
+msgstr "فهرستی از خانواده‌های قلم وارد کنید، مثلاً Inter, sans-serif."
