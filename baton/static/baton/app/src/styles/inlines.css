@@ -6,11 +6,19 @@
  */
 @layer components {
   .inline-group {
-    @apply mb-6;
+    @apply mb-8;
   }
 
+  /*
+   * A group, as the fieldsets: its title above and no box around it; the box
+   * is the table (tabular), or each row (stacked: one box per object)
+   */
   .inline-group fieldset.module {
-    @apply mb-0;
+    @apply mb-0 overflow-visible rounded-none border-0 bg-transparent;
+  }
+
+  .inline-group fieldset.module > h2.inline-heading {
+    @apply mb-2 border-0 bg-transparent p-0 text-base font-semibold;
   }
 
   .inline-group .inline-heading {
@@ -19,7 +27,7 @@
 
   /* a collapsible group (Django's collapse class): the summary is the heading */
   .inline-group fieldset.module > details > summary {
-    @apply flex cursor-pointer list-none items-center gap-2 border-b border-line bg-muted px-4 py-2.5;
+    @apply mb-2 flex cursor-pointer list-none items-center gap-2;
   }
 
   .inline-group fieldset.module > details > summary::-webkit-details-marker {
@@ -37,11 +45,11 @@
   }
 
   .inline-group fieldset.module > details:not([open]) > summary {
-    @apply border-b-0;
+    @apply mb-0;
   }
 
   .inline-group fieldset.module > details > summary .inline-heading {
-    @apply text-[0.8125rem] font-semibold;
+    @apply border-0 bg-transparent p-0 text-base font-semibold;
   }
 
   /* collapse-entry only: a plain heading, always open */
@@ -55,12 +63,12 @@
 
   .inline-group > fieldset.module > .errorlist,
   .inline-group fieldset.module > ul.errorlist.nonform {
-    @apply m-0 border-b border-line bg-danger-subtle px-4 py-2;
+    @apply m-0 mb-3 rounded-md border border-danger bg-danger-subtle px-4 py-2;
   }
 
-  /* --- stacked --- */
+  /* --- stacked: one box per object, apart, its header on a darker ground --- */
   .baton-stacked .inline-related {
-    @apply border-b border-line last:border-b-0;
+    @apply b-card mb-3;
   }
 
   .baton-stacked .inline-related.empty-form {
@@ -73,6 +81,14 @@
 
   .baton-inline-header {
     @apply flex items-center gap-1 py-1.5 ps-2 pe-2;
+  }
+
+  .baton-stacked-row > .baton-inline-header {
+    @apply rounded-t-md bg-muted;
+  }
+
+  .baton-stacked-row.is-collapsed > .baton-inline-header {
+    @apply rounded-md;
   }
 
   .baton-inline-main {
@@ -133,8 +149,9 @@
   }
 
   /* --- tabular --- */
-  .baton-tabular fieldset.module {
-    @apply overflow-x-auto;
+  /* the box of a tabular group: its table */
+  .baton-tabular fieldset.module .wrapper {
+    @apply b-card overflow-x-auto;
   }
 
   .baton-tabular table {
@@ -235,6 +252,11 @@
   /* the "add another" of Django */
   .inline-group .add-row {
     @apply border-t border-line px-4 py-3;
+  }
+
+  /* stacked: after the boxes, not in one */
+  .baton-stacked .add-row {
+    @apply border-0 p-0;
   }
 
   .inline-group tr.add-row td {
