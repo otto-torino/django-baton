@@ -359,7 +359,22 @@
 
   /* the color fields of a BatonTheme: a picker beside the text */
   .baton-color-picker {
-    @apply ms-2 h-control w-10 shrink-0 cursor-pointer rounded-md border border-line bg-canvas p-1 align-middle;
+    @apply ms-2 size-control shrink-0 cursor-pointer appearance-none overflow-hidden rounded-md border border-line bg-transparent p-0 align-middle;
+  }
+
+  /* the color fills the whole box, with its corners (no inner frame of the browser) */
+  .baton-color-picker::-webkit-color-swatch-wrapper {
+    padding: 0;
+  }
+
+  .baton-color-picker::-webkit-color-swatch {
+    border: 0;
+    border-radius: 0;
+  }
+
+  .baton-color-picker::-moz-color-swatch {
+    border: 0;
+    border-radius: 0;
   }
 
   /* while files upload */
