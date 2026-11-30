@@ -153,8 +153,28 @@ function section (key, label, pages, { alwaysOpen, ...options }) {
   return wrapper
 }
 
-controller('personal', (container, { config }) => {
-  const alwaysOpen = Boolean(config.menuSectionsAlwaysOpen)
+/**
+ * Draws the pinned and recent pages in their container. Called by an inline
+ * script right after it (admin/base.html), before the menu below is painted,
+ * so that the menu does not jump down once the page has loaded; then again by
+ * the controller.
+ */
+export function renderPersonal (container = document.getElementById('baton-personal'), hereKey = keyOf(location.pathname)) {
+  if (!container) return
+  const alwaysOpen = Boolean(jsonScript('baton-config', {}).menuSectionsAlwaysOpen)
+  const pinned = read(PINNED)
+  const pinnedKeys = new Set(pinned.map((page) => page.key))
+  const recent = read(RECENT)
+    .filter((page) => page.key !== hereKey && !pinnedKeys.has(page.key))
+    .slice(0, SHOW_RECENT)
+    .map(shown)
+  container.replaceChildren()
+  if (pinned.length) container.append(section('pinned', t('pinned'), pinned.map(shown), { alwaysOpen, unpin: true }))
+  if (recent.length) container.append(section('recent', t('recent'), recent, { alwaysOpen }))
+  document.dispatchEvent(new CustomEvent('baton:personal-rendered'))
+}
+
+controller('personal', (container) => {
   const current = jsonScript('baton-page')
   const here = valid(current) ? current : null
 
@@ -184,18 +204,8 @@ controller('personal', (container, { config }) => {
   }
 
   const render = () => {
-    const pinned = read(PINNED)
-    const pinnedKeys = new Set(pinned.map((page) => page.key))
-    const hereKey = here ? strip(here).key : null
-    const recent = read(RECENT)
-      .filter((page) => page.key !== hereKey && !pinnedKeys.has(page.key))
-      .slice(0, SHOW_RECENT)
-      .map(shown)
-    container.replaceChildren()
-    if (pinned.length) container.append(section('pinned', t('pinned'), pinned.map(shown), { alwaysOpen, unpin: true }))
-    if (recent.length) container.append(section('recent', t('recent'), recent, { alwaysOpen }))
+    renderPersonal(container, here ? strip(here).key : keyOf(location.pathname))
     syncButtons()
-    document.dispatchEvent(new CustomEvent('baton:personal-rendered'))
   }
 
   document.addEventListener('baton:pinned', render)

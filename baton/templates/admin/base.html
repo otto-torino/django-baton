@@ -125,10 +125,14 @@
 
   <div id="main" class="flex min-h-[calc(100dvh-var(--baton-header-h))]">
     {% if not is_popup and has_permission %}
+    {# before the sidebar: the pinned and recent pages take the current names of the pages from it #}
+    {% baton_palette_data as baton_palette %}{{ baton_palette|json_script:"baton-palette-data" }}
     <aside id="baton-sidebar" class="baton-sidebar" aria-label="{% translate 'Sidebar' %}" data-baton-controller="sidebar">
       <div class="baton-sidebar-scroll">
         {# the pages the user pinned and the last ones visited: kept by the browser #}
         <div id="baton-personal" class="baton-personal" data-baton-controller="personal"></div>
+        {# drawn now, from the browser's storage, before the menu below is painted: the menu does not jump down on load #}
+        <script{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>window.Baton.personal.render()</script>
         {% block baton_menu %}{% baton_menu %}{% endblock %}
       </div>
       <div class="baton-sidebar-footer">
@@ -176,7 +180,6 @@
   {% endif %}
 </div>
 {% if has_permission and not is_popup %}
-  {% baton_palette_data as baton_palette %}{{ baton_palette|json_script:"baton-palette-data" }}
   <dialog id="baton-palette" class="b-palette" aria-label="{% translate 'Command palette' %}" data-baton-controller="palette">
     <div class="b-palette-search">
       {% baton_icon "search" "text-fg-muted" %}

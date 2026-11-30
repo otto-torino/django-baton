@@ -21,7 +21,7 @@ import { notify } from './core/toasts'
 
 import './controllers/ui'
 import './controllers/shell'
-import './controllers/personal'
+import { renderPersonal } from './controllers/personal'
 import './controllers/language-switcher'
 import './controllers/changelist'
 import './controllers/sortable'
@@ -30,7 +30,7 @@ import './controllers/inlines'
 import './controllers/messages'
 import './controllers/image-input'
 import './controllers/theme-field'
-import './controllers/model-switcher'
+import { placeModelSwitcher } from './controllers/model-switcher'
 import { palette } from './controllers/palette'
 
 const Baton = Object.assign(window.Baton || {}, {
@@ -51,6 +51,10 @@ const Baton = Object.assign(window.Baton || {}, {
   notify,
   // the command palette: Baton.palette.register({ label, url | action, … })
   palette,
+  // the pinned and recent pages, drawn by admin/base.html as soon as their place is parsed
+  personal: { render: renderPersonal },
+  // the switch between the models of an app, placed by baton/model_switcher.html as soon as it is parsed
+  modelSwitcher: { place: placeModelSwitcher },
 
   page () {
     return detectPage()
