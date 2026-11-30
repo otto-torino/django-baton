@@ -46,7 +46,7 @@
   /* header: full width, a step more intense than the page */
   --baton-header-bg: #f6f8fa;
   --baton-header-fg: var(--baton-fg);
-  --baton-header-h: 3.5rem;
+  --baton-header-h: 4rem;
 
   /* sidebar */
   --baton-sidebar-bg: #ffffff;
