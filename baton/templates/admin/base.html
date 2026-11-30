@@ -61,6 +61,13 @@
     </nav>
     {% endblock %}
     <div class="ms-auto flex shrink-0 items-center gap-2">
+      {% if has_permission %}
+      <button type="button" class="baton-palette-trigger" data-baton-open-palette aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
+        {% baton_icon "search" "text-fg-muted" %}
+        <span class="baton-palette-trigger-label">{% translate 'Search or jump to…' %}</span>
+        <kbd class="b-kbd max-md:hidden" data-baton-shortcut>Ctrl K</kbd>
+      </button>
+      {% endif %}
       {% block nav-global %}{% endblock %}
       {% block usertools %}
       {% if has_permission %}
@@ -165,6 +172,22 @@
   <footer id="footer" class="border-t border-line px-4 py-6 lg:px-8">{% block footer %}{% endblock %}</footer>
   {% endif %}
 </div>
+{% if has_permission and not is_popup %}
+  {% baton_palette_data as baton_palette %}{{ baton_palette|json_script:"baton-palette-data" }}
+  <dialog id="baton-palette" class="b-palette" aria-label="{% translate 'Command palette' %}" data-baton-controller="palette">
+    <div class="b-palette-search">
+      {% baton_icon "search" "text-fg-muted" %}
+      <input type="text" class="b-palette-input" role="combobox" aria-expanded="true" aria-controls="baton-palette-results" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="{% translate 'Search or jump to…' %}" aria-label="{% translate 'Search or jump to…' %}">
+      <kbd class="b-kbd">Esc</kbd>
+    </div>
+    <div id="baton-palette-results" class="b-palette-results" role="listbox" aria-label="{% translate 'Results' %}"></div>
+    <div class="b-palette-footer" aria-hidden="true">
+      <span><kbd class="b-kbd">↑</kbd><kbd class="b-kbd">↓</kbd> {% translate 'to navigate' %}</span>
+      <span><kbd class="b-kbd">↵</kbd> {% translate 'to open' %}</span>
+      <span><kbd class="b-kbd">Esc</kbd> {% translate 'to close' %}</span>
+    </div>
+  </dialog>
+{% endif %}
 {% block extrabody %}{% endblock extrabody %}
 </body>
 </html>

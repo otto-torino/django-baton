@@ -36,10 +36,19 @@ def _path_without_language(path: str) -> str:
     return path
 
 
+def app_list(request: HttpRequest) -> list[dict[str, Any]]:
+    """The apps and models of the admin the user can see, once per request."""
+    cached = getattr(request, "_baton_app_list", None)
+    if cached is None:
+        cached = site.get_app_list(request)
+        setattr(request, "_baton_app_list", cached)
+    return cached
+
+
 class MenuBuilder:
     def __init__(self, request: HttpRequest) -> None:
         self.request = request
-        self.app_list = site.get_app_list(request)
+        self.app_list = app_list(request)
         self.apps_dict = self.create_app_list_dict()
 
     # building
@@ -163,8 +172,8 @@ class MenuBuilder:
     def create_app_list_dict(self) -> dict[str, Any]:
         d = {}
         for app in self.app_list:
-            models = {model.get("object_name").lower(): model for model in app.get("models", [])}
-            d[app.get("app_label").lower()] = {
+            models = {str(model.get("object_name", "")).lower(): model for model in app.get("models", [])}
+            d[str(app.get("app_label", "")).lower()] = {
                 "app_url": app.get("app_url", ""),
                 "app_label": app.get("app_label"),
                 "models": models,

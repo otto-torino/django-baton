@@ -19,6 +19,14 @@ import moon from 'lucide-static/icons/moon.svg?raw'
 import search from 'lucide-static/icons/search.svg?raw'
 import sun from 'lucide-static/icons/sun.svg?raw'
 import x from 'lucide-static/icons/x.svg?raw'
+import cornerDownLeft from 'lucide-static/icons/corner-down-left.svg?raw'
+import externalLink from 'lucide-static/icons/external-link.svg?raw'
+import fileText from 'lucide-static/icons/file-text.svg?raw'
+import historyIcon from 'lucide-static/icons/history.svg?raw'
+import keyRound from 'lucide-static/icons/key-round.svg?raw'
+import logOut from 'lucide-static/icons/log-out.svg?raw'
+import panelLeftClose from 'lucide-static/icons/panel-left-close.svg?raw'
+import plus from 'lucide-static/icons/plus.svg?raw'
 
 const sources = {
   'triangle-alert': alertTriangle,
@@ -36,6 +44,14 @@ const sources = {
   search,
   sun,
   x,
+  'corner-down-left': cornerDownLeft,
+  'external-link': externalLink,
+  'file-text': fileText,
+  'history': historyIcon,
+  'key-round': keyRound,
+  'log-out': logOut,
+  'panel-left-close': panelLeftClose,
+  'plus': plus,
 }
 
 const cache = new Map()

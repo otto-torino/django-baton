@@ -26,6 +26,7 @@ from ..ai import AIModels
 from ..i18n import js_catalog
 from ..icons import render_icon
 from ..menu import page_icon, sidebar_menu
+from ..palette import palette_data
 
 register = template.Library()
 
@@ -93,6 +94,17 @@ def baton_page_icon(context: Context) -> str:
         return ""
     name = page_icon(request)
     return render_icon(name, "size-5") if name else ""
+
+
+@register.simple_tag(takes_context=True)
+def baton_palette_data(context: Context) -> dict[str, Any]:
+    """What the command palette offers, for json_script#baton-palette-data."""
+    request = context.get("request")
+    if request is None or not getattr(request, "user", None) or not request.user.is_active:
+        return {"items": [], "search": None, "links": {}}
+    data = palette_data(request)
+    links = {**data["links"], "site": str(context.get("site_url") or "")}
+    return {"items": data["items"], "search": data["search"], "links": links}
 
 
 @register.simple_tag

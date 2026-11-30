@@ -1,0 +1,82 @@
+/* The command palette, after GitHub's: a search field in the header, a dialog */
+@layer components {
+  .baton-palette-trigger {
+    @apply flex h-8 cursor-pointer items-center gap-2 rounded-md border border-line bg-canvas px-2 text-sm text-fg-muted transition-colors hover:border-line-strong max-sm:w-8 max-sm:justify-center sm:w-64 lg:w-80;
+  }
+
+  .baton-palette-trigger-label {
+    @apply flex-1 truncate text-left max-sm:sr-only;
+  }
+
+  .b-palette {
+    @apply fixed inset-x-0 top-[12vh] mx-auto my-0 flex max-h-[70vh] w-[min(40rem,calc(100vw-2rem))] max-w-none flex-col overflow-hidden rounded-xl border-0 bg-surface p-0 text-fg shadow-lg dark:bg-[#2a313c];
+  }
+
+  .b-palette:not([open]) {
+    display: none;
+  }
+
+  .b-palette::backdrop {
+    background: #1f232866;
+  }
+
+  .b-palette-search {
+    @apply flex shrink-0 items-center gap-2 border-b border-line px-3;
+  }
+
+  .b-palette-input {
+    @apply h-12 min-w-0 flex-1 border-0 bg-transparent text-base text-fg outline-none placeholder:text-fg-subtle;
+  }
+
+  .b-palette-results {
+    @apply min-h-0 flex-1 overflow-y-auto p-2;
+  }
+
+  .b-palette-group + .b-palette-group {
+    @apply mt-2 border-t border-line-muted pt-2;
+  }
+
+  .b-palette-heading {
+    @apply px-2 pt-1 pb-1.5 text-xs font-semibold text-fg-muted;
+  }
+
+  .b-palette-item {
+    @apply flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-sm;
+  }
+
+  .b-palette-item[aria-selected='true'] {
+    @apply bg-selected;
+  }
+
+  .b-palette-icon {
+    @apply grid size-4 shrink-0 place-items-center text-fg-muted;
+  }
+
+  .b-palette-label {
+    @apply min-w-0 truncate text-fg;
+  }
+
+  .b-palette-detail {
+    @apply ms-auto shrink-0 truncate text-xs text-fg-muted;
+  }
+
+  .b-palette-enter {
+    @apply size-3.5 shrink-0 text-fg-muted opacity-0;
+  }
+
+  .b-palette-item[aria-selected='true'] .b-palette-enter {
+    @apply opacity-100;
+  }
+
+  .b-palette-status {
+    @apply m-0 px-2 py-6 text-center text-sm text-fg-muted;
+  }
+
+  .b-palette-footer {
+    @apply flex shrink-0 items-center gap-4 border-t border-line px-3 py-2 text-xs text-fg-muted max-sm:hidden;
+  }
+
+  .b-palette-footer .b-kbd {
+    @apply me-0.5;
+  }
+}

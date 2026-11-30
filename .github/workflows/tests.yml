@@ -84,3 +84,4 @@ jobs:
         app.tests.test_e2e_cl_sortable
         app.tests.test_e2e_tabular_inline
         app.tests.test_e2e_notify
+        app.tests.test_e2e_palette

@@ -144,3 +144,17 @@ project may have to act on. It grows with the rewrite.
 - The save bar is sticky at the bottom (`CHANGEFORM_FIXED_SUBMIT_ROW`) and
   shows when the form has unsaved changes; Ctrl+S / Cmd+S saves and continues.
 - `onTabChanged` gets `{ tabId, panel }`; `onTabsReady` gets `{ tabs }`.
+
+## Command palette
+
+- Ctrl+K / Cmd+K (or the search field of the header) opens a command palette:
+  the pages of the menu and of the admin, "Add …" for the models the user can
+  add, the objects they changed lately (the admin log), and commands (theme,
+  sidebar, view site, change password, log out). `/` opens it too, where the
+  page has no search of its own.
+- `SEARCH_FIELD` no longer adds a search box to the sidebar: its results show
+  in the palette, under "Search results", with its `label` beside them. The
+  endpoint is called as before (`?text=…`, answering `{"length", "data":
+  [{"label", "url", "icon"}]}`); the `icon` of the results is not used.
+- `Baton.palette.register({ label, url | action, group, detail, keywords })`
+  adds items of a project; `onPaletteOpen` and `onPaletteRun` are emitted.

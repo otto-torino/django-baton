@@ -26,6 +26,7 @@ import './controllers/sortable'
 import './controllers/form'
 import './controllers/inlines'
 import './controllers/messages'
+import { palette } from './controllers/palette'
 
 const Baton = Object.assign(window.Baton || {}, {
   revision: BATON_REVISION,
@@ -41,6 +42,8 @@ const Baton = Object.assign(window.Baton || {}, {
   dom: { $, $$ },
   // a toast for the outcome of a request, as the ones of the admin messages
   notify,
+  // the command palette: Baton.palette.register({ label, url | action, … })
+  palette,
 
   page () {
     return detectPage()
