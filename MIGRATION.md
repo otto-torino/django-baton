@@ -248,6 +248,22 @@ project may have to act on. It grows with the rewrite.
   An adapter may also give `getWidget(fieldId)` / `getFooter(fieldId)`, where
   the buttons of the field go. The icon given to `setCorrect` is an Element (it
   was a jQuery object).
+- Baton has no built-in editor adapter any more: the CKEditor one is gone too.
+  django-editor-js works out of the box, as it registers its own adapter
+  (`editor_js/js/baton_adapter.js`, loaded with its widget). A project on
+  django-ckeditor (CKEditor 4) registers one:
+
+  ```js
+  const widget = (fieldId) => CKEDITOR.instances[fieldId] ? document.getElementById(fieldId).closest('.django-ckeditor-widget') : null
+  Baton.AI.registerEditorAdapter({
+    name: 'ckeditor',
+    getFields: () => Object.keys(CKEDITOR.instances),
+    getValue: (fieldId) => CKEDITOR.instances[fieldId]?.getData(),
+    setValue: (fieldId, value) => { if (!CKEDITOR.instances[fieldId]) return false; CKEDITOR.instances[fieldId].setData(value); return true },
+    setCorrect: (fieldId, icon) => { const w = widget(fieldId); if (!w) return false; w.after(icon); return true },
+    getWidget: widget,
+  })
+  ```
 - `Baton.AI.editorFields` is computed on each read, so editors that start
   after Baton are seen too.
 - The AI image input (`BatonAiImageField`) has no inline style or script: the

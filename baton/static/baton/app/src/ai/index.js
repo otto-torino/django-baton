@@ -11,8 +11,8 @@
  *   baton_tag_suggestion_fields) and by BatonAiImageField.
  *
  * The requests go to Baton's own views (baton/views.py), which sign them for the
- * service. Rich text editors take part through editor adapters (see
- * CKEditorAdapter for the contract), registered with registerEditorAdapter.
+ * service. Rich text editors take part through editor adapters, registered
+ * with registerEditorAdapter (see it for the contract): Baton has none built in.
  *
  * Everything put in the page from data (field values, answers, labels) is text,
  * never html.
@@ -24,49 +24,6 @@ import { t } from '../core/i18n'
 import { icon } from '../core/icons'
 import Modal from '../core/modal'
 import { notify } from '../core/toasts'
-
-/**
- * Built-in editor adapter for django-ckeditor (CKEditor 4).
- *
- * An editor adapter exposes a uniform interface used by Baton AI to discover
- * rich-text fields and to read/write their content, regardless of the editor
- * implementation. Third party editors (e.g. django-editor-js) can register
- * their own adapter via `Baton.AI.registerEditorAdapter(...)`.
- *
- * Adapter contract:
- *   getFields()              -> array of field ids owned by the editor
- *   getValue(fieldId)        -> field value, or undefined if not owned
- *   setValue(fieldId, value) -> true if handled, false if not owned
- *   setCorrect(fieldId, icon)-> true if handled, false if not owned; icon is an Element
- *   getWidget(fieldId)       -> optional, the element wrapping the editor, or null if not owned:
- *                               the buttons of the field go after it
- *   getFooter(fieldId)       -> optional, a row under the editor, or null if not owned: the buttons
- *                               of the field go at its start, before getWidget is asked
- */
-const ckeditorWidget = (fieldId) =>
-  window.CKEDITOR?.instances[fieldId] ? document.getElementById(fieldId)?.closest('.django-ckeditor-widget') || null : null
-
-const CKEditorAdapter = {
-  name: 'ckeditor',
-  getFields () {
-    return window.CKEDITOR ? Object.keys(window.CKEDITOR.instances) : []
-  },
-  getValue (fieldId) {
-    return window.CKEDITOR?.instances[fieldId]?.getData()
-  },
-  setValue (fieldId, value) {
-    if (!window.CKEDITOR?.instances[fieldId]) return false
-    window.CKEDITOR.instances[fieldId].setData(value)
-    return true
-  },
-  setCorrect (fieldId, mark) {
-    const widget = ckeditorWidget(fieldId)
-    if (!widget) return false
-    widget.after(mark)
-    return true
-  },
-  getWidget: ckeditorWidget,
-}
 
 const byId = (id) => (id ? document.getElementById(id) : null)
 
@@ -1037,19 +994,29 @@ const AI = {
   // --- editor adapters ---
 
   /**
-   * Register a third party editor adapter. Registered adapters are consulted
-   * before the built-in CKEditor adapter, so editors like django-editor-js can
-   * coexist with CKEditor on the same form. See `CKEditorAdapter` for the
-   * adapter contract.
+   * Register an editor adapter: the way a rich text editor (TinyMCE, CKEditor,
+   * django-editor-js…) takes part in Baton AI. Adapters are asked in the
+   * order they were registered; the first one owning a field answers.
+   *
+   * Adapter contract:
+   *   name                     -> a label, for debugging
+   *   getFields()              -> array of field ids owned by the editor
+   *   getValue(fieldId)        -> field value, or undefined if not owned
+   *   setValue(fieldId, value) -> true if handled, false if not owned
+   *   setCorrect(fieldId, icon)-> true if handled, false if not owned; icon is an Element
+   *   getWidget(fieldId)       -> optional, the element wrapping the editor, or null if not owned:
+   *                               the buttons of the field go after it
+   *   getFooter(fieldId)       -> optional, a row under the editor, or null if not owned: the buttons
+   *                               of the field go at its start, before getWidget is asked
    */
   registerEditorAdapter (adapter) {
     if (adapter && !this.editorAdapters.includes(adapter)) this.editorAdapters.push(adapter)
     return this
   },
 
-  // the adapter chain: the registered ones, in order, then CKEditor
+  // the adapter chain: the registered ones, in order
   getEditorAdapters () {
-    return [...this.editorAdapters, CKEditorAdapter]
+    return [...this.editorAdapters]
   },
 
   /** The ids of the editor fields, asked to the adapters each time (editors start late). */

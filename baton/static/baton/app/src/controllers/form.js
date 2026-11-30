@@ -131,7 +131,7 @@ function updateCounter (textarea) {
 function addCounters (root) {
   for (const textarea of $$('textarea', root)) {
     // rich text editors hide their textarea, and count by themselves if they want
-    if (!textarea.id || textarea.style.display === 'none' || textarea.closest('.django-ckeditor-widget')) continue
+    if (!textarea.id || textarea.style.display === 'none') continue
     if (!document.getElementById(`${textarea.id}_baton_footer`)) {
       const footer = document.createElement('div')
       footer.id = `${textarea.id}_baton_footer`
