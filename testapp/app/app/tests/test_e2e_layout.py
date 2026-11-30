@@ -5,9 +5,6 @@ and object tools in a wrapper, the fields of a form row, a separate
 widgets.css): these guard what Baton adapts to it.
 """
 
-from unittest import skipUnless
-
-from django.contrib import admin
 from django.contrib.auth import get_user_model
 from playwright.sync_api import expect
 
@@ -64,7 +61,6 @@ class TestBatonLayout(PlaywrightTestCase):
         available = page.locator(".field-groups .selector-available").bounding_box()
         self.assertLessEqual(available["width"], 350)
 
-    @skipUnless(hasattr(admin, "ActionLocation"), "change form actions need Django >= 6.1")
     def test_change_form_actions_stay_above_the_tabs(self):
         page = self.login("/admin/news/news/1/change/")
         self.wait_baton_ready()

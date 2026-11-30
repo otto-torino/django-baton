@@ -301,26 +301,6 @@ def call_model_admin_method(context: Context, **kwargs: Any) -> Any:
         return None
 
 
-@register.simple_tag(takes_context=True)
-def baton_object_list(context: Context, value: Any) -> SafeString:
-    """The nested list of the objects of a delete confirmation.
-
-    Django 6.1 truncates it (truncated_unordered_list, with
-    delete_confirmation_max_display); Django 6.0 has neither, and lists them
-    all (unordered_list). A tag, not a filter: a missing variable as the
-    argument of a filter is an error.
-    """
-    try:
-        from django.contrib.admin.templatetags.admin_filters import truncated_unordered_list
-    except ImportError:
-        from django.template.defaultfilters import unordered_list
-
-        return mark_safe(unordered_list(value, autoescape=True))
-    # None (no limit) is accepted by Django, though its stubs say int
-    max_items = cast(int, context.get("delete_confirmation_max_display"))
-    return mark_safe(truncated_unordered_list(value, max_items, autoescape=True))
-
-
 @register.filter
 def to_json(python_dict: Any) -> str:
     return json.dumps(python_dict)

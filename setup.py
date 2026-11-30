@@ -24,7 +24,7 @@ setup(
     author="abidibo",
     author_email="abidibo@gmail.com",
     install_requires=[
-        "Django>=6.0",
+        "Django>=6.1",
         "requests",
     ],
     python_requires=">=3.12",
@@ -40,7 +40,6 @@ setup(
         "Programming Language :: Python :: 3.12",
         "Programming Language :: Python :: 3.13",
         "Programming Language :: Python :: 3.14",
-        "Framework :: Django :: 6.0",
         "Framework :: Django :: 6.1",
         "Topic :: Software Development",
         "Topic :: Software Development :: User Interfaces",

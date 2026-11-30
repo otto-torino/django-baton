@@ -13,8 +13,8 @@ jobs:
         # Explicit pairs, so that a new Django release does not silently
         # replace the one tested before it.
         include:
-          # Baton 6 supports Django 6 only (Python >= 3.12)
-          - {python-version: '3.12', django: '6.0'}
+          # Baton 6 supports Django 6.1 and later (Python >= 3.12)
+          - {python-version: '3.12', django: '6.1'}
           - {python-version: '3.13', django: '6.1'}
           - {python-version: '3.14', django: '6.1'}
     name: test (Python ${{ matrix.python-version }}, Django ${{ matrix.django }})
@@ -41,8 +41,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # the admin markup changed in Django 6.1: run the browser on both sides
-        django: ['6.0', '6.1']
+        django: ['6.1']
     name: e2e (Django ${{ matrix.django }})
     steps:
     - uses: actions/checkout@v7

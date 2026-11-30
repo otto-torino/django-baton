@@ -5,16 +5,6 @@ Django lists it.
 {% endcomment %}
 {% load i18n admin_urls baton_tags %}
 
-{# the breadcrumbs as a list, as Django 6.1 renders them (6.0 has a <div>) #}
-{% block breadcrumbs %}
-<ol class="breadcrumbs">
-  <li><a href="{% url 'admin:index' %}">{% translate 'Home' %}</a></li>
-  <li><a href="{% url 'admin:app_list' app_label=opts.app_label %}">{{ opts.app_config.verbose_name }}</a></li>
-  <li><a href="{% url opts|admin_urlname:'changelist' %}">{{ module_name }}</a></li>
-  <li><a href="{% url opts|admin_urlname:'change' object.pk|admin_urlquote %}">{{ object|truncatewords:"18" }}</a></li>
-  <li aria-current="page">{% translate 'History' %}</li>
-</ol>
-{% endblock %}
 
 {% block content_title %}
   <div class="min-w-0">

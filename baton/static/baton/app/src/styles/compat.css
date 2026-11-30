@@ -71,8 +71,8 @@
 
 @layer components {
   /*
-   * breadcrumbs: Django >= 6.0 renders an <ol>, older templates (and many
-   * third-party ones) a <div> of links separated by &rsaquo;
+   * breadcrumbs: Django renders an <ol>; templates of other apps written for
+   * older versions may still have a <div> of links separated by &rsaquo;
    */
   .breadcrumbs {
     @apply m-0 flex min-w-0 list-none items-center gap-1.5 overflow-hidden p-0 text-[0.8125rem] whitespace-nowrap text-fg-muted;

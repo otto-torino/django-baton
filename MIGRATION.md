@@ -7,9 +7,9 @@ project may have to act on. It grows with the rewrite.
 
 ## Requirements
 
-- Django 6.0 or later, and so Python 3.12 or later: Baton 6 overrides the
-  admin templates, and follows the markup of Django 6 only. Projects on an
-  older Django stay on Baton 5.
+- Django 6.1 or later, and so Python 3.12 or later: Baton 6 overrides the
+  admin templates, and follows the markup of Django 6.1. Projects on an older
+  Django stay on Baton 5.
 
 ## Templates
 

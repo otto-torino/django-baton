@@ -5,15 +5,6 @@ itself differs between Django versions, Baton redefines only its blocks.
 {% endcomment %}
 {% load i18n admin_urls admin_modify static baton_tags baton_form %}
 
-{# the breadcrumbs as a list, as Django 6.1 renders them (6.0 has a <div>) #}
-{% block breadcrumbs %}
-<ol class="breadcrumbs">
-  <li><a href="{% url 'admin:index' %}">{% translate 'Home' %}</a></li>
-  <li><a href="{% url 'admin:app_list' app_label=opts.app_label %}">{{ opts.app_config.verbose_name }}</a></li>
-  <li>{% if has_view_permission %}<a href="{% url opts|admin_urlname:'changelist' %}">{{ opts.verbose_name_plural|capfirst }}</a>{% else %}{{ opts.verbose_name_plural|capfirst }}{% endif %}</li>
-  <li aria-current="page">{% if add %}{% blocktranslate with name=opts.verbose_name %}Add {{ name }}{% endblocktranslate %}{% else %}{{ original|truncatewords:"18" }}{% endif %}</li>
-</ol>
-{% endblock %}
 
 {% block extrastyle %}
   <link rel="stylesheet" href="{% static 'admin/css/widgets.css' %}"{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>
