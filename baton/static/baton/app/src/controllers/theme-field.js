@@ -79,5 +79,9 @@ controller('theme-field', (field) => {
     field.value = picker.value
     field.dispatchEvent(new Event('input', { bubbles: true }))
   })
-  field.after(picker)
+  // one control: the text and the swatch side by side, joined
+  const group = document.createElement('span')
+  group.className = 'baton-color-field'
+  field.before(group)
+  group.append(field, picker)
 })

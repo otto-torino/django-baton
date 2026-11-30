@@ -358,8 +358,22 @@
   }
 
   /* the color fields of a BatonTheme: a picker beside the text */
+  /* the swatch joined to its text field: one control, the two faces of one color */
+  .baton-color-field {
+    @apply flex w-full max-w-xs items-stretch;
+  }
+
+  .baton-color-field > input:not(.baton-color-picker) {
+    @apply min-w-0 flex-1 rounded-e-none!;
+  }
+
+  /* already so before the JS groups them: the field does not change on load */
+  .b-field-control > input:is([data-baton-theme-field^='primary'], [data-baton-theme-field^='accent']) {
+    @apply max-w-[calc(var(--container-xs)-var(--baton-control-h)+1px)]! flex-1 rounded-e-none!;
+  }
+
   .baton-color-picker {
-    @apply ms-2 size-control shrink-0 cursor-pointer appearance-none overflow-hidden rounded-md border border-line bg-transparent p-0 align-middle;
+    @apply -ms-px size-control shrink-0 cursor-pointer appearance-none overflow-hidden rounded-md rounded-s-none border border-line bg-transparent p-0;
   }
 
   /* the color fills the whole box, with its corners (no inner frame of the browser) */
