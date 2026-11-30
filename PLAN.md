@@ -33,7 +33,7 @@ Obiettivo: una nuova major (Baton 6) con lo stile di **GitHub** (il design syste
 
 **Ordine di esecuzione** (aggiornato il 2026-11-27): l'admin deve restare usabile a ogni passo, quindi dopo la Fase 0 vengono prima le pagine di lavoro, poi la navigazione: 0 → 3 (changelist) → 4 (changeform e inline) → 1 (shell e navigazione) → 2 (command palette) → 5 → 6 → 7.
 
-Stato (2026-11-30): Fasi 0–5 completate (Baton 6 richiede Django 6.1); suite verde: 110 test, 8 saltati in attesa della Fase 6. Prossime: Fase 6 (AI e immagini), Fase 7 (accessibilità, traduzioni, BatonTheme strutturato, documentazione).
+Stato (2026-11-30): Fasi 0–6 completate (Baton 6 richiede Django 6.1); suite verde: 121 test, nessuno saltato. Prossima: Fase 7 (accessibilità, traduzioni, BatonTheme strutturato, documentazione).
 
 ### Fase 0 – Fondamenta
 - Vite + Tailwind v4 in `baton/static/baton/app/` (rimozione di webpack, sass, babel, bootstrap, jquery, style-loader dal `package.json`; ESLint flat config aggiornato). Dev server Vite con lo stesso flusso di `npm run dev` (Vite + `runserver`).

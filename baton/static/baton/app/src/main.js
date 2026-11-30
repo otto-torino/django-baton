@@ -14,6 +14,7 @@ import Dispatcher from './core/dispatcher'
 import { $, $$, jsonScript } from './core/dom'
 import { icon } from './core/icons'
 import { t } from './core/i18n'
+import Modal from './core/modal'
 import detectPage from './core/page'
 import theme from './core/theme'
 import { notify } from './core/toasts'
@@ -27,6 +28,7 @@ import './controllers/sortable'
 import './controllers/form'
 import './controllers/inlines'
 import './controllers/messages'
+import './controllers/image-input'
 import { palette } from './controllers/palette'
 
 const Baton = Object.assign(window.Baton || {}, {
@@ -35,6 +37,8 @@ const Baton = Object.assign(window.Baton || {}, {
   config: {},
   Dispatcher,
   AI,
+  // a dialog: new Baton.Modal({ title, content, actionBtnLabel, actionBtnCb… }).open()
+  Modal,
   theme,
   t,
   icon,
@@ -61,6 +65,12 @@ const Baton = Object.assign(window.Baton || {}, {
 
     theme.init(config)
     setContext({ config, page, t, Dispatcher })
+    // before the controllers: the AI image inputs use it
+    try {
+      AI.init(config, page)
+    } catch (error) {
+      console.error('Baton: the AI tools failed', error)
+    }
     mount(document)
 
     // markup added later (a new inline row) gets its behaviour too

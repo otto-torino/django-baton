@@ -28,6 +28,14 @@ import logOut from 'lucide-static/icons/log-out.svg?raw'
 import panelLeftClose from 'lucide-static/icons/panel-left-close.svg?raw'
 import plus from 'lucide-static/icons/plus.svg?raw'
 import pin from 'lucide-static/icons/pin.svg?raw'
+import chevronLeft from 'lucide-static/icons/chevron-left.svg?raw'
+import imagePlus from 'lucide-static/icons/image-plus.svg?raw'
+import languages from 'lucide-static/icons/languages.svg?raw'
+import scanEye from 'lucide-static/icons/scan-eye.svg?raw'
+import sparkles from 'lucide-static/icons/sparkles.svg?raw'
+import spellCheck from 'lucide-static/icons/spell-check.svg?raw'
+import tags from 'lucide-static/icons/tags.svg?raw'
+import textQuote from 'lucide-static/icons/text-quote.svg?raw'
 
 const sources = {
   'triangle-alert': alertTriangle,
@@ -54,6 +62,14 @@ const sources = {
   'panel-left-close': panelLeftClose,
   'plus': plus,
   pin,
+  'chevron-left': chevronLeft,
+  'image-plus': imagePlus,
+  languages,
+  'scan-eye': scanEye,
+  sparkles,
+  'spell-check': spellCheck,
+  tags,
+  'text-quote': textQuote,
 }
 
 const cache = new Map()

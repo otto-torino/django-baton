@@ -5,6 +5,8 @@
 @source '../';
 /* markup built in Python (the sortable column of admin.py, icons) */
 @source '../../../../../*.py';
+/* Django's class of the collapsible fieldsets, not Tailwind's visibility: collapse */
+@source not inline('collapse');
 
 /*
  * Utilities guaranteed to a project's own templates (includes, custom pages):
@@ -30,3 +32,4 @@
 @import './palette.css';
 @import './login.css';
 @import './pages.css';
+@import './ai.css';

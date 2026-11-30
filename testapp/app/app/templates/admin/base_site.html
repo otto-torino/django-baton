@@ -28,11 +28,11 @@ how a project adds to it: here the TinyMCE hooks of Baton AI.
         return false
       }
 
-      // Given a field id should render the given checkmark icon to indicate the field is correct and return true,
+      // Given a field id should render the given checkmark icon (an Element) to indicate the field is correct and return true,
       // false if the field is not an editor field
       Baton.AI.setEditorFieldCorrectHook = function (fieldId, icon) {
         if (window.tinyMCE && window.tinyMCE.get(fieldId)) {
-          document.getElementById(fieldId).parentElement.insertAdjacentHTML('afterend', icon)
+          document.getElementById(fieldId).parentElement.after(icon)
           return true
         }
         return false

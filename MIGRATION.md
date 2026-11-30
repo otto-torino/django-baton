@@ -198,3 +198,38 @@ project may have to act on. It grows with the rewrite.
   the objects folded away, a red button.
 - The change history is a timeline; the password change, its confirmation and
   the logout page are in the new style (`registration/` templates).
+
+## AI tools and Baton.Modal
+
+- `Baton.Modal` keeps its options (`title`, `subtitle`, `content`, `url`,
+  `hideFooter`, `showBackBtn`, `backBtnCb`, `actionBtnLabel`, `actionBtnCb`,
+  `onUrlLoaded`, `size`, `onClose`) and methods (`open`, `close`, `toggle`,
+  `update`, `destroy`), but it is a native `<dialog>` (class `baton-modal`)
+  instead of a Bootstrap modal: `modalObj` and the Bootstrap instance are
+  gone. Use `modal.element` (the dialog), `modal.body` and
+  `modal.actionButton` instead of `modal.modalObj.find(…)`.
+- `title` and `subtitle` are text (or an Element), no longer html. `content`
+  is still the caller's html, or an Element. Scripts inside the html loaded
+  from `url` do not run (as under a Content Security Policy): use
+  `onUrlLoaded(modal)`.
+- `update(options)` replaces the body only when it gets a new `content` or
+  `url`, does not add a new click handler at each call (`actionBtnCb` and
+  `backBtnCb` are called with `(event, modal)`), and replaces the size instead
+  of adding it.
+- The AI buttons are `<button>`s (`[data-baton-button]`) with Lucide icons
+  instead of `<a href="#">` with Material Symbols: the spell check sits beside
+  the label (in a `.baton-field-label-row`), no longer inside it; the summary
+  button sits in the footer of the target field (`.baton-field-actions`); the
+  other buttons go in a `.baton-ai-actions` row after their field.
+- The AI never uses `alert()`: errors, empty answers and missing sources are
+  toasts (`Baton.notify`). The full-page spinner is gone: the button that
+  started a request spins until the answer.
+- Editor adapters and the legacy hooks keep their contract, but the icon given
+  to `setCorrect(fieldId, icon)` / `setEditorFieldCorrectHook` is an Element
+  (it was a jQuery object): `widget.after(icon)`.
+- `Baton.AI.editorFields` is computed on each read, so editors that start
+  after Baton are seen too.
+- The AI image input (`BatonAiImageField`) has no inline style or script: the
+  subject is a pin (draggable, or placed with a click or the arrow keys) and
+  the subject location field it fills is hidden. Its strings are translated by
+  Django (`baton/i18n.py`), as the rest of Baton's JS.

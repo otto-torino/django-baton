@@ -1,0 +1,182 @@
+/*
+ * Baton.Modal (a <dialog>, Primer Overlay) and the AI tools of the change
+ * form: their buttons beside the fields, their dialogs (summary, image
+ * generation, corrections, tag suggestions), the AI image input and the pin
+ * of the subject of its image.
+ */
+@layer components {
+  /* --- Baton.Modal --- */
+  .baton-modal {
+    @apply m-auto flex max-h-[min(48rem,calc(100dvh-2rem))] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-xl border-0 bg-surface p-0 text-sm text-fg shadow-lg dark:bg-[#2a313c];
+    transition:
+      opacity 150ms ease-out,
+      scale 150ms ease-out,
+      overlay 150ms allow-discrete,
+      display 150ms allow-discrete;
+
+    &:not([open]) {
+      display: none;
+      opacity: 0;
+      scale: 0.97;
+    }
+
+    @starting-style {
+      &[open] {
+        opacity: 0;
+        scale: 0.97;
+      }
+    }
+
+    &::backdrop {
+      background: #1f232866;
+    }
+  }
+
+  .baton-modal-sm {
+    @apply max-w-sm;
+  }
+
+  .baton-modal-md {
+    @apply max-w-lg;
+  }
+
+  .baton-modal-lg {
+    @apply max-w-3xl;
+  }
+
+  .baton-modal-xl {
+    @apply max-w-6xl;
+  }
+
+  .baton-modal-header {
+    @apply flex shrink-0 items-start gap-2 border-b border-line-muted px-4 py-3;
+  }
+
+  .baton-modal-title {
+    @apply m-0 text-base/6 font-semibold wrap-break-word text-fg;
+  }
+
+  .baton-modal-subtitle {
+    @apply m-0 text-xs text-fg-muted;
+  }
+
+  .baton-modal-body {
+    @apply min-h-0 flex-1 overflow-y-auto p-4;
+  }
+
+  .baton-modal-footer {
+    @apply flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-line-muted px-4 py-3;
+  }
+
+  .baton-modal-loading {
+    @apply flex items-center justify-center gap-2 py-6 text-fg-muted;
+  }
+
+  .baton-modal-error {
+    @apply m-0 text-danger;
+  }
+
+  /* --- the AI buttons of a field --- */
+
+  /* under a field, or under an editor without a footer of its own */
+  .baton-ai-actions {
+    @apply flex basis-full flex-wrap items-center gap-1.5;
+  }
+
+  /* the label of a field and its tools (the spell check) on a row */
+  .baton-field-label-row {
+    @apply flex min-w-0 items-center gap-1;
+  }
+
+  .baton-field-label-row .baton-ai-correct {
+    @apply -my-1 size-6!;
+  }
+
+  .baton-ai-correct-ok {
+    @apply inline-flex items-center text-success;
+  }
+
+  .baton-ai-button[aria-busy='true'] {
+    @apply cursor-progress;
+  }
+
+  /* --- the dialogs --- */
+  .baton-ai-form {
+    @apply flex flex-col gap-4;
+  }
+
+  .baton-ai-form-row {
+    @apply flex flex-col gap-1.5;
+  }
+
+  .baton-ai-check {
+    @apply flex cursor-pointer items-center gap-2 text-sm text-fg;
+  }
+
+  .baton-ai-section {
+    @apply flex min-w-0 flex-col gap-2;
+  }
+
+  .baton-ai-section-title {
+    @apply m-0 text-xs font-semibold tracking-wide text-fg-muted uppercase;
+  }
+
+  .baton-ai-empty {
+    @apply m-0 text-fg-muted;
+  }
+
+  .baton-ai-tag-list {
+    @apply m-0 flex list-none flex-col gap-2 p-0;
+  }
+
+  .baton-ai-confidence {
+    @apply ms-auto;
+  }
+
+  .baton-ai-image-preview img {
+    @apply block h-auto w-full rounded-md border border-line;
+  }
+
+  /* corrections: the original, the proposal and their difference side by side */
+  .baton-ai-correction {
+    @apply grid gap-4 md:grid-cols-3;
+  }
+
+  .baton-ai-text {
+    @apply min-h-16 rounded-md border border-line bg-canvas p-3 text-sm/6 wrap-break-word whitespace-pre-wrap text-fg;
+  }
+
+  .baton-ai-diff ins {
+    @apply rounded-sm bg-success-subtle px-0.5 text-success no-underline;
+  }
+
+  .baton-ai-diff del {
+    @apply rounded-sm bg-danger-subtle px-0.5 text-danger line-through;
+  }
+
+  /* --- the AI image input --- */
+  .baton-ai-image {
+    @apply flex flex-col items-start gap-2 text-sm text-fg-muted;
+  }
+
+  .baton-ai-image-change {
+    @apply flex flex-wrap items-center gap-2;
+  }
+
+  /* the saved image, with the pin of its subject */
+  .baton-subject-preview {
+    @apply relative inline-block cursor-crosshair touch-none select-none;
+  }
+
+  .baton-subject-preview img {
+    @apply block h-auto max-w-full rounded-md border border-line select-none;
+  }
+
+  .baton-subject-pin {
+    @apply absolute size-5 -translate-x-1/2 -translate-y-1/2 cursor-grab rounded-full border-[6px] border-double border-white bg-black shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+  }
+
+  .baton-subject-pin.is-dragging {
+    @apply cursor-grabbing;
+  }
+}
