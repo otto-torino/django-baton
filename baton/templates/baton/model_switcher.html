@@ -3,9 +3,12 @@
 <button type="button" class="baton-model-switcher-trigger" popovertarget="baton-model-switcher" aria-label="{% translate 'Switch model' %}" title="{% translate 'Switch model' %}" hidden>{% baton_icon "chevron-down" "size-3.5" %}</button>
 <div id="baton-model-switcher" popover class="b-popover baton-model-switcher" data-baton-controller="popover model-switcher" data-baton-align="start" data-baton-model-url="{{ current.url }}" data-baton-model-label="{{ current.label }}">
   <p class="baton-model-switcher-title">{% translate 'Switch model' %}</p>
-  <div class="relative px-2 pb-2">
-    <span class="pointer-events-none absolute inset-y-0 start-5 flex items-center text-fg-muted">{% baton_icon "search" "size-4" %}</span>
-    <input type="search" class="b-input ps-9" placeholder="{% translate 'Search models' %}" aria-label="{% translate 'Search models' %}" autocomplete="off" spellcheck="false" data-baton-model-switcher-search>
+  <div class="px-2 pb-2">
+    {# the icon centered on the field alone, not on the padding under it #}
+    <div class="relative">
+      <span class="pointer-events-none absolute inset-y-0 start-3 flex items-center text-fg-muted">{% baton_icon "search" "size-4" %}</span>
+      <input type="search" class="b-input ps-9" placeholder="{% translate 'Search models' %}" aria-label="{% translate 'Search models' %}" autocomplete="off" spellcheck="false" data-baton-model-switcher-search>
+    </div>
   </div>
   <ul class="baton-model-switcher-list" aria-label="{{ app }}">
     {% for model in models %}
