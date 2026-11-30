@@ -1,0 +1,931 @@
+# baton translations
+# This file is distributed under the same license as the django-baton package.
+msgid ""
+msgstr ""
+"Project-Id-Version: django-baton\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 07:36-0600\n"
+"PO-Revision-Date: 2026-11-30 12:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: es\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+
+#: admin.py:209 i18n.py:46
+msgid "Drag to reorder; use arrow keys to move"
+msgstr "Arrastra para reordenar; usa las flechas para mover"
+
+#: admin.py:301 admin.py:303 admin.py:306
+msgid "The order is not valid."
+msgstr "El orden no es válido."
+
+#: admin.py:318
+msgid "The list has changed in the meantime: reload the page."
+msgstr "Mientras tanto la lista ha cambiado: recarga la página."
+
+#: admin.py:330
+msgid "The order has been saved."
+msgstr "El orden se ha guardado."
+
+#: config.py:14
+msgid "Site administration"
+msgstr "Sitio administrativo"
+
+#: config.py:15
+msgid "Menu"
+msgstr "Menú"
+
+#: fields.py:96
+msgid "Drag the circle or click on the image to set the image subject"
+msgstr "Arrastra el círculo o haz clic en la imagen para indicar su sujeto"
+
+#: i18n.py:12 templates/admin/change_list.html:150
+#: templates/admin/submit_line.html:10
+msgid "Close"
+msgstr "Cerrar"
+
+#: i18n.py:13
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: i18n.py:14
+msgid "Confirm"
+msgstr "Confirmar"
+
+#: i18n.py:15
+msgid "Loading…"
+msgstr "Cargando…"
+
+#: i18n.py:16 templates/baton/ai_stats.html:13
+msgid "Something went wrong"
+msgstr "Algo ha salido mal"
+
+#: i18n.py:17 templates/admin/base.html:105
+msgid "Light"
+msgstr "Claro"
+
+#: i18n.py:18 templates/admin/base.html:106
+msgid "Dark"
+msgstr "Oscuro"
+
+#: i18n.py:19 templates/admin/base.html:107
+msgid "System"
+msgstr "Sistema"
+
+#: i18n.py:20 templates/admin/base.html:103 templates/admin/base.html:104
+msgid "Theme"
+msgstr "Tema"
+
+#: i18n.py:21
+msgid "Notifications"
+msgstr "Notificaciones"
+
+#: i18n.py:22 templates/admin/base.html:134 templates/admin/base.html:136
+msgid "Collapse sidebar"
+msgstr "Contraer la barra lateral"
+
+#: i18n.py:23
+msgid "Expand sidebar"
+msgstr "Expandir la barra lateral"
+
+#: i18n.py:24
+msgid "word"
+msgstr "palabra"
+
+#: i18n.py:25
+msgid "words"
+msgstr "palabras"
+
+#: i18n.py:26
+msgid "character"
+msgstr "carácter"
+
+#: i18n.py:27
+msgid "characters"
+msgstr "caracteres"
+
+#: i18n.py:28
+msgid "Uploading…"
+msgstr "Subiendo los archivos…"
+
+#: i18n.py:29
+msgid "Pinned"
+msgstr "Fijados"
+
+#: i18n.py:30
+msgid "Recent"
+msgstr "Recientes"
+
+#: i18n.py:31 templates/admin/change_form.html:19
+#: templates/admin/change_list.html:37
+msgid "Pin to the sidebar"
+msgstr "Fijar en la barra lateral"
+
+#: i18n.py:32
+msgid "Unpin"
+msgstr "Quitar de la barra lateral"
+
+#: i18n.py:33
+msgid "Pages"
+msgstr "Páginas"
+
+#: i18n.py:34 templates/admin/app_list.html:27
+msgid "Add"
+msgstr "Añadir"
+
+#: i18n.py:35
+msgid "Recently changed"
+msgstr "Modificados recientemente"
+
+#: i18n.py:36
+msgid "Commands"
+msgstr "Comandos"
+
+#: i18n.py:37
+msgid "Search results"
+msgstr "Resultados de la búsqueda"
+
+#: i18n.py:38
+msgid "Searching…"
+msgstr "Buscando…"
+
+#: i18n.py:39
+#, python-format
+msgid "No results for “%(query)s”"
+msgstr "No hay resultados para “%(query)s”"
+
+#: i18n.py:40
+msgid "Use the light theme"
+msgstr "Usar el tema claro"
+
+#: i18n.py:41
+msgid "Use the dark theme"
+msgstr "Usar el tema oscuro"
+
+#: i18n.py:42
+msgid "Use the theme of the system"
+msgstr "Usar el tema del sistema"
+
+#: i18n.py:43 templates/admin/base.html:90
+msgid "View site"
+msgstr "Ver el sitio"
+
+#: i18n.py:44 templates/admin/base.html:99
+msgid "Change password"
+msgstr "Cambiar contraseña"
+
+#: i18n.py:45 templates/admin/base.html:113
+msgid "Log out"
+msgstr "Cerrar sesión"
+
+#: i18n.py:47
+msgid "Open or close the form"
+msgstr "Abrir o cerrar el formulario"
+
+#: i18n.py:48
+msgid "Other actions"
+msgstr "Otras acciones"
+
+#: i18n.py:49
+msgid "Move up"
+msgstr "Subir"
+
+#: i18n.py:50
+msgid "Move down"
+msgstr "Bajar"
+
+#: i18n.py:51 templates/admin/submit_line.html:6
+msgid "Delete"
+msgstr "Eliminar"
+
+#: i18n.py:52
+msgid "Undo deletion"
+msgstr "Deshacer la eliminación"
+
+#: i18n.py:53
+msgid "Rows can be dragged only when the list is ordered by"
+msgstr "Las filas solo se pueden arrastrar cuando la lista está ordenada por"
+
+#: i18n.py:54
+msgid "Order by it"
+msgstr "Ordenar por este campo"
+
+#: i18n.py:55
+msgid "Save the changes in the list before reordering it"
+msgstr "Guarda los cambios de la lista antes de reordenarla"
+
+#: i18n.py:56
+msgid "The order could not be saved"
+msgstr "No se ha podido guardar el orden"
+
+#: i18n.py:57 templates/admin/change_list.html:136
+#: templates/admin/submit_line.html:15
+msgid "Save"
+msgstr "Guardar"
+
+#: i18n.py:58
+msgid "Back"
+msgstr "Atrás"
+
+#: i18n.py:60
+msgid "There was an error while generating the AI response"
+msgstr "Se produjo un error al generar la respuesta de la IA"
+
+#: i18n.py:61
+msgid "The AI returned an empty answer: the field was left as it was"
+msgstr "La IA devolvió una respuesta vacía: el campo no se ha modificado"
+
+#: i18n.py:62
+msgid "Translate"
+msgstr "Traducir"
+
+#: i18n.py:63
+msgid "There is nothing to translate: the translations are already filled in"
+msgstr "No hay nada que traducir: las traducciones ya están rellenadas"
+
+#: i18n.py:64
+msgid "Check spelling (or Ctrl/Cmd + click on the field)"
+msgstr "Revisar la ortografía (o Ctrl/Cmd + clic en el campo)"
+
+#: i18n.py:65
+msgid "No corrections needed"
+msgstr "No hace falta ninguna corrección"
+
+#: i18n.py:66
+msgid "Original"
+msgstr "Original"
+
+#: i18n.py:67
+msgid "Correction"
+msgstr "Corrección"
+
+#: i18n.py:68
+msgid "Diff"
+msgstr "Diferencias"
+
+#: i18n.py:69
+msgid "Use correction"
+msgstr "Usar la corrección"
+
+#: i18n.py:70
+msgid "Summarize from"
+msgstr "Resumir desde"
+
+#: i18n.py:71
+msgid "Summarize in"
+msgstr "Resumir en"
+
+#: i18n.py:72
+#, python-format
+msgid "To generate “%(target)s”, fill in the field “%(source)s” first"
+msgstr "Para generar “%(target)s”, rellena primero el campo “%(source)s”"
+
+#: i18n.py:73
+msgid "Words"
+msgstr "Palabras"
+
+#: i18n.py:74
+msgid "Use a bulleted list"
+msgstr "Usar una lista con viñetas"
+
+#: i18n.py:75
+msgid "Generate"
+msgstr "Generar"
+
+#: i18n.py:76
+msgid "Generate alt text"
+msgstr "Generar el texto alternativo"
+
+#: i18n.py:77
+msgid "Choose an image first"
+msgstr "Elige primero una imagen"
+
+#: i18n.py:78
+#, python-format
+msgid "“%(target)s” is already filled in: empty it to generate a new text"
+msgstr "“%(target)s” ya está rellenado: vacíalo para generar un texto nuevo"
+
+#: i18n.py:79
+msgid "Generate image from AI"
+msgstr "Generar una imagen con IA"
+
+#: i18n.py:80
+msgid "There was an error generating the image"
+msgstr "Se produjo un error al generar la imagen"
+
+#: i18n.py:81
+msgid "File name"
+msgstr "Nombre del archivo"
+
+#: i18n.py:82
+msgid "Aspect ratio"
+msgstr "Relación de aspecto"
+
+#: i18n.py:83
+msgid "Describe the image content"
+msgstr "Describe el contenido de la imagen"
+
+#: i18n.py:84
+msgid "Use image"
+msgstr "Usar la imagen"
+
+#: i18n.py:85
+msgid "Subject of the image"
+msgstr "Sujeto de la imagen"
+
+#: i18n.py:86
+msgid "Suggest tags"
+msgstr "Sugerir etiquetas"
+
+#: i18n.py:87
+msgid "Tag suggestions"
+msgstr "Etiquetas sugeridas"
+
+#: i18n.py:88
+msgid "Existing tags"
+msgstr "Etiquetas existentes"
+
+#: i18n.py:89
+msgid "New tag candidates"
+msgstr "Posibles etiquetas nuevas"
+
+#: i18n.py:90
+msgid "No tag suggestions found"
+msgstr "No se ha sugerido ninguna etiqueta"
+
+#: i18n.py:91
+msgid "Use selected tags"
+msgstr "Usar las etiquetas seleccionadas"
+
+#: models.py:9
+msgid "id"
+msgstr "id"
+
+#: models.py:10
+msgid "name"
+msgstr "nombre"
+
+#: models.py:11
+msgid "theme"
+msgstr "tema"
+
+#: models.py:12
+msgid "active"
+msgstr "activo"
+
+#: models.py:24
+msgid "admin theme"
+msgstr "tema del admin"
+
+#: models.py:25
+msgid "admin themes"
+msgstr "temas del admin"
+
+#: palette.py:85 templates/admin/change_form.html:17
+#: templates/admin/change_list_object_tools.html:9
+#, python-format
+msgid "Add %(name)s"
+msgstr "Añadir %(name)s"
+
+#: templates/admin/actions.html:3
+msgid "Actions on the selected rows"
+msgstr "Acciones sobre las filas seleccionadas"
+
+#: templates/admin/actions.html:10
+#, python-format
+msgid "Select all %(total_count)s %(module_name)s"
+msgstr "Seleccionar todos los %(total_count)s %(module_name)s"
+
+#: templates/admin/actions.html:11
+msgid "Clear selection"
+msgstr "Limpiar selección"
+
+#: templates/admin/actions.html:20 templates/admin/change_form_actions.html:5
+msgid "Run"
+msgstr "Ejecutar"
+
+#: templates/admin/actions.html:22
+msgid "Deselect all"
+msgstr "Deseleccionar todo"
+
+#: templates/admin/app_index.html:8 templates/admin/base.html:54
+msgid "Breadcrumbs"
+msgstr "Guía-rastro"
+
+#: templates/admin/app_index.html:10 templates/admin/base.html:57
+#: templates/admin/change_list.html:23
+#: templates/registration/password_change_done.html:11
+msgid "Home"
+msgstr "Inicio"
+
+#: templates/admin/app_list.html:13 templates/admin_doc/index.html:21
+msgid "Models"
+msgstr "Modelos"
+
+#: templates/admin/app_list.html:25
+msgid "View"
+msgstr "Vista"
+
+#: templates/admin/app_list.html:37
+msgid "You don’t have permission to view or edit anything."
+msgstr "No cuenta con permiso para ver ni editar nada."
+
+#: templates/admin/base.html:41
+msgid "Skip to main content"
+msgstr "Saltar al contenido principal"
+
+#: templates/admin/base.html:48
+msgid "Open the menu"
+msgstr "Abrir el menú"
+
+#: templates/admin/base.html:67 templates/admin/base.html:182
+msgid "Search or jump to…"
+msgstr "Buscar o ir a…"
+
+#: templates/admin/base.html:76
+msgid "Account"
+msgstr "Cuenta"
+
+#: templates/admin/base.html:95 templates/admin_doc/index.html:7
+msgid "Documentation"
+msgstr "Documentación"
+
+#: templates/admin/base.html:127
+msgid "Sidebar"
+msgstr "Barra lateral"
+
+#: templates/admin/base.html:140
+msgid "Close the menu"
+msgstr "Cerrar el menú"
+
+#: templates/admin/base.html:179
+msgid "Command palette"
+msgstr "Paleta de comandos"
+
+#: templates/admin/base.html:185
+msgid "Results"
+msgstr "Resultados"
+
+#: templates/admin/base.html:187
+msgid "to navigate"
+msgstr "para moverte"
+
+#: templates/admin/base.html:188
+msgid "to open"
+msgstr "para abrir"
+
+#: templates/admin/base.html:189
+msgid "to close"
+msgstr "para cerrar"
+
+#: templates/admin/base_site.html:9
+msgid "Django site admin"
+msgstr "Sitio de administración de Django"
+
+#: templates/admin/base_site.html:13 templates/admin/login.html:27
+#: templates/registration/logged_out.html:15
+msgid "Django administration"
+msgstr "Administración de Django"
+
+#: templates/admin/change_form.html:53
+msgid "Sections of the form"
+msgstr "Secciones del formulario"
+
+#: templates/admin/change_form.html:57
+msgid "Errors"
+msgstr "Errores"
+
+#: templates/admin/change_form.html:93
+msgid "Unsaved changes"
+msgstr "Cambios sin guardar"
+
+#: templates/admin/change_form_object_tools.html:5
+#: templates/admin/object_history.html:11
+msgid "History"
+msgstr "Histórico"
+
+#: templates/admin/change_form_object_tools.html:7
+msgid "View on site"
+msgstr "Ver en el sitio"
+
+#: templates/admin/change_list.html:4 templates/admin/login.html:9
+msgid "Error:"
+msgstr "Error:"
+
+#: templates/admin/change_list.html:36
+#, python-format
+msgid "%(counter)s in total"
+msgid_plural "%(counter)s in total"
+msgstr[0] "%(counter)s en total"
+msgstr[1] "%(counter)s en total"
+msgstr[2] "%(counter)s en total"
+
+#: templates/admin/change_list.html:59 templates/admin/login.html:32
+#: templates/registration/password_change_form.html:14
+msgid "Please correct the error below."
+msgid_plural "Please correct the errors below."
+msgstr[0] "Por favor, corrija el siguiente error."
+msgstr[1] "Por favor, corrija los siguientes errores."
+msgstr[2] "Por favor, corrija los siguientes errores."
+
+#: templates/admin/change_list.html:73
+msgid "Columns"
+msgstr "Columnas"
+
+#: templates/admin/change_list.html:76
+msgid "Visible columns"
+msgstr "Columnas visibles"
+
+#: templates/admin/change_list.html:83 templates/admin/change_list.html:149
+msgid "Filter"
+msgstr "Filtro"
+
+#: templates/admin/change_list.html:93
+msgid "Active filters"
+msgstr "Filtros activos"
+
+#: templates/admin/change_list.html:95
+msgid "Clear search"
+msgstr "Borrar la búsqueda"
+
+#: templates/admin/change_list.html:96 templates/admin/search_form.html:18
+msgid "Search"
+msgstr "Buscar"
+
+#: templates/admin/change_list.html:100
+msgid "Remove this filter"
+msgstr "Quitar este filtro"
+
+#: templates/admin/change_list.html:105 templates/admin/change_list.html:163
+msgid "Clear all filters"
+msgstr "Borrar todos los filtros"
+
+#: templates/admin/change_list.html:123
+#, python-format
+msgid "No %(name)s match"
+msgstr "Ningún resultado en: %(name)s"
+
+#: templates/admin/change_list.html:124
+msgid "Try another search, or remove some filters."
+msgstr "Prueba otra búsqueda o quita algunos filtros."
+
+#: templates/admin/change_list.html:125
+msgid "Clear search and filters"
+msgstr "Borrar la búsqueda y los filtros"
+
+#: templates/admin/change_list.html:127
+#, python-format
+msgid "No %(name)s yet"
+msgstr "Todavía no hay elementos: %(name)s"
+
+#: templates/admin/change_list.html:159
+msgid "Hide counts"
+msgstr "Ocultar recuentos"
+
+#: templates/admin/change_list.html:160
+msgid "Show counts"
+msgstr "Mostrar recuentos"
+
+#: templates/admin/change_list_results.html:16
+#, python-format
+msgid "Sorting priority: %(priority_number)s"
+msgstr "Prioridad de la ordenación: %(priority_number)s"
+
+#: templates/admin/change_list_results.html:17
+msgid "Remove from sorting"
+msgstr "Eliminar del ordenación"
+
+#: templates/admin/date_hierarchy.html:4
+#, python-format
+msgid "Filter by %(field_name)s"
+msgstr "Filtrar por %(field_name)s"
+
+#: templates/admin/delete_confirmation.html:10
+#, python-format
+msgid "Delete the %(name)s “%(escaped_object)s”?"
+msgstr "¿Eliminar %(name)s “%(escaped_object)s”?"
+
+#: templates/admin/delete_confirmation.html:18
+#, python-format
+msgid ""
+"Deleting the %(object_name)s “%(escaped_object)s” would result in deleting "
+"related objects, but your account doesn't have permission to delete the "
+"following types of objects:"
+msgstr ""
+"Eliminar el objeto %(object_name)s \"%(escaped_object)s\" resultaria en la "
+"eliminacion de objetos relacionados con este, pero su cuenta no posee "
+"permisos para eliminar los siguientes tipos de objetos:"
+
+#: templates/admin/delete_confirmation.html:25
+#, python-format
+msgid ""
+"Deleting the %(object_name)s “%(escaped_object)s” would require deleting the"
+" following protected related objects:"
+msgstr ""
+"Eliminar %(object_name)s “%(escaped_object)s” requeriría eliminar los "
+"siguientes objetos relacionados protegidos:"
+
+#: templates/admin/delete_confirmation.html:34
+#, python-format
+msgid ""
+"Are you sure you want to delete the %(object_name)s “%(escaped_object)s”? "
+"All of the following related items will be deleted:"
+msgstr ""
+"¿Seguro que quiere eliminar %(object_name)s “%(escaped_object)s”? Se "
+"eliminarán también todos los siguientes elementos relacionados:"
+
+#: templates/admin/delete_confirmation.html:38
+#: templates/admin/delete_selected_confirmation.html:26
+msgid "Objects"
+msgstr "Objetos"
+
+#: templates/admin/delete_confirmation.html:46
+#: templates/admin/delete_selected_confirmation.html:36
+msgid "Yes, I’m sure"
+msgstr "Si, estoy seguro"
+
+#: templates/admin/delete_confirmation.html:47
+#: templates/admin/delete_selected_confirmation.html:37
+msgid "No, take me back"
+msgstr "No, llévame atrás"
+
+#: templates/admin/delete_selected_confirmation.html:9
+#, python-format
+msgid "Delete the selected %(objects_name)s?"
+msgstr "¿Eliminar los elementos seleccionados (%(objects_name)s)?"
+
+#: templates/admin/delete_selected_confirmation.html:16
+#, python-format
+msgid ""
+"Deleting the selected %(objects_name)s would result in deleting related "
+"objects, but your account doesn't have permission to delete the following "
+"types of objects:"
+msgstr ""
+"La eliminación del %(objects_name)s seleccionado resultaría en el borrado de"
+" objetos relacionados, pero su cuenta no tiene permisos para borrar los "
+"siguientes tipos de objetos:"
+
+#: templates/admin/delete_selected_confirmation.html:19
+#, python-format
+msgid ""
+"Deleting the selected %(objects_name)s would require deleting the following "
+"protected related objects:"
+msgstr ""
+"La eliminación de %(objects_name)s seleccionado requeriría el borrado de los"
+" siguientes objetos protegidos relacionados:"
+
+#: templates/admin/delete_selected_confirmation.html:22
+#, python-format
+msgid ""
+"Are you sure you want to delete the selected %(objects_name)s? All of the "
+"following objects and their related items will be deleted:"
+msgstr ""
+"¿Está usted seguro que quiere eliminar el %(objects_name)s seleccionado? "
+"Todos los siguientes objetos y sus elementos relacionados serán borrados:"
+
+#: templates/admin/filer/folder/directory_listing.html:4
+msgid "Folders"
+msgstr "Carpetas"
+
+#: templates/admin/includes/object_delete_summary.html:2
+msgid "Summary"
+msgstr "Resumen"
+
+#: templates/admin/index.html:20
+#, python-format
+msgid "Good morning, %(name)s!"
+msgstr "¡Buenos días, %(name)s!"
+
+#: templates/admin/index.html:21
+#, python-format
+msgid "Good afternoon, %(name)s!"
+msgstr "¡Buenas tardes, %(name)s!"
+
+#: templates/admin/index.html:22
+#, python-format
+msgid "Good evening, %(name)s!"
+msgstr "¡Buenas noches, %(name)s!"
+
+#: templates/admin/login.html:28
+#, python-format
+msgid "Sign in to %(name)s"
+msgstr "Iniciar sesión en %(name)s"
+
+#: templates/admin/login.html:39
+#, python-format
+msgid ""
+"You are authenticated as %(username)s, but are not authorized to access this"
+" page. Would you like to login to a different account?"
+msgstr ""
+"Se ha autenticado como %(username)s, pero no está autorizado a acceder a "
+"esta página. ¿Desea autenticarse con una cuenta diferente?"
+
+#: templates/admin/login.html:59
+msgid "Forgotten your login credentials?"
+msgstr "¿Olvidó sus credenciales de inicio de sesión?"
+
+#: templates/admin/login.html:64
+#: templates/registration/password_change_form.html:22
+msgid "Show the password"
+msgstr "Mostrar la contraseña"
+
+#: templates/admin/login.html:69
+msgid "Log in"
+msgstr "Iniciar sesión"
+
+#: templates/admin/object_history.html:30
+#, python-format
+msgid "%(since)s ago"
+msgstr "hace %(since)s"
+
+#: templates/admin/object_history.html:38
+#, python-format
+msgid "Pagination %(name)s entries"
+msgstr "Paginación del historial de %(name)s"
+
+#: templates/admin/object_history.html:40
+msgid "entry"
+msgid_plural "entries"
+msgstr[0] "entrada"
+msgstr[1] "entradas"
+msgstr[2] "entradas"
+
+#: templates/admin/object_history.html:54
+msgid ""
+"This object doesn’t have a change history. It probably wasn’t added via this"
+" admin site."
+msgstr ""
+"Este objeto no tiene un historial de cambios. Probablemente no se agregó a "
+"través de este sitio de administración."
+
+#: templates/admin/pagination.html:4
+#, python-format
+msgid "Pagination %(name)s"
+msgstr "Paginación de %(name)s"
+
+#: templates/admin/pagination.html:9
+msgid "Rows per page"
+msgstr "Filas por página"
+
+#: templates/admin/pagination.html:12
+msgid "All"
+msgstr "Todo"
+
+#: templates/admin/pagination.html:16
+msgid "Show all"
+msgstr "Mostrar todo"
+
+#: templates/admin/search_form.html:5 templates/admin/search_form.html:6
+#, python-format
+msgid "Search %(name)s"
+msgstr "Buscar en %(name)s"
+
+#: templates/admin/search_form.html:10
+#, python-format
+msgid "Search %(name)s…"
+msgstr "Buscar en %(name)s…"
+
+#: templates/admin/search_form.html:11
+msgid "Search in"
+msgstr "Buscar en"
+
+#: templates/admin/submit_line.html:12
+msgid "Save as new"
+msgstr "Guardar como nuevo"
+
+#: templates/admin/submit_line.html:13
+msgid "Save and add another"
+msgstr "Guardar y añadir otro"
+
+#: templates/admin/submit_line.html:14
+msgid "Save and continue editing"
+msgstr "Guardar y continuar editando"
+
+#: templates/admin/submit_line.html:14
+msgid "Save and view"
+msgstr "Guardar y ver"
+
+#: templates/admin_doc/index.html:13
+msgid "Tags"
+msgstr "Etiquetas"
+
+#: templates/admin_doc/index.html:13
+msgid "List of all the template tags and their functions."
+msgstr "Lista de todas la etiquetas de plantillas y sus funciones."
+
+#: templates/admin_doc/index.html:17
+msgid "Filters"
+msgstr "Filtros"
+
+#: templates/admin_doc/index.html:17
+msgid ""
+"Filters are actions which can be applied to variables in a template to alter"
+" the output."
+msgstr ""
+"Los filtros son acciones que se pueden aplicar a variables en una plantilla "
+"para alterar el resultado."
+
+#: templates/admin_doc/index.html:21
+msgid ""
+"Models are descriptions of all the objects in the system and their "
+"associated fields. Each model has a list of fields which can be accessed as "
+"template variables"
+msgstr ""
+"Los modelos son descripciones de todos los objetos en el sistema y sus "
+"campos asociados. Cada modelo tienen una lista de campos a los que se puede "
+"acceder como variables de plantilla"
+
+#: templates/admin_doc/index.html:25
+msgid "Views"
+msgstr "Vistas"
+
+#: templates/admin_doc/index.html:25
+msgid ""
+"Each page on the public site is generated by a view. The view defines which "
+"template is used to generate the page and which objects are available to "
+"that template."
+msgstr ""
+"Cada página en el sitio público se genera a través de una vista.  La vista "
+"define que plantilla se usa para generar la página y que objetos están "
+"disponibles para esa plantilla."
+
+#: templates/admin_doc/index.html:29
+msgid "Bookmarklets"
+msgstr "Bookmarklets"
+
+#: templates/admin_doc/index.html:29
+msgid "Tools for your browser to quickly access admin functionality."
+msgstr ""
+"Herramientas para el navegador para acceder a funciones de administración "
+"rápidamente."
+
+#: templates/baton/filters/input_filter.html:8
+msgid "type and press enter..."
+msgstr "escribe y pulsa intro…"
+
+#: templates/baton/filters/input_filter.html:10
+#: templates/baton/filters/multiple_choice_filter.html:18
+msgid "Reset"
+msgstr "Restablecer"
+
+#: templates/baton/footer.html:12
+msgid "Language"
+msgstr "Idioma"
+
+#: templates/baton/footer.html:18
+msgid "Change"
+msgstr "Modificar"
+
+#: templates/baton/footer.html:22
+msgid "Support"
+msgstr "Soporte"
+
+#: templates/baton/footer.html:24
+#, python-format
+msgid "Developed by %(powered_by)s"
+msgstr "Desarrollado por %(powered_by)s"
+
+#: templates/baton/menu.html:2
+msgid "Main menu"
+msgstr "Menú principal"
+
+#: templates/baton/menu.html:24
+msgid "Nothing to show here."
+msgstr "No hay nada que mostrar aquí."
+
+#: templates/registration/logged_out.html:17
+msgid "Logged out"
+msgstr "Sesión terminada"
+
+#: templates/registration/logged_out.html:18
+msgid "Thanks for spending some quality time with the web site today."
+msgstr "Gracias por pasar un buen rato con el sitio web hoy."
+
+#: templates/registration/logged_out.html:19
+msgid "Log in again"
+msgstr "Iniciar sesión de nuevo"
+
+#: templates/registration/password_change_done.html:10
+msgid "Your password was changed."
+msgstr "Su contraseña ha sido cambiada."
+
+#: templates/registration/password_change_form.html:16
+msgid ""
+"Please enter your old password, for security’s sake, and then enter your new"
+" password twice so we can verify you typed it in correctly."
+msgstr ""
+"Ingrese su contraseña anterior, por razones de seguridad, y luego ingrese su"
+" nueva contraseña dos veces para que podamos verificar que la ingresó "
+"correctamente."
+
+#: templates/registration/password_change_form.html:29
+msgid "Change my password"
+msgstr "Cambiar mi contraseña"
+
+#: tests.py:83
+#, python-format
+msgid "The %(name)s “%(obj)s” was deleted successfully."
+msgstr "El%(name)s “%(obj)s” fue eliminado con éxito."

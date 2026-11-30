@@ -3,114 +3,925 @@
 # This file is distributed under the same license as the django-baton package.
 # Stefano Contini <abidibo@gmail.com>, 2024.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-12-11 10:47+0100\n"
+"POT-Creation-Date: 2026-11-30 07:36-0600\n"
 "PO-Revision-Date: 2024-09-12 17:00+0100\n"
 "Last-Translator: Your Name <your.email@example.com>\n"
-"Language-Team: fa <LL@li.org>\n"
+"Language-Team: fa\n"
 "Language: fa\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: config.py:9
+#: admin.py:209 i18n.py:46
+msgid "Drag to reorder; use arrow keys to move"
+msgstr ""
+"برای تغییر ترتیب بکشید؛ برای جابه‌جایی از کلیدهای جهت‌نما استفاده کنید"
+
+#: admin.py:301 admin.py:303 admin.py:306
+msgid "The order is not valid."
+msgstr "ترتیب معتبر نیست."
+
+#: admin.py:318
+msgid "The list has changed in the meantime: reload the page."
+msgstr "فهرست در این فاصله تغییر کرده است: صفحه را دوباره بارگذاری کنید."
+
+#: admin.py:330
+msgid "The order has been saved."
+msgstr "ترتیب ذخیره شد."
+
+#: config.py:14
 msgid "Site administration"
 msgstr "مدیریت سایت"
 
-#: config.py:10
+#: config.py:15
 msgid "Menu"
 msgstr "منو"
 
-#: fields.py:75
+#: fields.py:96
 msgid "Drag the circle or click on the image to set the image subject"
 msgstr "دایره را بکشید یا بر روی تصویر کلیک کنید تا موضوع تصویر تنظیم شود"
 
-#: models.py:5
+#: i18n.py:12 templates/admin/change_list.html:150
+#: templates/admin/submit_line.html:10
+msgid "Close"
+msgstr "بستن"
+
+#: i18n.py:13
+msgid "Cancel"
+msgstr "انصراف"
+
+#: i18n.py:14
+msgid "Confirm"
+msgstr "تأیید"
+
+#: i18n.py:15
+msgid "Loading…"
+msgstr "در حال بارگذاری…"
+
+#: i18n.py:16 templates/baton/ai_stats.html:13
+msgid "Something went wrong"
+msgstr "مشکلی پیش آمد"
+
+#: i18n.py:17 templates/admin/base.html:105
+msgid "Light"
+msgstr "روشن"
+
+#: i18n.py:18 templates/admin/base.html:106
+msgid "Dark"
+msgstr "تیره"
+
+#: i18n.py:19 templates/admin/base.html:107
+msgid "System"
+msgstr "سیستم"
+
+#: i18n.py:20 templates/admin/base.html:103 templates/admin/base.html:104
+msgid "Theme"
+msgstr "پوسته"
+
+#: i18n.py:21
+msgid "Notifications"
+msgstr "اعلان‌ها"
+
+#: i18n.py:22 templates/admin/base.html:134 templates/admin/base.html:136
+msgid "Collapse sidebar"
+msgstr "جمع کردن نوار کناری"
+
+#: i18n.py:23
+msgid "Expand sidebar"
+msgstr "باز کردن نوار کناری"
+
+#: i18n.py:24
+msgid "word"
+msgstr "کلمه"
+
+#: i18n.py:25
+msgid "words"
+msgstr "کلمه"
+
+#: i18n.py:26
+msgid "character"
+msgstr "نویسه"
+
+#: i18n.py:27
+msgid "characters"
+msgstr "نویسه"
+
+#: i18n.py:28
+msgid "Uploading…"
+msgstr "در حال بارگذاری فایل‌ها…"
+
+#: i18n.py:29
+msgid "Pinned"
+msgstr "سنجاق‌شده‌ها"
+
+#: i18n.py:30
+msgid "Recent"
+msgstr "اخیر"
+
+#: i18n.py:31 templates/admin/change_form.html:19
+#: templates/admin/change_list.html:37
+msgid "Pin to the sidebar"
+msgstr "سنجاق کردن به نوار کناری"
+
+#: i18n.py:32
+msgid "Unpin"
+msgstr "برداشتن سنجاق"
+
+#: i18n.py:33
+msgid "Pages"
+msgstr "صفحه‌ها"
+
+#: i18n.py:34 templates/admin/app_list.html:27
+msgid "Add"
+msgstr "اضافه کردن"
+
+#: i18n.py:35
+msgid "Recently changed"
+msgstr "تغییرات اخیر"
+
+#: i18n.py:36
+msgid "Commands"
+msgstr "فرمان‌ها"
+
+#: i18n.py:37
+msgid "Search results"
+msgstr "نتایج جستجو"
+
+#: i18n.py:38
+msgid "Searching…"
+msgstr "در حال جستجو…"
+
+#: i18n.py:39
+#, python-format
+msgid "No results for “%(query)s”"
+msgstr "نتیجه‌ای برای «%(query)s» یافت نشد"
+
+#: i18n.py:40
+msgid "Use the light theme"
+msgstr "استفاده از پوستهٔ روشن"
+
+#: i18n.py:41
+msgid "Use the dark theme"
+msgstr "استفاده از پوستهٔ تیره"
+
+#: i18n.py:42
+msgid "Use the theme of the system"
+msgstr "استفاده از پوستهٔ سیستم"
+
+#: i18n.py:43 templates/admin/base.html:90
+msgid "View site"
+msgstr "نمایش وبگاه"
+
+#: i18n.py:44 templates/admin/base.html:99
+msgid "Change password"
+msgstr "تغییر گذرواژه"
+
+#: i18n.py:45 templates/admin/base.html:113
+msgid "Log out"
+msgstr "خروج"
+
+#: i18n.py:47
+msgid "Open or close the form"
+msgstr "باز یا بسته کردن فرم"
+
+#: i18n.py:48
+msgid "Other actions"
+msgstr "کارهای دیگر"
+
+#: i18n.py:49
+msgid "Move up"
+msgstr "انتقال به بالا"
+
+#: i18n.py:50
+msgid "Move down"
+msgstr "انتقال به پایین"
+
+#: i18n.py:51 templates/admin/submit_line.html:6
+msgid "Delete"
+msgstr "حذف"
+
+#: i18n.py:52
+msgid "Undo deletion"
+msgstr "لغو حذف"
+
+#: i18n.py:53
+msgid "Rows can be dragged only when the list is ordered by"
+msgstr "ردیف‌ها را فقط وقتی می‌توان کشید که فهرست مرتب شده باشد بر اساس"
+
+#: i18n.py:54
+msgid "Order by it"
+msgstr "مرتب‌سازی بر اساس این فیلد"
+
+#: i18n.py:55
+msgid "Save the changes in the list before reordering it"
+msgstr "پیش از تغییر ترتیب، تغییرات فهرست را ذخیره کنید"
+
+#: i18n.py:56
+msgid "The order could not be saved"
+msgstr "ذخیرهٔ ترتیب ممکن نشد"
+
+#: i18n.py:57 templates/admin/change_list.html:136
+#: templates/admin/submit_line.html:15
+msgid "Save"
+msgstr "ذخیره"
+
+#: i18n.py:58
+msgid "Back"
+msgstr "بازگشت"
+
+#: i18n.py:60
+msgid "There was an error while generating the AI response"
+msgstr "هنگام تولید پاسخ هوش مصنوعی خطایی رخ داد"
+
+#: i18n.py:61
+msgid "The AI returned an empty answer: the field was left as it was"
+msgstr "هوش مصنوعی پاسخ خالی برگرداند: فیلد بدون تغییر ماند"
+
+#: i18n.py:62
+msgid "Translate"
+msgstr "ترجمه"
+
+#: i18n.py:63
+msgid "There is nothing to translate: the translations are already filled in"
+msgstr "چیزی برای ترجمه نیست: ترجمه‌ها از قبل پر شده‌اند"
+
+#: i18n.py:64
+msgid "Check spelling (or Ctrl/Cmd + click on the field)"
+msgstr "بررسی املا (یا Ctrl/Cmd + کلیک روی فیلد)"
+
+#: i18n.py:65
+msgid "No corrections needed"
+msgstr "نیازی به اصلاح نیست"
+
+#: i18n.py:66
+msgid "Original"
+msgstr "متن اصلی"
+
+#: i18n.py:67
+msgid "Correction"
+msgstr "اصلاح"
+
+#: i18n.py:68
+msgid "Diff"
+msgstr "تفاوت‌ها"
+
+#: i18n.py:69
+msgid "Use correction"
+msgstr "استفاده از اصلاح"
+
+#: i18n.py:70
+msgid "Summarize from"
+msgstr "خلاصه از"
+
+#: i18n.py:71
+msgid "Summarize in"
+msgstr "خلاصه در"
+
+#: i18n.py:72
+#, python-format
+msgid "To generate “%(target)s”, fill in the field “%(source)s” first"
+msgstr "برای تولید «%(target)s»، ابتدا فیلد «%(source)s» را پر کنید"
+
+#: i18n.py:73
+msgid "Words"
+msgstr "تعداد کلمه‌ها"
+
+#: i18n.py:74
+msgid "Use a bulleted list"
+msgstr "استفاده از فهرست نشانه‌دار"
+
+#: i18n.py:75
+msgid "Generate"
+msgstr "تولید"
+
+#: i18n.py:76
+msgid "Generate alt text"
+msgstr "تولید متن جایگزین"
+
+#: i18n.py:77
+msgid "Choose an image first"
+msgstr "ابتدا یک تصویر انتخاب کنید"
+
+#: i18n.py:78
+#, python-format
+msgid "“%(target)s” is already filled in: empty it to generate a new text"
+msgstr "«%(target)s» از قبل پر شده است: برای تولید متن جدید آن را خالی کنید"
+
+#: i18n.py:79
+msgid "Generate image from AI"
+msgstr "تولید تصویر با هوش مصنوعی"
+
+#: i18n.py:80
+msgid "There was an error generating the image"
+msgstr "هنگام تولید تصویر خطایی رخ داد"
+
+#: i18n.py:81
+msgid "File name"
+msgstr "نام فایل"
+
+#: i18n.py:82
+msgid "Aspect ratio"
+msgstr "نسبت ابعاد"
+
+#: i18n.py:83
+msgid "Describe the image content"
+msgstr "محتوای تصویر را توصیف کنید"
+
+#: i18n.py:84
+msgid "Use image"
+msgstr "استفاده از تصویر"
+
+#: i18n.py:85
+msgid "Subject of the image"
+msgstr "سوژهٔ تصویر"
+
+#: i18n.py:86
+msgid "Suggest tags"
+msgstr "پیشنهاد برچسب"
+
+#: i18n.py:87
+msgid "Tag suggestions"
+msgstr "برچسب‌های پیشنهادی"
+
+#: i18n.py:88
+msgid "Existing tags"
+msgstr "برچسب‌های موجود"
+
+#: i18n.py:89
+msgid "New tag candidates"
+msgstr "برچسب‌های جدید پیشنهادی"
+
+#: i18n.py:90
+msgid "No tag suggestions found"
+msgstr "برچسبی پیشنهاد نشد"
+
+#: i18n.py:91
+msgid "Use selected tags"
+msgstr "استفاده از برچسب‌های انتخاب‌شده"
+
+#: models.py:9
 msgid "id"
-msgstr ""
+msgstr "شناسه"
 
-#: models.py:6
+#: models.py:10
 msgid "name"
-msgstr ""
+msgstr "نام"
 
-#: models.py:7
-#, fuzzy
-#| msgid "Theme"
+#: models.py:11
 msgid "theme"
-msgstr "قالب"
+msgstr "پوسته"
 
-#: models.py:8
-#, fuzzy
-#| msgid "Active"
+#: models.py:12
 msgid "active"
 msgstr "فعال"
 
-#: models.py:20
-#, fuzzy
-#| msgid "Light theme"
+#: models.py:24
 msgid "admin theme"
-msgstr "تم روشن"
+msgstr "پوستهٔ مدیریت"
 
-#: models.py:21
-#, fuzzy
-#| msgid "Light theme"
+#: models.py:25
 msgid "admin themes"
-msgstr "تم روشن"
+msgstr "پوسته‌های مدیریت"
 
-#: templates/admin/base_site.html:6
+#: palette.py:85 templates/admin/change_form.html:17
+#: templates/admin/change_list_object_tools.html:9
+#, python-format
+msgid "Add %(name)s"
+msgstr "اضافه‌کردن %(name)s"
+
+#: templates/admin/actions.html:3
+msgid "Actions on the selected rows"
+msgstr "کارها روی ردیف‌های انتخاب‌شده"
+
+#: templates/admin/actions.html:10
+#, python-format
+msgid "Select all %(total_count)s %(module_name)s"
+msgstr "انتخاب تمامی %(total_count)s %(module_name)s"
+
+#: templates/admin/actions.html:11
+msgid "Clear selection"
+msgstr "لغو انتخاب‌ها"
+
+#: templates/admin/actions.html:20 templates/admin/change_form_actions.html:5
+msgid "Run"
+msgstr "اجرا"
+
+#: templates/admin/actions.html:22
+msgid "Deselect all"
+msgstr "لغو انتخاب همه"
+
+#: templates/admin/app_index.html:8 templates/admin/base.html:54
+msgid "Breadcrumbs"
+msgstr "مسیر راهنما"
+
+#: templates/admin/app_index.html:10 templates/admin/base.html:57
+#: templates/admin/change_list.html:23
+#: templates/registration/password_change_done.html:11
+msgid "Home"
+msgstr "شروع"
+
+#: templates/admin/app_list.html:13 templates/admin_doc/index.html:21
+msgid "Models"
+msgstr "مدل‌ها"
+
+#: templates/admin/app_list.html:25
+msgid "View"
+msgstr "مشاهده"
+
+#: templates/admin/app_list.html:37
+msgid "You don’t have permission to view or edit anything."
+msgstr "شما اجازهٔ مشاهده یا ویرایش چیزی را ندارید."
+
+#: templates/admin/base.html:41
+msgid "Skip to main content"
+msgstr "انتقال به محتوای اصلی"
+
+#: templates/admin/base.html:48
+msgid "Open the menu"
+msgstr "باز کردن منو"
+
+#: templates/admin/base.html:67 templates/admin/base.html:182
+msgid "Search or jump to…"
+msgstr "جستجو یا رفتن به…"
+
+#: templates/admin/base.html:76
+msgid "Account"
+msgstr "حساب کاربری"
+
+#: templates/admin/base.html:95 templates/admin_doc/index.html:7
+msgid "Documentation"
+msgstr "مستندات"
+
+#: templates/admin/base.html:127
+msgid "Sidebar"
+msgstr "ستون کناری"
+
+#: templates/admin/base.html:140
+msgid "Close the menu"
+msgstr "بستن منو"
+
+#: templates/admin/base.html:179
+msgid "Command palette"
+msgstr "پالت فرمان‌ها"
+
+#: templates/admin/base.html:185
+msgid "Results"
+msgstr "نتایج"
+
+#: templates/admin/base.html:187
+msgid "to navigate"
+msgstr "برای جابه‌جایی"
+
+#: templates/admin/base.html:188
+msgid "to open"
+msgstr "برای باز کردن"
+
+#: templates/admin/base.html:189
+msgid "to close"
+msgstr "برای بستن"
+
+#: templates/admin/base_site.html:9
 msgid "Django site admin"
 msgstr "مدیر سایت جنگو"
 
-#: templates/admin/base_site.html:34
+#: templates/admin/base_site.html:13 templates/admin/login.html:27
+#: templates/registration/logged_out.html:15
 msgid "Django administration"
 msgstr "مدیریت جنگو"
+
+#: templates/admin/change_form.html:53
+msgid "Sections of the form"
+msgstr "بخش‌های فرم"
+
+#: templates/admin/change_form.html:57
+msgid "Errors"
+msgstr "خطاها"
+
+#: templates/admin/change_form.html:93
+msgid "Unsaved changes"
+msgstr "تغییرات ذخیره‌نشده"
+
+#: templates/admin/change_form_object_tools.html:5
+#: templates/admin/object_history.html:11
+msgid "History"
+msgstr "تاریخچه"
+
+#: templates/admin/change_form_object_tools.html:7
+msgid "View on site"
+msgstr "مشاهده در وب‌گاه"
+
+#: templates/admin/change_list.html:4 templates/admin/login.html:9
+msgid "Error:"
+msgstr "خطا:"
+
+#: templates/admin/change_list.html:36
+#, python-format
+msgid "%(counter)s in total"
+msgid_plural "%(counter)s in total"
+msgstr[0] "در مجموع %(counter)s"
+msgstr[1] "در مجموع %(counter)s"
+
+#: templates/admin/change_list.html:59 templates/admin/login.html:32
+#: templates/registration/password_change_form.html:14
+msgid "Please correct the error below."
+msgid_plural "Please correct the errors below."
+msgstr[0] "لطفاً خطای زیر را اصلاح کنید."
+msgstr[1] "لطفاً خطاهای زیر را اصلاح کنید."
+
+#: templates/admin/change_list.html:73
+msgid "Columns"
+msgstr "ستون‌ها"
+
+#: templates/admin/change_list.html:76
+msgid "Visible columns"
+msgstr "ستون‌های نمایان"
+
+#: templates/admin/change_list.html:83 templates/admin/change_list.html:149
+msgid "Filter"
+msgstr "فیلتر"
+
+#: templates/admin/change_list.html:93
+msgid "Active filters"
+msgstr "فیلترهای فعال"
+
+#: templates/admin/change_list.html:95
+msgid "Clear search"
+msgstr "پاک کردن جستجو"
+
+#: templates/admin/change_list.html:96 templates/admin/search_form.html:18
+msgid "Search"
+msgstr "جستجو"
+
+#: templates/admin/change_list.html:100
+msgid "Remove this filter"
+msgstr "حذف این فیلتر"
+
+#: templates/admin/change_list.html:105 templates/admin/change_list.html:163
+msgid "Clear all filters"
+msgstr "پاک کردن همه فیلترها"
+
+#: templates/admin/change_list.html:123
+#, python-format
+msgid "No %(name)s match"
+msgstr "هیچ موردی در %(name)s یافت نشد"
+
+#: templates/admin/change_list.html:124
+msgid "Try another search, or remove some filters."
+msgstr "جستجوی دیگری را امتحان کنید یا برخی فیلترها را حذف کنید."
+
+#: templates/admin/change_list.html:125
+msgid "Clear search and filters"
+msgstr "پاک کردن جستجو و فیلترها"
+
+#: templates/admin/change_list.html:127
+#, python-format
+msgid "No %(name)s yet"
+msgstr "هنوز هیچ موردی در %(name)s نیست"
+
+#: templates/admin/change_list.html:159
+msgid "Hide counts"
+msgstr "مخفی‌کردن تعداد"
+
+#: templates/admin/change_list.html:160
+msgid "Show counts"
+msgstr "نمایش تعداد"
+
+#: templates/admin/change_list_results.html:16
+#, python-format
+msgid "Sorting priority: %(priority_number)s"
+msgstr "اولویت مرتب‌سازی: %(priority_number)s"
+
+#: templates/admin/change_list_results.html:17
+msgid "Remove from sorting"
+msgstr "حذف از مرتب سازی"
+
+#: templates/admin/date_hierarchy.html:4
+#, python-format
+msgid "Filter by %(field_name)s"
+msgstr "فیلتر بر اساس %(field_name)s"
+
+#: templates/admin/delete_confirmation.html:10
+#, python-format
+msgid "Delete the %(name)s “%(escaped_object)s”?"
+msgstr "%(name)s «%(escaped_object)s» حذف شود؟"
+
+#: templates/admin/delete_confirmation.html:18
+#, python-format
+msgid ""
+"Deleting the %(object_name)s “%(escaped_object)s” would result in deleting "
+"related objects, but your account doesn't have permission to delete the "
+"following types of objects:"
+msgstr ""
+"حذف %(object_name)s «%(escaped_object)s» موجب حذف اشیای مرتبط می‌شود، اما "
+"حساب شما اجازهٔ حذف این نوع اشیا را ندارد:"
+
+#: templates/admin/delete_confirmation.html:25
+#, python-format
+msgid ""
+"Deleting the %(object_name)s “%(escaped_object)s” would require deleting the"
+" following protected related objects:"
+msgstr ""
+"حذف %(object_name)s «%(escaped_object)s» نیازمند حذف این اشیای مرتبط "
+"محافظت‌شده است:"
+
+#: templates/admin/delete_confirmation.html:34
+#, python-format
+msgid ""
+"Are you sure you want to delete the %(object_name)s “%(escaped_object)s”? "
+"All of the following related items will be deleted:"
+msgstr ""
+"آیا مطمئن هستید که می‌خواهید %(object_name)s «%(escaped_object)s» را حذف "
+"کنید؟ همهٔ موارد مرتبط زیر نیز حذف خواهند شد:"
+
+#: templates/admin/delete_confirmation.html:38
+#: templates/admin/delete_selected_confirmation.html:26
+msgid "Objects"
+msgstr "اشیاء"
+
+#: templates/admin/delete_confirmation.html:46
+#: templates/admin/delete_selected_confirmation.html:36
+msgid "Yes, I’m sure"
+msgstr "بله، مطمئن هستم."
+
+#: templates/admin/delete_confirmation.html:47
+#: templates/admin/delete_selected_confirmation.html:37
+msgid "No, take me back"
+msgstr "نه، من را برگردان"
+
+#: templates/admin/delete_selected_confirmation.html:9
+#, python-format
+msgid "Delete the selected %(objects_name)s?"
+msgstr "موارد انتخاب‌شده (%(objects_name)s) حذف شوند؟"
+
+#: templates/admin/delete_selected_confirmation.html:16
+#, python-format
+msgid ""
+"Deleting the selected %(objects_name)s would result in deleting related "
+"objects, but your account doesn't have permission to delete the following "
+"types of objects:"
+msgstr ""
+"حذف %(objects_name)s انتخاب شده منجر به حذف موجودیت‌های مرتبط خواهد شد، ولی "
+"شناسه شما اجازه حذف اینگونه از موجودیت‌های ذیل را ندارد:"
+
+#: templates/admin/delete_selected_confirmation.html:19
+#, python-format
+msgid ""
+"Deleting the selected %(objects_name)s would require deleting the following "
+"protected related objects:"
+msgstr ""
+"حذف %(objects_name)s انتخاب شده نیاز به حذف موجودیت‌های مرتبط محافظت شده ذیل"
+" دارد:"
+
+#: templates/admin/delete_selected_confirmation.html:22
+#, python-format
+msgid ""
+"Are you sure you want to delete the selected %(objects_name)s? All of the "
+"following objects and their related items will be deleted:"
+msgstr ""
+"آیا در خصوص حذف %(objects_name)s انتخاب شده اطمینان دارید؟ تمام موجودیت‌های "
+"ذیل به همراه موارد مرتبط با آنها حذف خواهند شد:"
 
 #: templates/admin/filer/folder/directory_listing.html:4
 msgid "Folders"
 msgstr "پوشه‌ها"
 
-#: templates/admin/filter.html:2 templates/baton/filters/dropdown_filter.html:6
-#: templates/baton/filters/input_filter.html:4
-#: templates/baton/filters/multiple_choice_filter.html:2
+#: templates/admin/includes/object_delete_summary.html:2
+msgid "Summary"
+msgstr "خلاصه"
+
+#: templates/admin/index.html:20
 #, python-format
-msgid " By %(filter_title)s "
-msgstr " بر اساس %(filter_title)s "
+msgid "Good morning, %(name)s!"
+msgstr "صبح بخیر، %(name)s!"
 
-#: templates/baton/ai_stats.html:13
-msgid "Something went wrong"
-msgstr "مشکلی پیش آمد"
+#: templates/admin/index.html:21
+#, python-format
+msgid "Good afternoon, %(name)s!"
+msgstr "عصر بخیر، %(name)s!"
 
-#: templates/baton/filters/input_filter.html:18
-#: templates/baton/filters/input_filter.html:31
+#: templates/admin/index.html:22
+#, python-format
+msgid "Good evening, %(name)s!"
+msgstr "شب بخیر، %(name)s!"
+
+#: templates/admin/login.html:28
+#, python-format
+msgid "Sign in to %(name)s"
+msgstr "ورود به %(name)s"
+
+#: templates/admin/login.html:39
+#, python-format
+msgid ""
+"You are authenticated as %(username)s, but are not authorized to access this"
+" page. Would you like to login to a different account?"
+msgstr ""
+"شما به عنوان %(username)sوارد شده اید. ولی اجازه مشاهده صفحه فوق را نداریدو "
+"آیا مایلید با کاربر دیگری وارد شوید؟"
+
+#: templates/admin/login.html:59
+msgid "Forgotten your login credentials?"
+msgstr "گذرواژه یا نام کاربری خود را فراموش کرده‌اید؟"
+
+#: templates/admin/login.html:64
+#: templates/registration/password_change_form.html:22
+msgid "Show the password"
+msgstr "نمایش گذرواژه"
+
+#: templates/admin/login.html:69
+msgid "Log in"
+msgstr "ورود"
+
+#: templates/admin/object_history.html:30
+#, python-format
+msgid "%(since)s ago"
+msgstr "%(since)s پیش"
+
+#: templates/admin/object_history.html:38
+#, python-format
+msgid "Pagination %(name)s entries"
+msgstr "صفحه‌بندی تاریخچهٔ %(name)s"
+
+#: templates/admin/object_history.html:40
+msgid "entry"
+msgid_plural "entries"
+msgstr[0] "مورد"
+msgstr[1] "مورد"
+
+#: templates/admin/object_history.html:54
+msgid ""
+"This object doesn’t have a change history. It probably wasn’t added via this"
+" admin site."
+msgstr ""
+"این شیء هنوز تاریخچه تغییرات ندارد. ممکن است توسط این وب‌گاه مدیر ساخته نشده"
+" باشد."
+
+#: templates/admin/pagination.html:4
+#, python-format
+msgid "Pagination %(name)s"
+msgstr "صفحه‌بندی %(name)s"
+
+#: templates/admin/pagination.html:9
+msgid "Rows per page"
+msgstr "ردیف در هر صفحه"
+
+#: templates/admin/pagination.html:12
+msgid "All"
+msgstr "همه"
+
+#: templates/admin/pagination.html:16
+msgid "Show all"
+msgstr "نمایش همه"
+
+#: templates/admin/search_form.html:5 templates/admin/search_form.html:6
+#, python-format
+msgid "Search %(name)s"
+msgstr "جستجو در %(name)s"
+
+#: templates/admin/search_form.html:10
+#, python-format
+msgid "Search %(name)s…"
+msgstr "جستجو در %(name)s…"
+
+#: templates/admin/search_form.html:11
+msgid "Search in"
+msgstr "جستجو در"
+
+#: templates/admin/submit_line.html:12
+msgid "Save as new"
+msgstr "ذخیره به عنوان جدید"
+
+#: templates/admin/submit_line.html:13
+msgid "Save and add another"
+msgstr "ذخیره و ایجاد یکی دیگر"
+
+#: templates/admin/submit_line.html:14
+msgid "Save and continue editing"
+msgstr "ذخیره و ادامهٔ ویرایش"
+
+#: templates/admin/submit_line.html:14
+msgid "Save and view"
+msgstr "ذخیره و نمایش"
+
+#: templates/admin_doc/index.html:13
+msgid "Tags"
+msgstr "برچسب‌ها"
+
+#: templates/admin_doc/index.html:13
+msgid "List of all the template tags and their functions."
+msgstr "لیست همه برچسب‌های قالب‌ها و توابعشان"
+
+#: templates/admin_doc/index.html:17
+msgid "Filters"
+msgstr "فیلترها"
+
+#: templates/admin_doc/index.html:17
+msgid ""
+"Filters are actions which can be applied to variables in a template to alter"
+" the output."
+msgstr ""
+"فیلترها عملیاتی هستند که میتوان روی متغیرها و قالب‌ها اعمال شود تا خروجی را "
+"تغییر دهند."
+
+#: templates/admin_doc/index.html:21
+msgid ""
+"Models are descriptions of all the objects in the system and their "
+"associated fields. Each model has a list of fields which can be accessed as "
+"template variables"
+msgstr ""
+"مدلها توضحاتی هستند از اشیایی در سیستم و فیلدهای مرتبط. هر مدل یک لیست از "
+"فیلد یک لیست از فیلدها را دارد که میتواند از طریق متغیرهای قالب در دسترس "
+"قرار بگیرد."
+
+#: templates/admin_doc/index.html:25
+msgid "Views"
+msgstr "نمایش ها"
+
+#: templates/admin_doc/index.html:25
+msgid ""
+"Each page on the public site is generated by a view. The view defines which "
+"template is used to generate the page and which objects are available to "
+"that template."
+msgstr ""
+"هر صفحه در وبسایت عمومی با یک نمایش ساخته میشود. نمایش تعیین میکند کدام قالب"
+" برای ساخت صفحه استفاده شود و کدام شیء برای قالب در دسترس باشد."
+
+#: templates/admin_doc/index.html:29
+msgid "Bookmarklets"
+msgstr "Bookmarklet ها"
+
+#: templates/admin_doc/index.html:29
+msgid "Tools for your browser to quickly access admin functionality."
+msgstr "ابزار مرورگر خود را به سرعت قابلیت اداری دسترسی داشته باشید."
+
+#: templates/baton/filters/input_filter.html:8
 msgid "type and press enter..."
 msgstr "تایپ کنید و اینتر را بزنید..."
 
-#: templates/baton/filters/input_filter.html:22
+#: templates/baton/filters/input_filter.html:10
+#: templates/baton/filters/multiple_choice_filter.html:18
 msgid "Reset"
 msgstr "بازنشانی"
 
-#: templates/baton/footer.html:7
+#: templates/baton/footer.html:12
+msgid "Language"
+msgstr "زبان"
+
+#: templates/baton/footer.html:18
+msgid "Change"
+msgstr "تغییر"
+
+#: templates/baton/footer.html:22
 msgid "Support"
 msgstr "پشتیبانی"
 
-#: templates/baton/footer.html:17
+#: templates/baton/footer.html:24
 #, python-format
 msgid "Developed by %(powered_by)s"
 msgstr "توسعه داده شده توسط %(powered_by)s"
 
-#~ msgid "Name"
-#~ msgstr "نام"
+#: templates/baton/menu.html:2
+msgid "Main menu"
+msgstr "منوی اصلی"
 
-#~ msgid "Baton"
-#~ msgstr "باتون"
+#: templates/baton/menu.html:24
+msgid "Nothing to show here."
+msgstr "چیزی برای نمایش وجود ندارد."
 
-#~ msgid "Filter"
-#~ msgstr "فیلتر"
+#: templates/registration/logged_out.html:17
+msgid "Logged out"
+msgstr "خارج شدید"
 
-#~ msgid " Search contents... "
-#~ msgstr " جستجوی محتوا... "
+#: templates/registration/logged_out.html:18
+msgid "Thanks for spending some quality time with the web site today."
+msgstr ""
+"از شما ممنون هستیم که زمان با ارزش خود را برای این تارنما امروز صرف کرده اید"
+
+#: templates/registration/logged_out.html:19
+msgid "Log in again"
+msgstr "ورود دوباره"
+
+#: templates/registration/password_change_done.html:10
+msgid "Your password was changed."
+msgstr "گذرواژهٔ شما تغییر یافت."
+
+#: templates/registration/password_change_form.html:16
+msgid ""
+"Please enter your old password, for security’s sake, and then enter your new"
+" password twice so we can verify you typed it in correctly."
+msgstr ""
+"برای امنیت بیشتر٬ لطفا گذرواژه قدیمی خود را وارد کنید٬ سپس گذرواژه جدیدتان "
+"را دوبار وارد کنید تا ما بتوانیم چک کنیم که به درستی تایپ کرده‌اید. "
+
+#: templates/registration/password_change_form.html:29
+msgid "Change my password"
+msgstr "تغییر گذرواژهٔ من"
+
+#: tests.py:83
+#, python-format
+msgid "The %(name)s “%(obj)s” was deleted successfully."
+msgstr "%(name)s·\"%(obj)s\" با موفقیت حذف شد."
