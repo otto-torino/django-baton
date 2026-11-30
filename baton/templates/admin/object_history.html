@@ -8,7 +8,8 @@ Django lists it.
 
 {% block content_title %}
   <div class="min-w-0">
-    <p class="m-0 mb-1 text-sm text-fg-muted">{% translate 'History' %}</p>
+    {# the icon of the History button of the change form #}
+    <p class="m-0 mb-1 flex items-center gap-1.5 text-sm text-fg-muted"><span class="b-page-icon b-page-icon-sm">{% baton_icon "history" %}</span>{% translate 'History' %}</p>
     <h1 class="m-0 text-2xl/tight font-normal wrap-break-word">{{ object|truncatewords:"18" }}</h1>
   </div>
 {% endblock %}
