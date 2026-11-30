@@ -83,7 +83,7 @@ project may have to act on. It grows with the rewrite.
   | `--baton-btn-bg`, `--baton-btn-hover`, `--baton-btn-border` | buttons |
   | `--baton-border`, `--baton-border-muted` | borders |
   | `--baton-fg`, `--baton-fg-muted`, `--baton-fg-subtle` | text |
-  | `--baton-sidebar-bg`, `--baton-sidebar-fg`, `--baton-sidebar-active-bg`, `--baton-sidebar-active-fg` | the sidebar |
+  | `--baton-sidebar-bg`, `--baton-sidebar-fg`, `--baton-sidebar-fg-muted`, `--baton-sidebar-border`, `--baton-sidebar-hover`, `--baton-sidebar-active-bg`, `--baton-sidebar-overlay` | the sidebar: its own colors (the ones of the page by default), which replace those of the page inside it, so a sidebar can be dark on a light page |
   | `--baton-success`, `--baton-warning`, `--baton-danger`, `--baton-info` | status colors |
 
   For the dark theme, redefine them under `:root[data-theme='dark']`.

@@ -50,11 +50,19 @@
   --baton-header-fg: var(--baton-fg);
   --baton-header-h: 4rem;
 
-  /* sidebar */
+  /*
+   * sidebar: its own colors, the ones of the page unless a theme changes them
+   * (a dark sidebar on a light page…); inside it they replace the ones of the
+   * page (nav.css), so everything in it follows
+   */
   --baton-sidebar-bg: #ffffff;
   --baton-sidebar-fg: var(--baton-fg);
+  --baton-sidebar-fg-muted: var(--baton-fg-muted);
+  --baton-sidebar-border: var(--baton-border);
+  --baton-sidebar-hover: var(--baton-hover);
   --baton-sidebar-active-bg: var(--baton-selected);
   --baton-sidebar-active-fg: var(--baton-fg);
+  --baton-sidebar-overlay: var(--baton-overlay);
 
   /* status */
   --baton-success: #1a7f37;
