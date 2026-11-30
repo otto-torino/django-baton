@@ -1,0 +1,14 @@
+{% extends "admin/app_index.html" %}
+{% comment %}
+Extends Django's own: the breadcrumbs in the header, as on the other pages.
+{% endcomment %}
+{% load i18n %}
+
+{% block nav-breadcrumbs %}
+  <nav aria-label="{% translate 'Breadcrumbs' %}" class="min-w-0 flex-1 max-sm:hidden">
+    <ol class="breadcrumbs">
+      <li><a href="{% url 'admin:index' %}">{% translate 'Home' %}</a></li>
+      <li aria-current="page">{% for app in app_list %}{{ app.name }}{% endfor %}</li>
+    </ol>
+  </nav>
+{% endblock %}

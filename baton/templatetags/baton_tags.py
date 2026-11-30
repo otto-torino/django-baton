@@ -6,7 +6,7 @@ import hmac
 import base64
 import hashlib
 import warnings
-from typing import Any
+from typing import Any, cast
 
 import requests
 from decimal import Decimal
@@ -14,6 +14,7 @@ from django.urls import reverse
 from django import template
 from django.template import Context
 from django.utils.html import escapejs
+from django.utils.safestring import SafeString, mark_safe
 from django.utils.text import capfirst
 from django.conf import settings
 from django.core.exceptions import FieldDoesNotExist, ImproperlyConfigured
@@ -300,20 +301,24 @@ def call_model_admin_method(context: Context, **kwargs: Any) -> Any:
         return None
 
 
-@register.filter(is_safe=True, needs_autoescape=True)
-def baton_object_list(value: Any, max_items: Any = None, autoescape: bool = True) -> str:
+@register.simple_tag(takes_context=True)
+def baton_object_list(context: Context, value: Any) -> SafeString:
     """The nested list of the objects of a delete confirmation.
 
-    Django >= 6.0 truncates it (truncated_unordered_list, with
-    delete_confirmation_max_display); before, it is a plain unordered_list.
+    Django 6.1 truncates it (truncated_unordered_list, with
+    delete_confirmation_max_display); Django 6.0 has neither, and lists them
+    all (unordered_list). A tag, not a filter: a missing variable as the
+    argument of a filter is an error.
     """
     try:
         from django.contrib.admin.templatetags.admin_filters import truncated_unordered_list
     except ImportError:
         from django.template.defaultfilters import unordered_list
 
-        return str(unordered_list(value, autoescape=autoescape))
-    return str(truncated_unordered_list(value, max_items, autoescape=autoescape))
+        return mark_safe(unordered_list(value, autoescape=True))
+    # None (no limit) is accepted by Django, though its stubs say int
+    max_items = cast(int, context.get("delete_confirmation_max_display"))
+    return mark_safe(truncated_unordered_list(value, max_items, autoescape=True))
 
 
 @register.filter
