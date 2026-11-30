@@ -19,17 +19,20 @@
     @apply b-select h-8 w-auto min-w-60! pe-8! text-[0.8125rem];
   }
 
-  /* fieldsets */
+  /*
+   * fieldsets, as GitHub's sections: the title and the description above, the
+   * fields in a box (.b-fieldset-body)
+   */
   .b-fieldset {
-    @apply b-card mb-6 min-w-0 overflow-visible p-0;
+    @apply mb-8 min-w-0 border-0 p-0;
   }
 
   .b-fieldset-header {
-    @apply flex items-center gap-2 rounded-t-md border-b border-line bg-muted px-4 py-3;
+    @apply mb-2 flex items-center gap-2;
   }
 
   .b-fieldset-header .fieldset-heading {
-    @apply m-0 text-sm font-semibold;
+    @apply m-0 text-base font-semibold text-fg;
   }
 
   .b-fieldset details > summary.b-fieldset-header {
@@ -47,16 +50,16 @@
   }
 
   .b-fieldset details:not([open]) > summary.b-fieldset-header {
-    @apply rounded-b-md border-b-0;
+    @apply mb-0;
   }
 
   .b-fieldset > .description,
   .b-fieldset details > .description {
-    @apply m-0 border-b border-line-muted px-4 py-3 text-sm text-fg-muted;
+    @apply m-0 mb-3 text-sm text-fg-muted;
   }
 
   .b-fieldset-body {
-    @apply flex flex-col;
+    @apply b-card flex flex-col overflow-visible p-0;
   }
 
   /* rows: one field, or several side by side */

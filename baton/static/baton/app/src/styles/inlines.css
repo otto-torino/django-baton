@@ -113,7 +113,15 @@
   }
 
   .baton-stacked-row .b-fieldset-header {
-    @apply rounded-none border-b-0 bg-transparent px-4 pt-3 pb-0;
+    @apply mb-0 px-4 pt-3 pb-0;
+  }
+
+  .baton-stacked-row .b-fieldset > .description {
+    @apply mb-0 px-4 pt-1;
+  }
+
+  .baton-stacked-row .b-fieldset-body {
+    @apply rounded-none border-0 bg-transparent;
   }
 
   .baton-stacked-row .b-fieldset-header .fieldset-heading {
