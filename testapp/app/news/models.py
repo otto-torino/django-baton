@@ -38,6 +38,8 @@ class Activity(models.Model):
 class Category(models.Model):
     name = models.CharField('name', max_length=50)
     position = models.PositiveIntegerField('position', default=1)
+    # edited with TinyMCE in the admin: an example of an editor adapter
+    description = models.TextField('description', blank=True)
 
     class Meta:
         ordering = ('position', 'pk')

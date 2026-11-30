@@ -1,6 +1,8 @@
 import json
 
 from django.contrib import admin
+from django.db import models
+from tinymce.widgets import TinyMCE
 from django.utils.safestring import mark_safe
 from django.contrib.contenttypes.admin import GenericStackedInline
 from baton.admin import InputFilter, MultipleChoiceListFilter, BatonListPerPageMixin, BatonSortableMixin
@@ -41,6 +43,12 @@ class CategoryAdmin(BatonSortableMixin, admin.ModelAdmin):
     list_display = ("name", "position")
     sortable_field = "position"
     search_fields = ("name",)
+    # TinyMCE, with its Baton AI adapter (app/static/app/tinymce_baton_adapter.js):
+    # an example of an editor other than django-editor-js
+    formfield_overrides = {models.TextField: {"widget": TinyMCE(attrs={"cols": 80, "rows": 12})}}
+
+    class Media:
+        js = ("app/tinymce_baton_adapter.js",)
 
 
 @admin.register(Tag)
