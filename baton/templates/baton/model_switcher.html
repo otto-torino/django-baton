@@ -23,4 +23,6 @@
   </ul>
   <p class="m-0 px-3 py-2 text-sm text-fg-muted" hidden data-baton-model-switcher-empty>{% translate 'No models match' %}</p>
 </div>
+{# placed now, before the header is painted: the breadcrumbs do not widen on load #}
+<script{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>window.Baton.modelSwitcher.place()</script>
 {% endif %}

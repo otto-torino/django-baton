@@ -130,7 +130,14 @@ def baton_model_switcher(context: Context) -> dict[str, Any]:
     if current is None or len(models) < 2:
         return {}
     # the request: baton_model_icon finds the icons of the menu with it
-    return {"models": models, "current": current, "app": app.get("name", ""), "request": request}
+    return {
+        "models": models,
+        "current": current,
+        "app": app.get("name", ""),
+        "request": request,
+        # for the inline script that places its button
+        "csp_nonce": context.get("csp_nonce"),
+    }
 
 
 @register.simple_tag(takes_context=True)

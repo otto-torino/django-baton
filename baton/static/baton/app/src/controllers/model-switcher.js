@@ -19,14 +19,27 @@ function crumbOf (url, label) {
 
 const normalize = (text) => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
 
-controller('model-switcher', (panel) => {
-  const trigger = document.querySelector(`[popovertarget="${panel.id}"]`)
+/**
+ * Puts the button beside the crumb of the model. Called by an inline script
+ * right after the header (baton/model_switcher.html), before it is painted, so
+ * that the breadcrumbs do not widen once the page has loaded; then by the
+ * controller. False when the page has no crumb of the model: no switch.
+ */
+export function placeModelSwitcher (panel = document.getElementById('baton-model-switcher')) {
+  const trigger = panel && document.querySelector(`[popovertarget="${panel.id}"]`)
+  if (!trigger) return false
+  if (!trigger.hidden) return true
   const crumb = crumbOf(panel.dataset.batonModelUrl, panel.dataset.batonModelLabel)
-  // no crumb of the model on this page: no switch
-  if (!trigger || !crumb) return
+  if (!crumb) return false
   crumb.append(trigger)
   trigger.hidden = false
   trigger.setAttribute('aria-expanded', 'false')
+  return true
+}
+
+controller('model-switcher', (panel) => {
+  if (!placeModelSwitcher(panel)) return
+  const trigger = document.querySelector(`[popovertarget="${panel.id}"]`)
 
   const search = $('[data-baton-model-switcher-search]', panel)
   const items = $$('[data-baton-model-switcher-item]', panel)
