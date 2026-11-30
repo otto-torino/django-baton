@@ -59,7 +59,7 @@ class TestBatonViews(TestCase):
         self.assertEqual(data[0].get("label"), "System")
         self.assertEqual(data[0].get("defaultOpen"), False)
         self.assertEqual(len(data[0].get("children")), 0)
-        self.assertEqual(data[1].get("label"), "Authentication")
+        self.assertEqual(data[1].get("label"), "Authentication and Authorization")  # no label: the name of the app
         self.assertEqual(len(data[1].get("children")), 2)
         self.assertEqual(data[1].get("children")[0].get("label"), "Users")
         self.assertEqual(data[1].get("children")[1].get("label"), "Groups")

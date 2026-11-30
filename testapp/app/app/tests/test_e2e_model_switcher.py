@@ -16,6 +16,8 @@ class TestBatonModelSwitcher(PlaywrightTestCase):
         trigger.click()
         panel = page.locator("#baton-model-switcher")
         expect(panel).to_be_visible()
+        # the search takes the focus on the toggle event, a moment after the click
+        expect(panel.locator("[data-baton-model-switcher-search]")).to_be_focused()
         return page, trigger, panel
 
     def test_on_the_list_beside_the_current_crumb(self):

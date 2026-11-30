@@ -80,7 +80,8 @@ class TestBatonPinnedAndRecent(PlaywrightTestCase):
         # something else on the page wrote the list: its markup is not trusted
         page.evaluate(
             """localStorage.setItem('baton-pinned', JSON.stringify([
-                {url: '/en/admin/news/tag/', label: '<b>Tags</b>', icon: '<img src=x onerror="window.hacked=1">'},
+                // an object, not a page of the menu: its stored name is shown
+                {url: '/en/admin/news/tag/1/change/', label: '<b>Tags</b>', icon: '<img src=x onerror="window.hacked=1">'},
                 {url: 'javascript:alert(1)', label: 'bad'},
             ]))"""
         )
@@ -113,3 +114,26 @@ class TestBatonPinnedAndRecent(PlaywrightTestCase):
             expect(page.locator("#baton-sidebar details.baton-menu-group")).to_have_count(0)
             expect(page.locator("#baton-sidebar h2.b-nav-heading").first).to_be_visible()
             expect(self.section("Recent").get_by_role("link", name="Tags")).to_be_visible()
+
+    def test_the_pages_follow_the_language(self):
+        # stored in English, as Baton stored them before the key: the url only
+        self.page.evaluate(
+            """() => {
+                localStorage.setItem('baton-pinned', JSON.stringify([{url: '/en/admin/news/category/', label: 'Categories', detail: 'News', icon: ''}]))
+                localStorage.setItem('baton-recent', JSON.stringify([{url: '/en/admin/news/news/1/change/', label: 'Glen Hansard', detail: 'Article', icon: ''}]))
+                localStorage.setItem('baton-sections', JSON.stringify({pinned: true, recent: true}))
+            }"""
+        )
+        self.visit("/it/admin/")
+        sections = self.page.locator("#baton-personal .baton-menu-section")
+        # a page of the menu: its current name; the links in the current language
+        pinned = sections.nth(0).locator(".b-nav-item")
+        expect(pinned).to_have_text("Categorie")
+        expect(pinned).to_have_attribute("href", "/it/admin/news/category/")
+        recent = sections.nth(1).locator(".b-nav-item")
+        expect(recent).to_have_text("Glen Hansard")
+        expect(recent).to_have_attribute("href", "/it/admin/news/news/1/change/")
+        # the page itself is one entry, whatever the language it was visited in
+        self.visit("/it/admin/news/news/1/change/")
+        keys = self.page.evaluate("JSON.parse(localStorage.getItem('baton-recent')).map((page) => page.key)")
+        self.assertEqual(keys.count("/admin/news/news/1/change/"), 1)

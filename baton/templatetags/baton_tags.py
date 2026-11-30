@@ -142,6 +142,8 @@ def baton_page_meta(context: Context, label: Any, detail: Any = "") -> dict[str,
     name = page_icon(request)
     return {
         "url": request.path,
+        # the page in every language: the path without the language prefix
+        "key": _path_without_language(request.path),
         "label": str(label),
         "detail": str(detail or ""),
         "icon": render_icon(name) if name else render_icon("file"),
@@ -156,7 +158,16 @@ def baton_palette_data(context: Context) -> dict[str, Any]:
         return {"items": [], "search": None, "links": {}}
     data = palette_data(request)
     links = {**data["links"], "site": str(context.get("site_url") or "")}
-    return {"items": data["items"], "search": data["search"], "links": links}
+    # the language prefix of this page ("/it", or "") and the languages: the
+    # pinned and recent pages are stored without it, and shown with the current one
+    key = _path_without_language(request.path)
+    return {
+        "items": data["items"],
+        "search": data["search"],
+        "links": links,
+        "prefix": request.path[: len(request.path) - len(key)],
+        "languages": [code for code, _name in settings.LANGUAGES] if settings.USE_I18N else [],
+    }
 
 
 @register.simple_tag

@@ -23,15 +23,54 @@ const KEEP_PINNED = 30
 // only the svg markup of baton_icon is put back as html
 const SAFE_ICON = /^<svg class="b-icon[\w -]*" viewBox="0 0 24 24" aria-hidden="true">(\s*<(path|circle|rect|line|polyline|polygon|ellipse)(\s+[a-z-]+="[^"<>]*")*\s*\/>)*\s*<\/svg>$/
 
-const valid = (page) => page && typeof page.url === 'string' && page.url.startsWith('/') && !page.url.startsWith('//') && typeof page.label === 'string'
+const isPath = (url) => typeof url === 'string' && url.startsWith('/') && !url.startsWith('//')
+const valid = (page) => page && isPath(page.url) && typeof page.label === 'string'
 const safeIcon = (svg) => (typeof svg === 'string' && SAFE_ICON.test(svg) ? svg : icon('file-text'))
+
+// The pages are stored by their path without the language prefix (key), and
+// shown with the prefix of the current page: a page pinned in English opens in
+// Italian when the admin is in Italian. The pages of the menu take their
+// current names (translated) from the data of the palette.
+let site = null
+function siteData () {
+  if (!site) {
+    const data = jsonScript('baton-palette-data', {})
+    const languages = Array.isArray(data.languages) ? data.languages : []
+    const keyOf = (url) => {
+      const code = languages.find((language) => url.startsWith(`/${language}/`))
+      return code ? url.slice(code.length + 1) : url
+    }
+    const pages = new Map()
+    for (const item of data.items || []) {
+      if (item.group === 'pages' && isPath(item.url)) pages.set(keyOf(item.url), item)
+    }
+    site = { prefix: typeof data.prefix === 'string' ? data.prefix : '', keyOf, pages }
+  }
+  return site
+}
+
+const keyOf = (url) => siteData().keyOf(url)
 
 function read (key) {
   try {
     const list = JSON.parse(localStorage.getItem(key))
-    return Array.isArray(list) ? list.filter(valid) : []
+    // the pages stored before the key: it comes from their url
+    return Array.isArray(list) ? list.filter(valid).map((page) => ({ ...page, key: isPath(page.key) ? page.key : keyOf(page.url) })) : []
   } catch {
     return []
+  }
+}
+
+// a stored page as shown: the current prefix, the current name of a page of the menu
+function shown (page) {
+  const { prefix, pages } = siteData()
+  const current = pages.get(page.key)
+  return {
+    ...page,
+    url: prefix + page.key,
+    label: current ? String(current.label) : page.label,
+    detail: current ? String(current.detail || '') : page.detail,
+    icon: safeIcon(current ? current.icon : page.icon),
   }
 }
 
@@ -43,20 +82,22 @@ function write (key, list) {
   }
 }
 
-const strip = ({ url, label, detail, icon: svg }) => ({ url, label, detail: detail || '', icon: svg })
+const strip = ({ url, key, label, detail, icon: svg }) => ({ url, key: isPath(key) ? key : keyOf(url), label, detail: detail || '', icon: svg })
 
 export function pinnedPages () {
-  return read(PINNED).map((page) => ({ ...page, icon: safeIcon(page.icon) }))
+  return read(PINNED).map(shown)
 }
 
 export function isPinned (url) {
-  return read(PINNED).some((page) => page.url === url)
+  const key = keyOf(url)
+  return read(PINNED).some((page) => page.key === key)
 }
 
 function togglePin (page) {
   const pinned = read(PINNED)
-  const next = pinned.some((item) => item.url === page.url)
-    ? pinned.filter((item) => item.url !== page.url)
+  const key = strip(page).key
+  const next = pinned.some((item) => item.key === key)
+    ? pinned.filter((item) => item.key !== key)
     : [...pinned, strip(page)].slice(-KEEP_PINNED)
   write(PINNED, next)
   document.dispatchEvent(new CustomEvent('baton:pinned'))
@@ -117,9 +158,15 @@ controller('personal', (container, { config }) => {
   const current = jsonScript('baton-page')
   const here = valid(current) ? current : null
 
-  // this page is the most recent one
+  // this page is the most recent one; if pinned, it takes its current name
+  // (an object renamed, the language changed)
   if (here) {
-    write(RECENT, [strip(here), ...read(RECENT).filter((page) => page.url !== here.url)].slice(0, KEEP_RECENT))
+    const page = strip(here)
+    write(RECENT, [page, ...read(RECENT).filter((item) => item.key !== page.key)].slice(0, KEEP_RECENT))
+    const pinned = read(PINNED)
+    if (pinned.some((item) => item.key === page.key)) {
+      write(PINNED, pinned.map((item) => (item.key === page.key ? page : item)))
+    }
   }
 
   const buttons = $$('[data-baton-pin]')
@@ -138,12 +185,14 @@ controller('personal', (container, { config }) => {
 
   const render = () => {
     const pinned = read(PINNED)
-    const pinnedUrls = new Set(pinned.map((page) => page.url))
+    const pinnedKeys = new Set(pinned.map((page) => page.key))
+    const hereKey = here ? strip(here).key : null
     const recent = read(RECENT)
-      .filter((page) => page.url !== here?.url && !pinnedUrls.has(page.url))
+      .filter((page) => page.key !== hereKey && !pinnedKeys.has(page.key))
       .slice(0, SHOW_RECENT)
+      .map(shown)
     container.replaceChildren()
-    if (pinned.length) container.append(section('pinned', t('pinned'), pinned, { alwaysOpen, unpin: true }))
+    if (pinned.length) container.append(section('pinned', t('pinned'), pinned.map(shown), { alwaysOpen, unpin: true }))
     if (recent.length) container.append(section('recent', t('recent'), recent, { alwaysOpen }))
     syncButtons()
     document.dispatchEvent(new CustomEvent('baton:personal-rendered'))

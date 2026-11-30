@@ -19,6 +19,7 @@ from django.conf import settings
 from django.contrib.admin import site
 from django.core.exceptions import ImproperlyConfigured
 from django.http import HttpRequest
+from django.utils import translation
 from django.utils.text import slugify
 from django.utils.translation import get_language_from_path
 
@@ -130,7 +131,8 @@ class MenuBuilder:
                     children.append(voice)
         return {
             "type": "app",
-            "label": item.get("label", ""),
+            # without a label, the name of the app (its verbose_name, translated)
+            "label": item.get("label") or self.apps_dict[app_name]["name"],
             "icon": item.get("icon", None),
             "defaultOpen": item.get("default_open", False),
             "children": children,
@@ -177,6 +179,7 @@ class MenuBuilder:
         for app in self.app_list:
             models = {str(model.get("object_name", "")).lower(): model for model in app.get("models", [])}
             d[str(app.get("app_label", "")).lower()] = {
+                "name": app.get("name", ""),
                 "app_url": app.get("app_url", ""),
                 "app_label": app.get("app_label"),
                 "models": models,
@@ -245,7 +248,10 @@ def group_by_title(voices: list[Voice]) -> list[Voice]:
         if voice["type"] == "title":
             current = {**voice, "items": list(voice.get("children", []) or [])}
             # the key of its open state, remembered by the browser
-            current["key"] = slugify(str(voice.get("label") or "")) or f"section-{len(sections)}"
+            # (from the untranslated label: the same in every language)
+            with translation.override(None):
+                label = str(voice.get("label") or "")
+            current["key"] = slugify(label) or f"section-{len(sections)}"
             sections.append(current)
             if current["items"]:
                 # it has its own voices: open as default_open says, and what

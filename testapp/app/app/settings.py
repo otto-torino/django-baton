@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/3.0/ref/settings/
 
 import os
 from dotenv import load_dotenv
+from django.utils.translation import gettext_lazy as _
 
 load_dotenv()
 
@@ -154,7 +155,7 @@ BATON = {
     "SITE_HEADER": '<img class="baton-logo-light" src="/static/baton/img/logo_dark.png" alt="Baton Test App">'
     '<img class="baton-logo-dark" src="/static/baton/img/logo.png" alt="Baton Test App">',
     "SITE_TITLE": "Baton Test App",
-    "INDEX_TITLE": "Baton administration",
+    "INDEX_TITLE": _("Baton administration"),
     "SUPPORT_HREF": "mailto:mail@otto.to.it",
     "COPYRIGHT": 'Copyright © 2026 <a href="https://www.otto.srl">Otto srl</a>',  # noqa
     "POWERED_BY": "Otto srl",
@@ -173,36 +174,36 @@ BATON = {
     "FORCE_THEME": None,
     "LOGIN_SPLASH": "/static/app/bg.jpg",
     "SEARCH_FIELD": {
-        "label": "Search news",
+        "label": _("Search news"),
         "url": "/admin/search/",
     },
     "MENU": (
         {
             "type": "title",
-            "label": "System",
+            "label": _("System"),
             "apps": ("auth",),
             "icon": "settings",
         },
         {
             "type": "app",
             "name": "auth",
-            "label": "Authentication",
+            # no labels: the names of the app and of its models, translated by Django
             "icon": "shield-check",
             "models": (
-                {"name": "user", "label": "Users", "icon": "user"},
-                {"name": "group", "label": "Groups", "icon": "users"},
+                {"name": "user", "icon": "user"},
+                {"name": "group", "icon": "users"},
             ),
         },
         {
             "type": "title",
-            "label": "News",
+            "label": _("News"),
             "apps": ("news",),
             "default_open": True,
             "icon": "newspaper",
             "children": [
                 {
                     "type": "free",
-                    "label": "Categories",
+                    "label": _("Categories"),
                     "url": "/admin/news/category/",
                     "re": r"^/admin/news/category/(\d*)?",
                     "icon": "layers",
@@ -214,26 +215,26 @@ BATON = {
         },
         {
             "type": "title",
-            "label": "Tools",
+            "label": _("Tools"),
             "icon": "wrench",
             "children": [
                 {
                     "type": "free",
-                    "label": "Password generator",
+                    "label": _("Password generator"),
                     "url": "https://passwordsgenerator.net/",
                     "perms": ("auth.add_user", "auth.change_user"),
                     "icon": "key-round",
                 },
                 {
                     "type": "free",
-                    "label": "Google search",
+                    "label": _("Google search"),
                     "url": "http://www.google.it",
                     "icon": "search",
                 },
                 {
                     "type": "free",
                     "url": "javascript:%s" % help_modal,
-                    "label": "Help",
+                    "label": _("Help"),
                     "icon": "circle-help",
                 },
             ],
