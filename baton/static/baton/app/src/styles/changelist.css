@@ -143,7 +143,7 @@
   }
 
   .baton-actions-bar select {
-    @apply b-select h-8 w-auto min-w-60 pe-8! text-[0.8125rem];
+    @apply b-select h-8 w-auto min-w-60! pe-8! text-[0.8125rem];
   }
 
   .baton-actions-bar .question a,

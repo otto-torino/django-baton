@@ -16,7 +16,7 @@
 
   /* pe-8!: the classic selects of compat.css (#content select) would take the room of the arrow */
   .baton-form-actions select {
-    @apply b-select h-8 w-auto min-w-60 pe-8! text-[0.8125rem];
+    @apply b-select h-8 w-auto min-w-60! pe-8! text-[0.8125rem];
   }
 
   /* fieldsets */
