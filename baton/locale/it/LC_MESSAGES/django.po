@@ -387,10 +387,11 @@ msgstr "Usa i tag selezionati"
 msgid "- Select an option -"
 msgstr "- Seleziona un'opzione -"
 
+# Neutral: «Aggiungi un altro» does not fit the feminine names (Attività).
 #: i18n.py:106
 #, python-format
 msgid "Add another %(verbose_name)s"
-msgstr "Aggiungi un altro %(verbose_name)s"
+msgstr "Aggiungi %(verbose_name)s"
 
 #: models.py:16
 msgid "none"
