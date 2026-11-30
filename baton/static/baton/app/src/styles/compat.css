@@ -193,9 +193,13 @@
   #content input[type='date']:not([class*='b-']),
   #content input[type='time']:not([class*='b-']),
   #content input[type='datetime-local']:not([class*='b-']),
-  #content select:not([multiple]):not([class*='b-']),
   #content textarea:not([class*='b-']) {
     @apply b-input w-auto max-w-full;
+  }
+
+  /* Baton's arrow, not the browser's (stuck to the border) */
+  #content select:not([multiple]):not([class*='b-']) {
+    @apply b-select w-auto max-w-full;
   }
 
   #content textarea:not([class*='b-']) {

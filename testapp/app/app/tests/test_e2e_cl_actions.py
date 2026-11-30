@@ -26,7 +26,7 @@ class TestBatonChangelistActions(PlaywrightTestCase):
         self.assertAlmostEqual(box["x"] + box["width"] / 2, content["x"] + (1280 - content["x"]) / 2, delta=2)
         # the select leaves room to its arrow
         select = bar.locator("select")
-        self.assertEqual(select.evaluate("e => getComputedStyle(e).paddingInlineEnd"), "32px")
+        self.assertEqual(select.evaluate("e => getComputedStyle(e).paddingInlineEnd"), "36px")
         # deselect all: the bar goes
         page.locator("#result_list tbody input.action-select").first.uncheck()
         expect(bar).not_to_have_attribute("data-active", "")
