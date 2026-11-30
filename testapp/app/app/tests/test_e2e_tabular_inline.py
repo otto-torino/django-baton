@@ -20,7 +20,7 @@ class TestBatonTabularInline(PlaywrightTestCase):
     def open_attachments(self) -> None:
         self.login("/admin/news/news/1/change/")
         self.wait_baton_ready()
-        self.page.locator(".nav-tabs .nav-item").nth(3).click()
+        self.page.locator(".b-underline-nav .b-tab").nth(3).click()
 
     def positions(self) -> list[str]:
         group = self.page.locator("#attachments-group")
@@ -61,11 +61,11 @@ class TestBatonTabularInline(PlaywrightTestCase):
         self.open_attachments()
         row = self.page.locator("#attachments-group .baton-tabular-row").first
         row.locator(".baton-inline-menu").click()
-        self.page.get_by_role("button", name="Delete", exact=True).click()
+        self.page.get_by_role("menuitem", name="Delete", exact=True).click()
         expect(row.locator('[name$="-DELETE"]')).to_be_checked()
         expect(row).to_have_class(re.compile(r"\bis-deleted\b"))
         row.locator(".baton-inline-menu").click()
-        self.page.get_by_role("button", name="Undo deletion", exact=True).click()
+        self.page.get_by_role("menuitem", name="Undo deletion", exact=True).click()
         expect(row.locator('[name$="-DELETE"]')).not_to_be_checked()
 
     def test_new_rows_are_removed_from_their_menu(self):
@@ -80,5 +80,5 @@ class TestBatonTabularInline(PlaywrightTestCase):
         expect(row.locator(".inline-deletelink")).to_be_hidden()
         row.scroll_into_view_if_needed()
         row.locator(".baton-inline-menu").click()
-        row.get_by_role("button", name="Delete", exact=True).click()
+        row.get_by_role("menuitem", name="Delete", exact=True).click()
         expect(total).to_have_value(str(before))

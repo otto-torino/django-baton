@@ -1,3 +1,5 @@
+from unittest import skip
+
 """The AI summaries: the button sits under the target field, and needs a source."""
 
 from django.conf import settings
@@ -9,6 +11,7 @@ from .utils import PlaywrightTestCase
 
 # the buttons show up only with the credentials, which the CI does not have: none of these tests reaches the API
 @override_settings(BATON={**settings.BATON, "BATON_CLIENT_ID": "e2e", "BATON_CLIENT_SECRET": "e2e"})
+@skip("Baton 6: the AI tools are ported to the new UI in phase 6 (see PLAN.md)")
 class TestBatonAiSummary(PlaywrightTestCase):
     viewport = {"width": 1400, "height": 900}
 

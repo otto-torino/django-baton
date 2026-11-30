@@ -25,11 +25,11 @@ class TestBatonCollapseEntry(PlaywrightTestCase):
         self.open_tab(4)
         row = self.page.locator("#videos-0")
         row.locator(".baton-inline-menu").click()
-        row.get_by_role("button", name="Delete", exact=True).click()
+        row.get_by_role("menuitem", name="Delete", exact=True).click()
         expect(row.locator('[name$="-DELETE"]')).to_be_checked()
         expect(row.locator("fieldset").first).to_be_hidden()
         row.locator(".baton-inline-menu").click()
-        row.get_by_role("button", name="Undo deletion", exact=True).click()
+        row.get_by_role("menuitem", name="Undo deletion", exact=True).click()
         expect(row.locator('[name$="-DELETE"]')).not_to_be_checked()
 
     def test_new_rows_use_the_native_removal_and_management_count(self):
@@ -44,7 +44,7 @@ class TestBatonCollapseEntry(PlaywrightTestCase):
         row = group.locator(".baton-stacked-row").last
         expect(row.locator("fieldset").first).to_be_visible()
         row.locator(".baton-inline-menu").click()
-        row.get_by_role("button", name="Delete", exact=True).click()
+        row.get_by_role("menuitem", name="Delete", exact=True).click()
         expect(total).to_have_value(str(before))
         expect(group.locator(".baton-stacked-row")).to_have_count(before)
 
@@ -75,7 +75,7 @@ class TestBatonCollapseEntry(PlaywrightTestCase):
         expect(group.locator(".baton-stacked-row")).to_have_count(0)
 
     def open_tab(self, index: int) -> None:
-        self.page.locator(".nav-tabs .nav-item").nth(index).click()
+        self.page.locator(".b-underline-nav .b-tab").nth(index).click()
 
     def test_existing_entries_are_collapsed_and_new_ones_open(self):
         # news 2 has two activities, the inline has collapse-entry and expand-first

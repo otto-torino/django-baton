@@ -14,7 +14,7 @@ class TestBatonTextareaCounter(PlaywrightTestCase):
         super().setUp()
         self.login("/admin/news/news/1/change/")
         self.wait_baton_ready()
-        self.page.locator(".nav-tabs .nav-link", has_text="Attachments").click()
+        self.page.locator(".b-underline-nav .b-tab", has_text="Attachments").click()
 
     def test_the_counter_follows_the_text(self):
         textarea = self.page.locator("#id_attachments_summary_en")

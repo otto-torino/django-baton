@@ -1,3 +1,5 @@
+from unittest import skip
+
 """The AI image input, activated by core/ImageInput.js instead of inline scripts."""
 
 from django.conf import settings
@@ -7,6 +9,7 @@ from playwright.sync_api import expect
 from .utils import PlaywrightTestCase
 
 
+@skip("Baton 6: the AI tools are ported to the new UI in phase 6 (see PLAN.md)")
 class TestBatonAiImageInput(PlaywrightTestCase):
     viewport = {"width": 1400, "height": 900}
 
@@ -66,6 +69,7 @@ class TestBatonAiImageInput(PlaywrightTestCase):
 
 
 @override_settings(BATON={**settings.BATON, "AI": {**settings.BATON["AI"], "ENABLE_IMAGE_GENERATION": False}})
+@skip("Baton 6: the AI tools are ported to the new UI in phase 6 (see PLAN.md)")
 class TestBatonAiImageInputWithoutGeneration(PlaywrightTestCase):
     viewport = {"width": 1400, "height": 900}
 

@@ -15,18 +15,25 @@ class TestBatonTabs(PlaywrightTestCase):
         page = self.page
 
         # tabs number and labels
-        tabs = page.locator(".nav-tabs .nav-item")
+        tabs = page.locator(".b-underline-nav .b-tab")
         expect(tabs).to_have_count(6)
+        # order-1: the main tab (Dates, the init fieldset) is the second one
         for i, label in enumerate(
-            ["Dates", "Main", "Flags", "Attachments", "Videos", "Activities"]
+            ["Main", "Dates", "Flags", "Attachments", "Videos", "Activities"]
         ):
-            self.assertEqual(tabs.nth(i).inner_text(), label)
+            self.assertEqual(tabs.nth(i).inner_text().strip(), label)
+        # the icons of baton_tab_icons
+        expect(tabs.locator("svg")).to_have_count(6)
+        expect(tabs.nth(0)).to_have_attribute("aria-selected", "true")
 
         # activating a tab reveals its fields
         input_date = page.locator("#id_date")
         self.assertFalse(input_date.is_visible())
-        tabs.nth(0).click()  # Dates
+        tabs.nth(1).click()  # Dates
         expect(input_date).to_be_visible()
+        expect(tabs.nth(1)).to_have_attribute("aria-selected", "true")
+        # the hash keeps the tab across a reload
+        self.assertTrue(page.url.endswith("#main-tab"))
 
         # tabs navigation
         input_share = page.locator("#id_share")
@@ -66,7 +73,7 @@ class TestBatonTabs(PlaywrightTestCase):
     def test_detect_tab_error(self):
         page = self.page
 
-        tabs = page.locator(".nav-tabs .nav-item")
+        tabs = page.locator(".b-underline-nav .b-tab")
         tabs.nth(3).click()  # Attachments
 
         # fill a field on the extra inline row and save: the incomplete row
