@@ -82,6 +82,8 @@
   /* behind dialogs, drawers and the palette */
   --baton-backdrop: #1f232866;
   --baton-ring: #0969da;
+  /* the border of checkboxes and radios: 3:1 on the page */
+  --baton-control-border: #818b98;
   /* the line under the current tab */
   --baton-underline: #fd8c73;
 
@@ -143,6 +145,7 @@
   --baton-shadow-color: #01040966;
   --baton-backdrop: #010409b3;
   --baton-ring: #316dca;
+  --baton-control-border: #768390;
   --baton-underline: #ec775c;
 
   color-scheme: dark;

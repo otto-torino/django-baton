@@ -52,6 +52,82 @@
     display: none !important;
   }
 
+  /*
+   * Checkboxes and radios, everywhere: a box of the theme's colors, the accent
+   * when checked (a Lucide check, a dash when indeterminate), a thick accent
+   * ring for the chosen radio. In the base layer: a library styling its own
+   * wins over it.
+   */
+  input[type='checkbox'],
+  input[type='radio'] {
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    vertical-align: middle;
+    cursor: pointer;
+    border: 1px solid var(--baton-control-border);
+    border-radius: 0.25rem;
+    background-color: var(--baton-canvas);
+    transition:
+      background-color 0.12s,
+      border-color 0.12s,
+      border-width 0.12s;
+  }
+
+  input[type='radio'] {
+    border-radius: 9999px;
+  }
+
+  input[type='checkbox']::before {
+    content: '';
+    width: 0.75rem;
+    height: 0.75rem;
+    background-color: var(--baton-accent-fg);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+    transform: scale(0);
+    transition: transform 0.12s;
+  }
+
+  input[type='checkbox']:checked,
+  input[type='checkbox']:indeterminate {
+    border-color: var(--baton-accent);
+    background-color: var(--baton-accent);
+  }
+
+  input[type='checkbox']:checked::before,
+  input[type='checkbox']:indeterminate::before {
+    transform: scale(1);
+  }
+
+  input[type='checkbox']:indeterminate::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+  }
+
+  input[type='radio']:checked {
+    border: 0.3125rem solid var(--baton-accent);
+  }
+
+  input[type='checkbox']:hover:not(:checked, :indeterminate, :disabled),
+  input[type='radio']:hover:not(:checked, :disabled) {
+    border-color: var(--baton-fg-muted);
+  }
+
+  input[type='checkbox']:focus-visible,
+  input[type='radio']:focus-visible {
+    outline: 2px solid var(--baton-ring);
+    outline-offset: 2px;
+  }
+
+  input[type='checkbox']:disabled,
+  input[type='radio']:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

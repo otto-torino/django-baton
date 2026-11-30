@@ -75,8 +75,9 @@
   }
 }
 
+/* the look of checkboxes and radios is in base.css, for all of them */
 @utility b-checkbox {
-  @apply size-4 shrink-0 cursor-pointer rounded-[0.1875rem] accent-accent;
+  @apply size-4 shrink-0 cursor-pointer;
 }
 
 @utility b-label {
