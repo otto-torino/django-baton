@@ -87,3 +87,4 @@ jobs:
         app.tests.test_e2e_palette
         app.tests.test_e2e_personal
         app.tests.test_e2e_pages
+        app.tests.test_e2e_stacked_order

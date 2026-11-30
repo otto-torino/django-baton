@@ -70,6 +70,8 @@ class VideosInline(admin.StackedInline):
                 "fields": (
                     "caption",
                     "author_email",
+                    # an example of a stacked inline ordered by dragging
+                    "position",
                 ),
             },
         ),

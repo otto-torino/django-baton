@@ -130,10 +130,13 @@ class Video(models.Model):
     code = models.CharField('video code', max_length=50)
     caption = models.TextField()
     author_email = models.EmailField(blank=True, null=True)
+    # the order of the stacked inline, set by dragging its rows
+    position = models.PositiveIntegerField(default=0)
 
     class Meta:
         verbose_name = "video"
         verbose_name_plural = "videos"
+        ordering = ("position",)
 
     def __str__(self):
         return '{0}'.format(self.caption)
