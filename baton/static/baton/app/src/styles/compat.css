@@ -75,15 +75,15 @@
    * older versions may still have a <div> of links separated by &rsaquo;
    */
   .breadcrumbs {
-    @apply m-0 flex min-w-0 list-none items-center gap-1.5 overflow-hidden p-0 text-sm whitespace-nowrap text-fg-muted;
+    @apply m-0 flex min-w-0 list-none items-center gap-2 overflow-hidden p-0 text-sm whitespace-nowrap text-fg;
   }
 
   .breadcrumbs a {
-    @apply text-fg-muted no-underline hover:text-fg;
+    @apply text-fg no-underline hover:underline;
   }
 
   ol.breadcrumbs li {
-    @apply flex min-w-0 items-center gap-1.5;
+    @apply flex min-w-0 items-center gap-2;
   }
 
   ol.breadcrumbs li + li::before {
@@ -93,7 +93,7 @@
 
   .breadcrumbs [aria-current='page'],
   ol.breadcrumbs li:last-child {
-    @apply truncate font-medium text-fg;
+    @apply truncate font-semibold text-fg;
   }
 
   /*

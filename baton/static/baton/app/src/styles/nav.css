@@ -32,7 +32,7 @@
 
   /* breadcrumbs in the header, after the brand; no "Home": the brand leads there already */
   #header .breadcrumbs {
-    @apply ms-2;
+    @apply ms-4;
   }
 
   #header ol.breadcrumbs > li:first-child {
