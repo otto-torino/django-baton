@@ -158,6 +158,28 @@ controller('submit-bar', (bar) => {
   document.addEventListener('formset:added', (event) => addCounters(event.target))
 })
 
+// The autocomplete fields of Django (select2) have no accessible name: their
+// combobox takes the label of the field, then its value.
+function nameAutocompletes (root) {
+  for (const select of $$('select.admin-autocomplete', root)) {
+    const label = select.labels?.[0]
+    const selection = select.nextElementSibling?.querySelector('.select2-selection')
+    if (!label || !selection) continue
+    if (!label.id) label.id = `${select.id}_label`
+    const rendered = selection.querySelector('.select2-selection__rendered')
+    if (rendered?.id) rendered.setAttribute('aria-labelledby', label.id)
+    selection.setAttribute('aria-labelledby', [label.id, rendered?.id].filter(Boolean).join(' '))
+  }
+}
+
+controller('submit-bar', (bar) => {
+  const form = bar.closest('form')
+  if (!form) return
+  // select2 starts after Baton, on jQuery's ready, and on formset:added
+  window.addEventListener('load', () => nameAutocompletes(form))
+  document.addEventListener('formset:added', (event) => setTimeout(() => nameAutocompletes(event.target)))
+})
+
 // A preview of the images already uploaded (ENABLE_IMAGES_PREVIEW).
 const IMAGE = /\.(jpe?g|png|gif|webp|avif|svg|bmp|tiff?)$/i
 

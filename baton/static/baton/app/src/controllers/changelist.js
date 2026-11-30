@@ -170,3 +170,19 @@ controller('changelist', () => {
     }
   }
 })
+
+// The fields of list_editable have no label in Django: each takes the name of
+// its column and of its row ("Published: Lorem ipsum").
+controller('changelist', (changelist) => {
+  const table = $('#result_list', changelist)
+  if (!table) return
+  const headers = $$('thead th', table)
+  for (const field of $$('tbody td :is(input, select, textarea):not([type="hidden"])', table)) {
+    if (field.labels?.length || field.hasAttribute('aria-label') || field.hasAttribute('aria-labelledby')) continue
+    const cell = field.closest('td')
+    const header = headers[cell.cellIndex]
+    const column = (header?.querySelector('.text') || header)?.textContent.trim()
+    const row = cell.parentElement.querySelector('th')?.textContent.trim()
+    if (column) field.setAttribute('aria-label', row ? `${column}: ${row}` : column)
+  }
+})

@@ -279,7 +279,7 @@
 
   /* recent actions: what was added, changed or deleted, newest first */
   #recent-actions-module > h3 {
-    @apply px-4 pt-3 pb-1 text-xs font-medium text-fg-subtle;
+    @apply px-4 pt-3 pb-1 text-xs font-medium text-fg-muted;
   }
 
   #recent-actions-module > p {
@@ -324,7 +324,7 @@
   }
 
   ul.actionlist li > .mini {
-    @apply col-start-2 truncate text-xs text-fg-subtle no-underline;
+    @apply col-start-2 truncate text-xs text-fg-muted no-underline;
   }
 
   /* misc helpers Django templates rely on */

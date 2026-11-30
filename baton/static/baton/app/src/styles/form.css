@@ -350,7 +350,12 @@
 
   .selector-available-title,
   .selector-chosen-title {
-    @apply border-b border-line bg-muted text-fg;
+    @apply border-b border-line bg-muted! text-fg!;
+  }
+
+  .selector-available-title label,
+  .selector-chosen-title label {
+    @apply text-fg!;
   }
 
   /* file inputs */

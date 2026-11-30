@@ -107,7 +107,8 @@
   --baton-btn-border: #3d444d;
 
   --baton-fg: #d1d7e0;
-  --baton-fg-muted: #9198a1;
+  /* lighter than Primer's #9198a1: AA on the raised surfaces too (palette, menus) */
+  --baton-fg-muted: #a0a8b1;
   --baton-fg-subtle: #656c76;
 
   --baton-header-bg: #151b23;
@@ -117,13 +118,13 @@
   --baton-success-subtle: #46954a26;
   --baton-warning: #c69026;
   --baton-warning-subtle: #ae7c1426;
-  --baton-danger: #e5534b;
+  --baton-danger: #f47067;
   --baton-danger-emphasis: #c93c37;
   --baton-danger-subtle: #e5534b1a;
   --baton-info: #478be6;
   --baton-info-subtle: #4184e426;
   --baton-accent-subtle: #4184e426;
-  --baton-accent-text: #478be6;
+  --baton-accent-text: #539bf5;
 
   --baton-counter-bg: #656c7633;
   --baton-shadow-color: #01040966;
