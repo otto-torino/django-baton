@@ -12,7 +12,7 @@ class TestBatonConfig(TestCase):
         self.assertEqual(default_config["CHANGELIST_FILTERS_IN_MODAL"], True)
 
     def test_get_config(self):
-        self.assertEqual(get_config("SITE_HEADER"), "Baton Test App")
+        self.assertIn('alt="Baton Test App"', get_config("SITE_HEADER"))
         self.assertEqual(get_config("SITE_TITLE"), "Baton Test App")
         self.assertEqual(get_config("INDEX_TITLE"), "Baton administration")
         self.assertEqual(get_config("CONFIRM_UNSAVED_CHANGES"), False)

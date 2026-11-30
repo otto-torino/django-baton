@@ -60,6 +60,12 @@ project may have to act on. It grows with the rewrite.
 ## Styles and theming
 
 - Bootstrap is gone, and with it every Bootstrap class in Baton's markup.
+- The header is light in the light theme (it was dark): in `SITE_HEADER`, the
+  image with class `baton-logo-light` shows in the light theme and wants a
+  dark logo, the one with `baton-logo-dark` shows in the dark theme and wants
+  a light logo. The default does so (`logo_dark.png` for the light theme,
+  `logo.png` for the dark one); a project that copied the Baton 5 default swaps
+  the two. Give the images an `alt` with the name of the site.
 - `baton/static/baton/css/root.css` and its ~146 `--bs-baton-*` variables are
   gone. The theme is now a short list of `--baton-*` variables, redefined by a
   project to change the look (in light and dark, see

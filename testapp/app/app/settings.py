@@ -150,7 +150,9 @@ BATON = {
         "ENABLE_TRANSLATIONS": True,
         "ENABLE_CORRECTIONS": True,
     },
-    "SITE_HEADER": "Baton Test App",
+    # the logo of Baton, one for each theme; the alt names the site
+    "SITE_HEADER": '<img class="baton-logo-light" src="/static/baton/img/logo_dark.png" alt="Baton Test App">'
+    '<img class="baton-logo-dark" src="/static/baton/img/logo.png" alt="Baton Test App">',
     "SITE_TITLE": "Baton Test App",
     "INDEX_TITLE": "Baton administration",
     "SUPPORT_HREF": "mailto:mail@otto.to.it",

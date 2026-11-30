@@ -1,3 +1,5 @@
+from playwright.sync_api import expect
+
 from .utils import PlaywrightTestCase
 
 
@@ -9,7 +11,10 @@ class TestBatonIndex(PlaywrightTestCase):
 
     def test_navbar(self):
         site_name = self.page.locator("#header #site-name")
-        self.assertEqual(site_name.inner_text().strip(), "Baton Test App")
+        # the logo of the light theme only
+        expect(site_name.locator("img:visible")).to_have_count(1)
+        expect(site_name.locator("img:visible")).to_have_attribute("src", "/static/baton/img/logo_dark.png")
+        expect(site_name.locator("img:visible")).to_have_attribute("alt", "Baton Test App")
         self.assertTrue(site_name.get_attribute("href").endswith("/admin/"))
 
     def test_content(self):

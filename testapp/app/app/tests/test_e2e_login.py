@@ -9,7 +9,9 @@ class TestBatonLogin(PlaywrightTestCase):
         page.goto(self.url("/admin/"))
 
         # the brand and the title, no shell
-        self.assertEqual(page.locator("#site-name").inner_text().strip(), "Baton Test App")
+        # the logo of the theme, one of the two
+        expect(page.locator("#site-name img:visible")).to_have_count(1)
+        expect(page.locator("#site-name img:visible")).to_have_attribute("alt", "Baton Test App")
         expect(page.locator("h1")).to_have_text("Sign in to Baton Test App")
         expect(page.locator("#baton-sidebar")).to_have_count(0)
         # the password shows and hides

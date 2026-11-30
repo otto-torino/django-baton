@@ -15,8 +15,8 @@ class TestBatonIndexMobile(PlaywrightTestCase):
         page = self.page
         # the button of the menu drawer
         expect(page.locator("[data-baton-sidebar-open]")).to_be_visible()
-        # site title
-        self.assertEqual(page.locator("#header #site-name").inner_text().strip(), "Baton Test App")
+        # the logo of the site
+        expect(page.locator("#header #site-name img:visible")).to_have_attribute("alt", "Baton Test App")
         # the user menu, behind the avatar
         page.click("#user-tools button[popovertarget]")
         menu = page.locator("#baton-user-menu")

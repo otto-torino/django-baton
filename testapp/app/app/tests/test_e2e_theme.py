@@ -32,4 +32,8 @@ class TestBatonTheme(PlaywrightTestCase):
                     page.evaluate("getComputedStyle(document.documentElement).colorScheme"),
                     theme,
                 )
+                # the logo of the theme: the dark one on the light header, the white one on the dark
+                logo = {"light": "logo_dark.png", "dark": "logo.png"}[theme]
+                self.assertEqual(page.locator("#site-name img:visible").count(), 1)
+                self.assertTrue(page.locator("#site-name img:visible").get_attribute("src").endswith(logo))
                 context.close()

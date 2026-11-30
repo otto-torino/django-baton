@@ -9,7 +9,9 @@ from django.utils.translation import gettext as _
 
 default_config: dict[str, Any] = {
     "SITE_TITLE": "Baton",
-    "SITE_HEADER": '<img class="baton-logo-light" src="%sbaton/img/logo.png" /><img class="baton-logo-dark" src="%sbaton/img/logo_dark.png" />'
+    # baton-logo-light shows in the light theme (the dark logo), baton-logo-dark in the dark one
+    "SITE_HEADER": '<img class="baton-logo-light" src="%sbaton/img/logo_dark.png" alt="Baton">'
+    '<img class="baton-logo-dark" src="%sbaton/img/logo.png" alt="Baton">'
     % (settings.STATIC_URL, settings.STATIC_URL),
     "INDEX_TITLE": _("Site administration"),
     "MENU_TITLE": _("Menu"),
