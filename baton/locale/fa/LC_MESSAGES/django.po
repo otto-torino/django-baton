@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 08:15-0600\n"
+"POT-Creation-Date: 2026-11-30 08:38-0600\n"
 "PO-Revision-Date: 2024-09-12 17:00+0100\n"
 "Last-Translator: Your Name <your.email@example.com>\n"
 "Language-Team: fa\n"
@@ -62,7 +62,7 @@ msgstr "منو"
 msgid "Drag the circle or click on the image to set the image subject"
 msgstr "دایره را بکشید یا بر روی تصویر کلیک کنید تا موضوع تصویر تنظیم شود"
 
-#: i18n.py:13 templates/admin/change_list.html:150
+#: i18n.py:13 templates/admin/change_list.html:151
 #: templates/admin/submit_line.html:10
 msgid "Close"
 msgstr "بستن"
@@ -103,7 +103,7 @@ msgstr "پوسته"
 msgid "Notifications"
 msgstr "اعلان‌ها"
 
-#: i18n.py:23 templates/admin/base.html:135 templates/admin/base.html:137
+#: i18n.py:23 templates/admin/base.html:139 templates/admin/base.html:141
 msgid "Collapse sidebar"
 msgstr "جمع کردن نوار کناری"
 
@@ -140,7 +140,7 @@ msgid "Recent"
 msgstr "اخیر"
 
 #: i18n.py:32 templates/admin/change_form.html:19
-#: templates/admin/change_list.html:37
+#: templates/admin/change_list.html:38
 msgid "Pin to the sidebar"
 msgstr "سنجاق کردن به نوار کناری"
 
@@ -241,7 +241,7 @@ msgstr "پیش از تغییر ترتیب، تغییرات فهرست را ذخ�
 msgid "The order could not be saved"
 msgstr "ذخیرهٔ ترتیب ممکن نشد"
 
-#: i18n.py:58 templates/admin/change_list.html:136
+#: i18n.py:58 templates/admin/change_list.html:137
 #: templates/admin/submit_line.html:15
 msgid "Save"
 msgstr "ذخیره"
@@ -380,9 +380,14 @@ msgstr "برچسبی پیشنهاد نشد"
 msgid "Use selected tags"
 msgstr "استفاده از برچسب‌های انتخاب‌شده"
 
-#: i18n.py:103
+#: i18n.py:105
 msgid "- Select an option -"
 msgstr "- یک گزینه را انتخاب کنید -"
+
+#: i18n.py:106
+#, python-format
+msgid "Add another %(verbose_name)s"
+msgstr "افزودن یک %(verbose_name)s دیگر"
 
 #: models.py:16
 msgid "none"
@@ -540,7 +545,7 @@ msgstr "انتقال به محتوای اصلی"
 msgid "Open the menu"
 msgstr "باز کردن منو"
 
-#: templates/admin/base.html:68 templates/admin/base.html:183
+#: templates/admin/base.html:68 templates/admin/base.html:186
 msgid "Search or jump to…"
 msgstr "جستجو یا رفتن به…"
 
@@ -552,31 +557,31 @@ msgstr "حساب کاربری"
 msgid "Documentation"
 msgstr "مستندات"
 
-#: templates/admin/base.html:128
+#: templates/admin/base.html:130
 msgid "Sidebar"
 msgstr "ستون کناری"
 
-#: templates/admin/base.html:141
+#: templates/admin/base.html:145
 msgid "Close the menu"
 msgstr "بستن منو"
 
-#: templates/admin/base.html:180
+#: templates/admin/base.html:183
 msgid "Command palette"
 msgstr "پالت فرمان‌ها"
 
-#: templates/admin/base.html:186
+#: templates/admin/base.html:189
 msgid "Results"
 msgstr "نتایج"
 
-#: templates/admin/base.html:188
+#: templates/admin/base.html:191
 msgid "to navigate"
 msgstr "برای جابه‌جایی"
 
-#: templates/admin/base.html:189
+#: templates/admin/base.html:192
 msgid "to open"
 msgstr "برای باز کردن"
 
-#: templates/admin/base.html:190
+#: templates/admin/base.html:193
 msgid "to close"
 msgstr "برای بستن"
 
@@ -621,68 +626,68 @@ msgid_plural "%(counter)s in total"
 msgstr[0] "در مجموع %(counter)s"
 msgstr[1] "در مجموع %(counter)s"
 
-#: templates/admin/change_list.html:59 templates/admin/login.html:32
+#: templates/admin/change_list.html:60 templates/admin/login.html:32
 #: templates/registration/password_change_form.html:14
 msgid "Please correct the error below."
 msgid_plural "Please correct the errors below."
 msgstr[0] "لطفاً خطای زیر را اصلاح کنید."
 msgstr[1] "لطفاً خطاهای زیر را اصلاح کنید."
 
-#: templates/admin/change_list.html:73
+#: templates/admin/change_list.html:74
 msgid "Columns"
 msgstr "ستون‌ها"
 
-#: templates/admin/change_list.html:76
+#: templates/admin/change_list.html:77
 msgid "Visible columns"
 msgstr "ستون‌های نمایان"
 
-#: templates/admin/change_list.html:83 templates/admin/change_list.html:149
+#: templates/admin/change_list.html:84 templates/admin/change_list.html:150
 msgid "Filter"
 msgstr "فیلتر"
 
-#: templates/admin/change_list.html:93
+#: templates/admin/change_list.html:94
 msgid "Active filters"
 msgstr "فیلترهای فعال"
 
-#: templates/admin/change_list.html:95
+#: templates/admin/change_list.html:96
 msgid "Clear search"
 msgstr "پاک کردن جستجو"
 
-#: templates/admin/change_list.html:96 templates/admin/search_form.html:18
+#: templates/admin/change_list.html:97 templates/admin/search_form.html:18
 msgid "Search"
 msgstr "جستجو"
 
-#: templates/admin/change_list.html:100
+#: templates/admin/change_list.html:101
 msgid "Remove this filter"
 msgstr "حذف این فیلتر"
 
-#: templates/admin/change_list.html:105 templates/admin/change_list.html:163
+#: templates/admin/change_list.html:106 templates/admin/change_list.html:164
 msgid "Clear all filters"
 msgstr "پاک کردن همه فیلترها"
 
-#: templates/admin/change_list.html:123
+#: templates/admin/change_list.html:124
 #, python-format
 msgid "No %(name)s match"
 msgstr "هیچ موردی در %(name)s یافت نشد"
 
-#: templates/admin/change_list.html:124
+#: templates/admin/change_list.html:125
 msgid "Try another search, or remove some filters."
 msgstr "جستجوی دیگری را امتحان کنید یا برخی فیلترها را حذف کنید."
 
-#: templates/admin/change_list.html:125
+#: templates/admin/change_list.html:126
 msgid "Clear search and filters"
 msgstr "پاک کردن جستجو و فیلترها"
 
-#: templates/admin/change_list.html:127
+#: templates/admin/change_list.html:128
 #, python-format
 msgid "No %(name)s yet"
 msgstr "هنوز هیچ موردی در %(name)s نیست"
 
-#: templates/admin/change_list.html:159
+#: templates/admin/change_list.html:160
 msgid "Hide counts"
 msgstr "مخفی‌کردن تعداد"
 
-#: templates/admin/change_list.html:160
+#: templates/admin/change_list.html:161
 msgid "Show counts"
 msgstr "نمایش تعداد"
 

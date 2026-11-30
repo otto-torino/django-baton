@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-baton\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 08:15-0600\n"
+"POT-Creation-Date: 2026-11-30 08:38-0600\n"
 "PO-Revision-Date: 2026-11-30 12:00+0100\n"
 "Last-Translator: \n"
 "Language-Team: es\n"
@@ -58,7 +58,7 @@ msgstr "Menú"
 msgid "Drag the circle or click on the image to set the image subject"
 msgstr "Arrastra el círculo o haz clic en la imagen para indicar su sujeto"
 
-#: i18n.py:13 templates/admin/change_list.html:150
+#: i18n.py:13 templates/admin/change_list.html:151
 #: templates/admin/submit_line.html:10
 msgid "Close"
 msgstr "Cerrar"
@@ -99,7 +99,7 @@ msgstr "Tema"
 msgid "Notifications"
 msgstr "Notificaciones"
 
-#: i18n.py:23 templates/admin/base.html:135 templates/admin/base.html:137
+#: i18n.py:23 templates/admin/base.html:139 templates/admin/base.html:141
 msgid "Collapse sidebar"
 msgstr "Contraer la barra lateral"
 
@@ -136,7 +136,7 @@ msgid "Recent"
 msgstr "Recientes"
 
 #: i18n.py:32 templates/admin/change_form.html:19
-#: templates/admin/change_list.html:37
+#: templates/admin/change_list.html:38
 msgid "Pin to the sidebar"
 msgstr "Fijar en la barra lateral"
 
@@ -237,7 +237,7 @@ msgstr "Guarda los cambios de la lista antes de reordenarla"
 msgid "The order could not be saved"
 msgstr "No se ha podido guardar el orden"
 
-#: i18n.py:58 templates/admin/change_list.html:136
+#: i18n.py:58 templates/admin/change_list.html:137
 #: templates/admin/submit_line.html:15
 msgid "Save"
 msgstr "Guardar"
@@ -376,9 +376,14 @@ msgstr "No se ha sugerido ninguna etiqueta"
 msgid "Use selected tags"
 msgstr "Usar las etiquetas seleccionadas"
 
-#: i18n.py:103
+#: i18n.py:105
 msgid "- Select an option -"
 msgstr "- Seleccione una opción -"
+
+#: i18n.py:106
+#, python-format
+msgid "Add another %(verbose_name)s"
+msgstr "Agregar %(verbose_name)s adicional"
 
 #: models.py:16
 msgid "none"
@@ -542,7 +547,7 @@ msgstr "Saltar al contenido principal"
 msgid "Open the menu"
 msgstr "Abrir el menú"
 
-#: templates/admin/base.html:68 templates/admin/base.html:183
+#: templates/admin/base.html:68 templates/admin/base.html:186
 msgid "Search or jump to…"
 msgstr "Buscar o ir a…"
 
@@ -554,31 +559,31 @@ msgstr "Cuenta"
 msgid "Documentation"
 msgstr "Documentación"
 
-#: templates/admin/base.html:128
+#: templates/admin/base.html:130
 msgid "Sidebar"
 msgstr "Barra lateral"
 
-#: templates/admin/base.html:141
+#: templates/admin/base.html:145
 msgid "Close the menu"
 msgstr "Cerrar el menú"
 
-#: templates/admin/base.html:180
+#: templates/admin/base.html:183
 msgid "Command palette"
 msgstr "Paleta de comandos"
 
-#: templates/admin/base.html:186
+#: templates/admin/base.html:189
 msgid "Results"
 msgstr "Resultados"
 
-#: templates/admin/base.html:188
+#: templates/admin/base.html:191
 msgid "to navigate"
 msgstr "para moverte"
 
-#: templates/admin/base.html:189
+#: templates/admin/base.html:192
 msgid "to open"
 msgstr "para abrir"
 
-#: templates/admin/base.html:190
+#: templates/admin/base.html:193
 msgid "to close"
 msgstr "para cerrar"
 
@@ -624,7 +629,7 @@ msgstr[0] "%(counter)s en total"
 msgstr[1] "%(counter)s en total"
 msgstr[2] "%(counter)s en total"
 
-#: templates/admin/change_list.html:59 templates/admin/login.html:32
+#: templates/admin/change_list.html:60 templates/admin/login.html:32
 #: templates/registration/password_change_form.html:14
 msgid "Please correct the error below."
 msgid_plural "Please correct the errors below."
@@ -632,61 +637,61 @@ msgstr[0] "Por favor, corrija el siguiente error."
 msgstr[1] "Por favor, corrija los siguientes errores."
 msgstr[2] "Por favor, corrija los siguientes errores."
 
-#: templates/admin/change_list.html:73
+#: templates/admin/change_list.html:74
 msgid "Columns"
 msgstr "Columnas"
 
-#: templates/admin/change_list.html:76
+#: templates/admin/change_list.html:77
 msgid "Visible columns"
 msgstr "Columnas visibles"
 
-#: templates/admin/change_list.html:83 templates/admin/change_list.html:149
+#: templates/admin/change_list.html:84 templates/admin/change_list.html:150
 msgid "Filter"
 msgstr "Filtro"
 
-#: templates/admin/change_list.html:93
+#: templates/admin/change_list.html:94
 msgid "Active filters"
 msgstr "Filtros activos"
 
-#: templates/admin/change_list.html:95
+#: templates/admin/change_list.html:96
 msgid "Clear search"
 msgstr "Borrar la búsqueda"
 
-#: templates/admin/change_list.html:96 templates/admin/search_form.html:18
+#: templates/admin/change_list.html:97 templates/admin/search_form.html:18
 msgid "Search"
 msgstr "Buscar"
 
-#: templates/admin/change_list.html:100
+#: templates/admin/change_list.html:101
 msgid "Remove this filter"
 msgstr "Quitar este filtro"
 
-#: templates/admin/change_list.html:105 templates/admin/change_list.html:163
+#: templates/admin/change_list.html:106 templates/admin/change_list.html:164
 msgid "Clear all filters"
 msgstr "Borrar todos los filtros"
 
-#: templates/admin/change_list.html:123
+#: templates/admin/change_list.html:124
 #, python-format
 msgid "No %(name)s match"
 msgstr "Ningún resultado en: %(name)s"
 
-#: templates/admin/change_list.html:124
+#: templates/admin/change_list.html:125
 msgid "Try another search, or remove some filters."
 msgstr "Prueba otra búsqueda o quita algunos filtros."
 
-#: templates/admin/change_list.html:125
+#: templates/admin/change_list.html:126
 msgid "Clear search and filters"
 msgstr "Borrar la búsqueda y los filtros"
 
-#: templates/admin/change_list.html:127
+#: templates/admin/change_list.html:128
 #, python-format
 msgid "No %(name)s yet"
 msgstr "Todavía no hay elementos: %(name)s"
 
-#: templates/admin/change_list.html:159
+#: templates/admin/change_list.html:160
 msgid "Hide counts"
 msgstr "Ocultar recuentos"
 
-#: templates/admin/change_list.html:160
+#: templates/admin/change_list.html:161
 msgid "Show counts"
 msgstr "Mostrar recuentos"
 

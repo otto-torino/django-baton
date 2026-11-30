@@ -97,8 +97,11 @@ def js_catalog() -> dict[str, str]:
     return {key: str(value) for key, value in CATALOG.items()}
 
 
-# Strings of Django that its catalogs do not translate yet (new in Django 6.1):
-# Baton's catalogs do, as Django looks them up in the catalogs of every app.
+# Strings of Django that its catalogs do not translate yet (new in Django 6.1),
+# or translate with a mistake (a full stop at the end of a button): Baton's
+# catalogs come first, as baton comes before django.contrib.admin in
+# INSTALLED_APPS.
 DJANGO_STRINGS = (
     gettext_noop("- Select an option -"),
+    gettext_noop("Add another %(verbose_name)s"),
 )
