@@ -30,10 +30,21 @@
     display: none;
   }
 
-  /* breadcrumbs in the header, after the brand */
-  #header .breadcrumbs::before {
-    content: '/';
-    @apply text-fg-subtle;
+  /* breadcrumbs in the header, after the brand; no "Home": the brand leads there already */
+  #header .breadcrumbs {
+    @apply ms-2;
+  }
+
+  #header ol.breadcrumbs > li:first-child {
+    display: none;
+  }
+
+  #header ol.breadcrumbs > li:first-child + li::before {
+    content: none;
+  }
+
+  #header ol.breadcrumbs:not(:has(> li + li)) {
+    display: none;
   }
 
   /* sidebar */

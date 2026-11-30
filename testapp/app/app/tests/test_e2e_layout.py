@@ -24,7 +24,10 @@ class TestBatonLayout(PlaywrightTestCase):
         page = self.login("/admin/news/news/1/change/")
         self.wait_baton_ready()
         crumbs = page.locator("#header .breadcrumbs li")
+        # no "Home": the brand leads there
         expect(crumbs.first).to_have_text("Home")
+        expect(crumbs.first).to_be_hidden()
+        expect(page.locator("#header .breadcrumbs li:visible").first).to_have_text("News")
         expect(crumbs.last).to_have_attribute("aria-current", "page")
         # Django >= 6.1 renders them as a list: no list markers
         markers = page.evaluate(

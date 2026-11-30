@@ -75,7 +75,7 @@
    * older versions may still have a <div> of links separated by &rsaquo;
    */
   .breadcrumbs {
-    @apply m-0 flex min-w-0 list-none items-center gap-1.5 overflow-hidden p-0 text-[0.8125rem] whitespace-nowrap text-fg-muted;
+    @apply m-0 flex min-w-0 list-none items-center gap-1.5 overflow-hidden p-0 text-sm whitespace-nowrap text-fg-muted;
   }
 
   .breadcrumbs a {
