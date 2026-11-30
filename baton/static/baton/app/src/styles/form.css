@@ -372,8 +372,9 @@
     @apply max-w-[calc(var(--container-xs)-var(--baton-control-h)+1px)]! flex-1 rounded-e-none!;
   }
 
+  /* no border: the color reaches the outer edge, as high as the field with its border */
   .baton-color-picker {
-    @apply -ms-px size-control shrink-0 cursor-pointer appearance-none overflow-hidden rounded-md rounded-s-none border border-line bg-transparent p-0;
+    @apply size-control shrink-0 cursor-pointer appearance-none overflow-hidden rounded-md rounded-s-none border-0 bg-transparent p-0;
   }
 
   /* the color fills the whole box, with its corners (no inner frame of the browser) */
