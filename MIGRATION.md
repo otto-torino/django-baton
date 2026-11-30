@@ -78,6 +78,8 @@ project may have to act on. It grows with the rewrite.
   | `--baton-radius` | the corner radius scale |
   | `--baton-font-sans`, `--baton-font-mono` | the fonts (the system ones by default) |
   | `--baton-canvas`, `--baton-surface`, `--baton-muted`, `--baton-hover`, `--baton-selected` | backgrounds |
+  | `--baton-overlay` | popovers, dialogs and the palette, above the page |
+  | `--baton-header-bg`, `--baton-underline` | the header, the line under the current tab |
   | `--baton-btn-bg`, `--baton-btn-hover`, `--baton-btn-border` | buttons |
   | `--baton-border`, `--baton-border-muted` | borders |
   | `--baton-fg`, `--baton-fg-muted`, `--baton-fg-subtle` | text |
@@ -86,7 +88,8 @@ project may have to act on. It grows with the rewrite.
 
   For the dark theme, redefine them under `:root[data-theme='dark']`.
 - `BatonTheme` is structured: a primary color (the main buttons), an accent
-  color (links, focus, selection), a corner radius (`none`, `small`,
+  color (links, focus, selection), optionally their versions for the dark
+  theme (`primary_dark`, `accent_dark`; empty, the light ones), a corner radius (`none`, `small`,
   `medium`, `large`), a density (`comfortable`, `compact`), a font and an
   extra CSS. Baton derives the shades of the two colors for both themes (hover,
   subtle backgrounds, lighter links in the dark theme). Its change form
@@ -94,7 +97,7 @@ project may have to act on. It grows with the rewrite.
   `css` ("extra CSS"), added *on top of* Baton's styles: it only needs the
   variables it changes.
 - The same values can be set in the settings, `BATON['THEME']` (`PRIMARY`,
-  `ACCENT`, `RADIUS`, `DENSITY`, `FONT`, `CSS`); an active `BatonTheme`
+  `ACCENT`, `PRIMARY_DARK`, `ACCENT_DARK`, `RADIUS`, `DENSITY`, `FONT`, `CSS`); an active `BatonTheme`
   replaces each value it has. Invalid colors and fonts are ignored.
 - The migration `0003_structured_theme` moves the CSS of the existing themes
   to the extra CSS and deactivates the active theme when it was written for

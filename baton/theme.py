@@ -15,7 +15,8 @@ from django.utils.translation import gettext_lazy as _
 
 from .config import get_config
 
-KEYS = ("primary", "accent", "radius", "density", "font", "css")
+# primary_dark and accent_dark: the colors of the dark theme (empty: derived from the light ones)
+KEYS = ("primary", "accent", "primary_dark", "accent_dark", "radius", "density", "font", "css")
 
 RADIUS = {"none": "0", "small": "0.25rem", "medium": "0.375rem", "large": "0.75rem"}
 DENSITY = ("comfortable", "compact")
@@ -40,12 +41,17 @@ def validate_font(value: str) -> None:
 def clean(values: dict[str, Any]) -> dict[str, str]:
     """The valid values among the given ones, as strings ('' when missing or invalid)."""
     theme = {key: str(values.get(key) or "").strip() for key in KEYS}
-    for key, validator in (("primary", validate_color), ("accent", validate_color), ("font", validate_font)):
+    colors = ("primary", "accent", "primary_dark", "accent_dark")
+    for key, validator in [(color, validate_color) for color in colors] + [("font", validate_font)]:
         if theme[key]:
             try:
                 validator(theme[key])
             except ValidationError:
                 theme[key] = ""
+    # a color of the dark theme only with its light one: the light theme would have none
+    for color in ("primary", "accent"):
+        if not theme[color]:
+            theme[f"{color}_dark"] = ""
     if theme["radius"] not in RADIUS:
         theme["radius"] = ""
     if theme["density"] not in DENSITY:
@@ -85,6 +91,10 @@ def theme_css(theme: dict[str, str]) -> str:
     if theme["font"]:
         variables.append(f"--baton-font-sans: {theme['font']};")
     css = f":root {{ {' '.join(variables)} }}\n" if variables else ""
+    # the colors of the dark theme, when given: theme.css derives their shades the same way
+    dark = [f"--baton-theme-{color}: {theme[f'{color}_dark']};" for color in ("primary", "accent") if theme[f"{color}_dark"]]
+    if dark:
+        css += f":root[data-theme='dark'] {{ {' '.join(dark)} }}\n"
     # the extra CSS is written by the staff, but it must not close the <style>
     css += theme["css"].replace("</", "<\\/")
     return css

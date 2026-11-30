@@ -21,7 +21,7 @@ class TestBatonTheme(TestCase):
 
     def test_invalid_values_are_dropped(self):
         theme = clean({"primary": "red;}", "accent": "#0969da", "radius": "huge", "density": "compact", "font": "Inter; x{"})
-        self.assertEqual(theme, {"primary": "", "accent": "#0969da", "radius": "", "density": "compact", "font": "", "css": ""})
+        self.assertEqual(theme, {"primary": "", "accent": "#0969da", "primary_dark": "", "accent_dark": "", "radius": "", "density": "compact", "font": "", "css": ""})
 
     def test_the_style_of_a_theme(self):
         css = theme_css(clean({"accent": "#8250df", "radius": "large", "font": "Inter, sans-serif", "css": "a { color: red } </style>"}))
@@ -55,3 +55,12 @@ class TestBatonTheme(TestCase):
         response = self.client.get("/admin/", follow=True)
         self.assertContains(response, " data-baton-primary data-baton-accent data-density=\"compact\">")
         self.assertContains(response, "--baton-theme-accent: #8250df;")
+
+    def test_the_colors_of_the_dark_theme(self):
+        css = theme_css(clean({"primary": "#0f766e", "accent": "#0e7490", "accent_dark": "#22d3ee"}))
+        self.assertIn("--baton-theme-accent: #0e7490;", css)
+        self.assertIn(":root[data-theme='dark'] { --baton-theme-accent: #22d3ee; }", css)
+        # a dark color without its light one: the light theme would have none
+        self.assertEqual(clean({"accent_dark": "#22d3ee"})["accent_dark"], "")
+        with self.assertRaises(ValidationError):
+            BatonTheme(name="Dark only", accent_dark="#22d3ee").full_clean()

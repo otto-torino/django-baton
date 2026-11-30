@@ -1,7 +1,8 @@
 /**
  * The fields of a BatonTheme: the page previews their values while they change,
  * through the same variables and attributes as baton/theme.html (set with the
- * CSSOM, which a Content Security Policy allows). The color fields get a
+ * CSSOM, which a Content Security Policy allows). In the dark theme the colors
+ * are the dark ones when given, else the light ones. The color fields get a
  * picker beside them.
  */
 import { controller } from '../core/controllers'
@@ -9,19 +10,30 @@ import { controller } from '../core/controllers'
 // as RADIUS in baton/theme.py
 const RADIUS = { none: '0', small: '0.25rem', medium: '0.375rem', large: '0.75rem' }
 const HEX6 = /^#[0-9a-f]{6}$/i
+const COLORS = ['primary', 'accent']
 
 const root = document.documentElement
+// the values of the fields of the form, by name
+const values = {}
 
-function preview (name, value) {
-  const style = root.style
-  if (name === 'primary' || name === 'accent') {
-    const valid = value && CSS.supports('color', value)
-    if (valid) style.setProperty(`--baton-theme-${name}`, value)
-    else style.removeProperty(`--baton-theme-${name}`)
+function previewColors () {
+  const dark = root.dataset.theme === 'dark'
+  for (const name of COLORS) {
+    const light = values[name] || ''
+    const value = dark && values[`${name}_dark`] ? values[`${name}_dark`] : light
+    const valid = light && CSS.supports('color', light) && CSS.supports('color', value)
+    if (valid) root.style.setProperty(`--baton-theme-${name}`, value)
+    else root.style.removeProperty(`--baton-theme-${name}`)
     // valid: the shades follow (theme.css); empty: the colors of Baton
     if (valid) root.setAttribute(`data-baton-${name}`, '')
-    else if (!value) root.removeAttribute(`data-baton-${name}`)
-  } else if (name === 'radius') {
+    else if (!light) root.removeAttribute(`data-baton-${name}`)
+  }
+}
+
+function preview (name, value) {
+  values[name] = value
+  const style = root.style
+  if (name === 'radius') {
     if (RADIUS[value]) style.setProperty('--baton-radius', RADIUS[value])
     else style.removeProperty('--baton-radius')
   } else if (name === 'density') {
@@ -30,7 +42,17 @@ function preview (name, value) {
   } else if (name === 'font') {
     if (value) style.setProperty('--baton-font-sans', value)
     else style.removeProperty('--baton-font-sans')
+  } else {
+    previewColors()
   }
+}
+
+// the user switches between light and dark: the colors of the other theme
+let watching = false
+function watchTheme () {
+  if (watching) return
+  watching = true
+  new MutationObserver(previewColors).observe(root, { attributes: true, attributeFilter: ['data-theme'] })
 }
 
 controller('theme-field', (field) => {
@@ -40,8 +62,9 @@ controller('theme-field', (field) => {
   field.addEventListener('change', update)
   // the page shows the theme being edited from the start, not the active one
   update()
+  watchTheme()
 
-  if (name !== 'primary' && name !== 'accent') return
+  if (!name.startsWith('primary') && !name.startsWith('accent')) return
   const picker = document.createElement('input')
   picker.type = 'color'
   picker.className = 'baton-color-picker'

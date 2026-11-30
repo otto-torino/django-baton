@@ -9,7 +9,7 @@
   }
 
   .b-palette {
-    @apply fixed inset-x-0 top-[12vh] mx-auto my-0 flex max-h-[70vh] w-[min(40rem,calc(100vw-2rem))] max-w-none flex-col overflow-hidden rounded-xl border-0 bg-surface p-0 text-fg shadow-lg dark:bg-[#2a313c];
+    @apply fixed inset-x-0 top-[12vh] mx-auto my-0 flex max-h-[70vh] w-[min(40rem,calc(100vw-2rem))] max-w-none flex-col overflow-hidden rounded-xl border-0 bg-overlay p-0 text-fg shadow-lg;
   }
 
   .b-palette:not([open]) {

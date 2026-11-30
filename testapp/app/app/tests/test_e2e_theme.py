@@ -84,3 +84,15 @@ class TestBatonTheme(PlaywrightTestCase):
         self.assertEqual(self.variable(page, "--baton-primary"), "#1a7f37")
         # no spell check on the fields that are not prose
         self.assertEqual(page.locator("#correct-id_accent").count(), 0)
+
+    def test_the_preview_follows_light_and_dark(self):
+        page = self.page
+        page.goto(self.url("/admin/baton/batontheme/add/"))
+        self.wait_baton_ready()
+        page.evaluate("document.documentElement.setAttribute('data-theme', 'light')")
+        page.fill("#id_accent", "#0e7490")
+        page.fill("#id_accent_dark", "#22d3ee")
+        self.assertEqual(self.variable(page, "--baton-accent"), "#0e7490")
+        # switching to the dark theme: its own accent
+        page.evaluate("document.documentElement.setAttribute('data-theme', 'dark')")
+        page.wait_for_function("getComputedStyle(document.documentElement).getPropertyValue('--baton-accent').trim() === '#22d3ee'")

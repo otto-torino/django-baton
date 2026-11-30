@@ -371,6 +371,8 @@ class BatonThemeForm(forms.ModelForm):
         widgets = {
             'primary': forms.TextInput(attrs=_theme_field('primary', placeholder='#1f883d', autocomplete='off', spellcheck='false')),
             'accent': forms.TextInput(attrs=_theme_field('accent', placeholder='#0969da', autocomplete='off', spellcheck='false')),
+            'primary_dark': forms.TextInput(attrs=_theme_field('primary_dark', placeholder='#347d39', autocomplete='off', spellcheck='false')),
+            'accent_dark': forms.TextInput(attrs=_theme_field('accent_dark', placeholder='#316dca', autocomplete='off', spellcheck='false')),
             'radius': forms.Select(attrs=_theme_field('radius')),
             'density': forms.Select(attrs=_theme_field('density')),
             'font': forms.TextInput(attrs=_theme_field('font', placeholder='Inter, sans-serif', spellcheck='false')),
@@ -386,7 +388,7 @@ class BatonThemeAdmin(admin.ModelAdmin):
     fieldsets = (
         (None, {'fields': ('name', 'active')}),
         (gettext_lazy('Look'), {
-            'fields': (('primary', 'accent'), ('radius', 'density'), 'font'),
+            'fields': (('primary', 'accent'), ('primary_dark', 'accent_dark'), ('radius', 'density'), 'font'),
             'description': gettext_lazy('The page shows the values while you change them. The empty ones keep the ones of the settings (BATON["THEME"]) or of Baton.'),
         }),
         (gettext_lazy('Extra CSS'), {'fields': ('css',)}),

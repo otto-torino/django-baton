@@ -26,6 +26,8 @@
   --baton-surface: #ffffff;
   --baton-muted: #f6f8fa;
   --baton-inset: #f6f8fa;
+  /* popovers, dialogs, the palette: above the page */
+  --baton-overlay: #ffffff;
   --baton-hover: #818b981a;
   --baton-selected: #818b9826;
   --baton-border: #d1d9e0;
@@ -72,6 +74,8 @@
   /* behind dialogs, drawers and the palette */
   --baton-backdrop: #1f232866;
   --baton-ring: #0969da;
+  /* the line under the current tab */
+  --baton-underline: #fd8c73;
 
   /* density: the height of controls and table rows */
   --baton-control-h: 2rem;
@@ -96,6 +100,7 @@
   --baton-surface: #212830;
   --baton-muted: #262c36;
   --baton-inset: #151b23;
+  --baton-overlay: #2a313c;
   --baton-hover: #656c761a;
   --baton-selected: #656c7633;
   --baton-border: #3d444d;
@@ -130,6 +135,7 @@
   --baton-shadow-color: #01040966;
   --baton-backdrop: #010409b3;
   --baton-ring: #316dca;
+  --baton-underline: #ec775c;
 
   color-scheme: dark;
 }
@@ -170,6 +176,7 @@
   --color-surface: var(--baton-surface);
   --color-muted: var(--baton-muted);
   --color-inset: var(--baton-inset);
+  --color-overlay: var(--baton-overlay);
   --color-hover: var(--baton-hover);
   --color-selected: var(--baton-selected);
   --color-line: var(--baton-border);

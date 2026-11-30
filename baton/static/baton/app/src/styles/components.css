@@ -184,7 +184,7 @@
 
 /* floating panels: dropdowns, popovers, flyouts (Primer Overlay) */
 @utility b-panel {
-  @apply rounded-xl border-0 bg-surface p-2 text-sm text-fg shadow-lg dark:bg-[#2a313c];
+  @apply rounded-xl border-0 bg-overlay p-2 text-sm text-fg shadow-lg;
 }
 
 /* a [popover] panel positioned by the popover controller */

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
@@ -33,6 +34,14 @@ class BatonTheme(models.Model):
         _("accent color"), max_length=64, blank=True, validators=[validate_color],
         help_text=_("Links, focus and selection. A CSS color, e.g. #0969da."),
     )
+    primary_dark = models.CharField(
+        _("primary color (dark)"), max_length=64, blank=True, validators=[validate_color],
+        help_text=_("The primary color in the dark theme; empty for the one above."),
+    )
+    accent_dark = models.CharField(
+        _("accent color (dark)"), max_length=64, blank=True, validators=[validate_color],
+        help_text=_("The accent color in the dark theme; empty for the one above."),
+    )
     radius = models.CharField(
         _("corner radius"), max_length=16, blank=True, choices=RADIUS_CHOICES,
         help_text=_("Of buttons, fields and cards; empty for the default (medium)."),
@@ -56,6 +65,16 @@ class BatonTheme(models.Model):
 
     def __str__(self) -> str:
         return self.name
+
+    def clean(self) -> None:
+        # a color of the dark theme needs its light one: the light theme would have none
+        errors = {
+            f"{color}_dark": _("Give the color of the light theme too.")
+            for color in ("primary", "accent")
+            if getattr(self, f"{color}_dark") and not getattr(self, color)
+        }
+        if errors:
+            raise ValidationError(errors)
 
     # override save, only one theme can be active
     def save(self, *args: Any, **kwargs: Any) -> None:

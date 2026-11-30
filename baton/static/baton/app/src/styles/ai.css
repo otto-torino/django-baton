@@ -7,7 +7,7 @@
 @layer components {
   /* --- Baton.Modal --- */
   .baton-modal {
-    @apply m-auto flex max-h-[min(48rem,calc(100dvh-2rem))] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-xl border-0 bg-surface p-0 text-sm text-fg shadow-lg dark:bg-[#2a313c];
+    @apply m-auto flex max-h-[min(48rem,calc(100dvh-2rem))] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-xl border-0 bg-overlay p-0 text-sm text-fg shadow-lg;
     transition:
       opacity 150ms ease-out,
       scale 150ms ease-out,
