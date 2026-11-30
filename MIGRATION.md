@@ -85,8 +85,24 @@ project may have to act on. It grows with the rewrite.
   | `--baton-success`, `--baton-warning`, `--baton-danger`, `--baton-info` | status colors |
 
   For the dark theme, redefine them under `:root[data-theme='dark']`.
-- A `BatonTheme` stored in the database is added *on top of* Baton's styles
-  instead of replacing `root.css`: it only needs the variables it changes.
+- `BatonTheme` is structured: a primary color (the main buttons), an accent
+  color (links, focus, selection), a corner radius (`none`, `small`,
+  `medium`, `large`), a density (`comfortable`, `compact`), a font and an
+  extra CSS. Baton derives the shades of the two colors for both themes (hover,
+  subtle backgrounds, lighter links in the dark theme). Its change form
+  previews the values on the page while they change. The field `theme` is now
+  `css` ("extra CSS"), added *on top of* Baton's styles: it only needs the
+  variables it changes.
+- The same values can be set in the settings, `BATON['THEME']` (`PRIMARY`,
+  `ACCENT`, `RADIUS`, `DENSITY`, `FONT`, `CSS`); an active `BatonTheme`
+  replaces each value it has. Invalid colors and fonts are ignored.
+- The migration `0003_structured_theme` moves the CSS of the existing themes
+  to the extra CSS and deactivates the active theme when it was written for
+  Baton 5 (it uses `--bs-baton-*`): such themes also redefine variables of
+  Django on `:root` (`--body-bg`, `--darkened-bg`…) and break the dark theme.
+  Rewrite them with the fields above, or with the `--baton-*` variables.
+- `{% baton_theme %}` is now a simple tag returning the theme (`{% baton_theme
+  as theme %}`), used by `admin/base.html`; it no longer renders the `<style>`.
 - The theme attribute is `html[data-theme]` (light or dark, the resolved
   value), as in Django, instead of `html[data-bs-theme]`. The user's choice
   (`light`, `dark` or `auto`) stays in `localStorage['baton-theme']` and is
@@ -152,6 +168,16 @@ project may have to act on. It grows with the rewrite.
 - The save bar is sticky at the bottom (`CHANGEFORM_FIXED_SUBMIT_ROW`) and
   shows when the form has unsaved changes; Ctrl+S / Cmd+S saves and continues.
 - `onTabChanged` gets `{ tabId, panel }`; `onTabsReady` gets `{ tabs }`.
+
+## Header
+
+- The breadcrumbs are in the header, after the brand, without "Home" (the brand
+  leads there) and without a slash before them.
+- Beside the model in the breadcrumbs, a button switches between the models of
+  its app (as GitHub between repositories), when the app has at least two
+  models the user can see: `{% baton_model_switcher %}` in `admin/base.html`.
+- A model voice of `MENU` without a `label` takes the name of the model (its
+  `verbose_name_plural`, translated).
 
 ## Command palette
 
