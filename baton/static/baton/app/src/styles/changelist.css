@@ -134,7 +134,8 @@
 
   /* the bulk actions bar, shown while rows are selected */
   .baton-actions-bar {
-    @apply fixed bottom-6 left-1/2 z-40 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 flex-wrap items-center gap-3 rounded-xl border border-line bg-surface py-2 ps-4 pe-2 text-sm shadow-lg transition-[opacity,translate] duration-200;
+    /* centred by its margins between the two sides, not by left: 50% (which left it half the window to grow in) */
+    @apply fixed start-4 end-4 bottom-6 z-40 mx-auto flex w-fit flex-wrap items-center gap-3 rounded-xl border border-line bg-surface py-2 ps-4 pe-2 text-sm shadow-lg transition-[opacity,translate] duration-200;
   }
 
   .baton-actions-bar:not([data-active]) {
@@ -142,7 +143,7 @@
   }
 
   .baton-actions-bar select {
-    @apply b-select h-8 w-auto text-[0.8125rem];
+    @apply b-select h-8 w-auto min-w-60 pe-8! text-[0.8125rem];
   }
 
   .baton-actions-bar .question a,
@@ -153,7 +154,7 @@
   @media (min-width: 64rem) {
     .baton-actions-bar {
       /* centred on the content, not on the window with the sidebar */
-      left: calc(50% + var(--baton-sidebar-current) / 2);
+      inset-inline-start: calc(var(--baton-sidebar-current) + 1rem);
     }
   }
 
