@@ -1,4 +1,4 @@
-{% load i18n baton_tags %}
+{% load i18n baton_tags baton_list %}
 {% if result_hidden_fields %}
 <div class="hiddenfields">{% for item in result_hidden_fields %}{{ item }}{% endfor %}</div>
 {% endif %}
@@ -28,7 +28,7 @@
 {% if result.form and result.form.non_field_errors %}
   <tr class="row-form-errors"><td colspan="{{ result|length }}">{{ result.form.non_field_errors }}</td></tr>
 {% endif %}
-<tr>{% for item in result %}{{ item }}{% endfor %}</tr>
+<tr>{% for item in result %}{{ item|baton_booleans }}{% endfor %}</tr>
 {% endfor %}
 </tbody>
 </table>

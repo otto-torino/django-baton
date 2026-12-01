@@ -331,6 +331,23 @@
     @apply col-start-2 truncate text-xs text-fg-muted no-underline;
   }
 
+  /* the boolean values of Django, as Lucide icons (baton_list.baton_booleans) */
+  .baton-boolean {
+    @apply inline-block size-4 align-middle;
+  }
+
+  .baton-boolean-yes {
+    @apply text-success;
+  }
+
+  .baton-boolean-no {
+    @apply text-fg-muted;
+  }
+
+  .baton-boolean-unknown {
+    @apply text-fg-subtle;
+  }
+
   /* misc helpers Django templates rely on */
   .visually-hidden {
     @apply sr-only;

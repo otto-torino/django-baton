@@ -4,7 +4,13 @@ from __future__ import annotations
 from typing import Any, TypedDict
 from urllib.parse import urlencode
 
+import re
+
 from django import template
+from django.utils.safestring import SafeString, mark_safe
+from django.utils.translation import gettext as _
+
+from ..icons import render_icon
 from django.contrib.admin.views.main import ALL_VAR, PAGE_VAR, SEARCH_VAR
 
 register = template.Library()
@@ -84,3 +90,20 @@ def baton_page_sizes(cl: Any) -> list[PageSize]:
         }
         for size in choices
     ]
+
+
+# the yes / no / unknown images of Django (admin_list._boolean_icon,
+# display_for_field) in a list or a readonly field
+BOOLEAN_IMAGE = re.compile(r'<img src="[^"]*/admin/img/icon-(yes|no|unknown)\.svg" alt="[^"]*">')
+BOOLEAN_ICONS = {"yes": "circle-check", "no": "circle-x", "unknown": "circle-help"}
+
+
+@register.filter
+def baton_booleans(html: Any) -> SafeString:
+    """Django's images of the boolean values as Lucide icons, with a label for
+    the screen readers: a check (success), a cross (muted), a question mark."""
+    labels = {"yes": _("Yes"), "no": _("No"), "unknown": _("Unknown")}
+    return mark_safe(BOOLEAN_IMAGE.sub(
+        lambda match: str(render_icon(BOOLEAN_ICONS[match[1]], f"baton-boolean baton-boolean-{match[1]}", label=labels[match[1]])),
+        str(html),
+    ))

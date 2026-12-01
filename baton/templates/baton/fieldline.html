@@ -1,4 +1,4 @@
-{% load baton_form %}{% comment %}
+{% load baton_form baton_list %}{% comment %}
 One line of a fieldset (see admin/includes/fieldset.html): its fields, each
 with its label above, then the help and the errors, and the includes of the
 ModelAdmin (baton_form_includes) placed around it. In a row of translations
@@ -17,7 +17,7 @@ ModelAdmin (baton_form_includes) placed around it. In a row of translations
         {% if not field.is_fieldset %}{{ field|baton_label }}{% endif %}
         <div class="b-field-control">
           {% if field.is_readonly %}
-            <div class="readonly">{{ field.contents }}</div>
+            <div class="readonly">{{ field.contents|baton_booleans }}</div>
           {% else %}
             {{ field.field }}
           {% endif %}

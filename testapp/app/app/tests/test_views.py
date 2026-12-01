@@ -262,3 +262,15 @@ class TestBatonObjectSwitch(TestCase):
     def test_an_unknown_model(self):
         self.client.login(username="super", password="super")
         self.assertEqual(self.items(model="nothing")[0], 404)
+
+
+class TestBatonBooleans(TestCase):
+    """Django's images of the boolean values as Lucide icons (baton_list.baton_booleans)."""
+
+    def test_the_list_of_the_users(self):
+        User.objects.create_superuser("super", "super@otto.to.it", "super")
+        self.client.login(username="super", password="super")
+        response = self.client.get("/admin/auth/user/", follow=True)
+        # is_staff: a check, with its label for the screen readers, no image
+        self.assertContains(response, 'class="b-icon baton-boolean baton-boolean-yes" viewBox="0 0 24 24" role="img" aria-label="Yes"')
+        self.assertNotContains(response, "icon-yes.svg")
