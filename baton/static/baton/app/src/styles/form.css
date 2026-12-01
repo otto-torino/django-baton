@@ -1,10 +1,10 @@
 /*
- * The change form: fieldsets as Primer Boxes, fields with the label above,
- * tabs as an UnderlineNav, the save bar, and Django's widgets (widgets.css is
+ * The change form: fieldsets as boxes, fields with the label above,
+ * tabs underlined, the save bar, and Django's widgets (widgets.css is
  * loaded, with Django's variables mapped onto Baton's tokens in compat.css).
  */
 @layer components {
-  /* the form: a readable width, as GitHub's settings pages */
+  /* the form: a readable width */
   .change-form #content-main {
     @apply max-w-5xl;
   }
@@ -20,7 +20,7 @@
   }
 
   /*
-   * fieldsets, as GitHub's sections: the title and the description above, the
+   * fieldsets: the title and the description above, the
    * fields in a box (.b-fieldset-body)
    */
   /* not a box (Django's .module class would make it one): its body is */
@@ -202,8 +202,8 @@
   }
 
   /*
-   * A group of radios (radio_fields, RadioSelect): a segmented control, as
-   * GitHub's. The radios stay, out of sight, for the keyboard and the form;
+   * A group of radios (radio_fields, RadioSelect): a segmented control.
+   * The radios stay, out of sight, for the keyboard and the form;
    * the chosen option stands out, the focus shows on its segment. Vertical
    * groups (without .inline) are a column of segments.
    */
@@ -274,7 +274,7 @@
     @apply mt-3;
   }
 
-  /* tabs (Primer UnderlineNav) */
+  /* tabs, the current one underlined */
   /*
    * the grey line is drawn inside the bar (it scrolls sideways, which clips
    * what overflows it), so that the line of the selected tab lies on it

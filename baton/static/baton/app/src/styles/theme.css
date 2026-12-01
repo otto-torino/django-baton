@@ -1,5 +1,5 @@
 /*
- * Design tokens, after GitHub's Primer: light, and dark "dimmed".
+ * Design tokens: light, and dark.
  *
  * The public, overridable surface is the list of --baton-* variables on :root
  * (see MIGRATION.md / docs): a project changes the primary action, the accent,
@@ -11,7 +11,7 @@
  */
 
 :root {
-  /* brand: the primary action (green, as GitHub's), the accent (links, focus, selection) */
+  /* brand: the primary action (green), the accent (links, focus, selection) */
   --baton-primary: #1f883d;
   --baton-primary-hover: #1c8139;
   --baton-primary-fg: #ffffff;
@@ -99,7 +99,7 @@
   --baton-row-py: 0.3125rem;
 }
 
-/* GitHub's dark dimmed */
+/* the dark theme */
 :root[data-theme='dark'] {
   --baton-primary: #347d39;
   --baton-primary-hover: #46954a;
@@ -122,7 +122,7 @@
   --baton-btn-border: #3d444d;
 
   --baton-fg: #d1d7e0;
-  /* lighter than Primer's #9198a1: AA on the raised surfaces too (palette, menus) */
+  /* light enough for AA on the raised surfaces too (palette, menus) */
   --baton-fg-muted: #a0a8b1;
   --baton-fg-subtle: #656c76;
 

@@ -2,7 +2,7 @@
  * Baton.Modal: a dialog for the scripts of a project and for Baton's own tools.
  *
  * Built on a native <dialog> opened with showModal() (focus trap, Escape, the
- * top layer), with the look of Primer's Overlay: a header with the title, the
+ * top layer), with the look of Baton's panels: a header with the title, the
  * subtitle and a close button, the body, an optional footer with an action.
  *
  *   const modal = new Baton.Modal({ title, content, actionBtnLabel, actionBtnCb })

@@ -61,7 +61,7 @@
     @apply mt-6 mb-2;
   }
 
-  /* GitHub's "danger zone": a box with a red border */
+  /* a "danger zone": a box with a red border */
   .baton-delete {
     @apply max-w-3xl;
   }

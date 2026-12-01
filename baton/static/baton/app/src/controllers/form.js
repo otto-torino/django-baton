@@ -7,7 +7,7 @@ import { $, $$ } from '../core/dom'
 import { t } from '../core/i18n'
 import { icon } from '../core/icons'
 
-// Tabs (Primer UnderlineNav, ARIA tabs): the hash keeps the tab across a
+// Tabs (ARIA tabs): the hash keeps the tab across a
 // "save and continue"; a tab with errors opens first.
 controller('tabs', (container) => {
   const tabs = $$('[role="tab"]', container).filter((tab) => tab.closest('.baton-tabs') === container)

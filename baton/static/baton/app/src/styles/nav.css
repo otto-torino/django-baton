@@ -1,5 +1,5 @@
 /*
- * The shell: header, sidebar and its menu, after GitHub's layout.
+ * The shell: header, sidebar and its menu.
  *
  * - the sidebar sits under the header, sticky, and collapses (lg and up) to a
  *   rail of icons: html[data-sidebar=collapsed]; the voices with children open
@@ -132,7 +132,7 @@
     display: none;
   }
 
-  /* Primer NavList item */
+  /* an item of the menu */
   .b-nav-item {
     @apply relative flex w-full cursor-pointer list-none items-center gap-2 rounded-md px-2 py-1.5 text-start text-sm text-fg no-underline hover:bg-hover hover:no-underline;
   }
@@ -158,7 +158,7 @@
     @apply -rotate-90;
   }
 
-  /* the current page: a bar on the start edge, as GitHub's */
+  /* the current page: a bar on the start edge */
   .b-nav-item[aria-current='page'] {
     @apply bg-selected font-semibold;
   }

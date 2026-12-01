@@ -80,7 +80,7 @@ class TestBatonLayout(PlaywrightTestCase):
     @override_settings(BATON={**settings.BATON, "MESSAGES_TOASTS": False})
     def test_messages_are_above_the_title(self):
         # without toasts (the testapp has them for all): a banner at the top of
-        # the content, as GitHub's flash messages
+        # the content
         page = self.login("/admin/news/news/1/change/")
         self.wait_baton_ready()
         page.locator("input[name=_continue]").first.click()

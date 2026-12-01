@@ -1,5 +1,5 @@
 /**
- * The switches in the breadcrumbs, as GitHub's between repositories: between
+ * The switches in the breadcrumbs: between
  * the models of an app (baton/model_switcher.html) and between the objects of
  * a model, on its change form (baton/object_switcher.html). The button goes
  * beside its crumb; the panel filters while typing (the objects: on the server,

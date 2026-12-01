@@ -1,5 +1,5 @@
 {% load i18n baton_tags %}{% if models %}
-{# the switch between the models of an app, as GitHub's between repositories: the switcher controller puts the button beside the model in the breadcrumbs #}
+{# the switch between the models of an app: the switcher controller puts the button beside the model in the breadcrumbs #}
 <button type="button" class="baton-switcher-trigger baton-model-switcher-trigger" popovertarget="baton-model-switcher" aria-label="{% translate 'Switch model' %}" title="{% translate 'Switch model' %}" hidden>{% baton_icon "chevron-down" "size-3.5" %}</button>
 <div id="baton-model-switcher" popover class="b-popover baton-switcher" data-baton-controller="popover switcher" data-baton-switcher data-baton-align="start" data-baton-url="{{ current.url }}" data-baton-label="{{ current.label }}">
   <p class="baton-switcher-title">{% translate 'Switch model' %}</p>
