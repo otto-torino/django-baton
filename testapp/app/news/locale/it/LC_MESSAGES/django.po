@@ -33,6 +33,11 @@ msgstr "stato"
 msgid "Mark as published"
 msgstr "Segna come pubblicati"
 
+msgid "%(count)d article marked as published."
+msgid_plural "%(count)d articles marked as published."
+msgstr[0] "%(count)d articolo segnato come pubblicato."
+msgstr[1] "%(count)d articoli segnati come pubblicati."
+
 #: admin.py:154
 msgid "Dates"
 msgstr "Date"

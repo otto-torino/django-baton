@@ -4,7 +4,8 @@ from django.contrib import admin
 from django.db import models
 from tinymce.widgets import TinyMCE
 from django.utils.safestring import mark_safe
-from django.utils.translation import gettext_lazy as _
+from django.contrib import messages
+from django.utils.translation import gettext_lazy as _, ngettext
 from django.contrib.contenttypes.admin import GenericStackedInline
 from baton.admin import InputFilter, MultipleChoiceListFilter, BatonListPerPageMixin, BatonSortableMixin
 from rangefilter.filters import DateRangeFilter
@@ -149,7 +150,12 @@ class NewsAdmin(BatonListPerPageMixin, ImportExportModelAdmin, TranslationAdmin)
 
     @admin.action(description=_("Mark as published"), **IN_LIST_AND_FORM)
     def make_published(self, request, queryset):
-        queryset.update(published=True)
+        count = queryset.update(published=True)
+        self.message_user(
+            request,
+            ngettext("%(count)d article marked as published.", "%(count)d articles marked as published.", count) % {"count": count},
+            messages.SUCCESS,
+        )
 
     fieldsets = (
         (
