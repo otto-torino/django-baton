@@ -1,0 +1,86 @@
+Themes
+======
+
+Baton's look follows GitHub's Primer, in light and dark ("dimmed"); the user picks light, dark or the one of the system from their menu (unless ``FORCE_THEME``). A theme gives the admin your colors:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Value
+     - What it sets
+   * - Primary color (and its dark version)
+     - The main buttons (Save, Add).
+   * - Accent color (and its dark version)
+     - Links, focus, selection, the current voice.
+   * - Corner radius
+     - ``none``, ``small``, ``medium`` (the default) or ``large``.
+   * - Density
+     - ``comfortable`` or ``compact`` (lower fields, buttons and rows).
+   * - Font
+     - A font family list (the project loads the font).
+   * - Extra CSS
+     - Anything else, with the ``--baton-*`` variables below.
+
+Baton derives the shades of the two colors (hover, subtle backgrounds, lighter links on a dark background), so one color works in both themes; the dark versions, when given, replace them in the dark theme.
+
+In the admin
+------------
+
+*Baton → Admin themes* (``BatonTheme``). The active one applies to every page. Its change form shows the whole page in the theme being edited, and previews every value, the extra CSS too, while it changes.
+
+.. image:: screenshots/theme-light.png
+   :alt: A theme being edited
+
+In the settings
+---------------
+
+``BATON["THEME"]``, with the keys ``PRIMARY``, ``ACCENT``, ``PRIMARY_DARK``, ``ACCENT_DARK``, ``RADIUS``, ``DENSITY``, ``FONT`` and ``CSS``. An active ``BatonTheme`` replaces each value it has. Invalid colors and fonts are ignored.
+
+.. code-block:: python
+
+    "THEME": {
+        "PRIMARY": "#0f766e",
+        "ACCENT": "#0e7490",
+        "RADIUS": "large",
+        "CSS": ":root { --baton-sidebar-bg: #0b3a46; --baton-sidebar-fg: #e3f3f7; }",
+    },
+
+CSS variables
+-------------
+
+The extra CSS (or a stylesheet of the project) redefines these variables, under ``:root`` for the light theme and ``:root[data-theme='dark']`` for the dark one:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 55 45
+
+   * - Variables
+     - What they set
+   * - ``--baton-canvas``, ``--baton-surface``, ``--baton-muted``, ``--baton-inset``
+     - the backgrounds of the page and of the boxes
+   * - ``--baton-overlay``
+     - popovers, dialogs, the palette
+   * - ``--baton-header-bg``, ``--baton-underline``
+     - the header, the line under the current tab
+   * - ``--baton-fg``, ``--baton-fg-muted``, ``--baton-fg-subtle``
+     - text
+   * - ``--baton-border``, ``--baton-border-muted``, ``--baton-border-strong``, ``--baton-control-border``
+     - borders, the box of checkboxes
+   * - ``--baton-btn-bg``, ``--baton-btn-hover``, ``--baton-btn-border``
+     - buttons
+   * - ``--baton-hover``, ``--baton-selected``, ``--baton-counter-bg``
+     - hover, selection, counters
+   * - ``--baton-sidebar-bg``, ``--baton-sidebar-fg``, ``--baton-sidebar-fg-muted``, ``--baton-sidebar-border``, ``--baton-sidebar-hover``, ``--baton-sidebar-active-bg``, ``--baton-sidebar-overlay``
+     - the sidebar: its own colors, which replace the ones of the page inside it (a dark sidebar on a light page)
+   * - ``--baton-success``, ``--baton-warning``, ``--baton-danger``, ``--baton-info``
+     - status colors
+   * - ``--baton-radius``, ``--baton-font-sans``, ``--baton-font-mono``
+     - the radius scale, the fonts
+
+The full list, with Baton's values, is in `theme.css <https://github.com/otto-torino/django-baton/blob/master/baton/static/baton/app/src/styles/theme.css>`_.
+
+Components
+----------
+
+Templates of your own (includes, custom pages) can use Baton's components: ``b-btn``, ``b-btn-primary``, ``b-btn-danger``, ``b-input``, ``b-select``, ``b-card``, ``b-badge``, ``b-tag``, ``b-kbd``, and the icons with ``{% load baton_tags %}{% baton_icon "name" "classes" %}``.

@@ -1,64 +1,77 @@
-.. django-baton documentation master file, created by
-   sphinx-quickstart on Wed Feb 15 12:25:38 2017.
-   You can adapt this file completely to your liking, but it should at least
-   contain the root `toctree` directive.
+Django Baton
+============
 
-django-baton's documentation
-========================================
+**A modern, accessible and AI-enhanced Django admin, in the style of GitHub: light and dark themes, a command palette, and a theme of your own colors.**
 
-A cool, modern and responsive django admin application based on bootstrap 5
+Django Baton replaces the look and the feel of the Django admin, keeping its URLs, its ``ModelAdmin`` options and its templates' blocks. Baton 6 is a rewrite: the pages are rendered by the server in the new design (nothing jumps while the page loads), styled with Tailwind CSS after GitHub's Primer, with Lucide icons, and a single small script.
 
-Baton was developed with one concept in mind: **overwrite as few django templates as possible**.
-Everything is done with css (sass and bootstrap mixins), and when the markup needs some edit, then DOM manipulation through js is used.
+Try the live demo at `django-baton.sqrt64.it <https://django-baton.sqrt64.it/>`_, user ``demo``, password ``demo``. The code is on `GitHub <https://github.com/otto-torino/django-baton>`_.
 
-Baton v5
+.. image:: screenshots/changelist-light.png
+   :alt: Django Baton, a list in the light theme
+
+What's New in Baton 6
+---------------------
+
+- **A new design**, after GitHub's: a full-width header with the breadcrumbs, a sidebar that collapses to a rail of icons, boxes with their titles above, light and dark ("dimmed") themes that follow the system.
+- **Command palette** (Ctrl+K / Cmd+K): go to any page, add an object, reopen the ones you changed, switch theme.
+- **Switch from the breadcrumbs** between the models of an app and between the objects of a model.
+- **Pinned and recent pages** at the top of the sidebar.
+- **Modern lists and forms**: filters in a drawer with removable chips, a bar for the bulk actions, a save bar that knows about unsaved changes, tabs with icons, the translations of a field side by side, segmented controls for yes / no fields and groups of radios.
+- **Themes of your colors**: ``BatonTheme`` and ``BATON['THEME']`` set the primary and accent colors (for light and dark), the radius, the density and the font, with a live preview.
+- **Accessible**: AA contrast in both themes, keyboard navigation, ARIA on tabs, menus and dialogs, right-to-left languages.
+- **Content Security Policy** ready: no inline styles or scripts without a nonce.
+- Translations in Italian, Spanish and Persian.
+
+Baton 6 needs **Django 6.1** or later. Upgrading from Baton 5? Read the `migration guide (MIGRATION.md) <https://github.com/otto-torino/django-baton/blob/master/MIGRATION.md>`_: it lists every change a project may have to act on.
+
+Screenshots
+-----------
+
+.. image:: screenshots/dashboard-dark.png
+   :alt: The dashboard, dark theme
+
+.. image:: screenshots/changeform-light.png
+   :alt: A change form with tabs
+
+.. image:: screenshots/palette-light.png
+   :alt: The command palette
+
+.. image:: screenshots/filters-light.png
+   :alt: The filters drawer
+
+.. image:: screenshots/theme-light.png
+   :alt: A theme being edited, with its preview
+
+.. image:: screenshots/login-light.png
+   :alt: The login
+
+Translations
+------------
+
+Baton is translated in Italian, Spanish and Persian; the strings of its JS are translated by Django too, in the same catalogs. Persian and the other right-to-left languages get a mirrored layout. A project can replace any string of Baton's JS, see :doc:`javascript`.
+
+Contents
 --------
-
-Baton v5 is a major update and it brings a complete visual redesign and migrates from FontAwesome to Google Material Symbols for a sleek, modern icon set, see the `migration guide <https://github.com/otto-torino/django-baton/wiki/Migrate-from-v4-to-v5>`_
-
-Features
---------
-
-- Supports django >= 2.1
-- Based on bootstrap 5 and Material Symbols
-- Fully responsive
-- Custom and flexible sidebar menu
-- Text input filters facility
-- Configurable form tabs
-- Easy way to include templates in the change form page
-- Collapsable stacke inline entries
-- Lazy load of current uploaded images
-- Full customization available recompiling the provided js app
-- it and fa translations
-
-Getting started
----------------
 
 .. toctree::
    :maxdepth: 2
 
    installation
    configuration
+   themes
+   navigation
+   changelist
+   changeform
    ai
-   page_detection
-   signals
-   js_utilities
-   js_translations
-   list_filters
-   changelist_includes
-   changelist_filters_includes
-   changelist_row_attributes
-   changelist_page_size
-   changelist_columns
-   changelist_sortable
-   form_tabs
-   form_includes
-   collapsable_stackedinline
+   javascript
+   csp
+   development
 
-Advanced customization
-----------------------
+API reference
+-------------
 
 .. toctree::
    :maxdepth: 2
 
-   customization
+   modules

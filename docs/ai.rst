@@ -1,55 +1,141 @@
 AI
 ==
 
-Starting from 4.0.0, the new AI functionalities are available:
+Baton AI (a subscription of `baton.sqrt64.it <https://baton.sqrt64.it>`_) adds to the forms:
 
-- Automatic translations with django-modeltranslation
-- Text corrections
-- Text summarization
-- Tag suggestions
-- Image generation
-- Image vision (alt text generation)
+- **Translations** of the fields of django-modeltranslation: the button "Translate" fills the empty languages.
+- **Corrections:** a button beside the label of the text fields (or Ctrl/Cmd + click on the field) proposes a corrected text, with the differences.
+- **Summaries** of a field into another (``baton_summarize_fields``).
+- **Tag suggestions** for a tag field from the other fields (``baton_tag_suggestion_fields``).
+- **Images:** generation, and alt text from the image (``BatonAiImageField``, with a subject to crop around).
 
-You can choose which AI model to use for each functionality, see the Configuration section.
+Errors and empty answers show as toasts. Native fields need nothing; rich text editors take part through an adapter (django-editor-js brings its own), see `Rich Text Editors`_.
+
+Settings
+--------
+
+The AI features need the ``BATON_CLIENT_ID`` and ``BATON_CLIENT_SECRET`` keys of an account at `Baton <https://baton.sqrt64.it>`_ (see the site for more information and pricing), and the ``AI`` key of the configuration dictionary, which enables the features and chooses the model of each one:
+
+.. code-block:: python
+
+    from baton.ai import AIModels
+
+    BATON = {
+        "BATON_CLIENT_ID": os.getenv("BATON_CLIENT_ID"),
+        "BATON_CLIENT_SECRET": os.getenv("BATON_CLIENT_SECRET"),
+        "AI": {
+            "ENABLE_TRANSLATIONS": True,
+            "ENABLE_CORRECTIONS": True,
+            "ENABLE_IMAGE_GENERATION": True,
+            "TRANSLATIONS_MODEL": AIModels.BATON_GPT_4O,
+            "CORRECTIONS_MODEL": AIModels.BATON_GPT_4O_MINI,
+            # the fields with corrections: by default the textareas and the text inputs
+            # whose name is not of names, slugs, codes, urls, emails or passwords
+            "CORRECTION_SELECTORS": ["textarea", "input[type=text]:not([name*=slug])"],
+        },
+    }
+
+Baton uses the ``baton.sqrt64.it`` APIs to generate the answers, but the base path of the endpoints can be changed with a setting; in that case you implement the endpoints of the AI features yourself:
+
+.. code-block:: python
+
+    BATON = {
+        # ...
+        "BATON_AI_API_BASE_PATH": "http://localhost:1323",
+        # ...
+    }
+
+Available models
+^^^^^^^^^^^^^^^^
+
+You can choose the model of each feature among the ones of ``baton.ai.AIModels`` (different models have different prices, see the `Baton site <https://baton.sqrt64.it>`_):
+
+.. code-block:: python
+
+    class AIModels:
+        BATON_GPT_4O = 'gpt-4o'  # translations, summarizations and corrections
+        BATON_GPT_4O_MINI = 'gpt-4o-mini'  # translations, summarizations, corrections and image vision
+        BATON_GPT_5_4 = 'gpt-5.4'  # translations, summarizations, corrections and image vision
+        BATON_GPT_IMAGE_1_5 = 'gpt-image-1.5'  # images
+
+``BATON_GPT_3_5_TURBO`` and ``BATON_GPT_4_TURBO`` were retired by the provider: a configuration that still asks for them gets ``BATON_GPT_4O_MINI``, with a warning.
+
+Set the models in the ``AI`` settings:
+
+.. code-block:: python
+
+    "AI": {
+        # ...
+        "VISION_MODEL": AIModels.BATON_GPT_4O_MINI,
+        "IMAGES_MODEL": AIModels.BATON_GPT_IMAGE_1_5,
+        "SUMMARIZATIONS_MODEL": AIModels.BATON_GPT_4O_MINI,
+        "TRANSLATIONS_MODEL": AIModels.BATON_GPT_4O,
+        "CORRECTIONS_MODEL": AIModels.BATON_GPT_4O_MINI,
+        "TAG_SUGGESTIONS_MODEL": AIModels.BATON_GPT_4O_MINI,
+        # ...
+    },
+
+Or give the dotted path of a function which returns them:
+
+.. code-block:: python
+
+    # settings
+    "AI": {
+        # ...
+        "MODELS": "myapp.ai.models_config",
+        # ...
+    },
+
+    # myapp/ai.py
+    from baton.ai import AIModels
+
+
+    def models_config():
+        return {
+            "VISION_MODEL": AIModels.BATON_GPT_4O_MINI,
+            "IMAGES_MODEL": AIModels.BATON_GPT_IMAGE_1_5,
+            "SUMMARIZATIONS_MODEL": AIModels.BATON_GPT_4O_MINI,
+            "TRANSLATIONS_MODEL": AIModels.BATON_GPT_4O,
+            "CORRECTIONS_MODEL": AIModels.BATON_GPT_4O_MINI,
+            "TAG_SUGGESTIONS_MODEL": AIModels.BATON_GPT_4O_MINI,
+        }
+
+A model that is not set is ``BATON_GPT_4O_MINI``, or ``BATON_GPT_IMAGE_1_5`` for the images.
 
 Automatic Translations
 ----------------------
 
-In the configuration section you can specify if you want to enable the automatic translation with django-modeltranslation. If you enable it, the functionality will be activated sitewide.
-In every add/change form page which contains fields that need to be translated, the ``Translate`` button will appear in the ``object tools`` position.
+Translations work with the `django-modeltranslation <https://github.com/deschler/django-modeltranslation>`_ package. With ``ENABLE_TRANSLATIONS``, every add and change form with fields to translate gets a ``Translate`` button among the object tools. Clicking it fills all the empty fields that need a translation.
 
-Clicking it all the empty fields that need a translations will be filled with the translation fetched.
+.. important:: The AI may not translate in the right language, and it tries to preserve the HTML but does not always succeed: check the contents before saving.
 
-Native fields need nothing; rich text editors take part through an adapter (django-editor-js brings its own), see the Rich Text Editors section below.
+.. important:: Translating many long texts at once can be slow, so increase the timeout of your web server. The request goes to the Django application, which calls the external service: with a short timeout the application may answer with a 502 error while the external request goes on, and is charged.
+
+Native fields need nothing; rich text editors take part through an adapter (django-editor-js brings its own), see `Rich Text Editors`_.
 
 Corrections
 -----------
 
-In the configuration section you can specify if you want to enable the corrections feature. If you enable it, the functionality will be activated sitewide.
-In every add/change form page which contains text fields (also rich text editors), an icon will appear near the label to trigger the AI correction.
-See the Rich Text Editors section below.
+With ``ENABLE_CORRECTIONS``, every add and change form with text fields (rich text editors included) gets a button beside the label of each one, to ask the AI for a correction. A Ctrl + click (Cmd + click on macOS) on the field does the same, useful when the label is not visible.
 
-When triggering the correction there are two possible results:
+When the correction is asked there are two possible results:
 
-- the corrected text is the same as the original one: nothing happens, only a green check icon appears near the field
-- the corrected text is different from the original one: a modal is shown with the diff between the original and the corrected text, and the user can decide to use the corrected text.
+- the corrected text is the same as the original one: a check mark appears beside the field, and a toast says there is nothing to correct;
+- the corrected text is different from the original one: a dialog shows the differences between the original and the corrected text, and the user can decide to use the corrected text.
 
-The default selectors are `textarea` and `input[type=text]:not(.vDateField):not(.vTimeField):not([name*=name]):not([name*=slug]):not([name*=code]):not([name*=url]):not([name*=email]):not([name*=password]):not([name*=subject_location])`, you can change them in the configuration:::
+The fields with corrections are the ones matching ``CORRECTION_SELECTORS``. The default selectors are ``textarea`` and ``input[type=text]:not(.vDateField):not(.vTimeField):not([name*=name]):not([name*=slug]):not([name*=code]):not([name*=url]):not([name*=email]):not([name*=password]):not([name*=subject_location])``: the text inputs whose name says they are not prose, and the date and time fields, are left out. You can change them in the configuration::
 
-    ...
     'AI': {
         'ENABLE_CORRECTIONS': True,
         'CORRECTION_SELECTORS': ["textarea", "input[type=text]:not(.vDateField):not(.vTimeField):not([name*=name]):not([name*=slug]):not([name*=code]):not([name*=url]):not([name*=email]):not([name*=password]):not([name*=subject_location])"],
     },
-    ...
 
-
-There is another way to trigger the correction in cases the label is not visible: ctrl + left mouse click on the field.
+A field with ``spellcheck="false"`` never gets the correction, whatever the selectors.
 
 Text Summarization
 ------------------
 
-In your ``ModelAdmin`` classes you can define which fields can be summarized to create a content used to fill other model fields, look at the following example:::
+In your ``ModelAdmin`` classes you can define which fields can be summarized to create a content used to fill other model fields, look at the following example::
 
     class MyModelAdmin(admin.ModelAdmin):
         # ...
@@ -66,19 +152,19 @@ In your ``ModelAdmin`` classes you can define which fields can be summarized to 
             }],
         }
 
-You have to specify the target field name. You can also optionally specify the follwing parameters:
+You have to specify the target field name. You can also optionally specify the following parameters:
 
 - ``words``: number of words used in the summary (approximate, it will not be followed strictly)
 - ``useBulletedList``: if the summary should be in a bulleted list
 - ``language``: the language of the summary, default is your default language
 
-The ``words`` and ``useBulletedList`` parameters can be edited int the UI when actually summarizing the text.
+The ``words`` and ``useBulletedList`` parameters can be edited in the UI when actually summarizing the text.
 
-With this configuration, a button will appear under each target field (``abstract_it`` and ``meta_description_it``), also when the target lives in another tab than the source, each one opening a modal dialog with the configuration for that target field.
-In this modal you can edit the ``words`` and ``useBulletedList`` parameters and perform the summarization that will be inserted in the target field.
-If the source field is empty, the button shows an alert instead of the modal.
+With this configuration, a button will appear under each target field (``abstract_it`` and ``meta_description_it``), also when the target lives in another tab than the source, each one opening a dialog with the configuration for that target field.
+In this dialog you can edit the ``words`` and ``useBulletedList`` parameters and perform the summarization that will be inserted in the target field.
+If the source field is empty, the button shows a toast instead of the dialog.
 
-Native fields need nothing; rich text editors take part through an adapter (django-editor-js brings its own), see the Rich Text Editors section below.
+Native fields need nothing; rich text editors take part through an adapter (django-editor-js brings its own), see `Rich Text Editors`_.
 
 Tag Suggestions
 ---------------
@@ -96,7 +182,7 @@ In your ``ModelAdmin`` classes you can define tag fields that can be completed w
             },
         }
 
-The configured field must be a standard Django ``ManyToManyField``. Clicking the generated button sends the configured ``source_fields`` values and the existing tag labels to Baton AI. Existing tags are always preferred and are returned to the browser by id, so the form can select the original related objects instead of creating duplicates. New tag candidates are selectable in the confirmation modal; when selected, Baton creates the related tag objects server-side before adding them to the form.
+The configured field must be a standard Django ``ManyToManyField``. Clicking the generated button sends the configured ``source_fields`` values and the existing tag labels to Baton AI. Existing tags are always preferred and are returned to the browser by id, so the form can select the original related objects instead of creating duplicates. New tag candidates are selectable in the confirmation dialog; when selected, Baton creates the related tag objects server-side before adding them to the form.
 
 You can optionally specify the following parameters:
 
@@ -105,9 +191,9 @@ You can optionally specify the following parameters:
 - ``max_suggestions``: maximum number of suggestions, default is 8
 - ``allow_new``: if new tag labels can be suggested, default is ``True``
 - ``existing_limit``: maximum number of existing tags sent as candidates, default is 300
-- ``preselect_min_confidence``: tag suggestions are always shown, but only those whose AI confidence is at least this value are preselected (checked) in the confirmation modal, default is ``0.8``. This avoids auto-selecting weakly related tags that the AI sometimes forces; it applies to both existing tags and new tag candidates.
+- ``preselect_min_confidence``: tag suggestions are always shown, but only those whose AI confidence is at least this value are preselected (checked) in the confirmation dialog, default is ``0.8``. This avoids auto-selecting weakly related tags that the AI sometimes forces; it applies to both existing tags and new tag candidates.
 
-Every suggestion in the confirmation modal also displays a colored badge with its AI confidence percentage: green for high confidence (``>= 80%``), yellow for medium (``50%`` to ``79%``) and red for low (``< 50%``).
+Every suggestion in the confirmation dialog also displays a colored badge with its AI confidence percentage: green for high confidence (``>= 80%``), yellow for medium (``50%`` to ``79%``) and red for low (``< 50%``).
 
 Tag suggestions and new tags always use the project default language (``MODELTRANSLATION_DEFAULT_LANGUAGE``, or the first of ``LANGUAGES``). The language is not configurable per field. New tags are created with the default language label, which is also copied into every other language field so the tag is usable everywhere out of the box; the other languages can be edited or translated manually afterwards.
 
@@ -118,9 +204,9 @@ When ``django-modeltranslation`` is used on the tag model, Baton looks for the d
 Image Generation
 ----------------
 
-Baton provides a new model field and a new image widget which can be used to generate images from text. The image field can be used as a normal image field, but also a new button will appear near it. 
-The button will open a modal where you can set some options, describe the image you want and generate the image. You can then preview the image and if you like it you can save it in the 
-file field with just one click.::
+Baton provides a new model field and a new image widget which can be used to generate images from text. The image field can be used as a normal image field, but also a new button will appear near it.
+The button will open a dialog where you can set some options, describe the image you want and generate the image. You can then preview the image and if you like it you can save it in the
+file field with just one click::
 
     from baton.fields import BatonAiImageField
 
@@ -128,9 +214,9 @@ file field with just one click.::
         image = BatonAiImageField(verbose_name=_("immagine"), upload_to="news/")
 
 
-There is also another way to add the AI image generation functionality to a normal ImageField if you do not want to use the BatonAiImageField model field:::
+There is also another way to add the AI image generation functionality to a normal ImageField if you do not want to use the BatonAiImageField model field, in the template of its widget (with the nonce, under a :doc:`Content Security Policy <csp>`)::
 
-    <script>
+    <script{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>
         Baton.AI.addImageGeneration('{{ widget.name }}');
     </script>
 
@@ -144,7 +230,7 @@ Image generation can be turned off with the ``ENABLE_IMAGE_GENERATION`` AI setti
         },
     }
 
-Baton also integrates the functionality of `django-subject-imagefield <https://github.com/otto-torino/django-subject-imagefield>`_, so you can specify a `subject_location` field that will store the percentage coordinated of the subject of the image, and in editing mode a point will appear on the image preview in order to let you change this position::
+Baton also integrates the functionality of `django-subject-imagefield <https://github.com/otto-torino/django-subject-imagefield>`_, so you can specify a ``subject_location`` field that will store the percentage coordinates of the subject of the image. In editing mode a pin appears on the image preview: drag it, or place it with a click or with the arrow keys, to change this position (the subject location field it fills is hidden)::
 
     from baton.fields import BatonAiImageField
 
@@ -161,7 +247,7 @@ Image Vision
 
 There are two ways to activate image vision functionality in Baton, both allow to generate an alt text for the image through the AI.
 
-The first way is to just use the ``BatonAiImageField`` and define the ``alt_field`` attribute (an optionally ``alt_chars``, ``alt_language``)::
+The first way is to just use the ``BatonAiImageField`` and define the ``alt_field`` attribute (and optionally ``alt_chars``, ``alt_language``)::
 
     from baton.fields import BatonAiImageField
 
@@ -183,7 +269,7 @@ The second method consists in defining in the ``ModelAdmin`` classes which image
             }],
         }
 
-You have to specify the target field name. You can also optionally specify the follwing parameters:
+You have to specify the target field name. You can also optionally specify the following parameters:
 
 - ``chars``: max number of characters used in the alt description (approximate, it will not be followed strictly, default is 100)
 - ``language``: the language of the summary, default is your default language
@@ -192,9 +278,9 @@ With this configuration, one (the number of targets) button will appear near the
 
 
 Stats
-----------------
+-----
 
-Baton provides a new widget which can be used to display stats about AI usage. Just include it in your admin index template:::
+Baton provides a new widget which can be used to display stats about AI usage. Just include it in your admin index template::
 
     {% load baton_tags %}
     {% baton_ai_stats %}
@@ -351,4 +437,4 @@ An adapter for django-ckeditor (CKEditor 4), to put in a static file as above:
       })
     })()
 
-Baton 5 had ``Baton.AI.*Hook`` functions for this, defined in an inline script of ``admin/base_site.html``: they are gone, see ``MIGRATION.md`` for how each one becomes a method of an adapter.
+Baton 5 had ``Baton.AI.*Hook`` functions for this, defined in an inline script of ``admin/base_site.html``: they are gone, see the `migration guide <https://github.com/otto-torino/django-baton/blob/master/MIGRATION.md>`_ for how each one becomes a method of an adapter.

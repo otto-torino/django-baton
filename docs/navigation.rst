@@ -1,0 +1,30 @@
+Navigation
+==========
+
+Command palette
+---------------
+
+Ctrl+K / Cmd+K, the search field of the header, or ``/`` where the page has no search of its own. It finds the pages of the menu and of the admin, "Add ..." for the models the user can add, the objects they changed lately, the pinned pages, your ``SEARCH_FIELD`` (see :doc:`configuration`), and commands (theme, sidebar, view site, change password, log out). Arrows to move, Enter to go.
+
+.. image:: screenshots/palette-light.png
+   :alt: The command palette
+
+Breadcrumbs
+-----------
+
+The breadcrumbs are in the header. Beside the model, a button switches between the models of its app; on a change form, beside the object, one switches between the objects of the model: the first 20, and a search with the ``search_fields`` of its admin.
+
+Pinned and recent pages
+-----------------------
+
+The pin next to the title of a list or of a form keeps the page at the top of the sidebar; the last pages visited are there too. The browser keeps them, and shows them in the current language.
+
+Sidebar
+-------
+
+The sidebar collapses to a rail of icons on wide screens, and becomes a drawer on small ones.
+
+Dashboard
+---------
+
+A greeting, the apps as boxes with "Add" on their models, and your recent actions.

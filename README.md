@@ -1,582 +1,513 @@
 # Django Baton
 
 [![PyPI version](https://img.shields.io/pypi/v/django-baton.svg?label=version&color=blue)](https://pypi.org/project/django-baton/)
-[![Build status](https://app.travis-ci.com/otto-torino/django-baton.svg?token=fp5hqwJQgwHKLpsjsZ3L&branch=master)](https://travis-ci.com/github/otto-torino/django-baton)
+[![Tests](https://github.com/otto-torino/django-baton/actions/workflows/tests.yml/badge.svg)](https://github.com/otto-torino/django-baton/actions/workflows/tests.yml)
 [![Documentation Status](https://readthedocs.org/projects/django-baton/badge/?version=latest)](https://django-baton.readthedocs.io/en/latest/?badge=latest)
 [![License](https://img.shields.io/pypi/l/django-baton)](https://github.com/otto-torino/django-baton/blob/master/LICENSE.txt)
 [![Downloads](https://pepy.tech/badge/django-baton)](https://pepy.tech/project/django-baton)
 
-**A cool, modern, responsive, and AI-enhanced Django admin interface, built on Bootstrap 5 and Material Symbols.**
+**A modern, accessible and AI-enhanced Django admin, in the style of GitHub: light and dark themes, a command palette, and a theme of your own colors.**
 
-[**📖 Documentation**](https://django-baton.readthedocs.io/) &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp; [**🚀 Live Demo**](https://django-baton.sqrt64.it/) &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp; [Report Bug](https://github.com/otto-torino/django-baton/issues) &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp; [Request Feature](https://github.com/otto-torino/django-baton/discussions)
-
----
-
-Django Baton transforms the standard Django admin into a powerful, intuitive, and visually appealing interface. Built with Bootstrap 5 and Google Material Symbols, it offers full responsiveness and integrates cutting-edge AI functionalities directly into your admin panel.
-
-✨ **Try the Live Demo!** ✨
-
-Experience the features of Django Baton firsthand. Login with user `demo` and password `demo`.
-[**https://django-baton.sqrt64.it/**](https://django-baton.sqrt64.it/)
+[**📖 Documentation**](https://django-baton.readthedocs.io/) &nbsp;&nbsp;|&nbsp;&nbsp; [**🚀 Live Demo**](https://django-baton.sqrt64.it/) &nbsp;&nbsp;|&nbsp;&nbsp; [Report Bug](https://github.com/otto-torino/django-baton/issues) &nbsp;&nbsp;|&nbsp;&nbsp; [Request Feature](https://github.com/otto-torino/django-baton/discussions)
 
 ---
 
-## 📣 What's New?
+Django Baton replaces the look and the feel of the Django admin, keeping its URLs, its `ModelAdmin` options and its templates' blocks. Baton 6 is a rewrite: the pages are rendered by the server in the new design (nothing jumps while the page loads), styled with Tailwind CSS after GitHub's Primer, with Lucide icons, and a single small script with no jQuery or Bootstrap.
 
-* **Baton 5.x:** Features a complete visual redesign and migrates from FontAwesome to Google Material Symbols for a sleek, modern icon set, see the [migration guide](https://github.com/otto-torino/django-baton/wiki/Migrate-from-v4-to-v5).
-* **Baton 4.2.1:** Integrates computer vision capabilities within the `BatonAiImageField`, includes various minor styling improvements, and incorporates several community pull requests.
-* **Baton 4.2.0:** Introduced computer vision for automatic generation of `alt` attributes for images.
-* **Baton 4.0.\*:** Unleashed a suite of powerful AI functionalities!
-  * Automatic translations (integrates with `django-modeltranslation`).
-  * Text summarization for content creation.
-  * Text corrections for improved writing.
-  * Image generation using GPT Image.
-  * This version also introduced robust theme support, making customization easier than ever. Most theme changes no longer require recompiling the JavaScript application.
+✨ **Try the Live Demo** at [**django-baton.sqrt64.it**](https://django-baton.sqrt64.it/), user `demo`, password `demo`.
 
-> **🎨 Explore Themes!**
-> Discover ready-to-use themes and get inspiration from the `django-baton-themes` repository:
-> [**github.com/otto-torino/django-baton-themes**](https://github.com/otto-torino/django-baton-themes)
+![Django Baton, a list in the light theme](docs/screenshots/changelist-light.png)
 
----
+## 📣 What's New in Baton 6
 
-![Django Baton AI Features Showcase](docs/images/baton-ai.gif)
-*An example of Baton's AI capabilities in action.*
+* **A new design**, after GitHub's: a full-width header with the breadcrumbs, a sidebar that collapses to a rail of icons, boxes with their titles above, light and dark ("dimmed") themes that follow the system.
+* **Command palette** (Ctrl+K / Cmd+K): go to any page, add an object, reopen the ones you changed, switch theme.
+* **Switch from the breadcrumbs** between the models of an app and between the objects of a model.
+* **Pinned and recent pages** at the top of the sidebar.
+* **Modern lists and forms**: filters in a drawer with removable chips, a bar for the bulk actions, a save bar that knows about unsaved changes, tabs with icons, the translations of a field side by side, segmented controls for yes / no fields and groups of radios.
+* **Themes of your colors**: `BatonTheme` and `BATON['THEME']` set the primary and accent colors (for light and dark), the radius, the density and the font, with a live preview.
+* **Accessible**: AA contrast in both themes, keyboard navigation, ARIA on tabs, menus and dialogs, right-to-left languages.
+* **Content Security Policy** ready: no inline styles or scripts without a nonce.
+* Translations in Italian, Spanish and Persian.
+
+Baton 6 needs **Django 6.1** or later. Upgrading from Baton 5? Read [MIGRATION.md](MIGRATION.md).
 
 ## 📋 Table of Contents
 
-* [Key Features](#key-features)
+* [Screenshots](#screenshots)
 * [Installation](#installation)
 * [Configuration](#configuration)
-  * [AI Configuration](#ai-configuration)
-  * [Menu Configuration](#menu-configuration)
-  * [Search Field Configuration](#search-field-configuration)
-* [Baton AI In-Depth](#baton-ai-in-depth)
-* [Page Detection](#page-detection)
-* [Signals](#signals)
-* [JS Utilities](#js-utilities)
-* [JS Translations](#js-translations)
-* [List Filters](#list-filters)
-* [Changelist Includes](#changelist-includes)
-* [Changelist Filters Includes](#changelist-filters-includes)
-* [Changelist Row Attributes](#changelist-row-attributes)
-* [Sortable Changelist](#sortable-changelist)
-* [Form Tabs](#form-tabs)
-* [Form Includes](#form-includes)
-* [Collapsable Stacked Inlines](#collapsable-stacked-inlines)
-* [Themes & Customization](#themes-customization)
+  * [Settings](#settings)
+  * [Menu](#menu)
+  * [Search Field](#search-field)
+* [Themes](#themes)
+* [Navigation](#navigation)
+* [Changelist](#changelist)
+  * [List Filters](#list-filters)
+  * [Columns and Page Size](#columns-and-page-size)
+  * [Changelist Includes](#changelist-includes)
+  * [Changelist Row Attributes](#changelist-row-attributes)
+  * [Sortable Changelist](#sortable-changelist)
+* [Change Form](#change-form)
+  * [Form Tabs](#form-tabs)
+  * [Form Includes](#form-includes)
+  * [Inlines](#inlines)
+* [Baton AI](#baton-ai)
+* [JavaScript](#javascript)
+* [Translations](#translations)
+* [Content Security Policy](#content-security-policy)
 * [Tests](#tests)
 * [Development](#development)
 * [Contributing](#contributing)
-* [Star History](#star-history)
 
-## ⭐ <a name="key-features">Key Features</a>
+## <a name="screenshots">🖼️ Screenshots</a>
 
-> **Compatibility Notes:**
->
-> * For **Django >= 5.x**: Use Baton >= 5.0
-> * For **5.x > Django >= 2.1**: Use Baton == 4.x
-> * For **older Django versions (1.x)**: Use `django-baton==1.13.2`
+| | |
+|---|---|
+| ![The dashboard, dark theme](docs/screenshots/dashboard-dark.png) | ![A change form with tabs](docs/screenshots/changeform-light.png) |
+| ![The command palette](docs/screenshots/palette-light.png) | ![The filters drawer](docs/screenshots/filters-light.png) |
+| ![A theme being edited, with its preview](docs/screenshots/theme-light.png) | ![The login](docs/screenshots/login-light.png) |
 
-Baton is designed with a core principle: **minimize overriding Django templates**. Styling is primarily achieved through CSS, with JavaScript used for dynamic functionalities.
+## <a name="installation">🛠️ Installation</a>
 
-* **Modern Stack:** Built with Bootstrap 5 and Google Material Symbols.
-* **Fully Responsive:** Adapts seamlessly to all screen sizes.
-* **🧠 AI Powered:**
-  * Automatic translations (integrates with `django-modeltranslation`).
-  * Text summarization and correction.
-  * Tag suggestions for `ManyToManyField` tag fields, based on the other form fields.
-  * Image vision (description generation for `alt` text).
-  * Image generation with GPT Image.
-  * *(Requires a Baton subscription key for AI features).*
-* **Customizable Menu:** Flexible, dict-configurable sidebar navigation, which can be collapsed to its icons on desktop.
-* **🎨 Theme Support:** Easily customize the look and feel.
-* **Enhanced Search:** Configurable global search field with autocomplete.
-* **Advanced List Filters:** Includes text input, dropdown, and multiple-choice filter options.
-* **Improved Forms:**
-  * Out-of-the-box tabbed interface for fieldsets and inlines.
-  * Fixed submit row for better usability on long forms.
-  * Stacked and tabular inlines with a menu of actions and drag-and-drop ordering; collapsable stacked entries with summaries.
-  * Lazy loading for uploaded images and image previews.
-  * Live count of words and characters (spaces included) under every textarea.
-* **Flexible Includes:** Easily inject custom templates into changelist and change form pages.
-* **Dynamic Row Attributes:** Add custom HTML attributes (classes, data-attributes, titles) to changelist rows or cells.
-* **User Experience Enhancements:**
-  * Optional modal display for changelist filters.
-  * Optional "form mode" for changelist filters (apply multiple filters at once).
-  * Confirmation for unsaved changes.
-  * Loading indicator for multipart form uploads.
-  * Toast notifications for admin messages.
-  * Gravatar support.
-* **Developer Friendly:** Customization via CSS variables or by recompiling the provided JS application for deeper changes.
-* **Translations:** Includes Italian (IT) and Farsi (FA) translations.
+Baton 6 needs Django 6.1 or later (and so Python 3.12 or later).
 
-**Frontend Technologies:**
-Baton leverages Bootstrap 5 for styling and responsiveness, Google Material Symbols for icons, and jQuery for DOM manipulations. All assets are compiled into a single JavaScript file for optimized delivery.
-
-## 🛠️ <a name="installation">Installation</a>
-
-1. **Install via pip:**
+1. **Install it:**
 
     ```bash
     pip install django-baton
     ```
 
-    Alternatively, to use the latest development version, clone the repository into your project:
-
-    ```bash
-    git clone [https://github.com/otto-torino/django-baton.git](https://github.com/otto-torino/django-baton.git)
-    ```
-
-2. **Add to `INSTALLED_APPS`:**
-    In your project's `settings.py`, add `baton` **before** `django.contrib.admin` and `baton.autodiscover` at the **very end** of the list:
+2. **Add it to `INSTALLED_APPS`:** `baton` **before** `django.contrib.admin`, and `baton.autodiscover` **last**:
 
     ```python
     # settings.py
     INSTALLED_APPS = [
-        # ... other apps ...
-        'baton',  # Must be before django.contrib.admin
-        'django.contrib.admin',
-        # ... other apps ...
-        'baton.autodiscover', # Must be the last app
+        # ...
+        "baton",  # before django.contrib.admin
+        "django.contrib.admin",
+        # ...
+        "baton.autodiscover",  # the last one
     ]
     ```
 
-3. **Run Migrations:**
+3. **Run the migrations** (the themes of the admin):
 
     ```bash
     python manage.py migrate
     ```
 
-4. **Update URLs:**
-    Replace `django.contrib.admin` with `baton.autodiscover.admin` in your project's main `urls.py` file and include Baton's URLs:
+4. **Update the URLs:** import `admin` from `baton.autodiscover`, and include Baton's URLs:
 
     ```python
     # urls.py
-    # from django.contrib import admin # Remove or comment out this line
-    from baton.autodiscover import admin # Import Baton's admin
-    from django.urls import path, include
+    from baton.autodiscover import admin
+    from django.urls import include, path
 
     urlpatterns = [
-        path('admin/', admin.site.urls),
-        path('baton/', include('baton.urls')),
-        # ... your other url patterns ...
+        path("admin/", admin.site.urls),
+        path("baton/", include("baton.urls")),
     ]
     ```
 
-### Why two entries in `INSTALLED_APPS`?
+**Why two entries?** `baton` comes before `django.contrib.admin` because it overrides the admin's templates. `baton.autodiscover` comes last because it replaces the admin site with Baton's (`BatonAdminSite`, which reads `SITE_HEADER` and the other settings), copying the models every app has already registered with Django's site: so your apps register as usual.
 
-* `baton`: Needs to be placed *before* `django.contrib.admin` because it overrides some of Django's default admin templates and resets CSS.
-* `baton.autodiscover`: This module must be the *last* app in `INSTALLED_APPS`. Baton uses a custom `AdminSite` class to allow Django-style customization of variables like `site_header` and `index_title` (instead of overriding templates). A custom `AdminSite` normally requires manual registration of all your apps. The `baton.autodiscover` module cleverly automates this by registering all apps that were already registered with Django's default `AdminSite`, ensuring all your models appear in the Baton admin. For this to work, all other apps must have already been processed.
+Baton overrides Django's admin templates (`admin/base.html`, the list, the form, the login…) and keeps their blocks. A project overriding `admin/base_site.html` extends Baton's one and fills only the blocks it changes:
 
-### Content Security Policy
+```django
+{% extends "admin/base_site.html" %}
+{% block extrahead %}
+  {{ block.super }}
+  <script src="{% static 'myapp/admin.js' %}"></script>
+{% endblock %}
+```
 
-With Django >= 6.0 the admin can run under a nonce based [Content Security Policy](https://docs.djangoproject.com/en/stable/ref/csp/): enable `django.middleware.csp.ContentSecurityPolicyMiddleware` and the `django.template.context_processors.csp` context processor, and allow `CSP.NONCE` in `script-src` and `style-src`. Baton puts the nonce on its scripts and styles, the ones `baton.min.js` injects included. If you override `admin/base_site.html`, add `{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}` to the `<script>` and `<style>` tags you write there. See the [customization docs](docs/customization.rst) for a complete policy, and for the apps written for django-csp.
+## <a name="configuration">⚙️ Configuration</a>
 
-## ⚙️ <a name="configuration">Configuration</a>
+### <a name="settings">Settings</a>
 
-Define the `BATON` dictionary in your `settings.py` to customize various aspects of the admin interface.
+Baton reads the `BATON` dictionary of the settings. Every key is optional.
 
 ```python
 # settings.py
-from baton.ai import AIModels # If using AI features
-
 BATON = {
-    'SITE_HEADER': 'Baton Administration',
-    'SITE_TITLE': 'Baton Admin',
-    'INDEX_TITLE': 'Site Administration Dashboard',
-    'SUPPORT_HREF': 'https://github.com/otto-torino/django-baton/issues',
-    'COPYRIGHT': 'copyright © 2025 <a href="https://www.otto.to.it">Otto srl</a>', # HTML is safe
-    'POWERED_BY': '<a href="https://www.otto.to.it">Otto srl</a>', # HTML is safe
-    'CONFIRM_UNSAVED_CHANGES': True,
-    'SHOW_MULTIPART_UPLOADING': True,
-    'ENABLE_IMAGES_PREVIEW': True,
-    'CHANGELIST_FILTERS_IN_MODAL': False,
-    'CHANGELIST_FILTERS_ALWAYS_OPEN': False,
-    'CHANGELIST_FILTERS_FORM': False,
-    'CHANGEFORM_FIXED_SUBMIT_ROW': True,
-    'COLLAPSABLE_USER_AREA': True,
-    'MENU_ALWAYS_COLLAPSED': False,
-    'MENU_TITLE': 'Main Menu',
-    'MESSAGES_TOASTS': False, # True for all, or e.g. ['warning', 'error']
-    'GRAVATAR_DEFAULT_IMG': 'retro',
-    'GRAVATAR_ENABLED': True,
-    'LOGIN_SPLASH': '/static/core/img/login-splash.png', # Path to your login splash image
-    'FORCE_THEME': None, # 'light' or 'dark', or None to allow user toggle
-    'BATON_CLIENT_ID': 'your_client_id_for_ai_features',
-    'BATON_CLIENT_SECRET': 'your_client_secret_for_ai_features',
-    'IMAGE_PREVIEW_WIDTH': 200,
-    'AI': {
-        # "MODELS": "myapp.utils.get_ai_models_config", # Path to a function
-        "IMAGES_MODEL": AIModels.BATON_GPT_IMAGE_1_5,
-        "VISION_MODEL": AIModels.BATON_GPT_4O_MINI,
-        "SUMMARIZATIONS_MODEL": AIModels.BATON_GPT_4O_MINI,
-        "TRANSLATIONS_MODEL": AIModels.BATON_GPT_4O,
-        'ENABLE_TRANSLATIONS': True,
-        'ENABLE_CORRECTIONS': True,
-        'ENABLE_IMAGE_GENERATION': True,
-        'CORRECTION_SELECTORS': [
-            "textarea",
-            "input[type=text]:not(.vDateField):not(.vTimeField):not([name*=name]):not([name*=slug]):not([name*=code]):not([name*=url]):not([name*=email]):not([name*=password]):not([name*=subject_location])"
-        ],
-        "CORRECTIONS_MODEL": AIModels.BATON_GPT_4O,
-    },
-    'MENU': (
-        { 'type': 'title', 'label': 'Main Navigation', 'apps': ('auth', ), 'icon': 'apps'},
-        {
-            'type': 'app',
-            'name': 'auth',
-            'label': 'Authentication',
-            'icon': 'lock',
-            'models': (
-                { 'name': 'user', 'label': 'Users', 'icon': 'group' },
-                { 'name': 'group', 'label': 'Groups', 'icon': 'verified_user' },
-            )
-        },
-        { 'type': 'title', 'label': 'Content Management', 'apps': ('flatpages', ), 'icon': 'web_stories' },
-        { 'type': 'model', 'label': 'Static Pages', 'name': 'flatpage', 'app': 'flatpages', 'icon': 'article' },
-        { 'type': 'free', 'label': 'Custom Link', 'url': 'https://www.google.com', 'icon': 'link', 'perms': ('flatpages.add_flatpage', 'auth.change_user') },
-        {
-            'type': 'free',
-            'label': 'Nested Menu',
-            'icon': 'menu_open',
-            'default_open': True,
-            'children': [
-                { 'type': 'model', 'label': 'A Model', 'name': 'mymodelname', 'app': 'myapp', 'icon': 'settings' },
-                { 'type': 'free', 'label': 'Another Link', 'url': 'https://www.example.com', 'icon': 'public' },
-            ]
-        },
-    )
+    "SITE_HEADER": '<img class="baton-logo-light" src="/static/img/logo-dark.svg" alt="ACME">'
+                   '<img class="baton-logo-dark" src="/static/img/logo-light.svg" alt="ACME">',
+    "SITE_TITLE": "ACME",
+    "INDEX_TITLE": "Administration",
+    "SUPPORT_HREF": "https://github.com/acme/site/issues",
+    "COPYRIGHT": 'copyright © 2026 <a href="https://acme.example">ACME</a>',
+    "POWERED_BY": '<a href="https://acme.example">ACME</a>',
+    "CONFIRM_UNSAVED_CHANGES": True,
+    "SHOW_MULTIPART_UPLOADING": True,
+    "ENABLE_IMAGES_PREVIEW": True,
+    "IMAGE_PREVIEW_WIDTH": 200,
+    "CHANGEFORM_FIXED_SUBMIT_ROW": True,
+    "GROUP_TRANSLATED_FIELDS": True,
+    "MENU_ALWAYS_COLLAPSED": False,
+    "MENU_SECTIONS_ALWAYS_OPEN": False,
+    "MESSAGES_TOASTS": ["error"],
+    "LOGIN_SPLASH": "/static/img/login-splash.jpg",
+    "FORCE_THEME": None,
+    "AVATAR": "myapp.users.avatar_url",
+    "THEME": {"ACCENT": "#8250df", "RADIUS": "large"},
+    "SEARCH_FIELD": {"label": "Search contents", "url": "/admin/search/"},
+    "MENU": (...),  # see Menu
+    # Baton AI
+    "BATON_CLIENT_ID": os.getenv("BATON_CLIENT_ID"),
+    "BATON_CLIENT_SECRET": os.getenv("BATON_CLIENT_SECRET"),
+    "AI": {...},  # see Baton AI
 }
 ```
 
-**Detailed Configuration Options:**
+| Key | Default | What it does |
+|---|---|---|
+| `SITE_HEADER` | Baton's logo | The brand in the header and on the login (HTML). An image with class `baton-logo-light` shows in the light theme, one with `baton-logo-dark` in the dark one: give the light theme a dark logo, and the images an `alt`. |
+| `SITE_TITLE` | `"Baton"` | The title of the pages and of the login. |
+| `INDEX_TITLE` | `"Site administration"` | Shown above the greeting of the dashboard. |
+| `SUPPORT_HREF` | Baton's issues | The "Support" link of the footer. |
+| `COPYRIGHT`, `POWERED_BY` | Otto srl | The footer (HTML). |
+| `CONFIRM_UNSAVED_CHANGES` | `True` | The save bar marks unsaved changes, and leaving the page asks first. It compares the values of the fields, so a widget that writes its field only on save is not seen. |
+| `SHOW_MULTIPART_UPLOADING` | `True` | An overlay while a form uploads files. |
+| `ENABLE_IMAGES_PREVIEW` | `True` | A preview of the uploaded images in the forms. |
+| `IMAGE_PREVIEW_WIDTH` | `200` | Its width, in pixels. |
+| `CHANGEFORM_FIXED_SUBMIT_ROW` | `True` | The save bar stays at the bottom of the window. |
+| `GROUP_TRANSLATED_FIELDS` | `True` | The versions of a field in several languages (django-modeltranslation) share a row. |
+| `MENU_ALWAYS_COLLAPSED` | `False` | The sidebar starts as a rail of icons, until the user chooses. |
+| `MENU_SECTIONS_ALWAYS_OPEN` | `False` | The sections of the sidebar are plain headings, always open. |
+| `MESSAGES_TOASTS` | `False` | The admin messages as toasts: `True` for all, or their levels (`["warning", "error"]`). |
+| `LOGIN_SPLASH` | `None` | An image filling the left half of the login on wide screens. |
+| `FORCE_THEME` | `None` | `"light"` or `"dark"`: no choice of the theme for the users. |
+| `AVATAR` | `None` | A callable (or its dotted path) `user -> url or None`: the avatar of the user in the header, else their initial. Baton keeps no avatar itself. |
+| `THEME` | `None` | The theme of the admin, see [Themes](#themes). |
+| `SEARCH_FIELD` | `None` | A search of your own in the command palette, see [Search Field](#search-field). |
+| `MENU` | the apps | The sidebar, see [Menu](#menu). |
+| `BATON_CLIENT_ID`, `BATON_CLIENT_SECRET`, `AI` | `None` | Baton AI, see [Baton AI](#baton-ai). |
 
-* `SITE_HEADER`, `COPYRIGHT`, `POWERED_BY`: Safe for HTML content.
-* `SUPPORT_HREF`: URL for a support link.
-* `CONFIRM_UNSAVED_CHANGES` (Default: `True`): Shows an "unsaved changes" mark in the save bar and prompts if leaving a dirty form. (*Note: compares the values of the fields, so a widget that writes its field only on save is not seen.*)
-* `SHOW_MULTIPART_UPLOADING` (Default: `True`): Shows spinner on multipart form submission.
-* `ENABLE_IMAGES_PREVIEW` (Default: `True`): Displays image previews. Customize with `.baton-image-preview` CSS.
-* `CHANGELIST_FILTERS_IN_MODAL` (Default: `False`): If `True`, filters are in a modal.
-* `CHANGELIST_FILTERS_ALWAYS_OPEN` (Default: `False`): If `True` (and modal filters `False`), filters are open by default.
-* `CHANGELIST_FILTERS_FORM` (Default: `False`): If `True`, treats filters as a form.
-* `CHANGEFORM_FIXED_SUBMIT_ROW` (Default: `True`): Fixes submit row at the bottom.
-* `COLLAPSABLE_USER_AREA`: If `True`, user area in sidebar is initially collapsed. (Check docs for default).
-* `MENU_ALWAYS_COLLAPSED` (Default: `False`): If `True`, menu is collapsed by default.
-* `MENU_TITLE` (Default: `'Menu'`): Sidebar menu title.
-* `MESSAGES_TOASTS` (Default: `False`): Use toasts for admin messages (`True` for all, or list like `['warning', 'error']`). Toasts slide in from the top right, remain visible until dismissed with the close button, and stay in view when scrolling.
-* `GRAVATAR_DEFAULT_IMG` (Default: `'retro'`): Fallback Gravatar image.
-* `GRAVATAR_ENABLED` (Default: `True`): Show user Gravatar.
-* `LOGIN_SPLASH`: Path to login page background image.
-* `FORCE_THEME` (Default: `None`): `'light'` or `'dark'` to force theme.
-* `BATON_CLIENT_ID`, `BATON_CLIENT_SECRET`: Subscription keys for AI features from [baton.sqrt64.it](https://baton.sqrt64.it).
-* `IMAGE_PREVIEW_WIDTH` (Default: `200`): Width (px) for `BatonAiImageField` preview.
+### <a name="menu">Menu</a>
 
-### <a name="ai-configuration">AI Configuration</a>
-
-Django Baton integrates AI to assist with content creation and management.
-
-**Available Models (in `baton.ai.AIModels`):**
-
-* `BATON_GPT_4O`, `BATON_GPT_5_4`: For translations, summarizations, corrections, tag suggestions.
-* `BATON_GPT_4O_MINI`: Default for non-image text tasks (including tag suggestions) and image vision.
-* `BATON_GPT_3_5_TURBO`, `BATON_GPT_4_TURBO`: Retired by the provider. A configuration that still asks for them gets `BATON_GPT_4O_MINI`, with a warning.
-* `BATON_GPT_IMAGE_1_5`: Default for image generation.
-
-**Configuration:**
-Set preferred models in `BATON['AI']`:
+Without `MENU`, the sidebar lists the apps and their models. `MENU` makes it your own: a tuple of voices.
 
 ```python
-"AI": {
-    "IMAGES_MODEL": AIModels.BATON_GPT_IMAGE_1_5,
-    "VISION_MODEL": AIModels.BATON_GPT_4O_MINI,
-    "TAG_SUGGESTIONS_MODEL": AIModels.BATON_GPT_4O_MINI,
-    # ... etc.
-}
-```
-
-Or use a function path via `"MODELS": "myapp.utils.get_ai_models_config"`.
-
-**Translations:**
-Requires `django-modeltranslation`. Enable and set model:
-
-```python
-'BATON_CLIENT_ID': 'your_client_id',
-'BATON_CLIENT_SECRET': 'your_client_secret',
-'AI': {
-    'ENABLE_TRANSLATIONS': True,
-    'TRANSLATIONS_MODEL': AIModels.BATON_GPT_4O,
-    # ...
-},
-```
-
-> **Note:** Review AI translations. Long text translations may require increased server timeouts.
-
-**Corrections:**
-
-```python
-'AI': {
-    'ENABLE_CORRECTIONS': True,
-    'CORRECTIONS_MODEL': AIModels.BATON_GPT_4O,
-    'CORRECTION_SELECTORS': [
-        "textarea",
-        "input[type=text]:not(.vDateField):not(.vTimeField):not([name*=name]):not([name*=slug]):not([name*=code]):not([name*=url]):not([name*=email]):not([name*=password]):not([name*=subject_location])"
-    ],
-    # ...
-},
-```
-
-An icon appears near fields matching selectors for corrections. Ctrl + Left Click also triggers.
-![AI Corrections Screenshot](docs/images/ai-corrections.png)
-
-**Summarizations, Tag Suggestions, Image Vision & Generation:**
-Detailed in the [Baton AI In-Depth](#baton-ai-in-depth) section.
-
-### <a name="menu-configuration">Menu Configuration</a>
-
-Customize the sidebar via `BATON['MENU']`.
-
-**Item Types:**
-
-* `title`: Section header.
-  * `label`, `apps` (optional), `perms` (optional), `children` (optional), `default_open` (optional), `icon` (optional Material Symbol).
-* `app`: Links to a Django app.
-  * `name` (lowercase app label), `label` (optional), `icon` (optional), `models` (optional tuple to customize model list), `default_open` (optional).
-* `model`: Links to a model's changelist.
-  * `name` (lowercase model name), `app` (lowercase app label), `label` (optional), `icon` (optional).
-* `free`: Custom link.
-  * `label`, `url`, `icon` (optional), `perms` (optional), `re` (optional regex for active highlighting), `children` (optional), `default_open` (optional).
-
-> Children of items that themselves have children are ignored.
-
-**Collapsed Sidebar:**
-
-On desktop the sidebar can be collapsed to the icons of the first level voices, using the toggle at the bottom of the screen; the browser remembers the choice.
-
-* Voices with children, and the voices that follow a `title` without children, open in a panel next to their icon on hover (on click on touch devices).
-* The user links open in the same way hovering the avatar.
-* First level voices without an `icon` show their initial, so set an `icon` on every first level voice for the best result.
-
-The toggle is not available when `MENU_ALWAYS_COLLAPSED` is `True`.
-
-### <a name="search-field-configuration">Search Field Configuration</a>
-
-Add an autocomplete search field to the sidebar .
-
-![Search Field Screenshot](docs/images/search-field.png)
-
-```python
-'SEARCH_FIELD': {
-    'label': 'Search contents...', # Placeholder
-    'url': '/api/admin_search/',   # Your search API endpoint
-}
-```
-
-Your API at `url` receives a `text` GET parameter and should return JSON:
-
-```json
-{
-    "length": 1,
-    "data": [
-        { "label": "Search Result Label", "url": "/admin/path/to/item/", "icon": "search" }
-    ]
-}
-```
-
-Example Django view for the search API:
-
-```python
-# views.py
-from django.http import JsonResponse
-from django.contrib.admin.views.decorators import staff_member_required
-# from myapp.models import YourModel # Your model
-
-@staff_member_required
-def admin_search_api(request):
-    text = request.GET.get('text', None)
-    response_data = []
-    # Implement your search logic here
-    # Example:
-    # if text:
-    #     items = YourModel.objects.filter(title__icontains=text)[:10]
-    #     for item in items:
-    #         response_data.append({
-    #             'label': str(item),
-    #             'url': f'/admin/myapp/yourmodel/{item.id}/change/', # Adjust URL
-    #             'icon': 'article', # Material Symbol name
-    #         })
-    return JsonResponse({'length': len(response_data), 'data': response_data})
-```
-
-## 🤖 <a name="baton-ai-in-depth">Baton AI In-Depth</a>
-
-AI features require `BATON_CLIENT_ID` and `BATON_CLIENT_SECRET`. See [AI Configuration](#ai-configuration) for model selection.
-
-Baton uses `baton.sqrt64.it` APIs to generate responses, but the endpoints base path can be changed with the setting:
-
-```python
-BATON = {
-    # ...
-    "BATON_AI_API_BASE_PATH": "http://localhost:1323",
-    # ...
-}
-```
-
-In such case you should implement your own endpoints for the AI features.
-
-### Automatic Translations
-
-If `ENABLE_TRANSLATIONS` is `True` and `django-modeltranslation` is used, a "Translate" button appears on forms with translatable fields. Rich text editors take part through an adapter, see [Rich Text Editors](#rich-text-editors).
-
-### Corrections
-
-If `ENABLE_CORRECTIONS` is `True`, an icon near text fields (matching `CORRECTION_SELECTORS`) and the fields of [rich text editors](#rich-text-editors) triggers AI correction. Differences are shown in a modal.
-
-### Text Summarization
-
-Define `baton_summarize_fields` in your `ModelAdmin`:
-
-```python
-# admin.py
-class MyModelAdmin(admin.ModelAdmin):
-    # ...
-    baton_summarize_fields = {
-        "source_field_name_it": [{ # e.g., 'body_it'
-            "target": "target_field_name_it", # e.g., 'summary_it'
-            "words": 140, # Approximate
-            "useBulletedList": True,
-            "language": "it", # Optional, defaults to Django's current language
-        },
-        # ... more targets for the same source field ...
-        ],
-    }
-```
-
-A button appears under each target field (even in another tab than the source) to generate its summary; with an empty source field it shows an alert instead. Parameters (`words`, `useBulletedList`) can be edited in the UI. Rich text editors take part through an adapter, see [Rich Text Editors](#rich-text-editors).
-
-### Tag Suggestions
-
-Define `baton_tag_suggestion_fields` in your `ModelAdmin` to let the AI suggest tags for a `ManyToManyField`, using the other fields of the same change form as context:
-
-```python
-# admin.py
-class MyModelAdmin(admin.ModelAdmin):
-    # ...
-    baton_tag_suggestion_fields = {
-        "tags": {                                  # a ManyToManyField
-            "source_fields": ["title", "summary", "body"],
-            "label_field": "name",
-            "max_suggestions": 8,
-            "allow_new": True,
-        },
-    }
-```
-
-Clicking the generated button sends the `source_fields` values and the existing tag labels to Baton AI. Existing tags are always preferred and returned by id, so the form selects the original related objects instead of creating duplicates. New tag candidates can be selected in the confirmation modal; when selected, Baton creates the related tag objects server-side before adding them to the form.
-
-Optional parameters:
-
-* `source_fields`: fields used as context for the suggestions.
-* `label_field`: field used as the tag label (defaults to `name`, `title`, `label` or `slug` when available).
-* `max_suggestions`: maximum number of suggestions (default `8`).
-* `allow_new`: whether new tag labels can be suggested (default `True`).
-* `existing_limit`: maximum number of existing tags sent as candidates (default `300`).
-* `preselect_min_confidence`: existing tags are always shown, but only those whose AI confidence is at least this value are preselected in the modal (default `0.8`).
-
-Tag suggestions always use the project default language (`MODELTRANSLATION_DEFAULT_LANGUAGE`, or the first of `LANGUAGES`); it is not configurable per field. When `django-modeltranslation` is used, `source_fields` may use base field names (Baton tries the exact field first, then the localized variants), and new tags are created with the default language label copied into all language fields. The model used can be set via `TAG_SUGGESTIONS_MODEL` (see [AI Configuration](#ai-configuration)).
-
-### Image Generation
-
-Use `BatonAiImageField` in your model:
-
-```python
-# models.py
-from baton.fields import BatonAiImageField
-from django.db import models
 from django.utils.translation import gettext_lazy as _
 
-class MyMediaModel(models.Model):
-    ai_generated_image = BatonAiImageField(
-        verbose_name=_("AI Generated Image"),
-        upload_to="ai_images/",
-        subject_location_field='image_subject_location', # Optional: for subject focus
-        alt_field="image_alt_text" # Optional: for AI-generated alt text (see Image Vision)
-    )
-    image_subject_location = models.CharField(max_length=7, default="50,50", blank=True)
-    image_alt_text = models.CharField(max_length=255, blank=True)
+"MENU": (
+    {
+        "type": "title",
+        "label": _("System"),
+        "apps": ("auth",),
+        "icon": "settings",
+        "default_open": True,
+        "children": [
+            # no label: the name of the model, translated by Django
+            {"type": "model", "name": "user", "app": "auth", "icon": "user"},
+            {"type": "model", "name": "group", "app": "auth", "icon": "users"},
+        ],
+    },
+    {"type": "title", "label": _("Content"), "apps": ("news",)},
+    {"type": "model", "name": "news", "app": "news", "icon": "newspaper"},
+    {
+        "type": "app",
+        "name": "shop",
+        "icon": "shopping-cart",
+        "models": ({"name": "product", "icon": "package"}, {"name": "order", "icon": "receipt"}),
+    },
+    {
+        "type": "free",
+        "label": _("Reports"),
+        "url": "/admin/reports/",
+        "re": r"^/admin/reports/",
+        "perms": ("shop.view_order",),
+        "icon": "chart-column",
+    },
+)
 ```
 
-A button near the field opens a modal to generate images from text prompts.
-Alternatively, for standard `ImageField`s, add generation capability with JavaScript:
+| Type | Keys |
+|---|---|
+| `title` | `label`; `apps` and `perms` (shown only to who may see them); `children` (its own voices, else it heads the voices that follow it); `default_open`; `icon` |
+| `app` | `name` (the app label); `label` (default: the name of the app); `models` (default: all of them); `default_open`; `icon` |
+| `model` | `name` and `app`; `label` (default: the plural name of the model); `icon` |
+| `free` | `label`, `url`; `perms`; `re` (a regex of the paths where it is the current voice); `children`, `default_open`; `icon` |
 
-```html
-<script>
-    Baton.AI.addImageGeneration('{{ widget.name }}'); // widget.name of the ImageField
-</script>
-```
+* The icons are [Lucide](https://lucide.dev/icons/) names. A voice without one gets the icon of its type; the Material Symbols names of Baton 5 menus are mapped where possible.
+* Use `gettext_lazy` for the labels, or leave them out for apps and models: their names come translated by Django.
+* The menu is built by the server (`baton.menu.MenuBuilder`), only with what the user may see, and marks the current voice.
+* Every titled section opens and closes, and the browser remembers it; the section of the current page is open. `MENU_SECTIONS_ALWAYS_OPEN` keeps them open.
+* On wide screens the sidebar collapses to a rail of icons (the button at its bottom): the voices with children open in a panel beside it.
 
-Set `ENABLE_IMAGE_GENERATION` to `False` in the `AI` settings to remove the button (and refuse the requests to the image generation endpoint): `BatonAiImageField` keeps the alt text generation and the subject location. It defaults to `True`.
+### <a name="search-field">Search Field</a>
 
-Integrates `django-subject-imagefield` features for subject location. Configure preview width via `IMAGE_PREVIEW_WIDTH` in `BATON` settings.
-
-### Image Vision
-
-Generate `alt` text for images.
-
-1. **Using `BatonAiImageField`**:
-    Set `alt_field`, `alt_chars` (optional), `alt_language` (optional) attributes on the field. Works primarily for images within inlines.
-
-    ```python
-    # models.py
-    image = BatonAiImageField(upload_to="news/", alt_field="image_alt_text", alt_chars=100)
-    image_alt_text = models.CharField(max_length=150, blank=True)
-    ```
-
-2. **Using `ModelAdmin` configuration**:
-    Define `baton_vision_fields` in your `ModelAdmin`:
-
-    ```python
-    # admin.py
-    class MyModelAdmin(admin.ModelAdmin):
-        # ...
-        baton_vision_fields = {
-            #id_form-0-image": [{ // CSS selector for the image field (can target inlines)
-            "#id_image_field_name": [{ // Key must be a CSS selector targeting the image input or its preview
-                "target": "name_of_alt_text_field", // Name of a CharField in the same model/form
-                "chars": 80,                            // Optional: max characters (default 100)
-                "language": "en",                       // Optional: language for description
-            }],
-        }
-    ```
-
-    A button appears near the specified image field. Clicking it populates the `target` field with the AI-generated description.
-
-### Stats Widget
-
-Display a widget showing AI feature usage statistics on your admin dashboard. Add the following to your admin index template (typically `admin/index.html` that you override):
-
-```django
-{% load baton_tags %}
-
-{% baton_ai_stats %}
-```
-
-![Baton AI Stats Widget](docs/images/baton-ai-stats.png)
-
-### <a name="rich-text-editors">Rich Text Editors</a>
-
-Baton AI reads and writes the value of every field it works on. Native inputs and textareas need nothing. A rich text editor keeps its content elsewhere (an iframe, its own model, a JSON of blocks), so it takes part through an **editor adapter**: a small object that tells Baton which fields the editor manages and how to read and write them. Baton has no adapter built in.
-
-#### <a name="baton-ai-editor-js">Editor.js (recommended)</a>
-
-[django-editor-js](https://github.com/otto-torino/django-editor-js) (`dj-editor-js` on PyPI) is the editor we recommend with Baton, and the only one that works out of the box: its widget loads its own adapter, so translations, corrections and summaries work on its fields with nothing to configure. Install both apps and enable the AI:
+`SEARCH_FIELD` adds a search of your own to the command palette: while the user types, its results show under "Search results".
 
 ```python
-INSTALLED_APPS = [
-    "baton",
-    "editor_js",
-    # ...
-    "baton.autodiscover",
-]
+"SEARCH_FIELD": {"label": "Search contents", "url": "/admin/search/"},
+```
+
+The view receives the text as `?text=` and answers with JSON:
+
+```python
+from django.contrib.admin.views.decorators import staff_member_required
+from django.http import JsonResponse
+
+
+@staff_member_required
+def admin_search(request):
+    text = request.GET.get("text", "")
+    news = News.objects.filter(title__icontains=text)[:10] if text else []
+    data = [{"label": str(item), "url": f"/admin/news/news/{item.pk}/change/"} for item in news]
+    return JsonResponse({"length": len(data), "data": data})
+```
+
+## <a name="themes">🎨 Themes</a>
+
+Baton's look follows GitHub's Primer, in light and dark ("dimmed"); the user picks light, dark or the one of the system from their menu (unless `FORCE_THEME`). A theme gives the admin your colors:
+
+| Value | What it sets |
+|---|---|
+| Primary color (and its dark version) | The main buttons (Save, Add). |
+| Accent color (and its dark version) | Links, focus, selection, the current voice. |
+| Corner radius | `none`, `small`, `medium` (the default) or `large`. |
+| Density | `comfortable` or `compact` (lower fields, buttons and rows). |
+| Font | A font family list (the project loads the font). |
+| Extra CSS | Anything else, with the `--baton-*` variables below. |
+
+Baton derives the shades of the two colors (hover, subtle backgrounds, lighter links on a dark background), so one color works in both themes; the dark versions, when given, replace them in the dark theme.
+
+**In the admin:** *Baton → Admin themes* (`BatonTheme`). The active one applies to every page. Its change form shows the whole page in the theme being edited, and previews every value, the extra CSS too, while it changes.
+
+![A theme being edited](docs/screenshots/theme-light.png)
+
+**In the settings:** `BATON["THEME"]`, with the keys `PRIMARY`, `ACCENT`, `PRIMARY_DARK`, `ACCENT_DARK`, `RADIUS`, `DENSITY`, `FONT` and `CSS`. An active `BatonTheme` replaces each value it has. Invalid colors and fonts are ignored.
+
+```python
+"THEME": {
+    "PRIMARY": "#0f766e",
+    "ACCENT": "#0e7490",
+    "RADIUS": "large",
+    "CSS": ":root { --baton-sidebar-bg: #0b3a46; --baton-sidebar-fg: #e3f3f7; }",
+},
+```
+
+**CSS variables.** The extra CSS (or a stylesheet of the project) redefines these variables, under `:root` for the light theme and `:root[data-theme='dark']` for the dark one:
+
+| Variables | What they set |
+|---|---|
+| `--baton-canvas`, `--baton-surface`, `--baton-muted`, `--baton-inset` | the backgrounds of the page and of the boxes |
+| `--baton-overlay` | popovers, dialogs, the palette |
+| `--baton-header-bg`, `--baton-underline` | the header, the line under the current tab |
+| `--baton-fg`, `--baton-fg-muted`, `--baton-fg-subtle` | text |
+| `--baton-border`, `--baton-border-muted`, `--baton-border-strong`, `--baton-control-border` | borders, the box of checkboxes |
+| `--baton-btn-bg`, `--baton-btn-hover`, `--baton-btn-border` | buttons |
+| `--baton-hover`, `--baton-selected`, `--baton-counter-bg` | hover, selection, counters |
+| `--baton-sidebar-bg`, `--baton-sidebar-fg`, `--baton-sidebar-fg-muted`, `--baton-sidebar-border`, `--baton-sidebar-hover`, `--baton-sidebar-active-bg`, `--baton-sidebar-overlay` | the sidebar: its own colors, which replace the ones of the page inside it (a dark sidebar on a light page) |
+| `--baton-success`, `--baton-warning`, `--baton-danger`, `--baton-info` | status colors |
+| `--baton-radius`, `--baton-font-sans`, `--baton-font-mono` | the radius scale, the fonts |
+
+The full list, with Baton's values, is in [`theme.css`](baton/static/baton/app/src/styles/theme.css).
+
+**Templates of your own** (includes, custom pages) can use Baton's components: `b-btn`, `b-btn-primary`, `b-btn-danger`, `b-input`, `b-select`, `b-card`, `b-badge`, `b-tag`, `b-kbd`, and the icons with `{% load baton_tags %}{% baton_icon "name" "classes" %}`.
+
+## <a name="navigation">🧭 Navigation</a>
+
+* **Command palette:** Ctrl+K / Cmd+K, the search field of the header, or `/` where the page has no search of its own. It finds the pages of the menu and of the admin, "Add …" for the models the user can add, the objects they changed lately, the pinned pages, your `SEARCH_FIELD`, and commands (theme, sidebar, view site, change password, log out). Arrows to move, Enter to go.
+
+    ![The command palette](docs/screenshots/palette-light.png)
+
+* **Breadcrumbs** in the header. Beside the model, a button switches between the models of its app; on a change form, beside the object, one switches between the objects of the model: the first 20, and a search with the `search_fields` of its admin.
+* **Pinned and recent pages:** the pin next to the title of a list or of a form keeps the page at the top of the sidebar; the last pages visited are there too. The browser keeps them, and shows them in the current language.
+* **Sidebar:** collapses to a rail of icons on wide screens, becomes a drawer on small ones.
+* **Dashboard:** a greeting, the apps as boxes with "Add" on their models, and your recent actions.
+
+## <a name="changelist">📊 Changelist</a>
+
+The list: the search above it, the filters in a drawer (the button "Filters", with the count of the active ones), the active filters as chips that remove them, a bar for the bulk actions while rows are selected, the yes / no values as icons, the pagination with the choice of the page size.
+
+![The filters drawer](docs/screenshots/filters-light.png)
+
+### <a name="list-filters">List Filters</a>
+
+Long filters (more than 8 choices) become a select by themselves. Baton also has:
+
+**Input filters**, a text field:
+
+```python
+from baton.admin import InputFilter
+
+
+class TitleFilter(InputFilter):
+    parameter_name = "title"
+    title = "title"
+
+    def queryset(self, request, queryset):
+        if self.value() is not None:
+            return queryset.filter(title__icontains=self.value())
+```
+
+**Dropdown filters**, a select whatever the number of choices:
+
+| Django | Baton |
+|---|---|
+| `SimpleListFilter` | `SimpleDropdownFilter` |
+| `AllValuesFieldListFilter` | `DropdownFilter` |
+| `ChoicesFieldListFilter` | `ChoicesDropdownFilter` |
+| `RelatedFieldListFilter` | `RelatedDropdownFilter` |
+| `RelatedOnlyFieldListFilter` | `RelatedOnlyDropdownFilter` |
+
+```python
+from baton.admin import ChoicesDropdownFilter, RelatedDropdownFilter
+
+list_filter = (("status", ChoicesDropdownFilter), ("category", RelatedDropdownFilter))
+```
+
+**Multiple choice filters**, a list of checkboxes:
+
+```python
+from baton.admin import MultipleChoiceListFilter
+
+
+class StatusFilter(MultipleChoiceListFilter):
+    title = "status"
+    parameter_name = "status__in"
+
+    def lookups(self, request, model_admin):
+        return News.Status.choices
+```
+
+### <a name="columns-and-page-size">Columns and Page Size</a>
+
+* The button "Columns" hides and shows the columns of the list; the browser remembers the choice. `baton_cl_hidden_columns = ("datetime",)` hides some at first.
+* `BatonListPerPageMixin` lets the user choose the page size among `list_per_page_choices`:
+
+    ```python
+    from baton.admin import BatonListPerPageMixin
+
+
+    class NewsAdmin(BatonListPerPageMixin, admin.ModelAdmin):
+        list_per_page = 20
+        list_per_page_choices = [20, 50, 100]
+    ```
+
+### <a name="changelist-includes">Changelist Includes</a>
+
+Templates of your own in the list, with the context of the changelist:
+
+```python
+class NewsAdmin(admin.ModelAdmin):
+    baton_cl_includes = [
+        ("news/admin_cl_top.html", "top"),        # in the list, at the top
+        ("news/admin_cl_below.html", "below"),    # below the list
+    ]  # positions: top, bottom, above, below
+    baton_cl_filters_includes = [
+        ("news/admin_filters_top.html", "top"),   # in the filters drawer: top, bottom
+    ]
+    baton_cl_object_tools_include = ("news/admin_cl_tools.html", "left")  # an <li> of the tools: left, right
+```
+
+### <a name="changelist-row-attributes">Changelist Row Attributes</a>
+
+`baton_cl_rows_attributes(request, cl)` returns a JSON object of HTML attributes for rows (or other elements) of the list; the keys are the primary keys of the objects:
+
+```python
+import json
+
+
+class NewsAdmin(admin.ModelAdmin):
+    def baton_cl_rows_attributes(self, request, cl):
+        data = {}
+        for news in cl.queryset.filter(published=False):
+            data[news.pk] = {"class": "row-warning", "title": "Not published yet"}
+        return json.dumps(data)
+```
+
+* `class` adds classes: `row-success`, `row-info`, `row-warning`, `row-danger` color the row (Baton 5's `table-*` classes still work).
+* `selector` finds another element (default: the row of the object), `getParent` its parent to change (default `tr`, `False` for the element itself). The other keys are attributes.
+
+### <a name="sortable-changelist">Sortable Changelist</a>
+
+Order the rows by dragging them, for a model ordered by an integer field:
+
+```python
+from baton.admin import BatonSortableMixin
+
+
+class CategoryAdmin(BatonSortableMixin, admin.ModelAdmin):  # the mixin first
+    list_display = ("name", "position")
+    sortable_field = "position"
+```
+
+* The column becomes a handle: drag the row, or use the arrow keys on it. The order is saved at once, with `bulk_update` (no `save()` nor signals for the reordered objects).
+* The rows can be dragged while the list is ordered by the field, ascending; with filters, a search or pages, the visible rows swap their places.
+* The field is read only in the form, new objects go to the end, and it cannot be in `list_editable` (check `baton.E002`). Users without the change permission see the values only.
+
+## <a name="change-form">📝 Change Form</a>
+
+The form: the fieldsets as boxes with their title and description above, the labels above the fields, the save bar at the bottom (Ctrl+S / Cmd+S saves and continues), the first field with an error focused.
+
+![A change form with tabs](docs/screenshots/changeform-light.png)
+
+* The versions of a field in several languages (django-modeltranslation) share a row.
+* Yes / no fields are a segmented control "No | Yes", and groups of radios (`radio_fields`) a segmented control of their choices.
+* A counter of words and characters under every textarea; a preview of the uploaded images; the date and time fields with their shortcuts and a calendar in Baton's style.
+
+### <a name="form-tabs">Form Tabs</a>
+
+Tabs for fieldsets and inlines, from the classes of the fieldsets:
+
+```python
+class NewsAdmin(admin.ModelAdmin):
+    inlines = [AttachmentsInline, VideosInline]
+    fieldsets = (
+        ("Main", {
+            "fields": ("title", "body"),
+            "classes": (
+                "baton-tabs-init",                    # required, on the first fieldset
+                "baton-tab-fs-flags",                 # a tab for the fieldset with tab-fs-flags
+                "baton-tab-inline-attachments",       # a tab for an inline (its model or related name)
+                "baton-tab-group-fs-media--inline-videos",  # a tab with a fieldset and an inline
+            ),
+        }),
+        ("Flags", {"fields": ("published",), "classes": ("tab-fs-flags",)}),
+        ("Media", {"fields": ("image",), "classes": ("tab-fs-media",)}),
+    )
+    baton_tab_icons = {"main-tab": "file-text", "fs-flags": "flag", "inline-attachments": "paperclip"}
+```
+
+* `order-N` on the first fieldset is the position of its own tab; `tab-fs-none` keeps a fieldset outside the tabs; the other fieldsets join the first tab.
+* `baton_tab_icons` gives each tab a Lucide icon, keyed as the tabs (`main-tab`, `fs-NAME`, `inline-NAME`, `group-…`), or use a `tab-icon-NAME` class on a fieldset.
+* A tab with errors opens first, and the hash of the URL keeps the tab (`#fs-flags`) across a "save and continue".
+
+### <a name="form-includes">Form Includes</a>
+
+Templates of your own around the fields of the form, with `original` in their context:
+
+```python
+class NewsAdmin(admin.ModelAdmin):
+    baton_form_includes = [
+        ("news/admin_title_hint.html", "title", "right"),
+        ("news/admin_body_notes.html", "body", "above"),
+    ]  # positions: top, bottom (in the row), above, below (around it), right (beside the field)
+    baton_form_object_tools_include = ("news/admin_form_tools.html", "left")  # an <li> of the tools: left, right
+```
+
+### <a name="inlines">Inlines</a>
+
+* Each object of a stacked inline is a box of its own, with a header: its name, a summary of its fields, a toggle and a menu (delete, restore, move). Tabular inlines keep their table, with the same menu.
+* `classes = ("collapse-entry",)` starts the existing objects collapsed, `"expand-first"` keeps the first one open; the new ones and the ones with errors stay open.
+* An editable `position`, `sort_order` or `order` field is hidden and the objects move by dragging, with the arrow keys or with Move up / Move down. The model orders by that field.
+
+## <a name="baton-ai">🤖 Baton AI</a>
+
+Baton AI (a subscription of [baton.sqrt64.it](https://baton.sqrt64.it)) adds to the forms:
+
+* **Translations** of the fields of django-modeltranslation: the button "Translate" fills the empty languages.
+* **Corrections:** a button beside the label of the text fields (or Ctrl/Cmd + click on the field) proposes a corrected text, with the differences.
+* **Summaries** of a field into another (`baton_summarize_fields`).
+* **Tag suggestions** for a tag field from the other fields (`baton_tag_suggestion_fields`).
+* **Images:** generation, and alt text from the image (`BatonAiImageField`, with a subject to crop around).
+
+```python
+from baton.ai import AIModels
 
 BATON = {
     "BATON_CLIENT_ID": os.getenv("BATON_CLIENT_ID"),
@@ -584,795 +515,114 @@ BATON = {
     "AI": {
         "ENABLE_TRANSLATIONS": True,
         "ENABLE_CORRECTIONS": True,
+        "ENABLE_IMAGE_GENERATION": True,
+        "TRANSLATIONS_MODEL": AIModels.BATON_GPT_4O,
+        "CORRECTIONS_MODEL": AIModels.BATON_GPT_4O_MINI,
+        # the fields with corrections: by default the textareas and the text inputs
+        # whose name is not of names, slugs, codes, urls, emails or passwords
+        "CORRECTION_SELECTORS": ["textarea", "input[type=text]:not([name*=slug])"],
     },
 }
 ```
 
-Then use an `EditorJSField` on your model (translatable with `django-modeltranslation`, or as a summarization target) and the AI buttons appear as for any other field. The adapter converts the blocks of Editor.js to HTML and back, so the AI sees clean prose; blocks without text (images, tables, embeds…) are not sent to the AI.
+A field with `spellcheck="false"` never gets the correction. The models (`baton.ai.AIModels`) can also come from a function: `"MODELS": "myapp.ai.models_config"`. Errors and empty answers show as toasts.
 
-The editor runs in an iframe that loads the stylesheets of your site (`EDITOR_JS["CSS_FILES"]`), so the content looks as it will on the site. For the same reason it keeps the colors of the site in the dark theme of Baton: if the site is light only, so is the editor.
+**Rich text editors** take part through an editor adapter. [django-editor-js](https://github.com/otto-torino/django-editor-js) (`dj-editor-js`) brings its own and works out of the box: it is the editor we recommend. For others (TinyMCE, CKEditor…), an adapter in a static file loaded by the `Media` of the admin registers with `Baton.AI.registerEditorAdapter({...})`.
 
-#### <a name="editor-adapters">Other editors: write an adapter</a>
+Everything about Baton AI, the summaries, the tags, the images and the adapters (with examples for TinyMCE and CKEditor) is in the [AI documentation](docs/ai.rst).
 
-An adapter is a plain object:
+## <a name="javascript">🧩 JavaScript</a>
+
+Baton loads one script in the `<head>`: `window.Baton` exists right away, so the scripts of a project (in the `extrahead` block, or in the `Media` of an admin) configure it, and Baton starts by itself once the page is parsed.
+
+**Events**, with `Baton.Dispatcher.register(event, callback)`: the callback gets the data of the event; registered after its event ran, it is called at once:
+
+| Event | When | Data |
+|---|---|---|
+| `onReady` | Baton is ready | `{ page }` |
+| `onMenuReady` | the menu is ready | |
+| `onTabsReady` | the tabs of the form are ready | `{ tabs }` |
+| `onTabChanged` | a tab is shown | `{ tabId, panel }` |
+| `onSidebarToggle` | the sidebar collapses or expands | `{ collapsed }` |
+| `onPinnedChange` | a page is pinned or unpinned | `{ pinned }` |
+| `onPaletteOpen`, `onPaletteRun` | the palette opens, runs an item | |
 
 ```js
-Baton.AI.registerEditorAdapter({
-  // a label, for debugging
-  name: 'my-editor',
-  // the ids of the fields the editor manages (the ids of their textareas)
-  getFields: () => [],
-  // the content of a field, or undefined if the editor does not manage it
-  getValue: (fieldId) => undefined,
-  // sets the content: true if the editor manages the field, false otherwise
-  setValue: (fieldId, value) => false,
-  // shows the check mark (an Element) of a field found correct: true if handled
-  setCorrect: (fieldId, mark) => false,
-  // optional: the element wrapping the editor, or null; the AI buttons of the field go after it
-  getWidget: (fieldId) => null,
-  // optional: a row under the editor, or null; the AI buttons of the field go at its start
-  getFooter: (fieldId) => null,
+Baton.Dispatcher.register('onReady', ({ page }) => {
+  if (page === 'change_form') console.log('a change form')
 })
 ```
 
-Adapters are asked in the order they were registered, and the first one that manages a field answers. The fields are asked for every time, so an editor that starts after Baton, as most do, is seen too.
+**The page**: `Baton.page()` returns its type: `dashboard`, `app_index`, `changelist`, `add_form`, `change_form`, `changehistory`, `delete_confirmation`, `login`, `logout`, `password_change`, `password_change_success`, `admindocs` or `default`. `Baton.detectPageHook = (detect) => …` gives a type to pages of your own.
 
-#### <a name="editor-adapter-loading">Where to load an adapter</a>
+**Toasts:** `Baton.notify(level, message)`, with `level` among `debug`, `info`, `success`, `warning`, `error`; it returns the toast.
 
-Put the adapter in a **static file** and load it with the `Media` of the admin that uses the editor. The testapp does so for TinyMCE, on the description of the categories:
-
-```python
-# news/admin.py
-from tinymce.widgets import TinyMCE
-
-
-@admin.register(Category)
-class CategoryAdmin(admin.ModelAdmin):
-    formfield_overrides = {models.TextField: {"widget": TinyMCE(attrs={"cols": 80, "rows": 12})}}
-
-    class Media:
-        js = ("app/tinymce_baton_adapter.js",)
-```
+**Dialogs:** `Baton.Modal`, a native `<dialog>`:
 
 ```js
-// app/static/app/tinymce_baton_adapter.js
-(function () {
-  'use strict'
-
-  const editor = (fieldId) => (window.tinyMCE ? window.tinyMCE.get(fieldId) : null)
-
-  window.Baton.AI.registerEditorAdapter({
-    name: 'tinymce',
-    getFields: () => (window.tinyMCE ? window.tinyMCE.get().map((instance) => instance.id) : []),
-    getValue: (fieldId) => editor(fieldId)?.getContent(),
-    setValue: (fieldId, value) => {
-      if (!editor(fieldId)) return false
-      editor(fieldId).setContent(value)
-      return true
-    },
-    setCorrect: (fieldId, mark) => {
-      if (!editor(fieldId)) return false
-      document.getElementById(fieldId).parentElement.after(mark)
-      return true
-    },
-    getWidget: (fieldId) => (editor(fieldId) ? editor(fieldId).getContainer() : null),
-  })
-})()
+const modal = new Baton.Modal({
+  title: 'Export',
+  content: '<p>Export the selected rows?</p>',  // or url: '/admin/export/'
+  actionBtnLabel: 'Export',
+  actionBtnCb: (event, modal) => { /* … */ modal.close() },
+  size: 'md',  // sm, md, lg, xl
+})
+modal.open()
 ```
 
-Why a static file in the `Media`:
+**The palette:** `Baton.palette.register({ label, url, group, detail, keywords })`, or `action: () => …` instead of `url`.
 
-- **It works under a Content Security Policy.** A CSP blocks an inline `<script>` unless it carries the nonce of the request; a static file is allowed by `script-src 'self'`.
-- **It loads only where the editor is.** The other pages neither download it nor register an adapter that would find nothing.
-- **No template to override.** Baton loads its script in the `<head>`, before the `extrahead` block where Django puts the media of the form, so `window.Baton` exists when the file runs.
-- **It loads once.** Django merges the media of a page: an adapter listed by an admin and by its inlines, or by two widgets, is loaded a single time.
+**Icons:** `Baton.icon('name', 'classes')` returns the svg of a Lucide icon among the ones Baton bundles.
 
-If you write the widget of the editor, put the adapter in the `Media` of the widget instead, as django-editor-js does: every form with the widget gets it, and nobody has to remember it. Since such a widget may also be used outside Baton, the file then registers only when Baton is there:
+**Translations:** `Baton.translations = { key: 'text' }` replaces a string of Baton's JS (see `baton/i18n.py` for the keys).
 
-```js
-if (window.Baton?.AI) window.Baton.AI.registerEditorAdapter(adapter)
-```
+## <a name="translations">🌐 Translations</a>
 
-If the editor is on almost every page, the file can also be loaded for the whole admin, from your `admin/base_site.html` (still as a file, not inline):
+Baton is translated in Italian, Spanish and Persian; the strings of its JS are translated by Django too, in the same catalogs. Persian and the other right-to-left languages get a mirrored layout.
 
-```django
-{% extends "admin/base_site.html" %}
-{% load static %}
+## <a name="content-security-policy">🔒 Content Security Policy</a>
 
-{% block extrahead %}
-  {{ block.super }}
-  <script src="{% static 'app/my_editor_baton_adapter.js' %}"></script>
-{% endblock %}
-```
+Baton runs under a nonce based [Content Security Policy](https://docs.djangoproject.com/en/stable/ref/csp/): enable `django.middleware.csp.ContentSecurityPolicyMiddleware` and the `django.template.context_processors.csp` context processor, and allow `CSP.NONCE` in `script-src` and `style-src`. Baton puts the nonce on its scripts and styles; in your templates add `{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}` to the `<script>` and `<style>` you write, or better load files. See the [CSP docs](docs/csp.rst) for a complete policy.
 
-To check that an adapter works, open a form with the editor and ask Baton in the console of the browser:
+## <a name="tests">🧪 Tests</a>
 
-```js
-Baton.AI.getEditorAdapters().map((adapter) => adapter.name) // ['tinymce']
-Baton.AI.getEditorFields() // ['id_description']
-```
-
-An adapter for django-ckeditor (CKEditor 4), to put in a static file as above:
-
-```js
-(function () {
-  'use strict'
-
-  const instance = (fieldId) => (window.CKEDITOR ? window.CKEDITOR.instances[fieldId] : null)
-  const widget = (fieldId) => (instance(fieldId) ? document.getElementById(fieldId).closest('.django-ckeditor-widget') : null)
-
-  window.Baton.AI.registerEditorAdapter({
-    name: 'ckeditor',
-    getFields: () => (window.CKEDITOR ? Object.keys(window.CKEDITOR.instances) : []),
-    getValue: (fieldId) => instance(fieldId)?.getData(),
-    setValue: (fieldId, value) => {
-      if (!instance(fieldId)) return false
-      instance(fieldId).setData(value)
-      return true
-    },
-    setCorrect: (fieldId, mark) => {
-      if (!widget(fieldId)) return false
-      widget(fieldId).after(mark)
-      return true
-    },
-    getWidget: widget,
-  })
-})()
-```
-
-Baton 5 had `Baton.AI.*Hook` functions for this, defined in an inline script of `admin/base_site.html`: they are gone, see [MIGRATION.md](MIGRATION.md) for how each one becomes a method of an adapter.
-
-## 📄 <a name="page-detection">Page Detection</a>
-
-Baton identifies current admin page types (e.g., `change_form`, `changelist`) using regex on `location.pathname`. You can customize this for custom URLs. Define `Baton.detectPageHook` in `admin/base_site.html` **before** `init_baton.js`:
-
-```html
-{{ conf|json_script:"baton-config" }} {# Assuming conf is your BATON settings dict passed to template #}
-<script src="{% static 'baton/app/dist/baton.min.js' %}"></script>
-<script>
-(function () {
-    Baton.detectPageHook = function (defaultDetectFn) {
-        if (/newschange/.test(location.pathname)) { // Example: custom URL part
-            return 'change_form';
-        }
-        return defaultDetectFn(); // Fallback to Baton's default detection
-    };
-})();
-</script>
-<script src="{% static 'baton/js_snippets/init_baton.js' %}"></script>
-```
-
-**Available Page Types:** `dashboard`, `admindocs`, `login`, `logout`, `password_change`, `password_change_success`, `add_form`, `change_form`, `changelist`, `filer`, `default`.
-
-## 📡 <a name="signals">Signals</a>
-
-Baton emits JavaScript events using its dispatcher. Register listeners **before** `Baton.init()`.
-
-```html
-<script>
-(function ($) { // jQuery is available as $ via Baton
-    Baton.Dispatcher.register('onReady', function () { console.log('BATON IS READY'); });
-    Baton.Dispatcher.register('onMenuReady', function () { console.log('BATON MENU IS READY'); });
-    Baton.Dispatcher.register('onNavbarReady', function () { console.log('BATON NAVBAR IS READY'); });
-    Baton.Dispatcher.register('onTabsReady', function () { console.log('BATON TABS ARE READY'); });
-    Baton.Dispatcher.register('onTabChanged', function (evtName, tabData) { console.log('BATON TAB CHANGED', tabData); });
-    Baton.Dispatcher.register('onMenuError', function () { console.error('BATON MENU FAILED TO LOAD'); });
-})(Baton.jQuery); // Pass Baton's jQuery instance
-</script>
-<script src="{% static 'baton/js_snippets/init_baton.js' %}"></script>
-```
-
-**Events:**
-
-* `onReady`: Baton JS fully initialized.
-* `onNavbarReady`: Navbar rendered.
-* `onMenuReady`: Menu rendered (often last, due to async fetch).
-* `onTabsReady`: Form tabs rendered.
-* `onTabChanged`: Active form tab changed.
-* `onMenuError`: Menu content failed to load.
-
-## 🧩 <a name="js-utilities">JS Utilities</a>
-
-Baton exports JS modules for use in your custom admin scripts.
-
-### Dispatcher
-
-A singleton Mediator pattern implementation.
-
-```javascript
-// Register callback
-Baton.Dispatcher.register('myCustomEvent', function (eventName, eventData) {
-    console.log('Event ' + eventName + ' fired with data: ', eventData);
-});
-
-// Emit event
-Baton.Dispatcher.emit('myCustomEvent', { message: 'Hello Baton!' });
-```
-
-### Modal
-
-Create Bootstrap modals programmatically.
-![Modal Screenshot](docs/images/modals.png)
-
-```javascript
-// Example Modal Configuration Object:
-// let config = {
-//     title: 'My modal title',
-//     subtitle: 'My subtitle', // optional
-//     content: '<p>my html content</p>', // alternative to url
-//     url: '/my/url', // fetches content via AJAX; alternative to content.
-//     hideFooter: false, // optional
-//     showBackBtn: false, // optional, show a back button
-//     backBtnCb: function () {}, // optional, back button click callback
-//     actionBtnLabel: 'save', // optional, default 'save'
-//     actionBtnCb: null, // optional, action button callback
-//     onUrlLoaded: function () {}, // optional, callback after AJAX content loads
-//     size: 'lg', // optional: sm, md, lg, xl
-//     onClose: function () {} // optional, callback when modal closes
-// };
-
-let myModal = new Baton.Modal({
-    title: 'My Modal Title',
-    content: '<p>Some HTML content for the modal body.</p>',
-    size: 'lg' // Example size
-});
-
-myModal.open();
-// myModal.close();
-// myModal.toggle();
-// myModal.update({ title: 'New Modal Title', content: '<p>Updated content here.</p>' });
-```
-
-### Notify
-
-`Baton.notify(level, message)` shows a toast for something that happens after the page has loaded, as the outcome of a request: the same toast as the admin messages, which stays until dismissed. `level` is one of `debug`, `info`, `success`, `warning` or `error`; the message is plain text. It returns the element of the toast, to dismiss it from the code.
-
-```javascript
-const toast = Baton.notify('success', 'Order saved');
-// dismiss it, for example before showing the next outcome
-toast.querySelector('.btn-close').click();
-```
-
-## 🌐 <a name="js-translations">JS Translations</a>
-
-Baton includes `en` and `it` translations for its JS messages. It detects user locale from `<html>` tag's `lang` attribute. Add/override translations by defining `Baton.translations` **before** `Baton.init()`:
-
-```javascript
-// Place in admin/base_site.html before init_baton.js
-Baton.translations = {
-  // Default English, override or add other locales
-  en: {
-    unsavedChangesAlert: 'You have some unsaved changes.',
-    uploading: 'Uploading...',
-    filter: 'Filter',
-    close: 'Close',
-    save: 'Save',
-    search: 'Search',
-    cannotCopyToClipboardMessage: 'Cannot copy to clipboard, please do it manually: Ctrl+C, Enter',
-    retrieveDataError: 'There was an error retrieving the data',
-    lightTheme: 'Light theme',
-    darkTheme: 'Dark theme'
-  },
-  it: { // Example for Italian
-    unsavedChangesAlert: 'Ci sono modifiche non salvate.',
-    uploading: 'Caricamento...',
-    // ... other Italian translations
-  }
-  // Add other locales as needed, e.g. 'es': { ... }
-};
-```
-
-Baton defaults to `en` if a translation for the user's locale is not found.
-
-## 📊 <a name="list-filters">List Filters</a>
-
-![List Filters Screenshot](docs/images/filters.png)
-
-### Input Text Filters
-
-Create text input filters in your `ModelAdmin`. (Adapted from [this article](https://medium.com/@hakibenita/how-to-add-a-text-filter-to-django-admin-5d1db93772d8)).
-
-```python
-# admin.py
-from baton.admin import InputFilter
-from django.contrib import admin # If not already imported
-
-class MyModelIdFilter(InputFilter):
-    parameter_name = 'id' # URL query parameter
-    title = 'ID'          # Display title for the filter
-
-    def queryset(self, request, queryset):
-        if self.value() is not None:
-            # Ensure value is treated as expected type, e.g., int for ID
-            try:
-                search_term = int(self.value())
-                return queryset.filter(id=search_term)
-            except ValueError:
-                return queryset.none() # Or handle error appropriately
-        return queryset
-
-class MyModelAdmin(admin.ModelAdmin):
-    list_display = ('id', 'name', 'other_field') # Example
-    list_filter = (MyModelIdFilter, 'other_field')
-```
-
-### Dropdown Filters
-
-Provides dropdown versions of standard Django admin list filters if a filter has at least 3 options. (Inspired by `django-admin-list-filter-dropdown`).
-
-| Django Admin Filter      | Baton Equivalent            |
-| :----------------------- | :-------------------------- |
-| `SimpleListFilter`       | `SimpleDropdownFilter`      |
-| `AllValuesFieldListFilter` | `DropdownFilter`            |
-| `ChoicesFieldListFilter` | `ChoicesDropdownFilter`     |
-| `RelatedFieldListFilter` | `RelatedDropdownFilter`     |
-| `RelatedOnlyFieldListFilter`| `RelatedOnlyDropdownFilter` |
-
-Usage:
-
-```python
-# admin.py
-from baton.admin import DropdownFilter, RelatedDropdownFilter, ChoicesDropdownFilter
-# from myapp.models import MyModel, MyRelatedModel # Your models
-
-class MyModelAdmin(admin.ModelAdmin):
-    # list_display = ('name', 'char_field', 'choice_field', 'foreign_key_field') # Example
-    list_filter = (
-        ('char_field', DropdownFilter), # For CharField, TextField etc.
-        ('choice_field', ChoicesDropdownFilter), # For fields with choices
-        ('foreign_key_field', RelatedDropdownFilter), # For ForeignKey, ManyToManyField
-    )
-```
-
-### Multiple Choice Filters
-
-Filter on multiple options for a field.
-
-```python
-# admin.py
-from baton.admin import MultipleChoiceListFilter
-# from myapp.models import News # Assuming News model with Status choices
-
-class NewsStatusListFilter(MultipleChoiceListFilter):
-    title = 'Status'
-    parameter_name = 'status__in' # Query parameter for __in lookup
-
-    def lookups(self, request, model_admin):
-        # Example assuming News.Status has .choices attribute
-        # return News.Status.choices
-        return (('draft', 'Draft'), ('published', 'Published'), ('archived', 'Archived')) # Example choices
-
-class NewsAdmin(admin.ModelAdmin):
-    # list_display = ('title', 'status') # Example
-    list_filter = (NewsStatusListFilter, 'publication_date')
-```
-
-## ➕ <a name="changelist-includes">Changelist Includes</a>
->
-> Requires browser support for HTML `<template>` tags.
-
-Embed custom templates within the changelist page.
-
-```python
-# admin.py
-# from django.contrib import admin # If using @admin.register
-# from myapp.models import News # Your model
-
-# @admin.register(News)
-class NewsAdmin(admin.ModelAdmin):
-    # ...
-    baton_cl_includes = [
-        ('myapp/admin_includes/cl_top_banner.html', 'top'),
-        ('myapp/admin_includes/cl_below_table.html', 'below'),
-    ]
-```
-
-![Changelist Includes Screenshot](docs/images/baton-cl-includes.png)
-
-**Positions:**
-
-| Position | Description                                     |
-| :------- | :---------------------------------------------- |
-| `top`    | Inside changelist form, at the top.             |
-| `bottom` | Inside changelist form, at the bottom.          |
-| `above`  | Above the entire changelist form.               |
-| `below`  | Below the entire changelist form.               |
-
-Changelist view context variables are available in your included template.
-
-**Object Tools Includes:**
-Inject templates into the object tools bar (top right of changelist). Templates are injected inside a `<ul>`.
-
-```python
-# admin.py
-class NewsAdmin(admin.ModelAdmin):
-    # ...
-    baton_cl_object_tools_include = ('myapp/admin_includes/custom_cl_action.html', 'left') # or 'right'
-```
-
-## ☰ <a name="changelist-filters-includes">Changelist Filters Includes</a>
->
-> Requires browser support for HTML `<template>` tags.
-
-Embed custom templates within the changelist filter container.
-
-```python
-# admin.py
-class NewsAdmin(admin.ModelAdmin):
-    # ...
-    baton_cl_filters_includes = [
-        ('myapp/admin_includes/filters_top_custom_filter.html', 'top'),
-        ('myapp/admin_includes/filters_bottom_info.html', 'bottom'),
-    ]
-```
-
-![Changelist Filters Includes Screenshot](docs/images/baton-cl-filters-includes.png)
-
-**Positions:**
-
-| Position | Description                                          |
-| :------- | :--------------------------------------------------- |
-| `top`    | Inside filter container, at the top.                 |
-| `bottom` | Inside filter container, at the bottom.              |
-
-Changelist view context variables are available.
-
-## ↔️ <a name="changelist-row-attributes">Changelist Row Attributes</a>
->
-> Requires browser support for HTML `<template>` tags.
-
-Add HTML attributes (classes, `data-*`, `title`, etc.) to elements in the changelist table (rows, cells).
-![Changelist Row Attributes Screenshot](docs/images/baton-cl-row-attributes.png)
-
-1. Define `baton_cl_rows_attributes` method in your `ModelAdmin`. It takes `request` and `cl` (changelist instance) as arguments.
-2. Return a JSON string dictionary. Keys usually match instance IDs. Values are dicts specifying attributes and selectors.
-
-```python
-# admin.py
-import json
-from django.utils.safestring import mark_safe
-# from myapp.models import News # Assuming News model
-
-class NewsAdmin(admin.ModelAdmin):
-    list_display = ('title', 'get_category_display', 'status') # Use the method name
-
-    def get_category_display(self, instance):
-        # Helper for targeting specific cells if needed by selector
-        if instance.category: # Check if category exists
-            return mark_safe(f'<span class="category-span-{instance.category.id}">{instance.category.name}</span>')
-        return "-" # Fallback if no category
-    get_category_display.short_description = 'Category'
-    get_category_display.admin_order_field = 'category' # Optional: if you want to allow ordering
-
-    def baton_cl_rows_attributes(self, request, cl):
-        data = {}
-        # Example 1: Add 'table-info' class to rows of news items in category ID 2
-        for news_item in cl.queryset.filter(category__id=2):
-            data[str(news_item.id)] = { # Ensure key is string for JSON
-                'class': 'table-info',
-            }
-
-        # Example 2: More complex - target a specific cell for a specific news item
-        # This example assumes you want to style a cell for a news item with ID=1 and category_id=1
-        try:
-            news_to_style = cl.queryset.get(id=1, category__id=1) # More specific lookup
-            data[f"customkey_cell_{news_to_style.id}"] = { # Key can be arbitrary if selector is specific
-                'class': 'table-success font-weight-bold', # Example: bold success
-                'data-category-name': news_to_style.category.name if news_to_style.category else '',
-                'title': f'Special: {news_to_style.title}',
-                # This selector targets the span created by get_category_display
-                # It assumes the changelist renders the output of get_category_display in a cell
-                'selector': f'#result_list tr input[name=_selected_action][value="{news_to_style.pk}"] ~ td .category-span-{news_to_style.category_id}',
-                'getParent': 'td', # Applies attributes to the parent <td> of the found span
-            }
-        except cl.model.DoesNotExist: # Or your specific model DoesNotExist
-            pass # Item not found, or doesn't match criteria
-
-        return json.dumps(data)
-```
-
-**Rules for the returned dictionary values:**
-
-* **Keys:** Typically the primary key of the model instance (as a string). If using a custom `selector` that doesn't rely on the instance ID, the key can be any unique string.
-* **`selector`** (optional): CSS selector to find the target element.
-  * Default: `'#result_list tr input[name=_selected_action][value="' + key + '"]'` (targets the checkbox for the row of instance `key`). This works if `actions` are enabled.
-* **`getParent`** (optional):
-  * Default: `'tr'` (attributes are applied to the row).
-  * You can specify another selector (e.g., `'td'`, `'.field-my_field'`) to find a parent of the element matched by `selector`.
-  * Set to `false` (boolean, not string) or an empty string to apply attributes directly to the element matched by `selector`.
-* **Other keys:** Treated as HTML attributes to be added to the target element.
-
-## ↕️ <a name="sortable-changelist">Sortable Changelist</a>
-
-Order the rows of a changelist by dragging them, for models ordered by an integer field such as `position`.
-
-```python
-# admin.py
-from baton.admin import BatonSortableMixin
-
-class CategoryAdmin(BatonSortableMixin, admin.ModelAdmin):  # the mixin comes first
-    list_display = ('name', 'position')
-    sortable_field = 'position'
-
-# models.py
-class Category(models.Model):
-    name = models.CharField(max_length=50)
-    position = models.PositiveIntegerField(default=1)
-
-    class Meta:
-        ordering = ('position', 'pk')
-```
-
-* The column of the field becomes a handle with the value beside it, read only (the column is added first when the field is not in `list_display`). Clicking its header orders the list by the field.
-* The order is saved as soon as a row is dropped, then the page reloads with the new values and a confirmation message. On the handle, the up and down arrow keys move the row; the order is saved when they stop.
-* The rows can be dragged only while the changelist is ordered by the field, ascending. Ordered by another column, the handles are disabled and a notice links back to the order by the field.
-* With filters, a search or pagination, the visible rows swap the places they already had: the others keep theirs. Then all the rows, also the ones the queryset of the admin hides, are numbered from 1.
-* The field is read only in the change form, and new objects go to the end of the list. It cannot be in `list_editable` (check `baton.E002`); if there are unsaved changes in the `list_editable` fields, a drop is undone and asks to save them first.
-* Users without the change permission see the values without the handles.
-
-The order is saved with `bulk_update`: `save()` and the `pre_save`/`post_save` signals are not called for the reordered objects.
-
-## 📑 <a name="form-tabs">Form Tabs</a>
-
-![Form Tabs Screenshot](docs/images/tabs.png)
-Organize your admin forms with tabs for fieldsets and inlines. Titles are derived automatically.
-
-**Configuration (in `ModelAdmin.fieldsets` or `ModelAdmin.inlines`):**
-
-```python
-# admin.py
-# from myapp.models import Attribute, Feature # Your models
-
-# class AttributeInline(admin.StackedInline):
-#     model = Attribute # Your model
-#     extra = 1
-
-# class FeatureInline(admin.StackedInline):
-#     model = Feature # Your model
-#     extra = 1
-
-class ItemAdmin(admin.ModelAdmin):
-    # list_display = ('label', 'description', 'main_feature')
-    # inlines = [AttributeInline, FeatureInline] # Order of inlines matters for grouping
-
-    fieldsets = (
-        ('Main Info', { # This fieldset will be the first tab (or part of it)
-            'fields': ('label', 'description'),
-            'classes': ('baton-tabs-init', 'order-0', 'baton-tab-group-main--inline-attribute'),
-            # 'baton-tabs-init': REQUIRED on the first fieldset to enable tabs.
-            # 'order-X': (Optional) Defines the tab order for this fieldset. Default 0.
-            # 'baton-tab-inline-MODELNAME': Creates a tab for the inline 'attribute' (lowercase model name).
-            # 'baton-tab-fs-CUSTOMNAME': Creates a tab for this fieldset (Main Info -> content_tab).
-            # 'baton-tab-group-GROUPNAME--item1type-ITEMNAME--item2type-ITEMNAME': Creates a group tab.
-            #    GROUPNAME is arbitrary. ITEMNAME can be fs-FIELDSETNAME or inline-INLINEMODELNAME.
-            #    Example: 'baton-tab-group-overview--fs-main_info--inline-attribute'
-            #    This creates a group tab named "Overview" containing the "Main Info" fieldset and the "Attribute" inline.
-            'description': 'This is the main information for the item.'
-        }),
-        ('Content Details', {
-            'fields': ('text', ),
-            'classes': ('baton-tab-fs-content', ), # This fieldset becomes a tab named "Content"
-            'description': 'Detailed content for the item.'
-        }),
-        ('Technical Specs', {
-            'fields': ('main_feature', ),
-            # This fieldset is part of a group tab defined in the "Main Info" fieldset:
-            # e.g. 'baton-tab-group-main--inline-attribute--fs-tech--inline-feature' in 'Main Info' would group this.
-            'classes': ('baton-tab-fs-tech', ),
-            'description': 'Technical specifications and features.'
-        }),
-    )
-```
-
-**Rules for Tab Classes (applied to a fieldset's `classes` tuple):**
-
-* **`baton-tabs-init`**: **Required** on the *first* fieldset definition to activate the tabbing system.
-* **`order-X`**: (Optional, on the first fieldset) Sets the display order of the tab generated by the first fieldset itself. `X` is a number (e.g., `order-0`, `order-1`).
-* **`baton-tab-inline-MODELNAME`**: Creates a separate tab for the inline whose model is `MODELNAME` (lowercase). If you used `related_name` for the inline, use `baton-tab-inline-RELATEDNAME`.
-* **`baton-tab-fs-CUSTOMNAME`**: Creates a separate tab for the fieldset that *also* has the class `tab-fs-CUSTOMNAME`. `CUSTOMNAME` is an arbitrary name you choose.
-* **`baton-tab-group-GROUPNAME--item1type-ITEM1NAME--item2type-ITEM2NAME...`**: Creates a group tab.
-  * `GROUPNAME` is an arbitrary name for your tab.
-  * `itemXtype` is either `fs` (for fieldset) or `inline`.
-  * `ITEMXNAME` is your `CUSTOMNAME` (for fieldsets) or `MODELNAME`/`RELATEDNAME` (for inlines).
-  * Example: `baton-tab-group-overview--fs-main_content--inline-attributes`
-* Fieldsets without a `baton-tab-fs-*` class that are *not* part of a group will be appended to the first tab.
-* To make a fieldset *always visible* (not part of any tab), add the class `tab-fs-none` to that fieldset.
-
-**Other Tab Features:**
-
-* If a form field has an error, the first tab containing that field is automatically opened.
-* Deep link to a tab by adding its hash to the URL (e.g., `#inline-feature`, `#fs-content`, `#group-overview--fs-main_content--inline-attributes`). The hash is derived from the tab class names.
-
-## 📎 <a name="form-includes">Form Includes</a>
->
-> Requires browser support for HTML `<template>` tags.
-
-Embed custom templates near specific fields in change forms.
-
-```python
-# admin.py
-class NewsAdmin(admin.ModelAdmin):
-    # ...
-    baton_form_includes = [
-        ('myapp/admin_includes/datetime_helper.html', 'publication_date', 'top'),
-        ('myapp/admin_includes/content_notes.html', 'body_content', 'above'),
-        ('myapp/admin_includes/field_icon.html', 'title', 'right'),
-    ]
-```
-
-![Form Includes Screenshot](docs/images/baton-form-includes.png)
-
-**Positions:**
-
-| Position | Description                                  |
-| :------- | :------------------------------------------- |
-| `top`    | Inside the field's form row, at the top.     |
-| `bottom` | Inside the field's form row, at the bottom.  |
-| `above`  | Above the field's form row.                  |
-| `below`  | Below the field's form row.                  |
-| `right`  | Inline, to the right of the input field.     |
-
-The `{{ original }}` object (the model instance) is available in your included template. Works with tabs.
-
-**Object Tools Includes:**
-Inject templates into the object tools bar (top right of change form). Templates are injected inside a `<ul>`.
-
-```python
-# admin.py
-class NewsAdmin(admin.ModelAdmin):
-    # ...
-    baton_form_object_tools_include = ('myapp/admin_includes/custom_object_action.html', 'left') # or 'right'
-```
-
-![Form Object Tools Includes Screenshot](docs/images/baton_form_object_tools_include.png)
-
-## 🤏 <a name="collapsable-stacked-inlines">Collapsable Stacked Inlines</a>
-
-![Collapsable Stacked Inlines Screenshot](docs/images/collapsable_stackedinline.png)
-Every `StackedInline` entry has a header with its name, a plain-text summary
-of its fields, a toggle for its form and a menu to delete or restore it.
-Tabular inlines keep their table, with the same menu at the end of each row in
-place of the "Delete?" column. Changes are saved with the parent form.
-
-Add `collapse-entry` to the inline's `classes` to have the existing entries
-collapsed when the page opens; without it, they start expanded:
-
-```python
-# admin.py
-class VideoInline(admin.StackedInline):
-    # model = Video # Your model
-    extra = 1
-    classes = ('collapse-entry', ) # Can be combined with Django's 'collapse'
-```
-
-The forms of the new entries (the `extra` ones and the ones added with the "Add another" button) and the entries with errors stay expanded.
-
-To have the first entry expanded by default:
-
-```python
-# admin.py
-class VideoInline(admin.StackedInline):
-    # model = Video # Your model
-    extra = 1
-    classes = ('collapse-entry', 'expand-first')
-```
-
-In stacked and tabular inlines alike, an editable numeric `position`,
-`sort_order` or `order` field is hidden and enables dragging,
-arrow-key movement and Move up/Move down actions. The model must order by that
-field.
-
-Rows are dragged with SortableJS and move in the page, so a moved row reloads
-the widgets it holds in iframes: an editor that keeps its value in the form
-field as it changes loses nothing, one that writes it only on submit loses the
-unsaved text of that row.
-
-## 🎨 <a name="themes-customization">Themes & Customization</a>
-
-Easily customize Baton's appearance:
-
-1. **CSS Variables:**
-    Create a `baton/css/root.css` file in one of your app's static directories (ensure this app is listed *before* `baton` in `INSTALLED_APPS`). Override any CSS variables defined in Baton's default [root.css](https://github.com/otto-torino/django-baton/tree/master/baton/static/baton/css/root.css).
-    Example:
-
-    ```css
-    /* myapp/static/baton/css/root.css */
-    :root {
-      --bs-primary: #FF6347;
-      --bs-primary-rgb: 255,99,71;
-      --baton-sidebar-active-bg: #FF6347;
-    }
-    ```
-
-2. **Admin Themes:**
-    Create and manage themes directly from the admin site at `/admin/baton/batontheme/`. Only one theme can be active. Its CSS content (which should define CSS variables) will override the `baton/css/root.css` file.
-    > **Caution:** Theme content is marked safe and injected as-is. Be careful.
-    > ✨ Find ready-to-use themes at [django-baton-themes](https://github.com/otto-torino/django-baton-themes).
-
-3. **Heavy Customization (Recompiling JS App):**
-    For changes to primary/secondary Bootstrap colors or extensive modifications, you can recompile Baton's JavaScript application.
-    ![Customization Screenshot](docs/images/customization.png)
-    1. Clone `django-baton`.
-    2. Navigate to `django-baton/baton/static/baton/app/`.
-    3. Run `npm install`.
-    4. Edit `src/styles/_variables.scss` (and other SCSS/JS files as needed).
-    5. Run `npm run compile`.
-    6. Copy the compiled `dist/baton.min.js` to your project: `YOUR_APP/static/baton/app/dist/`.
-    7. Ensure `YOUR_APP` is listed *before* `baton` in `INSTALLED_APPS`.
-
-    For live development with automatic recompilation:
-    1. `cd django-baton/baton/static/baton/app/`
-    2. Run `npm run dev:baton` (starts Webpack dev server, usually on `http://localhost:8080`).
-    3. In your project's `admin/base_site.html` (you might need to override it), change the script source to point to the dev server:
-
-        ```html
-        {# <script src="{% static 'baton/app/dist/baton.min.js' %}"></script> #}
-        <script src="http://localhost:8080/static/baton/app/dist/baton.min.js"></script>
-        ```
-
-    Now, changes in the JS app will auto-update, just refresh your Django admin page.
-
-## 🧪 <a name="tests">Tests</a>
-
-Baton includes unit and end-to-end (e2e) tests using Selenium. To run e2e tests, ensure the test application (found in the `testapp` directory of the Baton repository) is running on `localhost:8000`.
-
-## 💻 <a name="development">Development</a>
-
-To contribute or develop locally:
-
-1. **Set up the test app:**
-
-    ```bash
-    cd testapp
-    python3 -m venv .virtualenv
-    source .virtualenv/bin/activate # On Windows: .virtualenv\Scripts\activate
-    pip install -e .. # django-baton itself
-    pip install Django
-    pip install -r test-requirements.txt
-    cd app
-    python manage.py migrate
-    python manage.py createsuperuser # If needed
-    python manage.py runserver
-    ```
-
-    (Default login after `createsuperuser`: `admin` / `admin`, or as you defined).
-
-2. **Enable live JS recompilation for development:**
-    * In `testapp/app/templates/admin/base_site.html`, switch the script source to Webpack dev server:
-
-        ```html
-        {# <script src="{% static 'baton/app/dist/baton.min.js' %}"></script> #}
-        <script src="http://localhost:8080/static/baton/app/dist/baton.min.js"></script>
-        ```
-
-    * In a new terminal, navigate to Baton's frontend app directory and start the dev server:
-
-        ```bash
-        cd /path/to/your/django-baton/baton/static/baton/app/
-        npm install
-        npm run dev # For continuous development, watches for changes
-        ```
-
-    Changes to Baton's frontend app will now auto-recompile. Refresh your browser to see them.
-
-### Commands
-
-Install `invoke` and `sphinx_rtd_theme` in your Python environment for documentation generation:
+The `testapp` directory is a Django project with Baton, for the development and the tests:
 
 ```bash
-pip install invoke sphinx_rtd_theme
+cd testapp/app
+python manage.py test app.tests.test_config app.tests.test_views app.tests.test_urls app.tests.test_theme   # unit
+pip install -r ../requirements-e2e.txt && python -m playwright install --with-deps chromium
+python manage.py test app.tests.test_e2e_index app.tests.test_e2e_menu   # end-to-end, with Playwright
 ```
 
-To generate documentation locally (from the root directory of the `django-baton` repository):
+The end-to-end tests start their own server, with the data of `app/fixtures/e2e.json`. The full list is in `.github/workflows/tests.yml`.
+
+## <a name="development">💻 Development</a>
 
 ```bash
-invoke docs
+cd testapp
+python3 -m venv .virtualenv && source .virtualenv/bin/activate
+pip install -e .. Django -r test-requirements.txt
+cd app && python manage.py migrate && python manage.py runserver   # user admin, password admin
 ```
 
-## 🤝 <a name="contributing">Contributing</a>
+The frontend is in `baton/static/baton/app` (Vite, Tailwind CSS 4, plain JavaScript):
 
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull requests. We welcome contributions!
+```bash
+cd baton/static/baton/app
+npm install
+npm run watch   # rebuild dist/baton.js and dist/baton.css on every change
+npm run dev     # the same, with the server of the testapp
+npm run lint
+npm run build   # the production build
+```
 
-## 🌟 <a name="star-history">Star History</a>
+The Python code is type checked with `PYTHONPATH=. mypy` from the root; the documentation builds with `pip install invoke sphinx_rtd_theme && invoke docs`.
+
+## <a name="contributing">🤝 Contributing</a>
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for the code of conduct and the process for submitting pull requests.
+
+## <a name="star-history">🌟 Star History</a>
 
 [![Star History Chart](https://api.star-history.com/svg?repos=otto-torino/django-baton&type=Date)](https://star-history.com/#otto-torino/django-baton&Date)

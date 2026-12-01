@@ -41,9 +41,10 @@ def csp_settings():
         "SECURE_CSP": {
             "default-src": [CSP.SELF],
             "script-src": [CSP.SELF, CSP.NONCE],
-            "style-src": [CSP.SELF, CSP.NONCE, "https://fonts.googleapis.com"],
+            "style-src": [CSP.SELF, CSP.NONCE],
             "style-src-attr": [CSP.UNSAFE_INLINE],
-            "font-src": [CSP.SELF, "https://fonts.gstatic.com"],
+            # Baton 6 asks nothing of Google: no fonts.googleapis.com, no fonts.gstatic.com
+            "font-src": [CSP.SELF],
             "img-src": [CSP.SELF, "data:", "https:"],
         },
     }

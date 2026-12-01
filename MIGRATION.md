@@ -144,8 +144,10 @@ project may have to act on. It grows with the rewrite.
 - `baton.min.js` is now `baton/app/dist/baton.js`, with `baton.css` next to it.
 - `Baton.jQuery` and `window.bootstrap` are gone. Django's own jQuery is still
   there for its widgets, as `django.jQuery`.
-- `Baton.Dispatcher` keeps `register(event, callback)` and `emit(event, data)`.
-  A callback registered after `onReady` fired runs right away.
+- `Baton.Dispatcher` keeps `register(event, callback)` and `emit(event, data)`,
+  but a callback gets only the data of the event (`callback(data)`), no longer
+  its name first (`callback(eventName, data)`). A callback registered after
+  `onReady` fired runs right away.
 - `Baton.init()` is called by Baton itself; calling it again does nothing.
 - `Baton.translations` overrides any string of Baton's JS by key, as before;
   the strings themselves are now translated by Django (`baton/i18n.py`).

@@ -1,42 +1,61 @@
 Installation
-===============
+============
 
-Using pip
+Baton 6 needs Django 6.1 or later (and so Python 3.12 or later).
+
+1. **Install it:**
+
+   .. code-block:: bash
+
+       pip install django-baton
+
+2. **Add it to** ``INSTALLED_APPS``: ``baton`` **before** ``django.contrib.admin``, and ``baton.autodiscover`` **last**:
+
+   .. code-block:: python
+
+       # settings.py
+       INSTALLED_APPS = [
+           # ...
+           "baton",  # before django.contrib.admin
+           "django.contrib.admin",
+           # ...
+           "baton.autodiscover",  # the last one
+       ]
+
+3. **Run the migrations** (the themes of the admin):
+
+   .. code-block:: bash
+
+       python manage.py migrate
+
+4. **Update the URLs:** import ``admin`` from ``baton.autodiscover``, and include Baton's URLs:
+
+   .. code-block:: python
+
+       # urls.py
+       from baton.autodiscover import admin
+       from django.urls import include, path
+
+       urlpatterns = [
+           path("admin/", admin.site.urls),
+           path("baton/", include("baton.urls")),
+       ]
+
+Why two entries?
+----------------
+
+``baton`` comes before ``django.contrib.admin`` because it overrides the admin's templates. ``baton.autodiscover`` comes last because it replaces the admin site with Baton's (``BatonAdminSite``, which reads ``SITE_HEADER`` and the other settings), copying the models every app has already registered with Django's site: so your apps register as usual.
+
+Templates
 ---------
 
-1. Install the last available version::
+Baton overrides Django's admin templates (``admin/base.html``, the list, the form, the login...) and keeps their blocks. A project overriding ``admin/base_site.html`` extends Baton's one and fills only the blocks it changes:
 
-    pip install django-baton
+.. code-block:: django
 
-2. Add ``baton`` and ``baton.autodiscover`` to your ``INSTALLED_APPS``::
-
-    INSTALLED_APPS = (
-        # ...
-        'baton',
-        'django.contrib.admin',
-        # ... (place baton.autodiscover at the very end)
-        'baton.autodiscover',
-    )
-
-.. important:: ``baton`` must be placed before ``django.contrib.admin`` and ``baton.autodiscover`` as the last app.
-
-3. Run migrations::
-
-    $ python manage.py migrate
-
-4. Replace django.contrib.admin in your project urls, and add baton urls::
-
-    from baton.autodiscover import admin
-    from django.urls import path, include
-
-    urlpatterns = [
-        path('admin/', admin.site.urls),
-        path('baton/', include('baton.urls')),
-
-    ]
-
-
-Why two installed apps?
-^^^^^^^^^^^^^^^^^^^^^^^
-
-The first baton has to be placed before the ``django.contrib.admin`` app, because it overrides 3 templates and resets all css. The ``baton.autodiscover`` entry is needed as the last installed app in order to register all applications for the admin. I decided to create a custom ``AdminSite`` class, in order to allow the customization of some variables the django way (``site_header``, ``index_title``, ...). I think this is a good approach, better than customizing this vars overwriting the orignal templates. The problem is that when creating a custom ``AdminSite``, you should register manually all the apps. I didn't like this, so I wrote this autodiscover module, which automatically registers all the apps already registered with the django default ``AdminSite``. In order to do this, all the apps must be already registered, so it comes as the last installed app.
+    {% extends "admin/base_site.html" %}
+    {% load static %}
+    {% block extrahead %}
+      {{ block.super }}
+      <script src="{% static 'myapp/admin.js' %}"></script>
+    {% endblock %}
