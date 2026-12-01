@@ -29,7 +29,36 @@ controller('filters-drawer', (drawer) => {
   on(drawer, 'click', 'a[href]', () => storage('set', location.pathname))
   on(drawer, 'change', 'select', () => storage('set', location.pathname))
   on(drawer, 'submit', 'form', () => storage('set', location.pathname))
+  // django-admin-rangefilter navigates by itself, with no submit
+  on(drawer, 'click', 'input[type="submit"], input[type="reset"]', () => storage('set', location.pathname))
+
+  // Django places its calendar and clock by the page, beside the button: in
+  // the drawer, fixed at the edge of the window, they would go out of it.
+  // Django stops the click on the button: it is caught on its way down, the
+  // box placed once Django opened it.
+  drawer.addEventListener('click', (event) => {
+    const button = event.target.closest?.('.datetimeshortcuts button')
+    const [, kind, num] = button?.id.match(/^(calendar|clock)link(\d+)$/) || []
+    const box = kind && document.getElementById(`${kind}box${num}`)
+    if (box) requestAnimationFrame(() => placeInDrawer(box, button, drawer))
+  }, true)
 })
+
+// under the button (above, without room), end-aligned with it, inside the drawer
+function placeInDrawer (box, button, drawer) {
+  const anchor = button.getBoundingClientRect()
+  const frame = drawer.getBoundingClientRect()
+  const { width, height } = box.getBoundingClientRect()
+  const gap = 6
+  const margin = 8
+  let top = anchor.bottom + gap
+  if (top + height > frame.bottom - margin) top = Math.max(frame.top + margin, anchor.top - height - gap)
+  const left = Math.min(Math.max(frame.left + margin, anchor.right - width), frame.right - width - margin)
+  // whatever its containing block: moved by the distance from where it is
+  const now = box.getBoundingClientRect()
+  box.style.top = `${Math.round(box.offsetTop + top - now.top)}px`
+  box.style.left = `${Math.round(box.offsetLeft + left - now.left)}px`
+}
 
 // "/" focuses the search, Escape leaves it.
 controller('changelist-search', (form) => {

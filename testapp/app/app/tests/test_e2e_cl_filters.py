@@ -29,3 +29,33 @@ class TestBatonClFiltersForm(PlaywrightTestCase):
             self.assertEqual(set(params), {"date__gte", "date__lt"})
             self.assertRegex(params["date__gte"][0], r"^\d{4}-\d{2}-\d{2}$")
             self.assertRegex(params["date__lt"][0], r"^\d{4}-\d{2}-\d{2}$")
+
+    def test_date_range_filter_in_drawer(self):
+        # django-admin-rangefilter: its own styles must not break the drawer
+        self.login("/admin/news/news/")
+        self.page.wait_for_url(lambda url: "/login/" not in url)
+        self.wait_baton_ready()
+        self.page.wait_for_load_state("load")
+        self.page.click(".changelist-filter-toggler")
+        drawer = self.page.locator("#changelist-filter")
+        field = drawer.locator("#id_date__range__gte")
+        today, calendar = field.locator("xpath=..").locator(".datetimeshortcuts > a, .datetimeshortcuts > button").all()
+
+        # the shortcuts beside the field, on its row, not over it
+        box, today_box, calendar_box = field.bounding_box(), today.bounding_box(), calendar.bounding_box()
+        self.assertLessEqual(box["x"] + box["width"], today_box["x"])
+        self.assertLessEqual(today_box["x"] + today_box["width"], calendar_box["x"])
+        for shortcut in (today_box, calendar_box):
+            self.assertAlmostEqual(shortcut["y"] + shortcut["height"] / 2, box["y"] + box["height"] / 2, delta=2)
+
+        # the empty paragraphs of as_p() take no room
+        self.assertEqual(drawer.locator(".admindatefilter p:not(:has(*)):visible").count(), 0)
+
+        # the calendar opens inside the drawer, and fills the field
+        calendar.click()
+        popup = self.page.locator(".calendarbox:visible")
+        popup_box, drawer_box = popup.bounding_box(), drawer.bounding_box()
+        self.assertGreaterEqual(popup_box["x"], drawer_box["x"])
+        self.assertLessEqual(popup_box["x"] + popup_box["width"], drawer_box["x"] + drawer_box["width"])
+        popup.locator(".calendar-shortcuts a").nth(1).click()
+        self.assertRegex(field.input_value(), r"^\d{4}-\d{2}-\d{2}$")

@@ -471,9 +471,18 @@
     @apply w-56!;
   }
 
+  /* no margin: django-admin-rangefilter shifts them with its own (!important,
+     outside the layers: a layer's !important wins) */
   .calendarbox,
   .clockbox {
-    @apply z-50 rounded-xl! border-0! bg-overlay! p-2! text-start! text-sm! text-fg! shadow-lg!;
+    @apply z-50 m-0! rounded-xl! border-0! bg-overlay! p-2! text-start! text-sm! text-fg! shadow-lg!;
+  }
+
+  /* Django opens them as modal dialogs: no dark backdrop over the page (or
+     over the filters drawer), they look like the other popovers */
+  .calendarbox::backdrop,
+  .clockbox::backdrop {
+    @apply bg-transparent!;
   }
 
   .calendar table {
