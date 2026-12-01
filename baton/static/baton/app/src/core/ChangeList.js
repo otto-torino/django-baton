@@ -363,6 +363,11 @@ const ChangeList = {
 
     const textInputValues = textInputs.toArray().map((el) => [el.name, el.value])
 
+    // an emptied text input clears its filter
+    textInputValues.forEach(([name, value]) => {
+      if (name && !String(value).length) newUrl.searchParams.delete(name)
+    })
+
     for (const [name, value] of [...textInputValues, ...dropdownValues]) {
       if (name && value && String(value).length) {
         newUrl.searchParams.set(name, String(value))
