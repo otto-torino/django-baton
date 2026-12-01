@@ -38,8 +38,12 @@ class TestBatonClFiltersForm(PlaywrightTestCase):
         self.page.wait_for_load_state("load")
         self.page.click(".changelist-filter-toggler")
         drawer = self.page.locator("#changelist-filter")
+        # where it ends its slide in, not on the way
+        drawer.evaluate("drawer => Promise.all(drawer.getAnimations().map((animation) => animation.finished))")
         field = drawer.locator("#id_date__range__gte")
-        today, calendar = field.locator("xpath=..").locator(".datetimeshortcuts > a, .datetimeshortcuts > button").all()
+        # rangefilter may load Django's calendar after the page, by itself
+        field.locator("xpath=..").locator(".datetimeshortcuts > button").wait_for()
+        today, calendar =field.locator("xpath=..").locator(".datetimeshortcuts > a, .datetimeshortcuts > button").all()
 
         # the shortcuts beside the field, on its row, not over it
         box, today_box, calendar_box = field.bounding_box(), today.bounding_box(), calendar.bounding_box()
@@ -53,7 +57,9 @@ class TestBatonClFiltersForm(PlaywrightTestCase):
 
         # the calendar opens inside the drawer, and fills the field
         calendar.click()
-        popup = self.page.locator(".calendarbox:visible")
+        # Baton places it in the next frame, before it is painted
+        self.page.evaluate("() => new Promise((resolve) => requestAnimationFrame(() => resolve()))")
+        popup =self.page.locator(".calendarbox:visible")
         popup_box, drawer_box = popup.bounding_box(), drawer.bounding_box()
         self.assertGreaterEqual(popup_box["x"], drawer_box["x"])
         self.assertLessEqual(popup_box["x"] + popup_box["width"], drawer_box["x"] + drawer_box["width"])
