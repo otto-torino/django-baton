@@ -303,7 +303,6 @@
     "body_it": null,
     "body_summary": null,
     "share": true,
-    "published": false,
     "attachments_summary": "",
     "attachments_summary_en": "",
     "attachments_summary_it": "",
@@ -465,7 +464,6 @@
       "version": "2.31.6"
     },
     "share": false,
-    "published": false,
     "attachments_summary": "",
     "attachments_summary_en": "",
     "attachments_summary_it": "",
@@ -585,7 +583,6 @@
       "version": "2.31.6"
     },
     "share": false,
-    "published": false,
     "attachments_summary": "",
     "attachments_summary_en": "",
     "attachments_summary_it": "",

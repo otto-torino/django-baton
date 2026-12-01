@@ -67,6 +67,7 @@ class News(models.Model):
         DRAFT = 1, _("draft")
         REVIEWED = 2, _("reviewed")
         READY = 3, _("ready")
+        PUBLISHED = 5, _("published")
         ARCHIVED = 4, _("archived")
 
     category = models.ForeignKey(
@@ -89,7 +90,6 @@ class News(models.Model):
     body_summary = EditorJSField(_('body summary'), blank=True, null=True)
     tags = models.ManyToManyField(Tag, verbose_name=_('tags'), blank=True)
     share = models.BooleanField(_('share'), default=False)
-    published = models.BooleanField(_('published'), default=False)
     attachments_summary = models.TextField(_('attachments summary'), blank=True)
     videos_summary = models.TextField(_('videos summary'), blank=True)
     favorites = GenericRelation(Activity)

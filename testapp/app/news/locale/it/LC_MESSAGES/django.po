@@ -59,8 +59,8 @@ msgid "Flags"
 msgstr "Opzioni"
 
 #: admin.py:206
-msgid "Set sharing and publishing options"
-msgstr "Imposta le opzioni di condivisione e di pubblicazione"
+msgid "Set sharing options"
+msgstr "Imposta le opzioni di condivisione"
 
 #: admin.py:210
 msgid "Attachments"

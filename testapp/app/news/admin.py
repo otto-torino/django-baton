@@ -116,7 +116,6 @@ class NewsAdmin(BatonListPerPageMixin, ImportExportModelAdmin, TranslationAdmin)
         "datetime",
         "get_category",
         "status",
-        "published",
     )
     baton_cl_hidden_columns = ("datetime",)
     baton_tab_icons = {
@@ -132,14 +131,12 @@ class NewsAdmin(BatonListPerPageMixin, ImportExportModelAdmin, TranslationAdmin)
         ("category", admin.RelatedOnlyFieldListFilter),
         ("date", DateRangeFilter),
         StatusListFilter,
-        "published",
     )
     search_fields = ("title",)
     autocomplete_fields = ("category",)
     filter_horizontal = ("tags",)
     # a group of radios, shown by Baton as a segmented control
     radio_fields = {"status": admin.HORIZONTAL}
-    list_editable = ("published",)
     inlines = [
         AttachmentsInline,
         VideosInline,
@@ -150,7 +147,7 @@ class NewsAdmin(BatonListPerPageMixin, ImportExportModelAdmin, TranslationAdmin)
 
     @admin.action(description=_("Mark as published"), **IN_LIST_AND_FORM)
     def make_published(self, request, queryset):
-        count = queryset.update(published=True)
+        count = queryset.update(status=News.Status.PUBLISHED)
         self.message_user(
             request,
             ngettext("%(count)d article marked as published.", "%(count)d articles marked as published.", count) % {"count": count},
@@ -208,10 +205,9 @@ class NewsAdmin(BatonListPerPageMixin, ImportExportModelAdmin, TranslationAdmin)
             {
                 "fields": (
                     "share",
-                    "published",
                 ),
                 "classes": ("tab-fs-flags",),
-                "description": _("Set sharing and publishing options"),
+                "description": _("Set sharing options"),
             },
         ),
         (
