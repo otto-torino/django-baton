@@ -5,7 +5,9 @@ and object tools in a wrapper, the fields of a form row, a separate
 widgets.css): these guard what Baton adapts to it.
 """
 
+from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.test import override_settings
 from playwright.sync_api import expect
 
 from .utils import PlaywrightTestCase
@@ -73,8 +75,10 @@ class TestBatonLayout(PlaywrightTestCase):
         tabs = page.locator(".b-underline-nav").bounding_box()
         self.assertLess(actions.bounding_box()["y"], tabs["y"])
 
+    @override_settings(BATON={**settings.BATON, "MESSAGES_TOASTS": False})
     def test_messages_are_above_the_title(self):
-        # a banner at the top of the content, as GitHub's flash messages
+        # without toasts (the testapp has them for all): a banner at the top of
+        # the content, as GitHub's flash messages
         page = self.login("/admin/news/news/1/change/")
         self.wait_baton_ready()
         page.locator("input[name=_continue]").first.click()

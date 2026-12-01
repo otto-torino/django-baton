@@ -168,7 +168,7 @@ BATON = {
     "CHANGEFORM_FIXED_SUBMIT_ROW": True,
     "COLLAPSABLE_USER_AREA": False,
     "MENU_ALWAYS_COLLAPSED": False,
-    "MESSAGES_TOASTS": ["error"],
+    "MESSAGES_TOASTS": True,
     "GRAVATAR_DEFAULT_IMG": "robohash",
     "GRAVATAR_ENABLED": True,
     "FORCE_THEME": None,
