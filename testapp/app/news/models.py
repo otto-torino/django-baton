@@ -31,6 +31,10 @@ class Activity(models.Model):
     object_id = models.PositiveIntegerField()
     content_object = GenericForeignKey()
 
+    def __str__(self):
+        # the kind of activity and its user, not "Activity object (1)"
+        return f"{self.get_activity_type_display()} ({self.user})"
+
     class Meta:
         verbose_name = _("activity")
         verbose_name_plural = _("activities")
