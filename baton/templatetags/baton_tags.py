@@ -11,11 +11,15 @@ from typing import Any, cast
 import requests
 from decimal import Decimal
 from django.urls import reverse
+from urllib.parse import urlencode
+from django.contrib.admin.utils import quote
+from django.urls import NoReverseMatch
 from django import template
 from django.template import Context
 from django.utils.html import escapejs
 from django.utils.safestring import SafeString, mark_safe
 from django.utils.text import capfirst
+from django.utils.translation import get_language
 from django.conf import settings
 from django.core.exceptions import FieldDoesNotExist, ImproperlyConfigured
 from django.utils.module_loading import import_string
@@ -27,6 +31,7 @@ from ..i18n import js_catalog
 from ..icons import render_icon
 from ..menu import _path_without_language, app_list, page_icon, sidebar_menu, url_icons
 from ..palette import palette_data
+from ..switcher import model_admin_of, object_choices
 from ..theme import get_theme, theme_css
 
 register = template.Library()
@@ -136,6 +141,44 @@ def baton_model_switcher(context: Context) -> dict[str, Any]:
         "app": app.get("name", ""),
         "request": request,
         # for the inline script that places its button
+        "csp_nonce": context.get("csp_nonce"),
+    }
+
+
+@register.inclusion_tag('baton/object_switcher.html', takes_context=True)
+def baton_object_switcher(context: Context) -> dict[str, Any]:
+    """The objects of the model of a change form, to switch between them (at least two)."""
+    request = context.get("request")
+    opts = context.get("opts")
+    original = context.get("original")
+    if request is None or opts is None or original is None or context.get("add") or context.get("is_popup"):
+        return {}
+    if not getattr(request, "user", None) or not request.user.is_active or not isinstance(original, opts.model):
+        return {}
+    items = object_choices(request, opts.model)
+    if not items or len(items) < 2:
+        return {}
+    model_admin = model_admin_of(opts.model)
+    try:
+        current_url = reverse(
+            f"{model_admin.admin_site.name}:{opts.app_label}_{opts.model_name}_change", args=[quote(original.pk)]
+        )
+    except NoReverseMatch:
+        return {}
+    # the current object is shown, also when it is not among the first ones
+    if not any(item["url"] == current_url for item in items):
+        items.insert(0, {"pk": str(original.pk), "label": str(original), "url": current_url})
+    search_url = ""
+    if model_admin.get_search_fields(request):
+        # the language of the page: the names of the objects in it (modeltranslation…)
+        params = {'app': opts.app_label, 'model': opts.model_name, 'lang': get_language() or ''}
+        search_url = f"{reverse('baton-object-switch')}?{urlencode(params)}"
+    return {
+        "items": items,
+        "current_url": current_url,
+        "title": capfirst(opts.verbose_name_plural),
+        "name": opts.verbose_name_plural,
+        "search_url": search_url,
         "csp_nonce": context.get("csp_nonce"),
     }
 

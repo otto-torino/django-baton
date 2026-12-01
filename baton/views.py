@@ -22,9 +22,11 @@ from django.views import View
 from django.conf import settings
 from django.utils.encoding import force_str
 from django.utils.text import slugify
+from django.utils import translation
 
 from .config import get_config
 from .menu import MenuBuilder
+from .switcher import object_choices
 
 BATON_AI_API_BASE_PATH = (getattr(settings, "BATON", None) or {}).get(
     "BATON_AI_API_BASE_PATH", "https://baton.sqrt64.it/api/v1"
@@ -71,6 +73,30 @@ class GetAppListJsonView(View):
 
     def get(self, request: HttpRequest) -> JsonResponse:
         return JsonResponse(MenuBuilder(request).build(), safe=False)
+
+
+class ObjectSwitchView(View):
+    """The objects of a model matching a search (?app=&model=&q=), for the switch
+    between the objects in the breadcrumbs of a change form (see baton/switcher.py)."""
+
+    @method_decorator(staff_member_required)
+    def dispatch(self, *args: Any, **kwargs: Any) -> HttpResponseBase:
+        return super().dispatch(*args, **kwargs)
+
+    def get(self, request: HttpRequest) -> JsonResponse:
+        try:
+            model = apps.get_model(request.GET.get("app", ""), request.GET.get("model", ""))
+        except (LookupError, ValueError):
+            return JsonResponse({"items": []}, status=404)
+        # in the language of the page that asks (outside i18n_patterns, this view has none)
+        language = request.GET.get("lang", "")
+        if language not in dict(settings.LANGUAGES):
+            language = translation.get_language()
+        with translation.override(language):
+            choices = object_choices(request, model, request.GET.get("q", "").strip())
+        if choices is None:
+            return JsonResponse({"items": []}, status=403)
+        return JsonResponse({"items": choices})
 
 
 class GetGravatartUrlJsonView(View):

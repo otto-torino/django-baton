@@ -223,3 +223,42 @@ class TestBatonSortable(TestCase):
         self.client.post(reverse("admin:news_category_add"), {"name": "e"})
         self.assertEqual(self.Category.objects.get(name="e").position, 5)
         self.assertEqual(self.names(), "abcde")
+
+
+class TestBatonObjectSwitch(TestCase):
+    """The objects of a model for the switch in the breadcrumbs (ObjectSwitchView)."""
+
+    def setUp(self):
+        from news.models import Category
+
+        self.categories = [Category.objects.create(name=name, position=index) for index, name in enumerate(("Music", "Sports", "Culture"))]
+        self.superuser = User.objects.create_superuser("super", "super@otto.to.it", "super")
+        self.staff = User.objects.create_user("staff", "staff@otto.to.it", "staff", is_staff=True)
+        self.url = reverse("baton-object-switch")
+
+    def items(self, **params):
+        response = self.client.get(self.url, {"app": "news", "model": "category", **params})
+        return response.status_code, json.loads(response.content)["items"]
+
+    def test_the_objects_and_the_search(self):
+        self.client.login(username="super", password="super")
+        status, items = self.items()
+        self.assertEqual(status, 200)
+        # in the order of the admin, with the url of their change form
+        self.assertEqual([item["label"] for item in items], ["Music", "Sports", "Culture"])
+        self.assertTrue(items[0]["url"].endswith(f"/admin/news/category/{self.categories[0].pk}/change/"))
+        # the search fields of the admin
+        status, items = self.items(q="spo")
+        self.assertEqual([item["label"] for item in items], ["Sports"])
+
+    def test_only_who_may_see_them(self):
+        # staff without the permission to view the categories
+        self.client.login(username="staff", password="staff")
+        self.assertEqual(self.items()[0], 403)
+        # not staff: to the login
+        self.client.logout()
+        self.assertEqual(self.client.get(self.url, {"app": "news", "model": "category"}).status_code, 302)
+
+    def test_an_unknown_model(self):
+        self.client.login(username="super", password="super")
+        self.assertEqual(self.items(model="nothing")[0], 404)

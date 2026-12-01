@@ -30,7 +30,7 @@ import './controllers/inlines'
 import './controllers/messages'
 import './controllers/image-input'
 import './controllers/theme-field'
-import { placeModelSwitcher } from './controllers/model-switcher'
+import { placeSwitchers } from './controllers/switcher'
 import { palette } from './controllers/palette'
 
 const Baton = Object.assign(window.Baton || {}, {
@@ -53,8 +53,8 @@ const Baton = Object.assign(window.Baton || {}, {
   palette,
   // the pinned and recent pages, drawn by admin/base.html as soon as their place is parsed
   personal: { render: renderPersonal },
-  // the switch between the models of an app, placed by baton/model_switcher.html as soon as it is parsed
-  modelSwitcher: { place: placeModelSwitcher },
+  // the switches in the breadcrumbs (models, objects), placed by their templates as soon as they are parsed
+  switchers: { place: placeSwitchers },
 
   page () {
     return detectPage()

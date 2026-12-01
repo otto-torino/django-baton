@@ -179,6 +179,11 @@ project may have to act on. It grows with the rewrite.
 - Beside the model in the breadcrumbs, a button switches between the models of
   its app (as GitHub between repositories), when the app has at least two
   models the user can see: `{% baton_model_switcher %}` in `admin/base.html`.
+- On a change form, beside the object, a button switches between the objects
+  of its model (when there are at least two): the first 20 in the order of the
+  admin, and a search on the server with the search fields of the admin
+  (`baton-object-switch`, staff only, with the permissions of the admin):
+  `{% baton_object_switcher %}` in `admin/base.html`.
 - A model voice of `MENU` without a `label` takes the name of the model (its
   `verbose_name_plural`, translated).
 

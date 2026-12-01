@@ -1,0 +1,26 @@
+{% load i18n baton_tags %}{% if items %}
+{# the switch between the objects of a model, on a change form: the switcher controller puts the button beside the object, the last crumb; with search fields, the search goes to the server (baton/switcher.py) #}
+<button type="button" class="baton-switcher-trigger baton-object-switcher-trigger" popovertarget="baton-object-switcher" aria-label="{{ title }}" title="{{ title }}" hidden>{% baton_icon "chevron-down" "size-3.5" %}</button>
+<div id="baton-object-switcher" popover class="b-popover baton-switcher" data-baton-controller="popover switcher" data-baton-switcher data-baton-align="start" data-baton-crumb="last" data-baton-current-url="{{ current_url }}"{% if search_url %} data-baton-search-url="{{ search_url }}"{% endif %}>
+  <p class="baton-switcher-title">{{ title }}</p>
+  <div class="px-2 pb-2">
+    <div class="relative">
+      <span class="pointer-events-none absolute inset-y-0 start-3 flex items-center text-fg-muted">{% baton_icon "search" "size-4" %}</span>
+      {% blocktranslate with name=name asvar placeholder %}Search {{ name }}…{% endblocktranslate %}
+      <input type="search" class="b-input ps-9" placeholder="{{ placeholder }}" aria-label="{{ placeholder }}" autocomplete="off" spellcheck="false" data-baton-switcher-search>
+    </div>
+  </div>
+  <ul class="baton-switcher-list" aria-label="{{ title }}" data-baton-switcher-list>
+    {% for item in items %}
+      <li>
+        <a class="b-menu-item" href="{{ item.url }}"{% if item.url == current_url %} aria-current="page"{% endif %} data-baton-switcher-item>
+          {% if item.url == current_url %}{% baton_icon "check" "size-4 shrink-0" %}{% else %}<span class="size-4 shrink-0"></span>{% endif %}
+          <span class="truncate">{{ item.label }}</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+  <p class="m-0 px-3 py-2 text-sm text-fg-muted" hidden data-baton-switcher-empty>{% blocktranslate %}No {{ name }} match{% endblocktranslate %}</p>
+</div>
+<script{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>window.Baton.switchers.place()</script>
+{% endif %}

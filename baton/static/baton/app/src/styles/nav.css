@@ -47,24 +47,24 @@
     display: none;
   }
 
-  /* the switch between the models of an app, beside the model in the breadcrumbs */
-  .baton-model-switcher-trigger {
+  /* the switches in the breadcrumbs (models, objects), beside their crumb */
+  .baton-switcher-trigger {
     @apply -ms-1 grid size-6 shrink-0 cursor-pointer place-items-center rounded-md border border-transparent bg-transparent p-0 text-fg-muted hover:border-line hover:bg-hover hover:text-fg aria-expanded:border-line aria-expanded:bg-hover;
   }
 
-  .baton-model-switcher {
+  .baton-switcher {
     @apply w-72 p-0 font-normal;
   }
 
-  .baton-model-switcher-title {
+  .baton-switcher-title {
     @apply m-0 px-3 pt-3 pb-2 text-xs font-semibold text-fg;
   }
 
-  .baton-model-switcher-list {
+  .baton-switcher-list {
     @apply m-0 max-h-80 list-none overflow-y-auto border-t border-line p-1;
   }
 
-  .baton-model-switcher-list [aria-current='page'] {
+  .baton-switcher-list [aria-current='page'] {
     @apply bg-selected font-medium;
   }
 
