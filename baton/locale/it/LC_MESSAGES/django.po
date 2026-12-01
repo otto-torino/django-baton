@@ -188,3 +188,6 @@ msgstr "%(feature)s: il modello «%(model)s» non è disponibile o non è compat
 
 msgid "The selected AI model could not complete the request. Retry later. No other model was used."
 msgstr "Il modello IA selezionato non ha potuto completare la richiesta. Riprova più tardi. Non è stato usato un altro modello."
+
+msgid "AI features are unavailable until the catalog can be retrieved. No model selection has been changed."
+msgstr "Le funzionalità IA non sono disponibili finché non sarà possibile recuperare il catalogo. I modelli selezionati non sono stati cambiati."

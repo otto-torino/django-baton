@@ -1,5 +1,12 @@
 {% if warnings %}
-<div class="baton-ai-warnings">
-    {% for warning in warnings %}<div class="alert alert-warning" role="status">{{ warning }}</div>{% endfor %}
+{# The AI controller places this below the content title before revealing it. #}
+<div class="baton-ai-warnings" hidden>
+    <div class="alert alert-warning" role="status">
+        {% if warnings|length > 1 %}
+            <ul class="mb-0 ps-3">{% for warning in warnings %}<li>{{ warning }}</li>{% endfor %}</ul>
+        {% else %}
+            <p class="mb-0">{{ warnings.0 }}</p>
+        {% endif %}
+    </div>
 </div>
 {% endif %}

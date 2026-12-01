@@ -65,12 +65,23 @@ const AI = {
     })
     this.t = new Translator($('html').attr('lang'))
     this.config = config
-    if (!document.querySelector('.baton-ai-warnings') && config.ai.warnings?.length) {
-      const warnings = $('<div />', { class: 'baton-ai-warnings' })
-      config.ai.warnings.forEach((message) => {
-        $('<div />', { class: 'alert alert-warning', role: 'status' }).text(message).appendTo(warnings)
-      })
-      $('#content').prepend(warnings)
+    const content = $('#content')
+    let warnings = $('.baton-ai-warnings').first()
+    if (!warnings.length && config.ai.warnings?.length && page !== 'login' && page !== 'logout') {
+      warnings = $('<div />', { class: 'baton-ai-warnings' })
+      const alert = $('<div />', { class: 'alert alert-warning', role: 'status' }).appendTo(warnings)
+      if (config.ai.warnings.length > 1) {
+        const list = $('<ul />', { class: 'mb-0 ps-3' }).appendTo(alert)
+        config.ai.warnings.forEach((message) => $('<li />').text(message).appendTo(list))
+      } else {
+        $('<p />', { class: 'mb-0' }).text(config.ai.warnings[0]).appendTo(alert)
+      }
+    }
+    if (warnings.length && content.length) {
+      const heading = content.children('.titles-and-tools, h1').first()
+      if (heading.length) heading.after(warnings)
+      else content.prepend(warnings)
+      warnings.prop('hidden', false)
     }
     this.editorFields = this.getEditorFields()
     if (config.ai.enableTranslations && (page === 'change_form' || page === 'add_form')) {

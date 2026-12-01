@@ -102,6 +102,16 @@ class CatalogTests(SimpleTestCase):
         self.assertEqual(unavailable, ["TRANSLATIONS"])
         self.assertIn("infomaniak:removed", warnings[0])
 
+    @patch("baton.ai_catalog.get_model_catalog", return_value=ModelCatalog(error="Catalog unavailable"))
+    def test_missing_catalog_uses_one_warning_without_declaring_each_model_incompatible(self, _catalog):
+        models = {f"{key}_MODEL": TEXT["id"] for key in
+                  ("TRANSLATIONS", "SUMMARIZATIONS", "CORRECTIONS", "VISION", "TAG_SUGGESTIONS", "IMAGES")}
+        unavailable, warnings = model_status(models)
+        self.assertEqual(len(unavailable), 5)
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("Catalog unavailable", warnings[0])
+        self.assertNotIn("incompatible", warnings[0])
+
 
 @override_settings(BATON=CONFIG)
 class AIRequestTests(SimpleTestCase):

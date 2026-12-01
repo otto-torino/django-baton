@@ -131,7 +131,9 @@ def model_status(models: dict[str, str]) -> tuple[list[str], list[str]]:
     unavailable, warnings = [], []
     config = get_config("AI") or {}
     if catalog.error:
-        warnings.append(catalog.error + (" " + _("Using the last successfully retrieved catalog.") if catalog.stale else ""))
+        explanation = (_("Using the last successfully retrieved catalog.") if catalog.stale else
+                       _("AI features are unavailable until the catalog can be retrieved. No model selection has been changed."))
+        warnings.append(catalog.error + " " + explanation)
     for feature in FEATURES:
         if feature in ("TRANSLATIONS", "CORRECTIONS") and not config.get(f"ENABLE_{feature}", False):
             continue
@@ -140,5 +142,8 @@ def model_status(models: dict[str, str]) -> tuple[list[str], list[str]]:
         identifier = models[f"{feature}_MODEL"]
         if not catalog.resolve(identifier, feature):
             unavailable.append(feature)
-            warnings.append(model_problem(identifier, feature))
+            # Without a successful catalog we cannot claim that any specific
+            # model has been removed. The catalog warning covers this case.
+            if not catalog.error or catalog.stale:
+                warnings.append(model_problem(identifier, feature))
     return unavailable, warnings
