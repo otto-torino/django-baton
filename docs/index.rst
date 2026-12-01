@@ -3,7 +3,7 @@ Django Baton
 
 **A modern, accessible and AI-enhanced Django admin: light and dark themes, a command palette, and a theme of your own colors.**
 
-Django Baton replaces the look and the feel of the Django admin, keeping its URLs, its ``ModelAdmin`` options and its templates' blocks. Baton 6 is a rewrite: the pages are rendered by the server in the new design, styled with Tailwind CSS, with Lucide icons, and a single small script.
+Django Baton replaces the look and the feel of the Django admin, keeping its URLs, its ``ModelAdmin`` options and its templates' blocks. Baton 6 is a rewrite: the pages are rendered by the server in the new design, styled with Tailwind CSS, with Lucide icons.
 
 Try the live demo at `django-baton.sqrt64.it <https://django-baton.sqrt64.it/>`_, user ``demo``, password ``demo``. The code is on `GitHub <https://github.com/otto-torino/django-baton>`_.
 
