@@ -13,7 +13,7 @@ from django.utils.translation import gettext as _
 
 from .config import get_config
 from .icons import render_icon
-from .menu import DEFAULT_ICONS, Voice, _active_voices, _path_without_language, app_list
+from .menu import DEFAULT_ICONS, Voice, _active_voices, _path_without_language, app_list, url_icons
 
 RECENT = 8
 
@@ -65,7 +65,7 @@ def palette_data(request: HttpRequest) -> PaletteData:
     for app in app_list(request):
         for model in app.get("models", []):
             changelist = model.get("admin_url")
-            model_icon: str = icons.get(norm(changelist or ""), render_icon("table-2"))
+            model_icon: str = icons.get(norm(changelist or "")) or render_icon(url_icons(request).get(norm(changelist or "")) or "table-2")
             if changelist and norm(changelist) not in seen:
                 seen.add(norm(changelist))
                 icons[norm(changelist)] = model_icon

@@ -137,3 +137,21 @@ class TestBatonPinnedAndRecent(PlaywrightTestCase):
         self.visit("/it/admin/news/news/1/change/")
         keys = self.page.evaluate("JSON.parse(localStorage.getItem('baton-recent')).map((page) => page.key)")
         self.assertEqual(keys.count("/admin/news/news/1/change/"), 1)
+
+    def test_an_object_takes_the_icon_of_its_list(self):
+        # stored with no icon (or an old one): the one of the list it belongs to
+        self.page.evaluate(
+            """() => {
+                localStorage.setItem('baton-recent', JSON.stringify([{url: '/en/admin/baton/batontheme/1/change/', label: 'Violet', detail: 'Theme', icon: ''}]))
+                localStorage.setItem('baton-sections', JSON.stringify({recent: true}))
+            }"""
+        )
+        self.visit("/en/admin/")
+        list_icon = self.page.evaluate(
+            "JSON.parse(document.getElementById('baton-palette-data').textContent).items.find((item) => item.url.endsWith('/admin/baton/batontheme/')).icon"
+        )
+        recent = self.section("Recent").locator(".b-nav-icon svg").first
+        # the same drawing (the markup is serialized differently by the browser)
+        paths = "(svg) => [...svg.querySelectorAll('path, circle')].map((e) => e.getAttribute('d') || e.getAttribute('cx'))"
+        expected = self.page.evaluate(f"(html) => ({paths})(Object.assign(document.createElement('div'), {{innerHTML: html}}).firstChild)", list_icon)
+        self.assertEqual(recent.evaluate(paths), expected)

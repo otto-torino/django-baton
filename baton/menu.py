@@ -20,6 +20,7 @@ from django.contrib.admin import site
 from django.core.exceptions import ImproperlyConfigured
 from django.http import HttpRequest
 from django.utils import translation
+from django.urls import NoReverseMatch, reverse
 from django.utils.text import slugify
 from django.utils.translation import get_language_from_path
 
@@ -289,6 +290,23 @@ def sidebar_menu(request: HttpRequest) -> list[Voice]:
 # the icon of a voice without one, as the sidebar shows it
 DEFAULT_ICONS = {"app": "folder", "model": "table-2", "free": "link-2"}
 
+# Baton's own models: an icon of their own where MENU gives none
+MODEL_ICONS = {"baton.batontheme": "palette"}
+
+
+def _changelist_path(app_label: str, model_name: str) -> str:
+    try:
+        return _path_without_language(reverse(f"{site.name}:{app_label}_{model_name}_changelist"))
+    except NoReverseMatch:
+        return ""
+
+
+def model_icon(request: HttpRequest, opts: Any) -> str:
+    """The icon of a model, for its list and its objects alike: the one of its
+    list in the menu, else Baton's own for its models, else the one of the models."""
+    path = _changelist_path(opts.app_label, opts.model_name)
+    return url_icons(request).get(path) or MODEL_ICONS.get(opts.label_lower) or DEFAULT_ICONS["model"]
+
 
 def page_icon(request: HttpRequest) -> str | None:
     """The icon of the menu voice of the current page.
@@ -340,5 +358,10 @@ def url_icons(request: HttpRequest) -> dict[str, str]:
             walk(voice.get("children", []) or [], None if voice.get("type") == "title" else (own or inherited))
 
     walk(_active_voices(request), None)
+    # the lists of Baton's own models, when not in the menu
+    for label, icon in MODEL_ICONS.items():
+        path = _changelist_path(*label.split("."))
+        if path:
+            icons.setdefault(path, icon)
     setattr(request, "_baton_url_icons", icons)
     return icons

@@ -29,7 +29,7 @@ from ..config import DEFAULT_CORRECTION_SELECTORS, get_config
 from ..ai import AIModels
 from ..i18n import js_catalog
 from ..icons import render_icon
-from ..menu import _path_without_language, app_list, page_icon, sidebar_menu, url_icons
+from ..menu import _path_without_language, app_list, model_icon, page_icon, sidebar_menu, url_icons
 from ..palette import palette_data
 from ..switcher import model_admin_of, object_choices
 from ..theme import get_theme, theme_css, theme_extra_css, theme_variables_css
@@ -189,7 +189,9 @@ def baton_page_meta(context: Context, label: Any, detail: Any = "") -> dict[str,
     request = context.get("request")
     if request is None or not getattr(request, "user", None) or not request.user.is_active:
         return {}
-    name = page_icon(request)
+    # the icon of its voice in the menu, else (an object, a model out of the menu) the one of its model
+    opts = context.get("opts")
+    name = page_icon(request) or (model_icon(request, opts) if opts is not None else None)
     return {
         "url": request.path,
         # the page in every language: the path without the language prefix

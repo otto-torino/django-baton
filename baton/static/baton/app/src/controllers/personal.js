@@ -61,16 +61,28 @@ function read (key) {
   }
 }
 
-// a stored page as shown: the current prefix, the current name of a page of the menu
+// the list an object belongs to: the longest page of the menu its path starts
+// with (/admin/app/model/ for /admin/app/model/1/change/), not the dashboard
+function listOf (key, pages) {
+  let found = null
+  for (const [pageKey, item] of pages) {
+    if (key.startsWith(pageKey) && pageKey.split('/').length > 4 && (!found || pageKey.length > found[0].length)) found = [pageKey, item]
+  }
+  return found ? found[1] : null
+}
+
+// a stored page as shown: the current prefix, the current name of a page of
+// the menu; an object, the current icon of its list
 function shown (page) {
   const { prefix, pages } = siteData()
   const current = pages.get(page.key)
+  const list = current ? null : listOf(page.key, pages)
   return {
     ...page,
     url: prefix + page.key,
     label: current ? String(current.label) : page.label,
     detail: current ? String(current.detail || '') : page.detail,
-    icon: safeIcon(current ? current.icon : page.icon),
+    icon: safeIcon(current ? current.icon : list ? list.icon : page.icon),
   }
 }
 
