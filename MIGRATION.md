@@ -188,6 +188,14 @@ project may have to act on. It grows with the rewrite.
 - A model voice of `MENU` without a `label` takes the name of the model (its
   `verbose_name_plural`, translated).
 
+## Avatar
+
+- The members of the staff upload their avatar in "My profile" (user menu,
+  `admin:baton_profile`, a `BatonProfile`: an image up to 2 MB, no SVG); the
+  header shows it, else their initial. A project with an avatar of its own sets
+  `BATON['AVATAR']`, a callable (or its dotted path) user -> url or None.
+  `GRAVATAR_ENABLED` and `GRAVATAR_DEFAULT_IMG` do nothing any more.
+
 ## Command palette
 
 - Ctrl+K / Cmd+K (or the search field of the header) opens a command palette:

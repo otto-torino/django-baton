@@ -44,6 +44,9 @@ default_config: dict[str, Any] = {
     "LOGIN_SPLASH": None,
     "SEARCH_FIELD": None,
     "FORCE_THEME": None,
+    # the avatar of the staff: a callable (or its dotted path) user -> url or
+    # None, for a project with its own; else the one uploaded in My profile
+    "AVATAR": None,
     # the theme of the admin (baton/theme.py): PRIMARY, ACCENT, RADIUS, DENSITY, FONT, CSS
     "THEME": None,
     "BATON_CLIENT_ID": None,

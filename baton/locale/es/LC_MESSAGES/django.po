@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-baton\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 08:50-0600\n"
+"POT-Creation-Date: 2026-12-01 02:24-0600\n"
 "PO-Revision-Date: 2026-11-30 12:00+0100\n"
 "Last-Translator: \n"
 "Language-Team: es\n"
@@ -79,19 +79,19 @@ msgstr "Cargando…"
 msgid "Something went wrong"
 msgstr "Algo ha salido mal"
 
-#: i18n.py:18 templates/admin/base.html:106
+#: i18n.py:18 templates/admin/base.html:114
 msgid "Light"
 msgstr "Claro"
 
-#: i18n.py:19 templates/admin/base.html:107
+#: i18n.py:19 templates/admin/base.html:115
 msgid "Dark"
 msgstr "Oscuro"
 
-#: i18n.py:20 templates/admin/base.html:108
+#: i18n.py:20 templates/admin/base.html:116
 msgid "System"
 msgstr "Sistema"
 
-#: i18n.py:21 templates/admin/base.html:104 templates/admin/base.html:105
+#: i18n.py:21 templates/admin/base.html:112 templates/admin/base.html:113
 msgid "Theme"
 msgstr "Tema"
 
@@ -99,7 +99,7 @@ msgstr "Tema"
 msgid "Notifications"
 msgstr "Notificaciones"
 
-#: i18n.py:23 templates/admin/base.html:139 templates/admin/base.html:141
+#: i18n.py:23 templates/admin/base.html:147 templates/admin/base.html:149
 msgid "Collapse sidebar"
 msgstr "Contraer la barra lateral"
 
@@ -185,15 +185,15 @@ msgstr "Usar el tema oscuro"
 msgid "Use the theme of the system"
 msgstr "Usar el tema del sistema"
 
-#: i18n.py:44 templates/admin/base.html:91
+#: i18n.py:44 templates/admin/base.html:95
 msgid "View site"
 msgstr "Ver el sitio"
 
-#: i18n.py:45 templates/admin/base.html:100
+#: i18n.py:45 templates/admin/base.html:108
 msgid "Change password"
 msgstr "Cambiar contraseña"
 
-#: i18n.py:46 templates/admin/base.html:114
+#: i18n.py:46 templates/admin/base.html:122
 msgid "Log out"
 msgstr "Cerrar sesión"
 
@@ -238,7 +238,7 @@ msgid "The order could not be saved"
 msgstr "No se ha podido guardar el orden"
 
 #: i18n.py:58 templates/admin/change_list.html:137
-#: templates/admin/submit_line.html:15
+#: templates/admin/submit_line.html:15 templates/baton/profile.html:41
 msgid "Save"
 msgstr "Guardar"
 
@@ -385,107 +385,107 @@ msgstr "- Seleccione una opción -"
 msgid "Add another %(verbose_name)s"
 msgstr "Agregar %(verbose_name)s adicional"
 
-#: models.py:17
+#: models.py:22
 msgid "none"
 msgstr "ninguno"
 
-#: models.py:18
+#: models.py:23
 msgid "small"
 msgstr "pequeño"
 
-#: models.py:19
+#: models.py:24
 msgid "medium"
 msgstr "mediano"
 
-#: models.py:20
+#: models.py:25
 msgid "large"
 msgstr "grande"
 
-#: models.py:23
+#: models.py:28
 msgid "comfortable"
 msgstr "cómoda"
 
-#: models.py:24
+#: models.py:29
 msgid "compact"
 msgstr "compacta"
 
-#: models.py:27
+#: models.py:32
 msgid "id"
 msgstr "id"
 
-#: models.py:28
+#: models.py:33
 msgid "name"
 msgstr "nombre"
 
-#: models.py:30
+#: models.py:35
 msgid "primary color"
 msgstr "color primario"
 
-#: models.py:31
+#: models.py:36
 msgid "The main buttons (Save, Add). A CSS color, e.g. #1f883d."
 msgstr ""
 "Los botones principales (Guardar, Añadir). Un color CSS, por ejemplo "
 "#1f883d."
 
-#: models.py:34
+#: models.py:39
 msgid "accent color"
 msgstr "color de acento"
 
-#: models.py:35
+#: models.py:40
 msgid "Links, focus and selection. A CSS color, e.g. #0969da."
 msgstr "Enlaces, foco y selección. Un color CSS, por ejemplo #0969da."
 
-#: models.py:38
+#: models.py:43
 msgid "primary color (dark)"
 msgstr "color primario (oscuro)"
 
-#: models.py:39
+#: models.py:44
 msgid "The primary color in the dark theme; empty for the one above."
 msgstr "El color primario en el tema oscuro; vacío para usar el de arriba."
 
-#: models.py:42
+#: models.py:47
 msgid "accent color (dark)"
 msgstr "color de acento (oscuro)"
 
-#: models.py:43
+#: models.py:48
 msgid "The accent color in the dark theme; empty for the one above."
 msgstr "El color de acento en el tema oscuro; vacío para usar el de arriba."
 
-#: models.py:46
+#: models.py:51
 msgid "corner radius"
 msgstr "radio de las esquinas"
 
-#: models.py:47
+#: models.py:52
 msgid "Of buttons, fields and cards; empty for the default (medium)."
 msgstr ""
 "De botones, campos y tarjetas; vacío para el valor predeterminado (mediano)."
 
-#: models.py:50
+#: models.py:55
 msgid "density"
 msgstr "densidad"
 
-#: models.py:51
+#: models.py:56
 msgid "Compact lowers the fields, the buttons and the rows of the lists."
 msgstr ""
 "Compacta reduce la altura de los campos, los botones y las filas de las "
 "listas."
 
-#: models.py:54
+#: models.py:59
 msgid "font"
 msgstr "fuente"
 
-#: models.py:55
+#: models.py:60
 msgid ""
 "A list of font families, e.g. Inter, sans-serif; the project loads the font."
 msgstr ""
 "Una lista de familias tipográficas, por ejemplo Inter, sans-serif; el "
 "proyecto carga la fuente."
 
-#: models.py:58
+#: models.py:63
 msgid "extra CSS"
 msgstr "CSS adicional"
 
-#: models.py:60
+#: models.py:65
 msgid ""
 "Added after the values above, for the rest: other --baton-* variables, also "
 "only in the dark theme (:root[data-theme='dark'])."
@@ -494,27 +494,61 @@ msgstr ""
 "variables --baton-*, también solo en el tema oscuro (:root[data-"
 "theme='dark'])."
 
-#: models.py:64
+#: models.py:69
 msgid "active"
 msgstr "activo"
 
-#: models.py:72
+#: models.py:77
 msgid "Give the color of the light theme too."
 msgstr "Indica también el color del tema claro."
 
-#: models.py:86
+#: models.py:91
 msgid "admin theme"
 msgstr "tema del admin"
 
-#: models.py:87
+#: models.py:92
 msgid "admin themes"
 msgstr "temas del admin"
+
+#: models.py:104
+msgid "The image must be smaller than 2 MB."
+msgstr "La imagen debe ocupar menos de 2 MB."
+
+#: models.py:118
+msgid "user"
+msgstr "usuario"
+
+#: models.py:121
+msgid "avatar"
+msgstr "avatar"
+
+#: models.py:123
+msgid "A JPEG, PNG, WebP or GIF image, up to 2 MB; square images look best."
+msgstr ""
+"Una imagen JPEG, PNG, WebP o GIF, de hasta 2 MB; las imágenes cuadradas "
+"quedan mejor."
+
+#: models.py:130
+msgid "profile"
+msgstr "perfil"
+
+#: models.py:131
+msgid "profiles"
+msgstr "perfiles"
 
 #: palette.py:85 templates/admin/change_form.html:17
 #: templates/admin/change_list_object_tools.html:9
 #, python-format
 msgid "Add %(name)s"
 msgstr "Añadir %(name)s"
+
+#: profile.py:55
+msgid "Your profile has been saved."
+msgstr "Tu perfil se ha guardado."
+
+#: profile.py:59 templates/admin/base.html:105
+msgid "My profile"
+msgstr "Mi perfil"
 
 #: templates/admin/actions.html:3
 msgid "Actions on the selected rows"
@@ -537,12 +571,12 @@ msgstr "Ejecutar"
 msgid "Deselect all"
 msgstr "Deseleccionar todo"
 
-#: templates/admin/app_index.html:8 templates/admin/base.html:54
+#: templates/admin/app_index.html:8 templates/admin/base.html:56
 msgid "Breadcrumbs"
 msgstr "Guía-rastro"
 
-#: templates/admin/app_index.html:10 templates/admin/base.html:57
-#: templates/admin/change_list.html:23
+#: templates/admin/app_index.html:10 templates/admin/base.html:59
+#: templates/admin/change_list.html:23 templates/baton/profile.html:10
 #: templates/registration/password_change_done.html:11
 msgid "Home"
 msgstr "Inicio"
@@ -559,51 +593,59 @@ msgstr "Vista"
 msgid "You don’t have permission to view or edit anything."
 msgstr "No cuenta con permiso para ver ni editar nada."
 
-#: templates/admin/base.html:41
+#: templates/admin/base.html:32
+msgid "No"
+msgstr "No"
+
+#: templates/admin/base.html:32
+msgid "Yes"
+msgstr "Sí"
+
+#: templates/admin/base.html:43
 msgid "Skip to main content"
 msgstr "Saltar al contenido principal"
 
-#: templates/admin/base.html:48
+#: templates/admin/base.html:50
 msgid "Open the menu"
 msgstr "Abrir el menú"
 
-#: templates/admin/base.html:68 templates/admin/base.html:186
+#: templates/admin/base.html:70 templates/admin/base.html:194
 msgid "Search or jump to…"
 msgstr "Buscar o ir a…"
 
-#: templates/admin/base.html:77
+#: templates/admin/base.html:81
 msgid "Account"
 msgstr "Cuenta"
 
-#: templates/admin/base.html:96 templates/admin_doc/index.html:7
+#: templates/admin/base.html:100 templates/admin_doc/index.html:7
 msgid "Documentation"
 msgstr "Documentación"
 
-#: templates/admin/base.html:130
+#: templates/admin/base.html:138
 msgid "Sidebar"
 msgstr "Barra lateral"
 
-#: templates/admin/base.html:145
+#: templates/admin/base.html:153
 msgid "Close the menu"
 msgstr "Cerrar el menú"
 
-#: templates/admin/base.html:183
+#: templates/admin/base.html:191
 msgid "Command palette"
 msgstr "Paleta de comandos"
 
-#: templates/admin/base.html:189
+#: templates/admin/base.html:197
 msgid "Results"
 msgstr "Resultados"
 
-#: templates/admin/base.html:191
+#: templates/admin/base.html:199
 msgid "to navigate"
 msgstr "para moverte"
 
-#: templates/admin/base.html:192
+#: templates/admin/base.html:200
 msgid "to open"
 msgstr "para abrir"
 
-#: templates/admin/base.html:193
+#: templates/admin/base.html:201
 msgid "to close"
 msgstr "para cerrar"
 
@@ -690,6 +732,7 @@ msgid "Clear all filters"
 msgstr "Borrar todos los filtros"
 
 #: templates/admin/change_list.html:124
+#: templates/baton/object_switcher.html:23
 #, python-format
 msgid "No %(name)s match"
 msgstr "Ningún resultado en: %(name)s"
@@ -909,7 +952,7 @@ msgstr "Mostrar todo"
 msgid "Search %(name)s"
 msgstr "Buscar en %(name)s"
 
-#: templates/admin/search_form.html:10
+#: templates/admin/search_form.html:10 templates/baton/object_switcher.html:9
 #, python-format
 msgid "Search %(name)s…"
 msgstr "Buscar en %(name)s…"
@@ -1033,6 +1076,18 @@ msgstr "Buscar un modelo"
 #: templates/baton/model_switcher.html:24
 msgid "No models match"
 msgstr "Ningún modelo coincide"
+
+#: templates/baton/profile.html:25
+msgid "Avatar"
+msgstr "Avatar"
+
+#: templates/baton/profile.html:30
+msgid "Your avatar comes from the site: change it there."
+msgstr "Tu avatar viene del sitio: cámbialo allí."
+
+#: templates/baton/profile.html:43
+msgid "Remove the avatar"
+msgstr "Quitar el avatar"
 
 #: templates/registration/logged_out.html:17
 msgid "Logged out"

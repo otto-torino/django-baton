@@ -22,7 +22,7 @@ class TestBatonIndexMobile(PlaywrightTestCase):
         menu = page.locator("#baton-user-menu")
         expect(menu).to_be_visible()
         expect(menu.locator("strong")).to_have_text("admin")
-        expect(menu.locator("a.b-menu-item")).to_have_text(["View site", "Documentation", "Change password"])
+        expect(menu.locator("a.b-menu-item")).to_have_text(["View site", "Documentation", "My profile", "Change password"])
         expect(menu.locator("[data-baton-theme]")).to_have_count(3)
         expect(menu.get_by_role("button", name="Log out")).to_be_visible()
 

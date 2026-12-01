@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 08:50-0600\n"
+"POT-Creation-Date: 2026-12-01 02:24-0600\n"
 "PO-Revision-Date: 2024-09-12 17:00+0100\n"
 "Last-Translator: Your Name <your.email@example.com>\n"
 "Language-Team: fa\n"
@@ -83,19 +83,19 @@ msgstr "در حال بارگذاری…"
 msgid "Something went wrong"
 msgstr "مشکلی پیش آمد"
 
-#: i18n.py:18 templates/admin/base.html:106
+#: i18n.py:18 templates/admin/base.html:114
 msgid "Light"
 msgstr "روشن"
 
-#: i18n.py:19 templates/admin/base.html:107
+#: i18n.py:19 templates/admin/base.html:115
 msgid "Dark"
 msgstr "تیره"
 
-#: i18n.py:20 templates/admin/base.html:108
+#: i18n.py:20 templates/admin/base.html:116
 msgid "System"
 msgstr "سیستم"
 
-#: i18n.py:21 templates/admin/base.html:104 templates/admin/base.html:105
+#: i18n.py:21 templates/admin/base.html:112 templates/admin/base.html:113
 msgid "Theme"
 msgstr "پوسته"
 
@@ -103,7 +103,7 @@ msgstr "پوسته"
 msgid "Notifications"
 msgstr "اعلان‌ها"
 
-#: i18n.py:23 templates/admin/base.html:139 templates/admin/base.html:141
+#: i18n.py:23 templates/admin/base.html:147 templates/admin/base.html:149
 msgid "Collapse sidebar"
 msgstr "جمع کردن نوار کناری"
 
@@ -189,15 +189,15 @@ msgstr "استفاده از پوستهٔ تیره"
 msgid "Use the theme of the system"
 msgstr "استفاده از پوستهٔ سیستم"
 
-#: i18n.py:44 templates/admin/base.html:91
+#: i18n.py:44 templates/admin/base.html:95
 msgid "View site"
 msgstr "نمایش وبگاه"
 
-#: i18n.py:45 templates/admin/base.html:100
+#: i18n.py:45 templates/admin/base.html:108
 msgid "Change password"
 msgstr "تغییر گذرواژه"
 
-#: i18n.py:46 templates/admin/base.html:114
+#: i18n.py:46 templates/admin/base.html:122
 msgid "Log out"
 msgstr "خروج"
 
@@ -242,7 +242,7 @@ msgid "The order could not be saved"
 msgstr "ذخیرهٔ ترتیب ممکن نشد"
 
 #: i18n.py:58 templates/admin/change_list.html:137
-#: templates/admin/submit_line.html:15
+#: templates/admin/submit_line.html:15 templates/baton/profile.html:41
 msgid "Save"
 msgstr "ذخیره"
 
@@ -389,102 +389,102 @@ msgstr "- یک گزینه را انتخاب کنید -"
 msgid "Add another %(verbose_name)s"
 msgstr "افزودن یک %(verbose_name)s دیگر"
 
-#: models.py:17
+#: models.py:22
 msgid "none"
 msgstr "هیچ"
 
-#: models.py:18
+#: models.py:23
 msgid "small"
 msgstr "کوچک"
 
-#: models.py:19
+#: models.py:24
 msgid "medium"
 msgstr "متوسط"
 
-#: models.py:20
+#: models.py:25
 msgid "large"
 msgstr "بزرگ"
 
-#: models.py:23
+#: models.py:28
 msgid "comfortable"
 msgstr "راحت"
 
-#: models.py:24
+#: models.py:29
 msgid "compact"
 msgstr "فشرده"
 
-#: models.py:27
+#: models.py:32
 msgid "id"
 msgstr "شناسه"
 
-#: models.py:28
+#: models.py:33
 msgid "name"
 msgstr "نام"
 
-#: models.py:30
+#: models.py:35
 msgid "primary color"
 msgstr "رنگ اصلی"
 
-#: models.py:31
+#: models.py:36
 msgid "The main buttons (Save, Add). A CSS color, e.g. #1f883d."
 msgstr "دکمه‌های اصلی (ذخیره، افزودن). یک رنگ CSS، مثلاً #1f883d."
 
-#: models.py:34
+#: models.py:39
 msgid "accent color"
 msgstr "رنگ تأکید"
 
-#: models.py:35
+#: models.py:40
 msgid "Links, focus and selection. A CSS color, e.g. #0969da."
 msgstr "پیوندها، تمرکز و انتخاب. یک رنگ CSS، مثلاً #0969da."
 
-#: models.py:38
+#: models.py:43
 msgid "primary color (dark)"
 msgstr "رنگ اصلی (تیره)"
 
-#: models.py:39
+#: models.py:44
 msgid "The primary color in the dark theme; empty for the one above."
 msgstr "رنگ اصلی در پوستهٔ تیره؛ خالی برای استفاده از رنگ بالا."
 
-#: models.py:42
+#: models.py:47
 msgid "accent color (dark)"
 msgstr "رنگ تأکید (تیره)"
 
-#: models.py:43
+#: models.py:48
 msgid "The accent color in the dark theme; empty for the one above."
 msgstr "رنگ تأکید در پوستهٔ تیره؛ خالی برای استفاده از رنگ بالا."
 
-#: models.py:46
+#: models.py:51
 msgid "corner radius"
 msgstr "شعاع گوشه‌ها"
 
-#: models.py:47
+#: models.py:52
 msgid "Of buttons, fields and cards; empty for the default (medium)."
 msgstr "برای دکمه‌ها، فیلدها و کارت‌ها؛ خالی برای مقدار پیش‌فرض (متوسط)."
 
-#: models.py:50
+#: models.py:55
 msgid "density"
 msgstr "تراکم"
 
-#: models.py:51
+#: models.py:56
 msgid "Compact lowers the fields, the buttons and the rows of the lists."
 msgstr "حالت فشرده ارتفاع فیلدها، دکمه‌ها و ردیف‌های فهرست‌ها را کم می‌کند."
 
-#: models.py:54
+#: models.py:59
 msgid "font"
 msgstr "قلم"
 
-#: models.py:55
+#: models.py:60
 msgid ""
 "A list of font families, e.g. Inter, sans-serif; the project loads the font."
 msgstr ""
 "فهرستی از خانواده‌های قلم، مثلاً Inter, sans-serif؛ بارگذاری قلم با پروژه "
 "است."
 
-#: models.py:58
+#: models.py:63
 msgid "extra CSS"
 msgstr "CSS اضافی"
 
-#: models.py:60
+#: models.py:65
 msgid ""
 "Added after the values above, for the rest: other --baton-* variables, also "
 "only in the dark theme (:root[data-theme='dark'])."
@@ -492,27 +492,61 @@ msgstr ""
 "پس از مقادیر بالا افزوده می‌شود، برای بقیه: متغیرهای دیگر --baton-*، حتی فقط"
 " در پوستهٔ تیره (:root[data-theme='dark'])."
 
-#: models.py:64
+#: models.py:69
 msgid "active"
 msgstr "فعال"
 
-#: models.py:72
+#: models.py:77
 msgid "Give the color of the light theme too."
 msgstr "رنگ پوستهٔ روشن را هم وارد کنید."
 
-#: models.py:86
+#: models.py:91
 msgid "admin theme"
 msgstr "پوستهٔ مدیریت"
 
-#: models.py:87
+#: models.py:92
 msgid "admin themes"
 msgstr "پوسته‌های مدیریت"
+
+#: models.py:104
+msgid "The image must be smaller than 2 MB."
+msgstr "حجم تصویر باید کمتر از ۲ مگابایت باشد."
+
+#: models.py:118
+msgid "user"
+msgstr "کاربر"
+
+#: models.py:121
+msgid "avatar"
+msgstr "تصویر نمایه"
+
+#: models.py:123
+msgid "A JPEG, PNG, WebP or GIF image, up to 2 MB; square images look best."
+msgstr ""
+"تصویر JPEG، PNG، WebP یا GIF، تا ۲ مگابایت؛ تصاویر مربعی بهتر نمایش داده "
+"می‌شوند."
+
+#: models.py:130
+msgid "profile"
+msgstr "نمایه"
+
+#: models.py:131
+msgid "profiles"
+msgstr "نمایه‌ها"
 
 #: palette.py:85 templates/admin/change_form.html:17
 #: templates/admin/change_list_object_tools.html:9
 #, python-format
 msgid "Add %(name)s"
 msgstr "اضافه‌کردن %(name)s"
+
+#: profile.py:55
+msgid "Your profile has been saved."
+msgstr "نمایهٔ شما ذخیره شد."
+
+#: profile.py:59 templates/admin/base.html:105
+msgid "My profile"
+msgstr "نمایهٔ من"
 
 #: templates/admin/actions.html:3
 msgid "Actions on the selected rows"
@@ -535,12 +569,12 @@ msgstr "اجرا"
 msgid "Deselect all"
 msgstr "لغو انتخاب همه"
 
-#: templates/admin/app_index.html:8 templates/admin/base.html:54
+#: templates/admin/app_index.html:8 templates/admin/base.html:56
 msgid "Breadcrumbs"
 msgstr "مسیر راهنما"
 
-#: templates/admin/app_index.html:10 templates/admin/base.html:57
-#: templates/admin/change_list.html:23
+#: templates/admin/app_index.html:10 templates/admin/base.html:59
+#: templates/admin/change_list.html:23 templates/baton/profile.html:10
 #: templates/registration/password_change_done.html:11
 msgid "Home"
 msgstr "شروع"
@@ -557,51 +591,59 @@ msgstr "مشاهده"
 msgid "You don’t have permission to view or edit anything."
 msgstr "شما اجازهٔ مشاهده یا ویرایش چیزی را ندارید."
 
-#: templates/admin/base.html:41
+#: templates/admin/base.html:32
+msgid "No"
+msgstr "خیر"
+
+#: templates/admin/base.html:32
+msgid "Yes"
+msgstr "بله"
+
+#: templates/admin/base.html:43
 msgid "Skip to main content"
 msgstr "انتقال به محتوای اصلی"
 
-#: templates/admin/base.html:48
+#: templates/admin/base.html:50
 msgid "Open the menu"
 msgstr "باز کردن منو"
 
-#: templates/admin/base.html:68 templates/admin/base.html:186
+#: templates/admin/base.html:70 templates/admin/base.html:194
 msgid "Search or jump to…"
 msgstr "جستجو یا رفتن به…"
 
-#: templates/admin/base.html:77
+#: templates/admin/base.html:81
 msgid "Account"
 msgstr "حساب کاربری"
 
-#: templates/admin/base.html:96 templates/admin_doc/index.html:7
+#: templates/admin/base.html:100 templates/admin_doc/index.html:7
 msgid "Documentation"
 msgstr "مستندات"
 
-#: templates/admin/base.html:130
+#: templates/admin/base.html:138
 msgid "Sidebar"
 msgstr "ستون کناری"
 
-#: templates/admin/base.html:145
+#: templates/admin/base.html:153
 msgid "Close the menu"
 msgstr "بستن منو"
 
-#: templates/admin/base.html:183
+#: templates/admin/base.html:191
 msgid "Command palette"
 msgstr "پالت فرمان‌ها"
 
-#: templates/admin/base.html:189
+#: templates/admin/base.html:197
 msgid "Results"
 msgstr "نتایج"
 
-#: templates/admin/base.html:191
+#: templates/admin/base.html:199
 msgid "to navigate"
 msgstr "برای جابه‌جایی"
 
-#: templates/admin/base.html:192
+#: templates/admin/base.html:200
 msgid "to open"
 msgstr "برای باز کردن"
 
-#: templates/admin/base.html:193
+#: templates/admin/base.html:201
 msgid "to close"
 msgstr "برای بستن"
 
@@ -686,6 +728,7 @@ msgid "Clear all filters"
 msgstr "پاک کردن همه فیلترها"
 
 #: templates/admin/change_list.html:124
+#: templates/baton/object_switcher.html:23
 #, python-format
 msgid "No %(name)s match"
 msgstr "هیچ موردی در %(name)s یافت نشد"
@@ -902,7 +945,7 @@ msgstr "نمایش همه"
 msgid "Search %(name)s"
 msgstr "جستجو در %(name)s"
 
-#: templates/admin/search_form.html:10
+#: templates/admin/search_form.html:10 templates/baton/object_switcher.html:9
 #, python-format
 msgid "Search %(name)s…"
 msgstr "جستجو در %(name)s…"
@@ -1023,6 +1066,18 @@ msgstr "جستجوی مدل"
 #: templates/baton/model_switcher.html:24
 msgid "No models match"
 msgstr "هیچ مدلی یافت نشد"
+
+#: templates/baton/profile.html:25
+msgid "Avatar"
+msgstr "تصویر نمایه"
+
+#: templates/baton/profile.html:30
+msgid "Your avatar comes from the site: change it there."
+msgstr "تصویر نمایهٔ شما از سایت می‌آید: آن را همان‌جا تغییر دهید."
+
+#: templates/baton/profile.html:43
+msgid "Remove the avatar"
+msgstr "حذف تصویر نمایه"
 
 #: templates/registration/logged_out.html:17
 msgid "Logged out"

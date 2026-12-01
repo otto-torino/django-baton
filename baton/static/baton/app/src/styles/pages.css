@@ -1,5 +1,10 @@
 /* The secondary pages: delete confirmations, object history, narrow forms */
 @layer components {
+  /* My profile: the avatar beside its form */
+  .baton-profile-avatar {
+    @apply flex flex-wrap items-start gap-5;
+  }
+
   /* the apps and their models (dashboard, app index) */
   .b-app-grid {
     @apply grid items-start gap-4 md:grid-cols-2;
