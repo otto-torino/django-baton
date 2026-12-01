@@ -6,13 +6,13 @@
 [![License](https://img.shields.io/pypi/l/django-baton)](https://github.com/otto-torino/django-baton/blob/master/LICENSE.txt)
 [![Downloads](https://pepy.tech/badge/django-baton)](https://pepy.tech/project/django-baton)
 
-**A modern, accessible and AI-enhanced Django admin, in the style of GitHub: light and dark themes, a command palette, and a theme of your own colors.**
+**A modern, accessible and AI-enhanced Django admin: light and dark themes, a command palette, and a theme of your own colors.**
 
 [**📖 Documentation**](https://django-baton.readthedocs.io/) &nbsp;&nbsp;|&nbsp;&nbsp; [**🚀 Live Demo**](https://django-baton.sqrt64.it/) &nbsp;&nbsp;|&nbsp;&nbsp; [Report Bug](https://github.com/otto-torino/django-baton/issues) &nbsp;&nbsp;|&nbsp;&nbsp; [Request Feature](https://github.com/otto-torino/django-baton/discussions)
 
 ---
 
-Django Baton replaces the look and the feel of the Django admin, keeping its URLs, its `ModelAdmin` options and its templates' blocks. Baton 6 is a rewrite: the pages are rendered by the server in the new design (nothing jumps while the page loads), styled with Tailwind CSS after GitHub's Primer, with Lucide icons, and a single small script with no jQuery or Bootstrap.
+Django Baton replaces the look and the feel of the Django admin, keeping its URLs, its `ModelAdmin` options and its templates' blocks. Baton 6 is a rewrite: the pages are rendered by the server in the new design (nothing jumps while the page loads), styled with Tailwind CSS, with Lucide icons, and a single small script with no jQuery or Bootstrap.
 
 ✨ **Try the Live Demo** at [**django-baton.sqrt64.it**](https://django-baton.sqrt64.it/), user `demo`, password `demo`.
 
@@ -20,7 +20,7 @@ Django Baton replaces the look and the feel of the Django admin, keeping its URL
 
 ## 📣 What's New in Baton 6
 
-* **A new design**, after GitHub's: a full-width header with the breadcrumbs, a sidebar that collapses to a rail of icons, boxes with their titles above, light and dark ("dimmed") themes that follow the system.
+* **A new design**: a full-width header with the breadcrumbs, a sidebar that collapses to a rail of icons, boxes with their titles above, light and dark themes that follow the system.
 * **Command palette** (Ctrl+K / Cmd+K): go to any page, add an object, reopen the ones you changed, switch theme.
 * **Switch from the breadcrumbs** between the models of an app and between the objects of a model.
 * **Pinned and recent pages** at the top of the sidebar.
@@ -261,7 +261,7 @@ def admin_search(request):
 
 ## <a name="themes">🎨 Themes</a>
 
-Baton's look follows GitHub's Primer, in light and dark ("dimmed"); the user picks light, dark or the one of the system from their menu (unless `FORCE_THEME`). A theme gives the admin your colors:
+Baton has a light and a dark theme; the user picks light, dark or the one of the system from their menu (unless `FORCE_THEME`). A theme gives the admin your colors:
 
 | Value | What it sets |
 |---|---|

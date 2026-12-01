@@ -1,7 +1,7 @@
 Themes
 ======
 
-Baton's look follows GitHub's Primer, in light and dark ("dimmed"); the user picks light, dark or the one of the system from their menu (unless ``FORCE_THEME``). A theme gives the admin your colors:
+Baton has a light and a dark theme; the user picks light, dark or the one of the system from their menu (unless ``FORCE_THEME``). A theme gives the admin your colors:
 
 .. list-table::
    :header-rows: 1

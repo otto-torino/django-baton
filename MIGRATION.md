@@ -38,7 +38,7 @@ project may have to act on. It grows with the rewrite.
   `sidebar`, `footer`, `extrastyle`, `extrahead`, `extrabody`), but `stylesheet`,
   `stylesheet_rtl`, `dark-mode-vars`, `responsive` and `nav-sidebar` no longer
   output anything: Django's admin stylesheets are not loaded.
-- The layout follows GitHub's: a full-width header (brand, breadcrumbs, the
+- The layout: a full-width header (brand, breadcrumbs, the
   user menu behind the avatar), the sidebar under it, the footer full-width
   below the content.
 - `userlinks` is rendered inside the user menu (the avatar in the header):
@@ -74,7 +74,7 @@ project may have to act on. It grows with the rewrite.
 
   | Variable | What it sets |
   |---|---|
-  | `--baton-primary`, `--baton-primary-hover`, `--baton-primary-fg` | the primary action (green, as GitHub's) |
+  | `--baton-primary`, `--baton-primary-hover`, `--baton-primary-fg` | the primary action (green) |
   | `--baton-accent`, `--baton-link` | links, focus and selection (blue) |
   | `--baton-radius` | the corner radius scale |
   | `--baton-font-sans`, `--baton-font-mono` | the fonts (the system ones by default) |
@@ -116,8 +116,8 @@ project may have to act on. It grows with the rewrite.
   of the Material Symbols font loaded from Google. The common Material names of
   Baton 5 menus are mapped (see `baton/icons.py`); others fall back to a
   placeholder icon.
-- The look follows GitHub's Primer, light and dark "dimmed", with the system
-  fonts: Baton makes no request to Google any more.
+- A light and a dark theme, with the system fonts: Baton makes no request to
+  Google any more.
 - Templates of a project (includes, custom pages) can use the `b-*` components
   (`b-btn`, `b-btn-primary`, `b-input`, `b-card`, `b-badge`, `b-tag`…) and a
   documented set of Tailwind utilities that Baton's stylesheet always contains
@@ -181,7 +181,7 @@ project may have to act on. It grows with the rewrite.
 - The breadcrumbs are in the header, after the brand, without "Home" (the brand
   leads there) and without a slash before them.
 - Beside the model in the breadcrumbs, a button switches between the models of
-  its app (as GitHub between repositories), when the app has at least two
+  its app, when the app has at least two
   models the user can see: `{% baton_model_switcher %}` in `admin/base.html`.
 - On a change form, beside the object, a button switches between the objects
   of its model (when there are at least two): the first 20 in the order of the

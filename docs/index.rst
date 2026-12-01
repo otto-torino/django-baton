@@ -1,9 +1,9 @@
 Django Baton
 ============
 
-**A modern, accessible and AI-enhanced Django admin, in the style of GitHub: light and dark themes, a command palette, and a theme of your own colors.**
+**A modern, accessible and AI-enhanced Django admin: light and dark themes, a command palette, and a theme of your own colors.**
 
-Django Baton replaces the look and the feel of the Django admin, keeping its URLs, its ``ModelAdmin`` options and its templates' blocks. Baton 6 is a rewrite: the pages are rendered by the server in the new design (nothing jumps while the page loads), styled with Tailwind CSS after GitHub's Primer, with Lucide icons, and a single small script.
+Django Baton replaces the look and the feel of the Django admin, keeping its URLs, its ``ModelAdmin`` options and its templates' blocks. Baton 6 is a rewrite: the pages are rendered by the server in the new design (nothing jumps while the page loads), styled with Tailwind CSS, with Lucide icons, and a single small script.
 
 Try the live demo at `django-baton.sqrt64.it <https://django-baton.sqrt64.it/>`_, user ``demo``, password ``demo``. The code is on `GitHub <https://github.com/otto-torino/django-baton>`_.
 
@@ -13,7 +13,7 @@ Try the live demo at `django-baton.sqrt64.it <https://django-baton.sqrt64.it/>`_
 What's New in Baton 6
 ---------------------
 
-- **A new design**, after GitHub's: a full-width header with the breadcrumbs, a sidebar that collapses to a rail of icons, boxes with their titles above, light and dark ("dimmed") themes that follow the system.
+- **A new design**: a full-width header with the breadcrumbs, a sidebar that collapses to a rail of icons, boxes with their titles above, light and dark themes that follow the system.
 - **Command palette** (Ctrl+K / Cmd+K): go to any page, add an object, reopen the ones you changed, switch theme.
 - **Switch from the breadcrumbs** between the models of an app and between the objects of a model.
 - **Pinned and recent pages** at the top of the sidebar.
