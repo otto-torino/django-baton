@@ -12,7 +12,7 @@
 
 ---
 
-Django Baton replaces the look and the feel of the Django admin, keeping its URLs, its `ModelAdmin` options and its templates' blocks. Baton 6 is a rewrite: the pages are rendered by the server in the new design (nothing jumps while the page loads), styled with Tailwind CSS, with Lucide icons, and a single small script with no jQuery or Bootstrap.
+Django Baton replaces the look and the feel of the Django admin, keeping its URLs, its `ModelAdmin` options and its templates' blocks. Baton 6 is a rewrite: the pages are rendered by the server in the new design, styled with Tailwind CSS, with Lucide icons, and a single small script with no jQuery or Bootstrap.
 
 ✨ **Try the Live Demo** at [**django-baton.sqrt64.it**](https://django-baton.sqrt64.it/), user `demo`, password `demo`.
 
