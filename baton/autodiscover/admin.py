@@ -3,8 +3,10 @@ from __future__ import annotations
 from typing import Any
 
 from django.contrib import admin
+from django.contrib.admin import options as admin_options
 
 from ..config import get_config
+from ..deletion import get_deleted_objects
 
 
 class BatonAdminSite(admin.AdminSite):
@@ -32,6 +34,11 @@ class BatonAdminSite(admin.AdminSite):
 
 
 site = BatonAdminSite()
+
+# the objects a deletion takes with it: the ones with no page of their own
+# link the object they belong to (baton/deletion.py); ModelAdmin's
+# get_deleted_objects (and the overrides calling super()) use this
+setattr(admin_options, 'get_deleted_objects', get_deleted_objects)
 
 # override otherwise in admindocs the default admin site is used showing
 # the navbar

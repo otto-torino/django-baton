@@ -106,6 +106,11 @@
     @apply py-0.5 text-[0.8125rem] wrap-break-word text-fg-muted;
   }
 
+  /* the object whose page edits it (baton/deletion.py) */
+  .baton-deleted-in {
+    @apply text-fg-subtle;
+  }
+
   /* the change history, as a timeline */
   .baton-timeline {
     @apply relative m-0 flex list-none flex-col gap-4 p-0;

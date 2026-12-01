@@ -321,6 +321,7 @@ The full list, with Baton's values, is in [`theme.css`](baton/static/baton/app/s
 * **Pinned and recent pages:** the pin next to the title of a list or of a form keeps the page at the top of the sidebar; the last pages visited are there too. The browser keeps them, and shows them in the current language.
 * **Sidebar:** collapses to a rail of icons on wide screens, becomes a drawer on small ones.
 * **Dashboard:** a greeting, the apps as boxes with "Add" on their models, and your recent actions; a superuser sees everyone's, with who did them.
+* **Deletions:** the confirmation lists what goes with the object, as links: the links of a many-to-many relation show the object on the other side, the objects edited inline in another page link that page.
 * **History** (`HISTORY`): for the superusers, every action of every user in the admin, read only, filtered by user, app, model, kind of action and date, and searched by object, details or user. The button "History" on the list of a model and on the page of an app opens it filtered by them. It is the model `baton.History` (Django's log under Baton's name): add it to `MENU` as `{"type": "model", "name": "history", "app": "baton"}`.
 
 ## <a name="changelist">📊 Changelist</a>

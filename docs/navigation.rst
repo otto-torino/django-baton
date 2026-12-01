@@ -29,6 +29,11 @@ Dashboard
 
 A greeting, the apps as boxes with "Add" on their models, and your recent actions; a superuser sees everyone's, with who did them, and a link to the history.
 
+Deletions
+---------
+
+The confirmation lists what goes with the object, as links: the links of a many-to-many relation show the object on the other side, the objects edited inline in another page link that page.
+
 History
 -------
 

@@ -31,13 +31,20 @@ the objects folded away (it can be long), the red button to confirm.
   {% else %}
     {% block delete_confirm %}
       <div class="baton-danger-box">
-        <p class="m-0">{% blocktranslate %}Are you sure you want to delete the {{ object_name }} “{{ escaped_object }}”? All of the following related items will be deleted:{% endblocktranslate %}</p>
-        {% include "admin/includes/object_delete_summary.html" %}
-        {% if delete_confirmation_max_display is None or delete_confirmation_max_display > 0 %}
-          <details class="baton-deleted-details">
-            <summary>{% translate "Objects" %}</summary>
-            <ul id="deleted-objects" class="baton-deleted-objects">{{ deleted_objects|truncated_unordered_list:delete_confirmation_max_display }}</ul>
-          </details>
+        {# the related items only: Django's list starts from the object itself, already in the title #}
+        {% baton_related_objects deleted_objects as related %}
+        {% if related %}
+          <p class="m-0">{% blocktranslate %}Are you sure you want to delete the {{ object_name }} “{{ escaped_object }}”? All of the following related items will be deleted:{% endblocktranslate %}</p>
+          {% baton_related_count model_count opts as related_count %}
+          {% include "admin/includes/object_delete_summary.html" with model_count=related_count %}
+          {% if delete_confirmation_max_display is None or delete_confirmation_max_display > 0 %}
+            <details class="baton-deleted-details">
+              <summary>{% translate "Objects" %}</summary>
+              <ul id="deleted-objects" class="baton-deleted-objects">{{ related|truncated_unordered_list:delete_confirmation_max_display }}</ul>
+            </details>
+          {% endif %}
+        {% else %}
+          <p class="m-0">{% translate "No related items will be deleted." %}</p>
         {% endif %}
         <form method="post" class="flex flex-wrap items-center gap-2 border-t border-danger/30 pt-4">{% csrf_token %}
           <input type="hidden" name="post" value="yes">

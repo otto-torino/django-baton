@@ -33,7 +33,8 @@ class TestBatonPages(PlaywrightTestCase):
         self.visit("/en/admin/news/news/1/delete/")
         expect(page.locator("#content h1")).to_contain_text("Glen Hansard")
         box = page.locator(".baton-danger-box")
-        expect(box.locator(".baton-delete-summary li")).to_have_count(4)
+        # what goes with the article (attachments, videos, activities), not the article itself
+        expect(box.locator(".baton-delete-summary li")).to_have_count(3)
         # the list of the objects is folded away
         objects = box.locator("#deleted-objects")
         expect(objects).to_be_hidden()

@@ -376,3 +376,40 @@ class TestBatonHistory(TestCase):
         response = self.client.get("/admin/", follow=True)
         self.assertContains(response, "My actions")
         self.assertNotContains(response, 'class="baton-log-all"')
+
+
+class TestBatonDeletedObjects(TestCase):
+    """What a deletion takes with it (baton/deletion.py, admin/delete_confirmation.html)."""
+
+    def setUp(self):
+        import datetime
+
+        from news.models import Attachment, Category, News, Tag
+
+        User.objects.create_superuser("super", "super@otto.to.it", "super")
+        self.client.login(username="super", password="super")
+        category = Category.objects.create(name="Music")
+        self.news = News.objects.create(category=category, date=datetime.date(2026, 1, 1), title="Glen Hansard")
+        self.tag = Tag.objects.create(name="Folk")
+        self.lonely = Tag.objects.create(name="Jazz")
+        self.news.tags.add(self.tag)
+        Attachment.objects.create(news=self.news, file="news/img/logo.png", caption="Logo")
+
+    def test_many_to_many_rows_show_the_other_object(self):
+        response = self.client.get(f"/admin/news/tag/{self.tag.pk}/delete/", follow=True)
+        # the row joining the tag to the article: the article, as a link; not "News_tags object (1)"
+        self.assertContains(response, f'Link to article: <a href="/en/admin/news/news/{self.news.pk}/change/">Glen Hansard</a>')
+        self.assertNotContains(response, "News_tags object")
+        self.assertContains(response, "Links between articles and tags")
+        # the tag itself is the title, not an item of the list
+        self.assertNotContains(response, f'Tag: <a href="/en/admin/news/tag/{self.tag.pk}/change/">')
+
+    def test_inline_objects(self):
+        response = self.client.get(f"/admin/news/news/{self.news.pk}/delete/", follow=True)
+        self.assertContains(response, "<li>Attachment: ")
+        self.assertContains(response, f'Link to tag: <a href="/en/admin/news/tag/{self.tag.pk}/change/">Folk</a>')
+
+    def test_nothing_related(self):
+        response = self.client.get(f"/admin/news/tag/{self.lonely.pk}/delete/", follow=True)
+        self.assertContains(response, "No related items will be deleted.")
+        self.assertNotContains(response, 'id="deleted-objects"')

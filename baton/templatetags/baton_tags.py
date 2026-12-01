@@ -513,3 +513,28 @@ def baton_history_url(context: Context, opts: Any = None, app_label: str | None 
     if app_label:
         return f"{url}?{urlencode({'app': app_label})}"
     return url
+
+
+@register.simple_tag
+def baton_related_count(model_count: Any, opts: Any) -> list[tuple[Any, int]]:
+    """The counts of the objects a deletion takes with it (Django's
+    model_count), without the object deleted itself."""
+    own = str(opts.verbose_name_plural)
+    counts = []
+    for name, count in model_count:
+        if str(name) == own:
+            count -= 1
+        if count > 0:
+            counts.append((name, count))
+    return counts
+
+
+@register.simple_tag
+def baton_related_objects(deleted_objects: list[Any]) -> list[Any]:
+    """What the deletion of an object takes with it: Django's list starts from
+    the object (then its own related items, as a nested list); the items
+    related in other ways (a generic relation) follow it at the top."""
+    rest = list(deleted_objects[1:])
+    if rest and isinstance(rest[0], list):
+        return rest[0] + rest[1:]
+    return rest

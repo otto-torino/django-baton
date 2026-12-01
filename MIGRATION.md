@@ -255,7 +255,11 @@ project may have to act on. It grows with the rewrite.
   superusers, the list of a model and the page of an app get a button
   "History", the history filtered by them.
 - The delete confirmations are a "danger zone" box: the summary as counts,
-  the objects folded away, a red button.
+  the objects folded away, a red button. They list what the deletion takes
+  with it, not the object itself (it is the title). Baton replaces the
+  `get_deleted_objects` of `django.contrib.admin.options` (`baton/deletion.py`):
+  the rows of a many-to-many relation show the object they link to, the
+  objects edited inline in another page link that page.
 - The change history is a timeline; the password change, its confirmation and
   the logout page are in the new style (`registration/` templates).
 

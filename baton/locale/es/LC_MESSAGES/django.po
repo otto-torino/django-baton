@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-baton\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 11:09+0100\n"
+"POT-Creation-Date: 2026-12-01 14:10+0100\n"
 "PO-Revision-Date: 2026-11-30 12:00+0100\n"
 "Last-Translator: \n"
 "Language-Team: es\n"
@@ -14,27 +14,27 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
 
-#: admin.py:218 i18n.py:47
+#: admin.py:221 i18n.py:47
 msgid "Drag to reorder; use arrow keys to move"
 msgstr "Arrastra para reordenar; usa las flechas para mover"
 
-#: admin.py:310 admin.py:312 admin.py:315
+#: admin.py:313 admin.py:315 admin.py:318
 msgid "The order is not valid."
 msgstr "El orden no es válido."
 
-#: admin.py:327
+#: admin.py:330
 msgid "The list has changed in the meantime: reload the page."
 msgstr "Mientras tanto la lista ha cambiado: recarga la página."
 
-#: admin.py:339
+#: admin.py:342
 msgid "The order has been saved."
 msgstr "El orden se ha guardado."
 
-#: admin.py:397
+#: admin.py:400
 msgid "Look"
 msgstr "Apariencia"
 
-#: admin.py:399
+#: admin.py:402
 msgid ""
 "The page shows the values while you change them. The empty ones keep the "
 "ones of the settings (BATON[\"THEME\"]) or of Baton."
@@ -42,49 +42,63 @@ msgstr ""
 "La página muestra los valores mientras los cambias. Los vacíos mantienen los"
 " de los settings (BATON[\"THEME\"]) o los de Baton."
 
-#: admin.py:401
+#: admin.py:404
 msgid "Extra CSS"
 msgstr "CSS adicional"
 
-#: admin.py:419
+#: admin.py:422
 msgid "App"
 msgstr "Aplicación"
 
-#: admin.py:447 admin.py:479
-msgid "Action"
-msgstr "Acción"
-
-#: admin.py:448
-msgid "User"
-msgstr "Usuario"
-
-#: admin.py:450 admin.py:484
+#: admin.py:449 admin.py:510
 msgid "Model"
 msgstr "Modelo"
 
-#: admin.py:451
+#: admin.py:473 admin.py:505
+msgid "Action"
+msgstr "Acción"
+
+#: admin.py:474
+msgid "User"
+msgstr "Usuario"
+
+#: admin.py:477
 msgid "Date/time"
 msgstr "Fecha/hora"
 
-#: admin.py:457 models.py:97
+#: admin.py:483 models.py:97
 msgid "action"
 msgstr "acción"
 
-#: admin.py:457
+#: admin.py:483
 msgid "actions"
 msgstr "acciones"
 
-#: admin.py:488
+#: admin.py:514
 msgid "Object"
 msgstr "Objeto"
 
-#: admin.py:493
+#: admin.py:519
 msgid "Details"
 msgstr "Detalles"
 
 #: config.py:24
 msgid "Site administration"
 msgstr "Sitio administrativo"
+
+#: deletion.py:91
+#, python-format
+msgid "Link to %(model)s"
+msgstr "Vínculo con %(model)s"
+
+#: deletion.py:93
+msgid "Link"
+msgstr "Vínculo"
+
+#: deletion.py:113
+#, python-format
+msgid "links between %(from)s and %(to)s"
+msgstr "vínculos entre %(from)s y %(to)s"
 
 #: fields.py:96
 msgid "Drag the circle or click on the image to set the image subject"
@@ -800,7 +814,7 @@ msgstr ""
 "Eliminar %(object_name)s “%(escaped_object)s” requeriría eliminar los "
 "siguientes objetos relacionados protegidos:"
 
-#: templates/admin/delete_confirmation.html:34
+#: templates/admin/delete_confirmation.html:37
 #, python-format
 msgid ""
 "Are you sure you want to delete the %(object_name)s “%(escaped_object)s”? "
@@ -809,17 +823,21 @@ msgstr ""
 "¿Seguro que quiere eliminar %(object_name)s “%(escaped_object)s”? Se "
 "eliminarán también todos los siguientes elementos relacionados:"
 
-#: templates/admin/delete_confirmation.html:38
+#: templates/admin/delete_confirmation.html:42
 #: templates/admin/delete_selected_confirmation.html:26
 msgid "Objects"
 msgstr "Objetos"
 
-#: templates/admin/delete_confirmation.html:46
+#: templates/admin/delete_confirmation.html:47
+msgid "No related items will be deleted."
+msgstr "No se eliminará ningún elemento relacionado."
+
+#: templates/admin/delete_confirmation.html:53
 #: templates/admin/delete_selected_confirmation.html:36
 msgid "Yes, I’m sure"
 msgstr "Si, estoy seguro"
 
-#: templates/admin/delete_confirmation.html:47
+#: templates/admin/delete_confirmation.html:54
 #: templates/admin/delete_selected_confirmation.html:37
 msgid "No, take me back"
 msgstr "No, llévame atrás"
