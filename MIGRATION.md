@@ -188,6 +188,14 @@ project may have to act on. It grows with the rewrite.
 - A model voice of `MENU` without a `label` takes the name of the model (its
   `verbose_name_plural`, translated).
 
+## Avatar
+
+- The header shows the avatar of the user when the project gives it:
+  `BATON['AVATAR']`, a callable (or its dotted path) user -> url of an image,
+  or None; else, as without it, their initial. Baton keeps no avatar itself
+  (the testapp has a custom user with an avatar field, `app.models.avatar_url`).
+  `GRAVATAR_ENABLED` and `GRAVATAR_DEFAULT_IMG` do nothing any more.
+
 ## Command palette
 
 - Ctrl+K / Cmd+K (or the search field of the header) opens a command palette:

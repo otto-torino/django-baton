@@ -44,6 +44,9 @@ default_config: dict[str, Any] = {
     "LOGIN_SPLASH": None,
     "SEARCH_FIELD": None,
     "FORCE_THEME": None,
+    # the avatar of the user in the header: a callable (or its dotted path)
+    # user -> url of an image, or None (their initial); the project keeps it
+    "AVATAR": None,
     # the theme of the admin (baton/theme.py): PRIMARY, ACCENT, RADIUS, DENSITY, FONT, CSS
     "THEME": None,
     "BATON_CLIENT_ID": None,

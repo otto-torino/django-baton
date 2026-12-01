@@ -184,6 +184,18 @@ def baton_object_switcher(context: Context) -> dict[str, Any]:
 
 
 @register.simple_tag(takes_context=True)
+def baton_avatar(context: Context) -> str | None:
+    """The url of the avatar of the user signed in, from BATON['AVATAR'] (a
+    callable, or its dotted path, user -> url or None), or None: the initial."""
+    user = context.get("user")
+    avatar = get_config("AVATAR")
+    if not avatar or not getattr(user, "is_authenticated", False):
+        return None
+    function = import_string(avatar) if isinstance(avatar, str) else avatar
+    return function(user) or None
+
+
+@register.simple_tag(takes_context=True)
 def baton_page_meta(context: Context, label: Any, detail: Any = "") -> dict[str, str]:
     """What the sidebar remembers of the page (pinned, recent): json_script#baton-page."""
     request = context.get("request")

@@ -47,6 +47,15 @@
     display: none;
   }
 
+  /* the avatar of the user: their image (BATON['AVATAR']), else their initial */
+  .baton-avatar {
+    @apply grid place-items-center overflow-hidden rounded-full border border-line bg-accent-subtle p-0 text-xs font-semibold text-accent-text;
+  }
+
+  .baton-avatar > img {
+    @apply size-full object-cover;
+  }
+
   /* the switches in the breadcrumbs (models, objects), beside their crumb */
   .baton-switcher-trigger {
     @apply -ms-1 grid size-6 shrink-0 cursor-pointer place-items-center rounded-md border border-transparent bg-transparent p-0 text-fg-muted hover:border-line hover:bg-hover hover:text-fg aria-expanded:border-line aria-expanded:bg-hover;
