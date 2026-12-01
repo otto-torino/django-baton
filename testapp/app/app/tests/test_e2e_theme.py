@@ -96,3 +96,10 @@ class TestBatonTheme(PlaywrightTestCase):
         # switching to the dark theme: its own accent
         page.evaluate("document.documentElement.setAttribute('data-theme', 'dark')")
         page.wait_for_function("getComputedStyle(document.documentElement).getPropertyValue('--baton-accent').trim() === '#22d3ee'")
+
+    def test_the_extra_css_is_previewed(self):
+        page = self.page
+        page.goto(self.url("/admin/baton/batontheme/add/"))
+        self.wait_baton_ready()
+        page.fill("#id_css", ":root { --baton-sidebar-bg: #7c2d12; }")
+        page.wait_for_function("getComputedStyle(document.documentElement).getPropertyValue('--baton-sidebar-bg').trim() === '#7c2d12'")

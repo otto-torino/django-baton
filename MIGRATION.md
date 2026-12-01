@@ -93,7 +93,8 @@ project may have to act on. It grows with the rewrite.
   `medium`, `large`), a density (`comfortable`, `compact`), a font and an
   extra CSS. Baton derives the shades of the two colors for both themes (hover,
   subtle backgrounds, lighter links in the dark theme). Its change form
-  previews the values on the page while they change. The field `theme` is now
+  shows the whole page in the theme being edited (active or not), and previews
+  the values and the extra CSS while they change. The field `theme` is now
   `css` ("extra CSS"), added *on top of* Baton's styles: it only needs the
   variables it changes.
 - The same values can be set in the settings, `BATON['THEME']` (`PRIMARY`,

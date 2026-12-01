@@ -84,6 +84,17 @@ class TestBatonCsp(PlaywrightTestCase):
                     frame.evaluate("window.__cspViolations || []"), [], f"{path} {frame.url}"
                 )
 
+    def test_the_theme_form_previews_under_the_policy(self):
+        # the extra CSS goes in a <style> with the nonce: its new text applies
+        self.login("/admin/baton/batontheme/add/")
+        self.wait_baton_ready()
+        self.page.fill("#id_css", ":root { --baton-sidebar-bg: #7c2d12; }")
+        self.page.fill("#id_accent", "#8250df")
+        self.page.wait_for_function(
+            "getComputedStyle(document.documentElement).getPropertyValue('--baton-sidebar-bg').trim() === '#7c2d12'"
+        )
+        self.assertEqual(self.page.evaluate("window.__cspViolations"), [])
+
     def test_language_switcher(self):
         # on mobile the plain language form is shown, baton submits it on change
         self.page.set_viewport_size({"width": 480, "height": 800})

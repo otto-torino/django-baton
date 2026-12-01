@@ -65,12 +65,14 @@ def settings_theme() -> dict[str, Any]:
     return {key.lower(): value for key, value in values.items()}
 
 
-def get_theme() -> dict[str, str]:
-    """BATON['THEME'], each value replaced by the one of the active BatonTheme if it has it."""
+def get_theme(edited: Any = None, editing: bool = False) -> dict[str, str]:
+    """BATON['THEME'], each value replaced by the one of the active BatonTheme if it
+    has it; while a theme is edited (editing), by the ones of that theme (edited,
+    None when it is a new one), whether active or not."""
     from .models import BatonTheme
 
     values = settings_theme()
-    active = BatonTheme.objects.filter(active=True).first()
+    active = edited if editing else BatonTheme.objects.filter(active=True).first()
     if active is not None:
         for key in KEYS:
             value = getattr(active, key)
@@ -81,6 +83,16 @@ def get_theme() -> dict[str, str]:
 
 def theme_css(theme: dict[str, str]) -> str:
     """The <style> of a theme: its variables, then its extra CSS."""
+    return theme_variables_css(theme) + theme_extra_css(theme)
+
+
+def theme_extra_css(theme: dict[str, str]) -> str:
+    # the extra CSS is written by the staff, but it must not close the <style>
+    return theme["css"].replace("</", "<\\/")
+
+
+def theme_variables_css(theme: dict[str, str]) -> str:
+    """The variables of a theme (its colors, radius, font), as CSS."""
     variables = []
     if theme["primary"]:
         variables.append(f"--baton-theme-primary: {theme['primary']};")
@@ -95,6 +107,4 @@ def theme_css(theme: dict[str, str]) -> str:
     dark = [f"--baton-theme-{color}: {theme[f'{color}_dark']};" for color in ("primary", "accent") if theme[f"{color}_dark"]]
     if dark:
         css += f":root[data-theme='dark'] {{ {' '.join(dark)} }}\n"
-    # the extra CSS is written by the staff, but it must not close the <style>
-    css += theme["css"].replace("</", "<\\/")
     return css

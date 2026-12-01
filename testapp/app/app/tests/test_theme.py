@@ -64,3 +64,19 @@ class TestBatonTheme(TestCase):
         self.assertEqual(clean({"accent_dark": "#22d3ee"})["accent_dark"], "")
         with self.assertRaises(ValidationError):
             BatonTheme(name="Dark only", accent_dark="#22d3ee").full_clean()
+
+    def test_the_change_form_of_a_theme_is_in_that_theme(self):
+        BatonTheme.objects.create(name="Active", accent="#0969da", active=True)
+        edited = BatonTheme.objects.create(name="Edited", accent="#8250df", css=":root { --baton-sidebar-bg: #18181b; }")
+        response = self.client.get(f"/admin/baton/batontheme/{edited.pk}/change/", follow=True)
+        # the theme being edited, not the active one; its extra CSS apart, for the preview
+        self.assertContains(response, "--baton-theme-accent: #8250df;")
+        self.assertNotContains(response, "--baton-theme-accent: #0969da;")
+        self.assertContains(response, 'id="baton-theme-extra"')
+        self.assertContains(response, "--baton-sidebar-bg: #18181b;")
+        # a new theme: the page without the active one
+        response = self.client.get("/admin/baton/batontheme/add/", follow=True)
+        self.assertNotContains(response, "--baton-theme-accent: #0969da;")
+        # elsewhere, the active theme
+        response = self.client.get("/admin/", follow=True)
+        self.assertContains(response, "--baton-theme-accent: #0969da;")

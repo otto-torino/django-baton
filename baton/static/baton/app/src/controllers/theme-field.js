@@ -42,6 +42,10 @@ function preview (name, value) {
   } else if (name === 'font') {
     if (value) style.setProperty('--baton-font-sans', value)
     else style.removeProperty('--baton-font-sans')
+  } else if (name === 'css') {
+    // the extra CSS, in its <style> of the page (baton/theme.html, with its nonce)
+    const extra = document.getElementById('baton-theme-extra')
+    if (extra) extra.textContent = value
   } else {
     previewColors()
   }

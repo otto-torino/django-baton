@@ -376,7 +376,7 @@ class BatonThemeForm(forms.ModelForm):
             'radius': forms.Select(attrs=_theme_field('radius')),
             'density': forms.Select(attrs=_theme_field('density')),
             'font': forms.TextInput(attrs=_theme_field('font', placeholder='Inter, sans-serif', spellcheck='false')),
-            'css': forms.Textarea(attrs={'rows': 12, 'spellcheck': 'false', 'class': 'vLargeTextField font-mono'}),
+            'css': forms.Textarea(attrs={**_theme_field('css'), 'rows': 12, 'spellcheck': 'false', 'class': 'vLargeTextField font-mono'}),
         }
 
 

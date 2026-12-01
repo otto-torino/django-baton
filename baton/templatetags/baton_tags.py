@@ -32,7 +32,7 @@ from ..icons import render_icon
 from ..menu import _path_without_language, app_list, page_icon, sidebar_menu, url_icons
 from ..palette import palette_data
 from ..switcher import model_admin_of, object_choices
-from ..theme import get_theme, theme_css
+from ..theme import get_theme, theme_css, theme_extra_css, theme_variables_css
 
 register = template.Library()
 
@@ -351,13 +351,26 @@ def baton_ai_credentials_configured() -> bool:
     return bool(get_config('BATON_CLIENT_ID') and get_config('BATON_CLIENT_SECRET'))
 
 
-@register.simple_tag
-def baton_theme() -> dict[str, Any]:
+@register.simple_tag(takes_context=True)
+def baton_theme(context: Context) -> dict[str, Any]:
     """The theme of the admin (BATON['THEME'] and the active BatonTheme): its
-    values, for the attributes of <html>, and its <style> (see baton/theme.html)."""
-    theme = get_theme()
+    values, for the attributes of <html>, and its <style> (see baton/theme.html).
+    On the change form of a BatonTheme, the theme being edited, the whole page
+    in it (the header, the sidebar…), active or not; its variables and its
+    extra CSS then in two <style>, which the form previews while it changes."""
+    from baton.models import BatonTheme
+
+    opts = context.get("opts")
+    editing = getattr(opts, "model", None) is BatonTheme and context.get("adminform") is not None
+    theme = get_theme(context.get("original"), editing=editing)
     # the values are validated (baton/theme.py); the extra CSS cannot close the <style>
-    return {**theme, 'style': mark_safe(theme_css(theme))}
+    return {
+        **theme,
+        'editing': editing,
+        'style': mark_safe(theme_css(theme)),
+        'style_variables': mark_safe(theme_variables_css(theme)),
+        'style_extra': mark_safe(theme_extra_css(theme)),
+    }
 
 @register.inclusion_tag('baton/footer.html', takes_context=True)
 def footer(context: Context) -> dict[str, Any]:
