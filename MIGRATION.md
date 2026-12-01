@@ -246,7 +246,14 @@ project may have to act on. It grows with the rewrite.
 - The dashboard greets the user, under the `INDEX_TITLE`, and shows the apps
   as boxes (`admin/app_list.html`, used by the index of each app too): each
   model with the icon of its menu voice and "Add" when allowed. The recent
-  actions stay on the side.
+  actions stay on the side; a superuser sees everyone's, with who did them.
+- The history of every action of the admin, for the superusers
+  (`BATON['HISTORY']`, on by default): the model `baton.History`, a proxy of
+  Django's `LogEntry`, with its migration (`0005_history`: run `migrate`). In
+  the menu built from the apps it shows under "Baton"; a custom `MENU` needs
+  `{"type": "model", "name": "history", "app": "baton"}`. `False` leaves it out. For the
+  superusers, the list of a model and the page of an app get a button
+  "History", the history filtered by them.
 - The delete confirmations are a "danger zone" box: the summary as counts,
   the objects folded away, a red button.
 - The change history is a timeline; the password change, its confirmation and

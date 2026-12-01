@@ -37,6 +37,8 @@ default_config: dict[str, Any] = {
     "LOGIN_SPLASH": None,
     "SEARCH_FIELD": None,
     "FORCE_THEME": None,
+    # the history of every action in the admin (Django's LogEntry), for the superusers
+    "HISTORY": True,
     # the avatar of the user in the header: a callable (or its dotted path)
     # user -> url of an image, or None (their initial); the project keeps it
     "AVATAR": None,

@@ -2,7 +2,7 @@
 {% comment %}
 Extends Django's own: the breadcrumbs in the header, as on the other pages.
 {% endcomment %}
-{% load i18n %}
+{% load i18n baton_tags %}
 
 {% block nav-breadcrumbs %}
   <nav aria-label="{% translate 'Breadcrumbs' %}" class="min-w-0 flex-1 max-sm:hidden">
@@ -11,4 +11,10 @@ Extends Django's own: the breadcrumbs in the header, as on the other pages.
       <li aria-current="page">{% for app in app_list %}{{ app.name }}{% endfor %}</li>
     </ol>
   </nav>
+{% endblock %}
+
+{# the history of the app, for the superusers (BATON['HISTORY']) #}
+{% block object-tools %}
+  {% baton_history_url app_label=app_label as history_url %}
+  {% if history_url %}<ul class="object-tools"><li><a href="{{ history_url }}" class="historylink">{% baton_icon "history" "size-3.5" %}{% translate 'history' as history %}{{ history|capfirst }}</a></li></ul>{% endif %}
 {% endblock %}

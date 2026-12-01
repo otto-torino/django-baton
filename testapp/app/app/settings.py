@@ -177,14 +177,16 @@ BATON = {
         {
             "type": "title",
             "label": _("System"),
-            "apps": ("auth", "app"),
+            "apps": ("auth", "app", "baton"),
             "default_open": True,
             "icon": "settings",
             # the users of the testapp (app.User, with an avatar) and the groups of
-            # Django; no labels: the names of the models, translated by Django
+            # Django, with the names of the models, translated by Django
             "children": [
                 {"type": "model", "name": "user", "app": "app", "icon": "user"},
                 {"type": "model", "name": "group", "app": "auth", "icon": "users"},
+                # the history of every action of the admin, for the superusers
+                {"type": "model", "name": "history", "app": "baton", "icon": "history"},
             ],
         },
         {

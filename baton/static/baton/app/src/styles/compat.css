@@ -331,6 +331,28 @@
     @apply col-start-2 truncate text-xs text-fg-muted no-underline;
   }
 
+  /* the link to the whole history, for the superusers */
+  #recent-actions-module > .baton-log-all {
+    @apply flex border-t border-line px-4 py-2.5 text-xs font-medium text-link no-underline hover:underline;
+  }
+
+  /* the history (BatonLogEntryAdmin): the kind of action as a dot and a word */
+  .baton-log-action {
+    @apply inline-flex items-center gap-2 whitespace-nowrap before:size-2 before:rounded-full before:bg-fg-subtle before:content-[''];
+  }
+
+  .baton-log-add {
+    @apply before:bg-success;
+  }
+
+  .baton-log-change {
+    @apply before:bg-accent;
+  }
+
+  .baton-log-delete {
+    @apply before:bg-danger;
+  }
+
   /* the boolean values of Django, as Lucide icons (baton_list.baton_booleans) */
   .baton-boolean {
     @apply inline-block size-4 align-middle;

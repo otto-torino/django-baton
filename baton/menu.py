@@ -291,7 +291,7 @@ def sidebar_menu(request: HttpRequest) -> list[Voice]:
 DEFAULT_ICONS = {"app": "folder", "model": "table-2", "free": "link-2"}
 
 # Baton's own models: an icon of their own where MENU gives none
-MODEL_ICONS = {"baton.batontheme": "palette"}
+MODEL_ICONS = {"baton.batontheme": "palette", "baton.history": "history"}
 
 
 def _changelist_path(app_label: str, model_name: str) -> str:

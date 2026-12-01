@@ -23,6 +23,12 @@ class BatonAdminSite(admin.AdminSite):
         for model in admin.site._registry:
             self.unregister([model])
             self.register([model], type(admin.site._registry[model]))
+        # the history of every action of the admin, for the superusers
+        if get_config('HISTORY'):
+            from ..admin import BatonLogEntryAdmin
+            from ..models import History
+            if not self.is_registered(History):
+                self.register(History, BatonLogEntryAdmin)
 
 
 site = BatonAdminSite()

@@ -488,3 +488,28 @@ def baton_ai_stats(context: Context) -> dict[str, Any]:
         'images_model': ai_models.get('IMAGES_MODEL', AIModels.BATON_GPT_IMAGE_1_5),
         'vision_model': ai_models.get('VISION_MODEL', AIModels.BATON_GPT_4O_MINI),
     }
+
+
+@register.simple_tag(takes_context=True)
+def baton_history_url(context: Context, opts: Any = None, app_label: str | None = None) -> str:
+    """The history of the admin (baton.History) filtered by a model (its
+    options) or by an app, for a superuser; empty for the others, and when
+    BATON['HISTORY'] is off."""
+    request = context.get("request")
+    if request is None or not request.user.is_active or not request.user.is_superuser:
+        return ""
+    try:
+        url = reverse("admin:baton_history_changelist")
+    except NoReverseMatch:
+        return ""
+    if opts is not None:
+        from django.contrib.contenttypes.models import ContentType
+
+        if opts.label_lower == "baton.history":
+            return ""
+        # the admin logs the proxies as themselves
+        content_type = ContentType.objects.get_for_model(opts.model, for_concrete_model=False)
+        return f"{url}?{urlencode({'content_type__id__exact': content_type.pk})}"
+    if app_label:
+        return f"{url}?{urlencode({'app': app_label})}"
+    return url

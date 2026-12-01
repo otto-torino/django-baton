@@ -1,17 +1,21 @@
 from __future__ import annotations
 
 import json
-from typing import Any, Callable, Iterable, Iterator, cast
+from typing import TYPE_CHECKING, Any, Callable, Iterable, Iterator, cast
 
 from django.contrib import admin, messages
 from django.contrib.admin.filters import (
+    DateFieldListFilter,
+    FieldListFilter,
     SimpleListFilter,
     AllValuesFieldListFilter,
     ChoicesFieldListFilter,
     RelatedFieldListFilter,
     RelatedOnlyFieldListFilter
 )
+from django.contrib.admin.models import LogEntry
 from django.contrib.admin.views.main import ALL_VAR, ORDER_VAR, ChangeList
+from django.contrib.auth import get_user_model
 from django.core import checks
 from django.core.exceptions import FieldDoesNotExist, PermissionDenied
 from django.db import transaction
@@ -19,12 +23,18 @@ from django.db.models import Max, Model, QuerySet
 from django.forms import Form
 from django.http import HttpRequest, HttpResponseBase, HttpResponseNotAllowed, JsonResponse
 from django.urls import URLPattern, path
-from django.utils.html import format_html
+from django.utils.functional import Promise
+from django.apps import apps as django_apps
+from django.utils.html import format_html, format_html_join
+from django.utils.text import capfirst
 from django import forms
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 from .icons import render_icon
 from .models import BatonTheme
+
+if TYPE_CHECKING:
+    from django_stubs_ext import StrOrPromise
 
 
 class InputFilter(admin.SimpleListFilter):
@@ -393,3 +403,130 @@ class BatonThemeAdmin(admin.ModelAdmin):
         }),
         (gettext_lazy('Extra CSS'), {'fields': ('css',)}),
     )
+
+
+def _titled(base: type[FieldListFilter], title: str | Promise) -> type[FieldListFilter]:
+    """A filter of a field with a title of its own, not the field's name."""
+
+    class Titled(base):  # type: ignore[valid-type, misc]
+        def __init__(self, *args: Any, **kwargs: Any) -> None:
+            super().__init__(*args, **kwargs)
+            self.title = title
+
+    return Titled
+
+
+class HistoryAppFilter(admin.SimpleListFilter):
+    """The app of the objects of the actions (the models of an app at once)."""
+
+    title = gettext_lazy('App')
+    parameter_name = 'app'
+
+    def lookups(self, request: HttpRequest, model_admin: admin.ModelAdmin[Any]) -> list[tuple[str, str]]:
+        labels = (
+            LogEntry.objects.exclude(content_type=None)
+            .values_list('content_type__app_label', flat=True).distinct()
+        )
+        choices = []
+        for label in set(labels):
+            try:
+                choices.append((label, str(django_apps.get_app_config(label).verbose_name)))
+            except LookupError:
+                choices.append((label, label))
+        return sorted(choices, key=lambda choice: choice[1].lower())
+
+    def queryset(self, request: HttpRequest, queryset: QuerySet[Any]) -> QuerySet[Any]:
+        return queryset.filter(content_type__app_label=self.value()) if self.value() else queryset
+
+
+class HistoryModelFilter(RelatedOnlyFieldListFilter):
+    """The model of the objects of the actions, by its name and its app."""
+
+    include_empty_choice = False  # type: ignore[assignment]
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self.title = gettext_lazy('Model')
+
+    def field_choices(self, field: Any, request: HttpRequest, model_admin: admin.ModelAdmin[Any]) -> list[tuple[str, StrOrPromise]]:
+        from django.contrib.contenttypes.models import ContentType
+
+        ids = model_admin.get_queryset(request).values_list('content_type', flat=True).distinct()
+        choices: list[tuple[str, StrOrPromise]] = []
+        for content_type in ContentType.objects.filter(pk__in=ids):
+            try:
+                app = django_apps.get_app_config(content_type.app_label).verbose_name
+            except LookupError:
+                app = content_type.app_label
+            choices.append((str(content_type.pk), f'{capfirst(content_type.name)} ({app})'))
+        return sorted(choices, key=lambda choice: str(choice[1]).lower())
+
+
+class BatonLogEntryAdmin(admin.ModelAdmin):
+    """The history of the admin: every action of every user (Django's
+    LogEntry), for the superusers only, read only. Baton registers it for its
+    proxy History (BATON['HISTORY'])."""
+
+    list_display = ('action_time', 'user', 'action', 'model_label', 'object_link', 'details')
+    list_display_links = ('action_time',)
+    list_filter = (
+        ('action_flag', _titled(ChoicesFieldListFilter, gettext_lazy('Action'))),
+        ('user', _titled(RelatedOnlyFieldListFilter, gettext_lazy('User'))),
+        HistoryAppFilter,
+        ('content_type', HistoryModelFilter),
+        ('action_time', _titled(DateFieldListFilter, gettext_lazy('Date/time'))),
+    )
+    date_hierarchy = 'action_time'
+    list_select_related = ('user', 'content_type')
+    list_per_page = 50
+    # "100 actions", where the name of the page is "history"
+    baton_count_names = (gettext_lazy('action'), gettext_lazy('actions'))
+    fields = ('action_time', 'user', 'action', 'model_label', 'object_link', 'details')
+    readonly_fields = ('action', 'model_label', 'object_link', 'details')
+
+    def get_search_fields(self, request: HttpRequest) -> list[str]:
+        return ['object_repr', 'change_message', f'user__{get_user_model().USERNAME_FIELD}']
+
+    def has_module_permission(self, request: HttpRequest) -> bool:
+        return bool(request.user.is_active and request.user.is_superuser)
+
+    def has_view_permission(self, request: HttpRequest, obj: Model | None = None) -> bool:
+        return self.has_module_permission(request)
+
+    def has_add_permission(self, request: HttpRequest) -> bool:
+        return False
+
+    def has_change_permission(self, request: HttpRequest, obj: Model | None = None) -> bool:
+        return False
+
+    def has_delete_permission(self, request: HttpRequest, obj: Model | None = None) -> bool:
+        return False
+
+    @admin.display(description=gettext_lazy('Action'), ordering='action_flag')
+    def action(self, entry: LogEntry) -> str:
+        kind = 'add' if entry.is_addition() else 'delete' if entry.is_deletion() else 'change'
+        return format_html('<span class="baton-log-action baton-log-{}">{}</span>', kind, entry.get_action_flag_display())
+
+    @admin.display(description=gettext_lazy('Model'), ordering='content_type')
+    def model_label(self, entry: LogEntry) -> str:
+        return capfirst(entry.content_type.name) if entry.content_type else '-'
+
+    @admin.display(description=gettext_lazy('Object'), ordering='object_repr')
+    def object_link(self, entry: LogEntry) -> str:
+        url = None if entry.is_deletion() else entry.get_admin_url()
+        return format_html('<a href="{}">{}</a>', url, entry.object_repr) if url else entry.object_repr
+
+    @admin.display(description=gettext_lazy('Details'))
+    def details(self, entry: LogEntry) -> str:
+        """Django's message, one line for each change, with no full stops."""
+        try:
+            changes = json.loads(entry.change_message) if entry.change_message.startswith('[') else None
+        except json.JSONDecodeError:
+            changes = None
+        if not isinstance(changes, list) or not changes:
+            return entry.get_change_message().rstrip('.') or '-'
+        lines = [
+            LogEntry(change_message=json.dumps([change])).get_change_message().rstrip('.')
+            for change in changes
+        ]
+        return format_html_join('', '<span class="block">{}</span>', ((line,) for line in lines if line))

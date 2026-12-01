@@ -61,9 +61,10 @@ class TestBatonViews(TestCase):
         self.assertEqual(data[0].get("type"), "title")
         self.assertEqual(data[0].get("label"), "System")
         self.assertEqual(data[0].get("defaultOpen"), True)
-        # no labels: the names of the models (the users of the testapp, the groups of Django)
+        # no labels: the names of the models (the users of the testapp, the groups of
+        # Django, the history of Baton, for the superusers)
         system = data[0].get("children")
-        self.assertEqual([voice.get("label") for voice in system], ["Users", "Groups"])
+        self.assertEqual([voice.get("label") for voice in system], ["Users", "Groups", "History"])
         self.assertEqual(data[1].get("label"), "News")
         self.assertEqual(data[1].get("children")[0].get("label"), "Categories")
         self.assertEqual(data[1].get("children")[1].get("label"), "Articles")
@@ -291,3 +292,87 @@ class TestBatonAvatar(TestCase):
         self.user.save()
         response = self.client.get("/admin/", follow=True)
         self.assertContains(response, '<img src="/media/avatars/super.png" alt="">')
+
+
+class TestBatonHistory(TestCase):
+    """The history of every action of the admin (baton.History, BatonLogEntryAdmin), for the superusers."""
+
+    def setUp(self):
+        from django.contrib.admin.models import ADDITION, CHANGE, LogEntry
+        from django.contrib.contenttypes.models import ContentType
+
+        self.superuser = User.objects.create_superuser("super", "super@otto.to.it", "super")
+        self.staff = User.objects.create_user("staff", "staff@otto.to.it", "staff", is_staff=True)
+        # even with every permission on the log, a staff user who is not a superuser does not see it
+        self.staff.user_permissions.set(Permission.objects.filter(content_type__app_label__in=("admin", "baton")))
+        user_type = ContentType.objects.get_for_model(User)
+        LogEntry.objects.create(user=self.superuser, content_type=user_type, object_id=str(self.staff.pk),
+                                object_repr="staff", action_flag=ADDITION, change_message="[]")
+        LogEntry.objects.create(user=self.staff, content_type=user_type, object_id=str(self.staff.pk),
+                                object_repr="staff", action_flag=CHANGE,
+                                change_message='[{"changed": {"fields": ["Email address"]}}, {"added": {}}]')
+        # another model: its filter shows only with two
+        from django.contrib.auth.models import Group
+        group = Group.objects.create(name="editors")
+        LogEntry.objects.create(user=self.superuser, content_type=ContentType.objects.get_for_model(Group),
+                                object_id=str(group.pk), object_repr="editors", action_flag=ADDITION, change_message="[]")
+        self.url = "/admin/baton/history/"
+
+    def test_superuser_sees_every_action(self):
+        self.client.login(username="super", password="super")
+        response = self.client.get(self.url, follow=True)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context["cl"].result_count, 3)
+        # filters: by action, by user, by model, by date
+        titles = [str(spec.title) for spec in response.context["cl"].filter_specs]
+        self.assertEqual(titles, ["Action", "User", "App", "Model", "Date/time"])
+        # the details: a line for each change, with no full stops
+        self.assertContains(response, '<span class="block">Changed Email address</span><span class="block">Added</span>')
+        # counted as actions
+        self.assertContains(response, "3 actions")
+        # read only: no add, no actions
+        self.assertNotContains(response, "/admin/baton/history/add/")
+        self.assertNotContains(response, 'name="action"')
+
+    def test_filter_by_user(self):
+        self.client.login(username="super", password="super")
+        response = self.client.get(self.url, {"user__id__exact": self.staff.pk}, follow=True)
+        self.assertEqual(response.context["cl"].result_count, 1)
+
+    def test_filter_by_app(self):
+        self.client.login(username="super", password="super")
+        self.assertEqual(self.client.get(self.url, {"app": "app"}, follow=True).context["cl"].result_count, 2)
+        self.assertEqual(self.client.get(self.url, {"app": "auth"}, follow=True).context["cl"].result_count, 1)
+
+    def test_buttons_of_an_app_and_of_a_model(self):
+        from django.contrib.contenttypes.models import ContentType
+
+        user_type = ContentType.objects.get_for_model(User)
+        self.client.login(username="super", password="super")
+        response = self.client.get("/admin/app/user/", follow=True)
+        self.assertContains(response, f'href="/en/admin/baton/history/?content_type__id__exact={user_type.pk}"')
+        response = self.client.get("/admin/app/", follow=True)
+        self.assertContains(response, 'href="/en/admin/baton/history/?app=app"')
+        # not on the history itself
+        self.assertNotContains(self.client.get(self.url, follow=True), 'class="historylink"')
+        # nor for the others
+        self.staff.is_superuser = False
+        self.staff.save()
+        self.staff.user_permissions.add(*Permission.objects.filter(codename__in=("view_user",)))
+        self.client.login(username="staff", password="staff")
+        self.assertNotContains(self.client.get("/admin/app/user/", follow=True), 'class="historylink"')
+
+    def test_staff_cannot_see_it(self):
+        self.client.login(username="staff", password="staff")
+        response = self.client.get(self.url, follow=True)
+        self.assertEqual(response.status_code, 403)
+
+    def test_dashboard(self):
+        self.client.login(username="super", password="super")
+        response = self.client.get("/admin/", follow=True)
+        self.assertContains(response, "All actions")
+        self.assertContains(response, 'class="baton-log-all"')
+        self.client.login(username="staff", password="staff")
+        response = self.client.get("/admin/", follow=True)
+        self.assertContains(response, "My actions")
+        self.assertNotContains(response, 'class="baton-log-all"')

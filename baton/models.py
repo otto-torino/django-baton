@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from django.contrib.admin.models import LogEntry
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext_lazy as _
@@ -85,3 +86,17 @@ class BatonTheme(models.Model):
     class Meta:
         verbose_name = _("admin theme")
         verbose_name_plural = _("admin themes")
+
+
+class History(LogEntry):
+    """Django's log of the admin under a name of Baton's, for its page of the
+    history of every action (BatonLogEntryAdmin, BATON['HISTORY'])."""
+
+    class Meta:
+        proxy = True
+        verbose_name = _("action")
+        verbose_name_plural = _("history")
+
+    def __str__(self) -> str:
+        # LogEntry's ("Changed “x” — y.") makes a long title, repeating the details
+        return f"{self.get_action_flag_display()}: {self.object_repr}"

@@ -1,6 +1,9 @@
 {% load i18n admin_urls baton_tags %}
 
 {% block object-tools-items %}
+  {# the history of the model, for the superusers (BATON['HISTORY']) #}
+  {% baton_history_url opts=cl.opts as history_url %}
+  {% if history_url %}<li><a href="{{ history_url }}" class="historylink">{% baton_icon "history" "size-3.5" %}{% translate 'history' as history %}{{ history|capfirst }}</a></li>{% endif %}
   {% if has_add_permission %}
   <li>
     {% url cl.opts|admin_urlname:'add' as add_url %}

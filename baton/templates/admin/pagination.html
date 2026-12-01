@@ -3,7 +3,8 @@
 <nav class="paginator flex w-full flex-wrap items-center justify-between gap-3 text-[0.8125rem] text-fg-muted" aria-labelledby="pagination">
   <h2 id="pagination" class="sr-only">{% blocktranslate with name=cl.opts.verbose_name_plural %}Pagination {{ name }}{% endblocktranslate %}</h2>
   <div class="flex items-center gap-3">
-    <span class="tabular-nums">{{ cl.result_count }} {% if cl.result_count == 1 %}{{ cl.opts.verbose_name }}{% else %}{{ cl.opts.verbose_name_plural }}{% endif %}</span>
+    {# baton_count_names: the names of the counted objects, when the plural of the model is no plural (the history) #}
+    {% with names=cl.model_admin.baton_count_names %}<span class="tabular-nums">{{ cl.result_count }} {% if names %}{% if cl.result_count == 1 %}{{ names.0 }}{% else %}{{ names.1 }}{% endif %}{% elif cl.result_count == 1 %}{{ cl.opts.verbose_name }}{% else %}{{ cl.opts.verbose_name_plural }}{% endif %}</span>{% endwith %}
     {% if page_sizes %}
       <label class="flex items-center gap-2">
         <span>{% translate 'Rows per page' %}</span>

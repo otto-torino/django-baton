@@ -17,6 +17,7 @@ What's New in Baton 6
 - **Command palette** (Ctrl+K / Cmd+K): go to any page, add an object, reopen the ones you changed, switch theme.
 - **Switch from the breadcrumbs** between the models of an app and between the objects of a model.
 - **Pinned and recent pages** at the top of the sidebar.
+- **History** of every action of the admin, for the superusers, with filters by user and model.
 - **Modern lists and forms**: filters in a drawer with removable chips, a bar for the bulk actions, a save bar that knows about unsaved changes, tabs with icons, the translations of a field side by side, segmented controls for yes / no fields and groups of radios.
 - **Themes of your colors**: ``BatonTheme`` and ``BATON['THEME']`` set the primary and accent colors (for light and dark), the radius, the density and the font, with a live preview.
 - **Accessible**: AA contrast in both themes, keyboard navigation, ARIA on tabs, menus and dialogs, right-to-left languages.

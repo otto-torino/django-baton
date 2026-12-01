@@ -24,6 +24,7 @@ Django Baton replaces the look and the feel of the Django admin, keeping its URL
 * **Command palette** (Ctrl+K / Cmd+K): go to any page, add an object, reopen the ones you changed, switch theme.
 * **Switch from the breadcrumbs** between the models of an app and between the objects of a model.
 * **Pinned and recent pages** at the top of the sidebar.
+* **History** of every action of the admin, for the superusers, with filters by user and model.
 * **Modern lists and forms**: filters in a drawer with removable chips, a bar for the bulk actions, a save bar that knows about unsaved changes, tabs with icons, the translations of a field side by side, segmented controls for yes / no fields and groups of radios.
 * **Themes of your colors**: `BatonTheme` and `BATON['THEME']` set the primary and accent colors (for light and dark), the radius, the density and the font, with a live preview.
 * **Accessible**: AA contrast in both themes, keyboard navigation, ARIA on tabs, menus and dialogs, right-to-left languages.
@@ -150,6 +151,7 @@ BATON = {
     "LOGIN_SPLASH": "/static/img/login-splash.jpg",
     "FORCE_THEME": None,
     "AVATAR": "myapp.users.avatar_url",
+    "HISTORY": True,
     "THEME": {"ACCENT": "#8250df", "RADIUS": "large"},
     "SEARCH_FIELD": {"label": "Search contents", "url": "/admin/search/"},
     "MENU": (...),  # see Menu
@@ -179,6 +181,7 @@ BATON = {
 | `LOGIN_SPLASH` | `None` | An image filling the left half of the login on wide screens. |
 | `FORCE_THEME` | `None` | `"light"` or `"dark"`: no choice of the theme for the users. |
 | `AVATAR` | `None` | A callable (or its dotted path) `user -> url or None`: the avatar of the user in the header, else their initial. Baton keeps no avatar itself. |
+| `HISTORY` | `True` | The history of every action in the admin, by every user (Django's log), for the superusers: a page of Baton ("History") with filters by user, model, action and date, and everyone's recent actions on the dashboard. `False`: no such page. |
 | `THEME` | `None` | The theme of the admin, see [Themes](#themes). |
 | `SEARCH_FIELD` | `None` | A search of your own in the command palette, see [Search Field](#search-field). |
 | `MENU` | the apps | The sidebar, see [Menu](#menu). |
@@ -317,7 +320,8 @@ The full list, with Baton's values, is in [`theme.css`](baton/static/baton/app/s
 * **Breadcrumbs** in the header. Beside the model, a button switches between the models of its app; on a change form, beside the object, one switches between the objects of the model: the first 20, and a search with the `search_fields` of its admin.
 * **Pinned and recent pages:** the pin next to the title of a list or of a form keeps the page at the top of the sidebar; the last pages visited are there too. The browser keeps them, and shows them in the current language.
 * **Sidebar:** collapses to a rail of icons on wide screens, becomes a drawer on small ones.
-* **Dashboard:** a greeting, the apps as boxes with "Add" on their models, and your recent actions.
+* **Dashboard:** a greeting, the apps as boxes with "Add" on their models, and your recent actions; a superuser sees everyone's, with who did them.
+* **History** (`HISTORY`): for the superusers, every action of every user in the admin, read only, filtered by user, app, model, kind of action and date, and searched by object, details or user. The button "History" on the list of a model and on the page of an app opens it filtered by them. It is the model `baton.History` (Django's log under Baton's name): add it to `MENU` as `{"type": "model", "name": "history", "app": "baton"}`.
 
 ## <a name="changelist">📊 Changelist</a>
 

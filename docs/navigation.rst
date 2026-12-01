@@ -27,4 +27,11 @@ The sidebar collapses to a rail of icons on wide screens, and becomes a drawer o
 Dashboard
 ---------
 
-A greeting, the apps as boxes with "Add" on their models, and your recent actions.
+A greeting, the apps as boxes with "Add" on their models, and your recent actions; a superuser sees everyone's, with who did them, and a link to the history.
+
+History
+-------
+
+For the superusers only, every action of every user in the admin (Django's log), read only: when, who, what kind (added, changed, deleted), the model, the object (a link to it, unless deleted) and the details. The filters choose a user, an app, a model, a kind of action, a period; the search looks in the objects, the details and the names of the users. Each action opens on its own page. The button "History" on the list of a model and on the page of an app opens it filtered by them.
+
+It is the model ``baton.History``, a proxy of Django's ``LogEntry``: in a custom ``MENU``, add it as ``{"type": "model", "name": "history", "app": "baton"}``. ``BATON['HISTORY'] = False`` leaves it out.

@@ -24,3 +24,42 @@ Extends Django's own dashboard: a greeting, the apps as boxes
   </div>
 {% endif %}
 {% endblock %}
+
+{% block sidebar %}
+{# Django's recent actions; a superuser sees everyone's, with who did them, and a link to the whole history (BATON['HISTORY']) #}
+<div id="content-related">
+  <div class="module" id="recent-actions-module">
+    <h2>{% translate 'Recent actions' %}</h2>
+    {% load log admin_filters %}
+    {% if user.is_superuser %}
+      <h3>{% translate 'All actions' %}</h3>
+      {% get_admin_log 10 as admin_log %}
+    {% else %}
+      <h3>{% translate 'My actions' %}</h3>
+      {% get_admin_log 10 as admin_log for_user user %}
+    {% endif %}
+    {% if not admin_log %}
+      <p>{% translate 'None available' %}</p>
+    {% else %}
+      <ul class="actionlist">
+        {% for entry in admin_log %}
+          <li class="{% if entry.is_addition %}addlink{% endif %}{% if entry.is_change %}changelink{% endif %}{% if entry.is_deletion %}deletelink{% endif %}">
+            <span class="visually-hidden">{% if entry.is_addition %}{% translate 'Added:' %}{% elif entry.is_change %}{% translate 'Changed:' %}{% elif entry.is_deletion %}{% translate 'Deleted:' %}{% endif %}</span>
+            {% if entry.is_deletion or not entry.get_admin_url %}
+              {{ entry.object_repr|to_object_display_value }}
+            {% else %}
+              <a href="{{ entry.get_admin_url }}">{{ entry.object_repr|to_object_display_value }}</a>
+            {% endif %}
+            <br>
+            <span class="mini quiet">{% if entry.content_type %}{% filter capfirst %}{{ entry.content_type.name }}{% endfilter %}{% else %}{% translate 'Unknown content' %}{% endif %}{% if user.is_superuser %} · {{ entry.user }}{% endif %}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% if user.is_superuser %}
+      {% url 'admin:baton_history_changelist' as log_url %}
+      {% if log_url %}<a class="baton-log-all" href="{{ log_url }}">{% translate 'View the whole history' %}</a>{% endif %}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
