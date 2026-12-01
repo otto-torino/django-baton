@@ -32,6 +32,7 @@ class UserAdmin(DjangoUserAdmin):
         ),
         (_("Important dates"), {"fields": ("last_login", "date_joined"), "classes": ("tab-fs-dates",)}),
     )
+    list_display = ("username", "email", "first_name", "last_name", "is_staff", "is_superuser")
     baton_tab_icons = {
         "main-tab": "key-round",
         "fs-personal": "user",
