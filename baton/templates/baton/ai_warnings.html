@@ -1,0 +1,5 @@
+{% if warnings %}
+<div class="baton-ai-warnings">
+    {% for warning in warnings %}<div class="alert alert-warning" role="status">{{ warning }}</div>{% endfor %}
+</div>
+{% endif %}

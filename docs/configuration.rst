@@ -279,7 +279,7 @@ You can configure your preferred model for each functionality, you may choose be
         BATON_GPT_5_4 = 'gpt-5.4' # translations, summarizations, corrections and image vision
         BATON_GPT_IMAGE_1_5 = 'gpt-image-1.5' # images
 
-``BATON_GPT_3_5_TURBO`` and ``BATON_GPT_4_TURBO`` were retired by the provider: a configuration that still asks for them gets ``BATON_GPT_4O_MINI``, with a warning.
+``BATON_GPT_3_5_TURBO`` and ``BATON_GPT_4_TURBO`` were retired by the provider. A configuration that still selects them keeps its choice and reports the affected features as unavailable. Baton never selects a replacement automatically. Enable ``AI["DYNAMIC_MODELS"]`` to discover models from the service; see the dynamic model catalog section in :doc:`ai`.
 
 We currently use ``gpt-image-1.5`` as the default model for image generation.
 

@@ -65,6 +65,13 @@ const AI = {
     })
     this.t = new Translator($('html').attr('lang'))
     this.config = config
+    if (!document.querySelector('.baton-ai-warnings') && config.ai.warnings?.length) {
+      const warnings = $('<div />', { class: 'baton-ai-warnings' })
+      config.ai.warnings.forEach((message) => {
+        $('<div />', { class: 'alert alert-warning', role: 'status' }).text(message).appendTo(warnings)
+      })
+      $('#content').prepend(warnings)
+    }
     this.editorFields = this.getEditorFields()
     if (config.ai.enableTranslations && (page === 'change_form' || page === 'add_form')) {
       this.activateTranslations()
@@ -226,6 +233,7 @@ const AI = {
       })
   },
   addVision(fieldSelector, conf, onlyEvents = false) {
+    if (this.config.ai.unavailableFeatures?.includes('VISION')) return
     const self = this
     const fields = $(fieldSelector)
 
@@ -358,6 +366,7 @@ const AI = {
       })
   },
   addSummarization(fieldName, conf) {
+    if (this.config.ai.unavailableFeatures?.includes('SUMMARIZATIONS')) return
     const self = this
     const field = $(`#id_${fieldName}`)
     const summarizeButton = $('<a />', { class: 'btn btn-sm btn-primary', href: '#', role: 'button', 'data-baton-button': '' })
@@ -487,6 +496,7 @@ const AI = {
       })
   },
   addImageGeneration(fieldName, onlyEvents = false) {
+    if (this.config.ai.unavailableFeatures?.includes('IMAGES')) return
     let generateImageButton
     const field = $(`#id_${fieldName}`)
 
@@ -619,6 +629,7 @@ const AI = {
     return new_input.files
   },
   addTagSuggestions: function (fieldName, conf, appLabel, modelName) {
+    if (this.config.ai.unavailableFeatures?.includes('TAG_SUGGESTIONS')) return
     const self = this
     const field = $(`#id_${fieldName}`)
     if (!field.length) {

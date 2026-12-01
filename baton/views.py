@@ -22,8 +22,10 @@ from django.views import View
 from django.conf import settings
 from django.utils.encoding import force_str
 from django.utils.text import slugify
+from django.utils.translation import gettext as _
 
 from .config import get_config
+from .ai_catalog import AIModelUnavailable, get_model_catalog, model_problem
 
 BATON_AI_API_BASE_PATH = (getattr(settings, "BATON", None) or {}).get(
     "BATON_AI_API_BASE_PATH", "https://baton.sqrt64.it/api/v1"
@@ -58,6 +60,33 @@ def get_baton_ai_headers() -> tuple[dict[str, str] | None, JsonResponse | None]:
         "X-Timestamp": ts,
         "X-Signature": sig,
     }, None
+
+
+class AIRequestMixin(View):
+    def dispatch(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponseBase:
+        try:
+            return super().dispatch(request, *args, **kwargs)
+        except AIModelUnavailable as error:
+            return JsonResponse({"data": {"message": str(error)}, "success": False}, status=503)
+
+
+def post_ai_request(url: str, *, json: dict[str, Any], headers: dict[str, str] | None) -> requests.Response:
+    features = {"translate": "TRANSLATIONS", "summarize": "SUMMARIZATIONS", "correct": "CORRECTIONS",
+                "vision": "VISION", "image": "IMAGES", "tag-suggestions": "TAG_SUGGESTIONS"}
+    feature = features[url.rstrip('/').rsplit('/', 1)[-1]]
+    if (get_config("AI") or {}).get("DYNAMIC_MODELS", False):
+        identifier = json.get("model") or ""
+        model = get_model_catalog().resolve(identifier, feature)
+        if model is None:
+            raise AIModelUnavailable(model_problem(identifier, feature))
+        json = {**json, "model": model["id"]}
+    try:
+        response = requests.post(url, json=json, headers=headers,
+                                 timeout=(get_config("AI") or {}).get("REQUEST_TIMEOUT", 120))
+        response.json()  # A proxy HTML error must still become a readable AI error.
+        return response
+    except (requests.RequestException, ValueError) as error:
+        raise AIModelUnavailable(_("The selected AI model could not complete the request. Retry later. No other model was used.")) from error
 
 
 class GetAppListJsonView(View):
@@ -307,7 +336,7 @@ class GetGravatartUrlJsonView(View):
             return JsonResponse({})
 
 
-class TranslateView(View):
+class TranslateView(AIRequestMixin, View):
     @method_decorator(staff_member_required)
     def dispatch(self, *args: Any, **kwargs: Any) -> HttpResponseBase:
         """Only staff members can access this view"""
@@ -333,7 +362,7 @@ class TranslateView(View):
         headers, error_response = get_baton_ai_headers()
         if error_response:
             return error_response
-        post_response = requests.post(
+        post_response = post_ai_request(
             url_post,
             json=payload,
             headers=headers,
@@ -349,7 +378,7 @@ class TranslateView(View):
         )
 
 
-class SummarizeView(View):
+class SummarizeView(AIRequestMixin, View):
     @method_decorator(staff_member_required)
     def dispatch(self, *args: Any, **kwargs: Any) -> HttpResponseBase:
         """Only staff members can access this view"""
@@ -374,7 +403,7 @@ class SummarizeView(View):
         headers, error_response = get_baton_ai_headers()
         if error_response:
             return error_response
-        post_response = requests.post(
+        post_response = post_ai_request(
             url_post,
             json=payload,
             headers=headers,
@@ -390,7 +419,7 @@ class SummarizeView(View):
         )
 
 
-class VisionView(View):
+class VisionView(AIRequestMixin, View):
     @method_decorator(staff_member_required)
     def dispatch(self, *args: Any, **kwargs: Any) -> HttpResponseBase:
         """Only staff members can access this view"""
@@ -413,7 +442,7 @@ class VisionView(View):
         headers, error_response = get_baton_ai_headers()
         if error_response:
             return error_response
-        post_response = requests.post(
+        post_response = post_ai_request(
             url_post,
             json=payload,
             headers=headers,
@@ -429,7 +458,7 @@ class VisionView(View):
         )
 
 
-class GenerateImageView(View):
+class GenerateImageView(AIRequestMixin, View):
     @method_decorator(staff_member_required)
     def dispatch(self, *args: Any, **kwargs: Any) -> HttpResponseBase:
         """Only staff members can access this view"""
@@ -460,7 +489,7 @@ class GenerateImageView(View):
         headers, error_response = get_baton_ai_headers()
         if error_response:
             return error_response
-        post_response = requests.post(
+        post_response = post_ai_request(
             url_post,
             json=payload,
             headers=headers,
@@ -475,7 +504,7 @@ class GenerateImageView(View):
         )
 
 
-class CorrectView(View):
+class CorrectView(AIRequestMixin, View):
     @method_decorator(staff_member_required)
     def dispatch(self, *args: Any, **kwargs: Any) -> HttpResponseBase:
         """Only staff members can access this view"""
@@ -498,7 +527,7 @@ class CorrectView(View):
         headers, error_response = get_baton_ai_headers()
         if error_response:
             return error_response
-        post_response = requests.post(
+        post_response = post_ai_request(
             url_post,
             json=payload,
             headers=headers,
@@ -513,7 +542,7 @@ class CorrectView(View):
         )
 
 
-class SuggestTagsView(View):
+class SuggestTagsView(AIRequestMixin, View):
     @method_decorator(staff_member_required)
     def dispatch(self, *args: Any, **kwargs: Any) -> HttpResponseBase:
         """Only staff members can access this view"""
@@ -595,7 +624,7 @@ class SuggestTagsView(View):
         headers, error_response = get_baton_ai_headers()
         if error_response:
             return error_response
-        post_response = requests.post(
+        post_response = post_ai_request(
             url_post,
             json=payload,
             headers=headers,

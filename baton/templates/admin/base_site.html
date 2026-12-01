@@ -56,3 +56,8 @@
 {% block footer %}
     {% footer %}
 {% endblock footer %}
+
+{% block messages %}
+    {{ block.super }}
+    {% baton_ai_warnings %}
+{% endblock messages %}

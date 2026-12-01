@@ -326,3 +326,39 @@ There is nothing to add to ``admin/base_site.html``: the adapter is loaded autom
     }
 
 Then use an ``EditorJSField`` on your model (translatable via ``django-modeltranslation``, or as a summarization target) and the AI buttons appear as for any other field. Under the hood the adapter converts Editor.js' block JSON to/from HTML so the AI sees clean prose; non-text blocks (images, tables, embeds, ...) are not sent to the AI.
+
+Dynamic model catalog
+---------------------
+
+Set ``BATON["AI"]["DYNAMIC_MODELS"] = True`` to discover models configured on
+the Baton service instead of using the built-in lists. Deploy the service's
+``GET /api/v1/models/`` endpoint before enabling this option. Discovery uses
+Baton subscription credentials, never provider credentials, and needs no credit.
+
+Use ``baton.ai_catalog.get_model_catalog().choices("TRANSLATIONS")`` in a form's
+``__init__`` to obtain ``(value, label)`` pairs. Supported features are
+``TRANSLATIONS``, ``SUMMARIZATIONS``, ``CORRECTIONS``, ``VISION``,
+``TAG_SUGGESTIONS`` and ``IMAGES``. Tag suggestions require text and JSON;
+vision and image generation have their own capabilities. Values are qualified
+IDs such as ``infomaniak:vendor/model``; labels include the provider. Legacy bare
+codes are accepted only when unambiguous. The model configuration hook remains
+the same and should return the stored choice without substituting a default.
+
+The catalog is cached for 900 seconds (``CATALOG_CACHE_TIMEOUT``); requests have
+a 3-second timeout (``CATALOG_TIMEOUT``). Failed refreshes back off for 30 seconds
+and retain the last successful catalog, with a persistent admin warning. Use a
+shared Django cache to share the last successful catalog between workers; a
+local-memory cache only retains it for each process's lifetime. Cache entries
+are isolated by API base URL and subscription credentials.
+
+A successful empty catalog removes all choices; it is not treated as an outage.
+A removed or incompatible model stays selected, with an admin warning and its
+AI controls unavailable. Forms should preserve existing unavailable selections
+when saving unrelated settings. Django validates outgoing dynamic requests too.
+A catalog lists configured capabilities, not live upstream health: a provider
+outage is reported when a call fails. AI requests use ``REQUEST_TIMEOUT`` (120
+seconds by default) and never retry with another model or provider.
+
+Projects overriding ``admin/base_site.html`` can render the persistent warnings
+with ``{% baton_ai_warnings %}`` in their ``messages`` block after
+``{{ block.super }}``. Warnings are also drawn by the AI frontend if absent.
