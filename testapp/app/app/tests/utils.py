@@ -86,3 +86,24 @@ class PlaywrightTestCase(StaticLiveServerTestCase):
     def wait_baton_ready(self) -> None:
         """Wait until baton has finished bootstrapping the page."""
         self.page.wait_for_selector("body.baton-ready")
+
+
+def app_menu() -> dict:
+    """BATON with a menu that has an app voice (Django's auth, opening on its
+    groups): the testapp has none, the tests of app voices use this one."""
+    from django.conf import settings
+
+    return {
+        **settings.BATON,
+        "MENU": (
+            {
+                "type": "title",
+                "label": "System",
+                "apps": ("auth",),
+                "default_open": True,
+                "children": [
+                    {"type": "app", "name": "auth", "icon": "shield-check", "models": ({"name": "group", "icon": "users"},)},
+                ],
+            },
+        ),
+    }

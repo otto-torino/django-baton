@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: baton testapp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 14:10+0000\n"
+"POT-Creation-Date: 2026-12-01 08:45+0000\n"
 "PO-Revision-Date: 2026-11-30 12:00+0100\n"
 "Last-Translator: \n"
 "Language-Team: it\n"
@@ -13,38 +13,70 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: admin.py:14
+msgid "Account"
+msgstr "Account"
+
+#: admin.py:25
+msgid "Personal info"
+msgstr ""
+
+#: admin.py:27
+msgid "Permissions"
+msgstr ""
+
+#: admin.py:33
+msgid "Important dates"
+msgstr ""
+
+#: apps.py:8
+msgid "Accounts"
+msgstr "Account"
+
+#: models.py:10
+msgid "avatar"
+msgstr "avatar"
+
+#: models.py:14
+msgid "user"
+msgstr ""
+
+#: models.py:15
+msgid "users"
+msgstr ""
+
 #: settings.py:158
 msgid "Baton administration"
 msgstr "Amministrazione di Baton"
 
-#: settings.py:177
+#: settings.py:179
 msgid "Search news"
 msgstr "Cerca negli articoli"
 
-#: settings.py:183
+#: settings.py:185
 msgid "System"
 msgstr "Sistema"
 
-#: settings.py:199
+#: settings.py:198
 msgid "News"
 msgstr "News"
 
-#: settings.py:206
+#: settings.py:205
 msgid "Categories"
 msgstr "Categorie"
 
-#: settings.py:218
+#: settings.py:217
 msgid "Tools"
 msgstr "Strumenti"
 
-#: settings.py:223
+#: settings.py:222
 msgid "Password generator"
 msgstr "Generatore di password"
 
-#: settings.py:230
+#: settings.py:229
 msgid "Google search"
 msgstr "Ricerca Google"
 
-#: settings.py:237
+#: settings.py:236
 msgid "Help"
 msgstr "Aiuto"

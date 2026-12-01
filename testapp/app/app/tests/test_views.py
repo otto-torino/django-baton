@@ -2,9 +2,12 @@ import json
 
 from baton.views import GetAppListJsonView
 from django.conf import settings
-from django.contrib.auth.models import Permission, User
+from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Permission
 from django.test import TestCase
 from django.urls import reverse
+
+User = get_user_model()
 
 
 class TestBatonViews(TestCase):
@@ -54,32 +57,27 @@ class TestBatonViews(TestCase):
         response = self.client.get(reverse("baton-app-list-json"))
         self.assertEqual(response.status_code, 200)
         data = json.loads(response.content)
-        self.assertEqual(len(data), 4)
+        self.assertEqual(len(data), 3)
         self.assertEqual(data[0].get("type"), "title")
         self.assertEqual(data[0].get("label"), "System")
-        self.assertEqual(data[0].get("defaultOpen"), False)
-        self.assertEqual(len(data[0].get("children")), 0)
-        self.assertEqual(data[1].get("label"), "Authentication and Authorization")  # no label: the name of the app
-        self.assertEqual(len(data[1].get("children")), 2)
-        self.assertEqual(data[1].get("children")[0].get("label"), "Users")
-        self.assertEqual(data[1].get("children")[1].get("label"), "Groups")
-        self.assertEqual(data[2].get("label"), "News")
-        self.assertEqual(data[2].get("children")[0].get("label"), "Categories")
-        self.assertEqual(data[2].get("children")[1].get("label"), "Articles")
-        self.assertEqual(data[3].get("label"), "Tools")
-        self.assertEqual(data[3].get("children")[1].get("label"), "Google search")
+        self.assertEqual(data[0].get("defaultOpen"), True)
+        # no labels: the names of the models (the users of the testapp, the groups of Django)
+        system = data[0].get("children")
+        self.assertEqual([voice.get("label") for voice in system], ["Users", "Groups"])
+        self.assertEqual(data[1].get("label"), "News")
+        self.assertEqual(data[1].get("children")[0].get("label"), "Categories")
+        self.assertEqual(data[1].get("children")[1].get("label"), "Articles")
+        self.assertEqual(data[2].get("label"), "Tools")
+        self.assertEqual(data[2].get("children")[1].get("label"), "Google search")
 
         with self.settings(BATON={}):  # dft menu
             response = self.client.get(reverse("baton-app-list-json"))
             self.assertEqual(response.status_code, 200)
             data = json.loads(response.content)
-            self.assertEqual(len(data), 3)
+            self.assertEqual([voice.get("label") for voice in data], ["Accounts", "Authentication and Authorization", "Baton", "News"])
             self.assertEqual(data[0].get("type"), "app")
-            self.assertEqual(data[0].get("label"), "Authentication and Authorization")
-            self.assertEqual(data[0].get("children")[0].get("label"), "Groups")
-            self.assertEqual(data[0].get("children")[1].get("label"), "Users")
-            self.assertEqual(data[1].get("label"), "Baton")
-            self.assertEqual(data[2].get("label"), "News")
+            self.assertEqual([voice.get("label") for voice in data[0].get("children")], ["Users"])
+            self.assertEqual([voice.get("label") for voice in data[1].get("children")], ["Groups"])
 
     def test_call_view_user_staff(self):
         self.client.login(username="staff", password="staff")
@@ -94,8 +92,8 @@ class TestBatonViews(TestCase):
         self.staff.user_permissions.add(p)
         response = self.client.get(reverse("baton-app-list-json"))
         data = json.loads(response.content)
-        self.assertEqual(len(data), 3)  # no permissions
-        self.assertEqual(data[1].get("children")[0].get("label"), "Users")
+        self.assertEqual(len(data), 2)  # System, with the users only, and Tools
+        self.assertEqual([voice.get("label") for voice in data[0].get("children")], ["Users"])
 
     def test_generate_image_view_disabled(self):
         self.client.login(username="admin", password="admin")
@@ -270,7 +268,26 @@ class TestBatonBooleans(TestCase):
     def test_the_list_of_the_users(self):
         User.objects.create_superuser("super", "super@otto.to.it", "super")
         self.client.login(username="super", password="super")
-        response = self.client.get("/admin/auth/user/", follow=True)
+        response = self.client.get("/admin/app/user/", follow=True)
         # is_staff: a check, with its label for the screen readers, no image
         self.assertContains(response, 'class="b-icon baton-boolean baton-boolean-yes" viewBox="0 0 24 24" role="img" aria-label="Yes"')
         self.assertNotContains(response, "icon-yes.svg")
+
+
+class TestBatonAvatar(TestCase):
+    """The avatar of the user in the header, from BATON['AVATAR'] (the testapp: app.models.avatar_url)."""
+
+    def setUp(self):
+        self.user = User.objects.create_superuser("super", "super@otto.to.it", "super")
+        self.client.login(username="super", password="super")
+
+    def test_the_initial_without_an_avatar(self):
+        response = self.client.get("/admin/", follow=True)
+        self.assertNotContains(response, '<img src="/media/avatars/')
+        self.assertContains(response, 'class="baton-avatar size-8 cursor-pointer')
+
+    def test_the_avatar_of_the_user(self):
+        self.user.avatar.name = "avatars/super.png"
+        self.user.save()
+        response = self.client.get("/admin/", follow=True)
+        self.assertContains(response, '<img src="/media/avatars/super.png" alt="">')

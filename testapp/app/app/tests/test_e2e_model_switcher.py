@@ -46,10 +46,10 @@ class TestBatonModelSwitcher(PlaywrightTestCase):
         page.wait_for_url("**/admin/news/category/")
 
     def test_no_switch_for_an_app_with_one_model(self):
-        page = self.login("/admin/auth/user/")
+        # Accounts has only the users of the testapp
+        page = self.login("/admin/app/user/")
         self.wait_baton_ready()
-        # Authentication has users and groups: two models
-        expect(page.locator(".baton-model-switcher-trigger")).to_be_visible()
+        expect(page.locator(".baton-model-switcher-trigger")).to_have_count(0)
         page.goto(self.url("/admin/baton/batontheme/"))
         self.wait_baton_ready()
         expect(page.locator(".baton-model-switcher-trigger")).to_have_count(0)

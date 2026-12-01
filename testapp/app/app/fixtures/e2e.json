@@ -1,6 +1,6 @@
 [
 {
-  "model": "auth.user",
+  "model": "app.user",
   "fields": {
     "password": "pbkdf2_sha256$1000000$ABuqIxUApLDxnoRmd0xWoH$WwTIpphBi62DoRNUhEtXIyr6EzS0xjSX6oJIZZpJrAY=",
     "last_login": "2026-07-01T08:00:32.218Z",
@@ -17,7 +17,7 @@
   }
 },
 {
-  "model": "auth.user",
+  "model": "app.user",
   "fields": {
     "password": "pbkdf2_sha256$870000$U74NcswqbLXwvqejX2Z4j6$mxn5ndzi7ylFDJJQ6cNTa1dPzIfIWt20tJWUaLpzI+U=",
     "last_login": null,
@@ -34,7 +34,7 @@
   }
 },
 {
-  "model": "auth.user",
+  "model": "app.user",
   "fields": {
     "password": "pbkdf2_sha256$1000000$w7jZb7LRfkyBspAXQS12qn$1Jmmk+K/YjdQ/dRoKS6EktAaOFrwrNW//d8RygAcyyw=",
     "last_login": "2026-06-05T16:34:51.584Z",

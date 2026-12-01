@@ -30,7 +30,8 @@ class TestBatonIndex(PlaywrightTestCase):
         # recent actions
         self.assertTrue(page.locator("#recent-actions-module").is_visible())
 
-        self.assertEqual(page.locator("#content-main .module").count(), 3)
+        # Accounts (the users of the testapp), Authentication, Baton, News
+        self.assertEqual(page.locator("#content-main .module").count(), 4)
 
     def test_footer(self):
         footer = self.page.locator("#footer .site-footer")

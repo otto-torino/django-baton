@@ -34,7 +34,7 @@ class TestBatonIndexMobile(PlaywrightTestCase):
         self.assertEqual(page.locator(".titles p").first.inner_text().strip(), "Baton administration")
         self.assertTrue(page_title.is_visible())
         self.assertTrue(page.locator("#recent-actions-module").is_visible())
-        self.assertEqual(page.locator("#content-main .module").count(), 3)
+        self.assertEqual(page.locator("#content-main .module").count(), 4)
 
     def test_footer(self):
         footer = self.page.locator("#footer .site-footer")

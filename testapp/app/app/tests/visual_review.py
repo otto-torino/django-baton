@@ -22,7 +22,7 @@ PAGES = {
     "change": "/en/admin/news/news/1/change/",
     "add": "/en/admin/news/news/add/",
     "categories": "/en/admin/news/category/",
-    "user": "/en/admin/auth/user/1/change/",
+    "user": "/en/admin/app/user/1/change/",
     "password": "/en/admin/password_change/",
     "history": "/en/admin/news/news/1/history/",
 }

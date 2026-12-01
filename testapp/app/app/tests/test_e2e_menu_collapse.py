@@ -2,7 +2,9 @@ from django.conf import settings
 from django.test import override_settings
 from playwright.sync_api import expect
 
-from .utils import PlaywrightTestCase
+from .utils import PlaywrightTestCase, app_menu
+
+APP_MENU = app_menu()
 
 
 class TestBatonMenuCollapse(PlaywrightTestCase):
@@ -36,18 +38,22 @@ class TestBatonMenuCollapse(PlaywrightTestCase):
         page.locator("[data-baton-sidebar-toggle]").click()
         page.wait_for_function("document.getElementById('baton-sidebar').getBoundingClientRect().width === 288")
 
+    @override_settings(BATON=APP_MENU)
     def test_a_voice_with_children_opens_a_flyout(self):
         page = self.page
+        # a menu with an app voice (the testapp has none)
+        page.goto(self.url("/en/admin/"))
+        self.wait_baton_ready()
         page.locator("[data-baton-sidebar-toggle]").click()
         branch = page.locator("details.baton-menu-branch", has=page.locator("summary", has_text="Authentication"))
-        users = branch.locator("a", has_text="Users")
-        expect(users).to_be_hidden()
+        groups = branch.locator("a", has_text="Groups")
+        expect(groups).to_be_hidden()
         branch.locator("summary").click()
-        expect(users).to_be_visible()
+        expect(groups).to_be_visible()
         # next to the rail
-        self.assertGreater(users.bounding_box()["x"], 56)
+        self.assertGreater(groups.bounding_box()["x"], 56)
         page.keyboard.press("Escape")
-        expect(users).to_be_hidden()
+        expect(groups).to_be_hidden()
 
     def test_the_active_voice_in_the_rail(self):
         page = self.page

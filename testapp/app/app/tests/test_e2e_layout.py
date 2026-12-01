@@ -16,7 +16,7 @@ from .utils import PlaywrightTestCase
 def admin_change_path():
     # the fixture users have no fixed primary key: reloaded after the other
     # tests, the admin gets a new one
-    return f"/admin/auth/user/{get_user_model().objects.get(username='admin').pk}/change/"
+    return f"/admin/app/user/{get_user_model().objects.get(username='admin').pk}/change/"
 
 
 class TestBatonLayout(PlaywrightTestCase):
@@ -62,6 +62,8 @@ class TestBatonLayout(PlaywrightTestCase):
         # goto waits for the window load event, when SelectFilter2 builds the widget
         page.goto(self.url(admin_change_path()))
         self.wait_baton_ready()
+        # the user of the testapp has its form in tabs
+        page.locator(".b-underline-nav .b-tab", has_text="Permissions").click()
 
         available = page.locator(".field-groups .selector-available").bounding_box()
         self.assertLessEqual(available["width"], 350)
@@ -109,8 +111,9 @@ class TestBatonLayout(PlaywrightTestCase):
     def test_a_yes_no_field_is_a_segmented_control(self):
         # the fixture has no pk for its user: each test reloads it with a new one
         admin = get_user_model().objects.get(username="admin")
-        page = self.login(f"/admin/auth/user/{admin.pk}/change/")
+        page = self.login(f"/admin/app/user/{admin.pk}/change/")
         self.wait_baton_ready()
+        page.locator(".b-underline-nav .b-tab", has_text="Permissions").click()
         box = page.locator("#id_is_staff")
         label = page.locator("label[for=id_is_staff]")
         # the label above, as the other fields; the control wide enough for "No | Yes"

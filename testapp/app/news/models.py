@@ -1,6 +1,6 @@
 from django.db import models
 from django.utils.translation import gettext_lazy as _
-from django.contrib.auth.models import User
+from django.conf import settings
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
 from django.contrib.contenttypes.fields import GenericRelation
@@ -19,7 +19,7 @@ class Activity(models.Model):
         (DOWN_VOTE, _('Down Vote')),
     )
 
-    user = models.ForeignKey(User, verbose_name=_('user'), on_delete=models.CASCADE)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, verbose_name=_('user'), on_delete=models.CASCADE)
     activity_type = models.CharField(_('activity type'), max_length=1, choices=ACTIVITY_TYPES)
     date = models.DateTimeField(_('date'), auto_now_add=True)
     image = BatonAiImageField(_('image'), upload_to='activity/img', alt_field='image_alt', subject_location_field='image_subject_location', null=True, blank=True)

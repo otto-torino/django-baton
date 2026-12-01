@@ -1,6 +1,9 @@
+from django.test import override_settings
 from playwright.sync_api import expect
 
-from .utils import PlaywrightTestCase
+from .utils import PlaywrightTestCase, app_menu
+
+APP_MENU = app_menu()
 
 
 class TestBatonMenu(PlaywrightTestCase):
@@ -22,17 +25,18 @@ class TestBatonMenu(PlaywrightTestCase):
         for item in page.locator("#baton-menu .b-nav-list > li > a, #baton-menu .b-nav-list > li > details > summary").all():
             expect(item.locator(".b-nav-icon svg")).to_have_count(1)
 
+    @override_settings(BATON=APP_MENU)
     def test_an_app_opens_its_models(self):
         page = self.page
+        # a menu with an app voice (the testapp has none)
+        page.goto(self.url("/en/admin/"))
+        self.wait_baton_ready()
         auth = page.locator("details.baton-menu-branch", has=page.locator("summary", has_text="Authentication"))
         # hidden while closed: by text, roles skip hidden elements
-        users = auth.locator("a", has_text="Users")
         groups = auth.locator("a", has_text="Groups")
-        expect(users).to_be_hidden()
-        self.assertTrue(users.get_attribute("href").endswith("/en/admin/auth/user/"))
+        expect(groups).to_be_hidden()
         self.assertTrue(groups.get_attribute("href").endswith("/en/admin/auth/group/"))
         auth.locator("summary").click()
-        expect(users).to_be_visible()
         expect(groups).to_be_visible()
 
     def test_titles_with_voices(self):
@@ -59,11 +63,11 @@ class TestBatonMenu(PlaywrightTestCase):
         current = page.locator('#baton-menu [aria-current="page"]')
         expect(current).to_have_count(1)
         expect(current).to_have_text("Articles")
-        # a voice of an app: the app opens on it
-        page.goto(self.url("/en/admin/auth/user/"))
+        # a voice in a section: the section opens on it
+        page.goto(self.url("/en/admin/auth/group/"))
         self.wait_baton_ready()
         current = page.locator('#baton-menu [aria-current="page"]')
-        expect(current).to_have_text("Users")
+        expect(current).to_have_text("Groups")
         expect(current).to_be_visible()
         # a free voice active by its regex
         page.goto(self.url("/en/admin/news/category/"))

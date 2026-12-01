@@ -172,6 +172,8 @@ BATON = {
     "GRAVATAR_DEFAULT_IMG": "robohash",
     "GRAVATAR_ENABLED": True,
     "FORCE_THEME": None,
+    # the avatar of the user of the testapp (app.models.User)
+    "AVATAR": "app.models.avatar_url",
     "LOGIN_SPLASH": "/static/app/bg.jpg",
     "SEARCH_FIELD": {
         "label": _("Search news"),
@@ -181,18 +183,15 @@ BATON = {
         {
             "type": "title",
             "label": _("System"),
-            "apps": ("auth",),
+            "apps": ("auth", "app"),
+            "default_open": True,
             "icon": "settings",
-        },
-        {
-            "type": "app",
-            "name": "auth",
-            # no labels: the names of the app and of its models, translated by Django
-            "icon": "shield-check",
-            "models": (
-                {"name": "user", "icon": "user"},
-                {"name": "group", "icon": "users"},
-            ),
+            # the users of the testapp (app.User, with an avatar) and the groups of
+            # Django; no labels: the names of the models, translated by Django
+            "children": [
+                {"type": "model", "name": "user", "app": "app", "icon": "user"},
+                {"type": "model", "name": "group", "app": "auth", "icon": "users"},
+            ],
         },
         {
             "type": "title",
@@ -250,6 +249,9 @@ USE_I18N = True
 USE_L10N = True
 USE_TZ = True
 LANGUAGE_CODE = "en-us"
+
+# Django's user with an avatar
+AUTH_USER_MODEL = "app.User"
 
 MODELTRANSLATION_DEFAULT_LANGUAGE = "en"
 # the languages of the content: Persian is only for the interface (RTL)

@@ -1,5 +1,5 @@
 from django.conf import settings
-from django.contrib.auth.models import User
+from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.test import TestCase, override_settings
 
@@ -9,7 +9,7 @@ from baton.theme import clean, get_theme, theme_css, validate_color
 
 class TestBatonTheme(TestCase):
     def setUp(self):
-        User.objects.create_superuser("theme", "theme@example.com", "theme")
+        get_user_model().objects.create_superuser("theme", "theme@example.com", "theme")
         self.client.login(username="theme", password="theme")
 
     def test_colors_are_css_colors(self):

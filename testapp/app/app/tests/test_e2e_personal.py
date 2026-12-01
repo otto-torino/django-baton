@@ -102,7 +102,7 @@ class TestBatonPinnedAndRecent(PlaywrightTestCase):
         self.visit("/en/admin/")
         expect(system).not_to_have_attribute("open", "")
         # the section of the current page opens all the same
-        self.visit("/en/admin/auth/user/")
+        self.visit("/en/admin/app/user/")
         expect(system).to_have_attribute("open", "")
 
     def test_sections_always_open(self):
