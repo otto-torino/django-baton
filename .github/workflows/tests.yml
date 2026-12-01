@@ -34,7 +34,7 @@ jobs:
     # suite runs in the separate `e2e` job below.
     - name: Run tests (non-e2e)
       working-directory: testapp/app
-      run: python manage.py test app.tests.test_config app.tests.test_views app.tests.test_urls app.tests.test_theme app.tests.test_profile
+      run: python manage.py test app.tests.test_config app.tests.test_views app.tests.test_urls app.tests.test_theme
 
   e2e:
     runs-on: ubuntu-latest

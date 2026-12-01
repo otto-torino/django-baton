@@ -2,12 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
-import os
-from uuid import uuid4
-
-from django.conf import settings
 from django.core.exceptions import ValidationError
-from django.core.validators import FileExtensionValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
@@ -90,42 +85,3 @@ class BatonTheme(models.Model):
     class Meta:
         verbose_name = _("admin theme")
         verbose_name_plural = _("admin themes")
-
-
-# the avatar of a member of the staff: an image, not too large (a FileField, not
-# an ImageField, which would need Pillow in every project); no SVG, which can
-# carry scripts
-AVATAR_EXTENSIONS = ["jpg", "jpeg", "png", "webp", "gif"]
-AVATAR_MAX_SIZE = 2 * 1024 * 1024
-
-
-def validate_avatar_size(file: Any) -> None:
-    if file.size > AVATAR_MAX_SIZE:
-        raise ValidationError(_("The image must be smaller than 2 MB."))
-
-
-def avatar_path(instance: BatonProfile, filename: str) -> str:
-    # a new name at each upload: the browsers do not show the old one from their cache
-    extension = os.path.splitext(filename)[1].lower()
-    return f"baton/avatars/{instance.user_id}-{uuid4().hex[:10]}{extension}"
-
-
-class BatonProfile(models.Model):
-    """What a member of the staff sets about themselves in Baton: their avatar,
-    shown in the header (see the page "My profile", baton/profile.html)."""
-
-    user = models.OneToOneField(
-        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="baton_profile", verbose_name=_("user"),
-    )
-    avatar = models.FileField(
-        _("avatar"), upload_to=avatar_path, blank=True,
-        validators=[FileExtensionValidator(AVATAR_EXTENSIONS), validate_avatar_size],
-        help_text=_("A JPEG, PNG, WebP or GIF image, up to 2 MB; square images look best."),
-    )
-
-    def __str__(self) -> str:
-        return str(self.user)
-
-    class Meta:
-        verbose_name = _("profile")
-        verbose_name_plural = _("profiles")

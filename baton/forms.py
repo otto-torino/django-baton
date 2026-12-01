@@ -34,4 +34,3 @@ class BatonAiImageFormField(ImageField):
         attrs['alt_language'] = self.alt_language
         attrs['preview_width'] = get_config('IMAGE_PREVIEW_WIDTH')
         return attrs
-

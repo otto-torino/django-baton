@@ -76,14 +76,12 @@
       {% if has_permission %}
       <div id="user-tools">
         {% firstof user.get_short_name user.get_username as baton_user_name %}
-        {# the avatar of the user (My profile, or BATON['AVATAR']), else their initial #}
-        {% baton_avatar as baton_avatar_url %}
-        <button type="button" class="baton-avatar size-8 cursor-pointer hover:brightness-95" popovertarget="baton-user-menu" aria-label="{% translate 'Account' %}" title="{{ baton_user_name }}">
-          {% if baton_avatar_url %}<img src="{{ baton_avatar_url }}" alt="">{% else %}{{ baton_user_name|slice:":1"|upper }}{% endif %}
+        <button type="button" class="grid size-8 cursor-pointer place-items-center rounded-full border border-line bg-accent-subtle text-xs font-semibold text-accent-text hover:brightness-95" popovertarget="baton-user-menu" aria-label="{% translate 'Account' %}" title="{{ baton_user_name }}">
+          {{ baton_user_name|slice:":1"|upper }}
         </button>
         <div id="baton-user-menu" popover class="b-popover w-64" data-baton-controller="popover user-menu">
           <div class="flex items-center gap-3 px-2 pt-1 pb-2">
-            <span class="baton-avatar size-8 shrink-0">{% if baton_avatar_url %}<img src="{{ baton_avatar_url }}" alt="">{% else %}{{ baton_user_name|slice:":1"|upper }}{% endif %}</span>
+            <span class="grid size-8 shrink-0 place-items-center rounded-full bg-accent-subtle text-xs font-semibold text-accent-text">{{ baton_user_name|slice:":1"|upper }}</span>
             <span class="min-w-0">
               {% block welcome-msg %}<strong class="block truncate font-semibold">{{ baton_user_name }}</strong>{% endblock %}
               {% if user.email %}<span class="block truncate text-xs text-fg-muted">{{ user.email }}</span>{% endif %}
@@ -99,10 +97,6 @@
               {% if docsroot %}
                 <a class="b-menu-item" href="{{ docsroot }}">{% baton_icon "book-open" %}{% translate 'Documentation' %}</a>
               {% endif %}
-            {% endif %}
-            {% url 'admin:baton_profile' as baton_profile_url %}
-            {% if baton_profile_url %}
-              <a class="b-menu-item" href="{{ baton_profile_url }}">{% baton_icon "circle-user-round" %}{% translate 'My profile' %}</a>
             {% endif %}
             {% if user.has_usable_password %}
               <a class="b-menu-item" href="{% url 'admin:password_change' %}">{% baton_icon "key-round" %}{% translate 'Change password' %}</a>
