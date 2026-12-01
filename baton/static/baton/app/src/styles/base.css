@@ -70,8 +70,9 @@
     vertical-align: middle;
     cursor: pointer;
     border: 1px solid var(--baton-control-border);
-    /* the radius of the theme, as the small elements (radius-sm) */
-    border-radius: calc(var(--baton-radius) * 0.67);
+    /* the radius of the theme, as the small elements (radius-sm), up to 5px:
+       rounder, a box of 16px would look like a radio */
+    border-radius: min(calc(var(--baton-radius) * 0.67), 0.3125rem);
     background-color: var(--baton-canvas);
     transition:
       background-color 0.12s,
