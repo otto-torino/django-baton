@@ -3,7 +3,8 @@ from urllib.parse import parse_qs, urlparse
 
 from django.contrib.admin.filters import DateFieldListFilter
 
-from news.admin import NewsAdmin
+from baton.admin import ChoicesDropdownFilter
+from news.admin import NewsAdmin, TitleFilter
 
 from .utils import PlaywrightTestCase
 
@@ -59,9 +60,44 @@ class TestBatonClFiltersForm(PlaywrightTestCase):
         calendar.click()
         # Baton places it in the next frame, before it is painted
         self.page.evaluate("() => new Promise((resolve) => requestAnimationFrame(() => resolve()))")
-        popup =self.page.locator(".calendarbox:visible")
+        popup = self.page.locator(".calendarbox:visible")
         popup_box, drawer_box = popup.bounding_box(), drawer.bounding_box()
         self.assertGreaterEqual(popup_box["x"], drawer_box["x"])
         self.assertLessEqual(popup_box["x"] + popup_box["width"], drawer_box["x"] + drawer_box["width"])
         popup.locator(".calendar-shortcuts a").nth(1).click()
         self.assertRegex(field.input_value(), r"^\d{4}-\d{2}-\d{2}$")
+
+    def test_dropdown_default_option_clears_the_filter(self):
+        # PR #403: choosing "All" in a dropdown removes its filter, the others stay
+        list_filter = (("status", ChoicesDropdownFilter), "category")
+        with mock.patch.object(NewsAdmin, "list_filter", list_filter):
+            self.login("/admin/news/news/?status__exact=1&o=1")
+            self.page.wait_for_url(lambda url: "/login/" not in url)
+            self.wait_baton_ready()
+            self.page.click(".changelist-filter-toggler")
+            self.page.locator("#changelist-filter select[data-baton-dropdown-filter]").select_option(index=0)
+            self.page.wait_for_url(lambda url: "status__exact" not in url)
+            self.assertEqual(parse_qs(urlparse(self.page.url).query), {"o": ["1"]})
+
+    def test_filters_keep_the_popup(self):
+        # issue #312: in the popup of a related lookup, the filters keep _popup and _to_field
+        list_filter = (("status", ChoicesDropdownFilter), TitleFilter)
+        with mock.patch.object(NewsAdmin, "list_filter", list_filter):
+            self.login("/admin/news/news/?_popup=1&_to_field=id")
+            self.page.wait_for_url(lambda url: "/login/" not in url)
+            self.wait_baton_ready()
+            self.page.click(".changelist-filter-toggler")
+            self.page.locator("#changelist-filter select[data-baton-dropdown-filter]").select_option(index=1)
+            self.page.wait_for_url(lambda url: "status__exact" in url)
+            params = parse_qs(urlparse(self.page.url).query)
+            self.assertEqual(params["_popup"], ["1"])
+            self.assertEqual(params["_to_field"], ["id"])
+            # an input filter, sent by its form (the drawer opens again after a filter)
+            field = self.page.locator("#changelist-filter input[name='title']")
+            field.fill("Glen")
+            field.press("Enter")
+            self.page.wait_for_url(lambda url: "title=Glen" in url)
+            params = parse_qs(urlparse(self.page.url).query)
+            self.assertEqual(params["_popup"], ["1"])
+            self.assertEqual(params["_to_field"], ["id"])
+            self.assertEqual(params["status__exact"], ["1"])
