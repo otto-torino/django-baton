@@ -50,6 +50,7 @@ project may have to act on. It grows with the rewrite.
 - The sidebar collapses to a rail of icons with the button at its bottom; the
   choice is stored in `localStorage['baton-sidebar']`. `MENU_ALWAYS_COLLAPSED`
   now only sets the default, until the user chooses.
+- `MENU_TITLE` is gone: the sections of the menu have their own titles.
 - `COLLAPSABLE_USER_AREA`, `GRAVATAR_ENABLED` and `GRAVATAR_DEFAULT_IMG` are
   gone: the avatar shows the initial of the user.
 - `MENU` voices: the icons are Lucide names (Material ones of Baton 5 are
@@ -194,7 +195,8 @@ project may have to act on. It grows with the rewrite.
   `BATON['AVATAR']`, a callable (or its dotted path) user -> url of an image,
   or None; else, as without it, their initial. Baton keeps no avatar itself
   (the testapp has a custom user with an avatar field, `app.models.avatar_url`).
-  `GRAVATAR_ENABLED` and `GRAVATAR_DEFAULT_IMG` do nothing any more.
+  `GRAVATAR_ENABLED` and `GRAVATAR_DEFAULT_IMG` are gone, with the view
+  `baton-gravatar-json` (`/baton/gravatar/`).
 
 ## Command palette
 

@@ -107,10 +107,9 @@ class TestBatonCsp(PlaywrightTestCase):
         self.assertEqual(self.page.evaluate("window.__cspViolations"), [])
 
     def test_dropdown_filter(self):
-        # without the filters form the dropdown filters navigate on change, baton handles it
-        baton = {**settings.BATON, "CHANGELIST_FILTERS_FORM": False}
+        # a dropdown filter navigates on change, baton handles it
         list_filter = (("status", ChoicesDropdownFilter),)
-        with override_settings(BATON=baton), mock.patch.object(NewsAdmin, "list_filter", list_filter):
+        with mock.patch.object(NewsAdmin, "list_filter", list_filter):
             self.login("/admin/news/news/")
             self.page.wait_for_url(lambda url: "/login/" not in url)
             self.wait_baton_ready()

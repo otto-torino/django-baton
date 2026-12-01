@@ -9,7 +9,6 @@ class TestBatonConfig(TestCase):
         self.assertEqual(default_config["CONFIRM_UNSAVED_CHANGES"], True)
         self.assertEqual(default_config["SHOW_MULTIPART_UPLOADING"], True)
         self.assertEqual(default_config["ENABLE_IMAGES_PREVIEW"], True)
-        self.assertEqual(default_config["CHANGELIST_FILTERS_IN_MODAL"], True)
 
     def test_get_config(self):
         self.assertIn('alt="Baton Test App"', get_config("SITE_HEADER"))
@@ -18,7 +17,6 @@ class TestBatonConfig(TestCase):
         self.assertEqual(get_config("CONFIRM_UNSAVED_CHANGES"), False)
         self.assertEqual(get_config("SHOW_MULTIPART_UPLOADING"), True)
         self.assertEqual(get_config("ENABLE_IMAGES_PREVIEW"), True)
-        self.assertEqual(get_config("CHANGELIST_FILTERS_IN_MODAL"), True)
         self.assertEqual(len(get_config("MENU")), 3)
         self.assertEqual(get_config("MENU")[0]["type"], "title")
         self.assertEqual(get_config("SUPPORT_HREF"), "mailto:mail@otto.to.it")

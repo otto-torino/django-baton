@@ -16,7 +16,6 @@ from django.contrib.admin.utils import quote
 from django.urls import NoReverseMatch
 from django import template
 from django.template import Context
-from django.utils.html import escapejs
 from django.utils.safestring import SafeString, mark_safe
 from django.utils.text import capfirst
 from django.utils.translation import get_language
@@ -288,7 +287,6 @@ def baton_config() -> dict[str, Any]:
     conf = {
         "api": {
             "app_list": reverse('baton-app-list-json'),
-            "gravatar": reverse('baton-gravatar-json'),
         },
         "ai": {
             "translationsModel": ai_models.get('TRANSLATIONS_MODEL', AIModels.BATON_GPT_4O_MINI),
@@ -313,17 +311,9 @@ def baton_config() -> dict[str, Any]:
         "showMultipartUploading": get_config('SHOW_MULTIPART_UPLOADING'),
         "enableImagesPreview": get_config('ENABLE_IMAGES_PREVIEW'),
         "imagePreviewWidth": get_config('IMAGE_PREVIEW_WIDTH'),
-        "changelistFiltersInModal": get_config('CHANGELIST_FILTERS_IN_MODAL'),
-        "changelistFiltersAlwaysOpen": get_config('CHANGELIST_FILTERS_ALWAYS_OPEN'),
-        "changelistFiltersForm": get_config('CHANGELIST_FILTERS_FORM'),
-        "changeformFixedSubmitRow": get_config('CHANGEFORM_FIXED_SUBMIT_ROW'),
-        "collapsableUserArea": get_config('COLLAPSABLE_USER_AREA'),
         "menuAlwaysCollapsed": get_config('MENU_ALWAYS_COLLAPSED'),
         "menuSectionsAlwaysOpen": bool(get_config('MENU_SECTIONS_ALWAYS_OPEN')),
-        "menuTitle": escapejs(get_config('MENU_TITLE')),
         "messagesToasts": get_config('MESSAGES_TOASTS'),
-        "gravatarDefaultImg": get_config('GRAVATAR_DEFAULT_IMG'),
-        "gravatarEnabled": get_config('GRAVATAR_ENABLED'),
         "loginSplash": get_config('LOGIN_SPLASH'),
         "searchField": get_config('SEARCH_FIELD'),
         "forceTheme": get_config('FORCE_THEME'),

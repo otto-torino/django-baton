@@ -99,18 +99,6 @@ class ObjectSwitchView(View):
         return JsonResponse({"items": choices})
 
 
-class GetGravatartUrlJsonView(View):
-    def get(self, request: HttpRequest) -> JsonResponse:
-        if not request.user.is_authenticated:
-            return JsonResponse({})
-        try:
-            email = request.user.email.lower().strip()
-            hash = hashlib.md5(email.encode())
-            return JsonResponse({"hash": hash.hexdigest()})
-        except Exception:
-            return JsonResponse({})
-
-
 class TranslateView(View):
     @method_decorator(staff_member_required)
     def dispatch(self, *args: Any, **kwargs: Any) -> HttpResponseBase:
