@@ -110,8 +110,9 @@
   }
 
   /* rows ordered by dragging (BatonSortableMixin) */
+  /* -my-1: its hover area does not make the row higher than the others */
   .baton-cl-sort-handle {
-    @apply grid size-7 cursor-grab place-items-center rounded-md text-fg-subtle hover:bg-hover hover:text-fg active:cursor-grabbing disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent;
+    @apply -my-1 grid size-6 cursor-grab place-items-center rounded-md text-fg-subtle hover:bg-hover hover:text-fg active:cursor-grabbing disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent;
   }
 
   #result_list tbody tr.baton-sort-ghost {
