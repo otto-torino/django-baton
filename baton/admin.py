@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from urllib.parse import parse_qsl
 from typing import Any, Callable, Iterable, Iterator, cast
 
 from django.contrib import admin, messages
@@ -36,11 +37,14 @@ class InputFilter(admin.SimpleListFilter):
     def choices(self, changelist: ChangeList) -> Iterator[Any]:
         # Grab only the "all" option.
         all_choice = cast("dict[str, Any]", next(super(InputFilter, self).choices(changelist)))
-        all_choice['query_parts'] = (
+        # the params of the page but this filter's, kept by its form as hidden
+        # fields: Django's query string of "all" (the other filters, the
+        # search, the order, _popup and _to_field), a pair for each value
+        all_choice['query_parts'] = [
             (k, v)
-            for k, v in changelist.get_filters_params().items()
+            for k, v in parse_qsl(all_choice['query_string'].lstrip('?'), keep_blank_values=True)
             if k != self.parameter_name
-        )
+        ]
         yield all_choice
 
 
