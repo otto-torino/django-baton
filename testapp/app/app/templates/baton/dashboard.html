@@ -1,0 +1,18 @@
+{% load i18n baton_tags news_dashboard %}
+{# an example of the widgets of a project above the apps of the dashboard #}
+{% if perms.news.view_news %}
+  {% news_counts as counts %}
+  <section class="mb-6" aria-labelledby="news-counts-title">
+    <h2 id="news-counts-title" class="m-0 mb-2 text-sm font-semibold">{% translate 'Articles' %}</h2>
+    <div class="grid gap-3 sm:grid-cols-3">
+      {% for item in counts %}
+        <div class="b-card flex flex-col gap-1 p-4">
+          <a class="text-sm font-medium" href="{{ item.url }}">{{ item.label|capfirst }}</a>
+          <span class="text-2xl font-semibold tabular-nums">{{ item.count }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+{% baton_ai_credentials_configured as ai_ready %}
+{% if ai_ready and user.is_superuser %}{% baton_ai_stats %}{% endif %}

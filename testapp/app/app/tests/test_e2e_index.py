@@ -42,3 +42,20 @@ class TestBatonIndex(PlaywrightTestCase):
         self.assertIn("Copyright © 2026 Otto srl", footer.inner_text())
         # powered by
         self.assertIn("Baton Test App · Developed by Otto srl", footer.inner_text())
+
+
+class TestBatonDashboardWidgets(PlaywrightTestCase):
+    """The widgets of the project above the apps (the testapp's baton/dashboard.html)."""
+
+    def test_widgets_above_the_apps(self):
+        self.login("/admin/")
+        self.wait_baton_ready()
+        page = self.page
+        cards = page.locator("#news-counts-title + div .b-card")
+        expect(cards).to_have_count(3)
+        expect(cards.first.locator("a")).to_have_attribute("href", "/en/admin/news/news/?status__exact=1")
+        # above the apps, and only on the dashboard, not on the index of an app
+        widgets, apps = page.locator("#news-counts-title").bounding_box(), page.locator(".b-app-card").first.bounding_box()
+        self.assertLess(widgets["y"], apps["y"])
+        page.goto(f"{self.live_server_url}/admin/news/")
+        expect(page.locator("#news-counts-title")).to_have_count(0)

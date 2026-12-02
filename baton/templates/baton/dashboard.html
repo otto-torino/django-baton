@@ -1,0 +1,12 @@
+{% comment %}
+The widgets of the dashboard, above the apps: empty in Baton. A project puts
+its own in templates/baton/dashboard.html (an app before "baton" in
+INSTALLED_APPS, or a directory of TEMPLATES['DIRS']). It gets the context of
+the index: request, user, app_list. For example:
+
+{% load baton_tags %}
+{% baton_ai_stats %}
+<div class="mb-6 grid gap-4 md:grid-cols-3">
+  <div class="b-card p-4">…</div>
+</div>
+{% endcomment %}

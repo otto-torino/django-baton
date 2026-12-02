@@ -25,6 +25,14 @@ Extends Django's own dashboard: a greeting, the apps as boxes
 {% endif %}
 {% endblock %}
 
+{% block content %}
+<div id="content-main" class="app-list">
+  {# the widgets of the project, above the apps: its own templates/baton/dashboard.html #}
+  {% if not app_label %}{% include "baton/dashboard.html" %}{% endif %}
+  {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+</div>
+{% endblock %}
+
 {% block sidebar %}
 {# Django's recent actions; a superuser sees everyone's, with who did them, and a link to the whole history (BATON['HISTORY']) #}
 <div id="content-related">
