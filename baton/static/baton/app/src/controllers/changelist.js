@@ -28,7 +28,13 @@ controller('filters-drawer', (drawer) => {
   storage('remove')
   on(drawer, 'click', 'a[href]', () => storage('set', location.pathname))
   on(drawer, 'change', 'select', () => storage('set', location.pathname))
-  on(drawer, 'submit', 'form', () => storage('set', location.pathname))
+  on(drawer, 'submit', 'form', (_event, form) => {
+    storage('set', location.pathname)
+    // an emptied text input (InputFilter) clears its filter, instead of sending it empty
+    for (const input of form.querySelectorAll('input[type="text"], input[type="search"]')) {
+      if (input.name && !input.value.trim()) input.disabled = true
+    }
+  })
   // django-admin-rangefilter navigates by itself, with no submit
   on(drawer, 'click', 'input[type="submit"], input[type="reset"]', () => storage('set', location.pathname))
 
