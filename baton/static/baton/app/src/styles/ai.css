@@ -179,4 +179,33 @@
   .baton-subject-pin.is-dragging {
     @apply cursor-grabbing;
   }
+
+  /* {% baton_ai_stats %} */
+  .baton-ai-stats-bar {
+    fill: var(--baton-accent);
+  }
+
+  .baton-ai-stats-bar:hover {
+    fill: var(--baton-link);
+    opacity: 0.8;
+  }
+
+  .baton-ai-stats-axis {
+    stroke: var(--baton-border);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .baton-ai-stats-table th,
+  .baton-ai-stats-table td {
+    @apply border-b border-line-muted px-0 py-1.5;
+  }
+
+  .baton-ai-stats-table thead th {
+    @apply text-xs font-medium text-fg-muted;
+  }
+
+  .baton-ai-stats-table tbody tr:last-child > * {
+    @apply border-b-0;
+  }
 }

@@ -1,256 +1,52 @@
-{% load i18n %}
-<script src="https://cdn.jsdelivr.net/npm/chart.js"{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}></script>
-<div class="baton-ai-stats">
-    <h2>
-        <a href="https://baton.sqrt64.it/account/" target="_blank">Baton AI</a>
-        <span><i class="material-symbols-outlined">wallet</i> € {{ budget }}</span>
+{% load i18n baton_tags %}
+{# {% baton_ai_stats %}: the use of Baton AI in the last 15 days. No script: the chart is an svg drawn by the server #}
+<section class="baton-ai-stats b-card mb-6" aria-labelledby="baton-ai-stats-title">
+  <div class="b-card-header flex items-center justify-between gap-3">
+    <h2 id="baton-ai-stats-title" class="m-0 flex items-center gap-2 text-sm font-semibold">
+      {% baton_icon "sparkles" "text-fg-muted" %}
+      <a href="https://baton.sqrt64.it/account/" target="_blank" rel="noopener">Baton AI</a>
     </h2>
-    {% if error %}
-    <div class="alert alert-warning alert-sm mt-4" role="alert">
-        {% if error_message %}
-            {{ error_message }}
-        {% else %}
-            {% trans "Something went wrong" %}
-        {% endif %}
-    </div>
-    {% else %}
-    <div class="baton-ai-canvas-container">
-        <canvas id="baton-ai-bar-stats"></canvas>
-    </div>
-    <div class="d-flex pt-3 mt-2" style="flex-wrap: wrap; gap: 1rem;border-top: 1px solid rgba(0, 0, 0, 0.1)">
-        <span><strong style="font-weight: 900">Translations model</strong>: {{ translations_model }}</span>
-        <span><strong style="font-weight: 900">Summarizations model</strong>: {{ summarizations_model }}</span>
-        <span><strong style="font-weight: 900">Corrections model</strong>: {{ corrections_model }}</span>
-        <span><strong style="font-weight: 900">Vision model</strong>: {{ vision_model }}</span>
-        <span><strong style="font-weight: 900">Images model</strong>: {{ images_model }}</span>
-    </div>
-    <script{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>
-(function ($) {
-    let aiChart;
-
-    const drawChart = function (themeMode) {
-        const textColor = themeMode === 'dark' ? '#fff' : '#000';
-        const lightTextColor = themeMode === 'dark' ? '#e7e7e7' : '#010101';
-
-        const ctx = document.getElementById('baton-ai-bar-stats');
-        const today = new Date();
-        const days = []
-        const translations = {{ translations | safe}}
-        const summarizations = {{ summarizations | safe}}
-        const corrections = {{ corrections | safe}}
-        const vision = {{ vision | safe}}
-        const images = {{ images | safe}}
-        for (let i = 0; i < 15; i++) {
-            days.push(today.toISOString().slice(0, 10))
-            today.setDate(today.getDate() - 1)
-        }
-        const totalCost = []
-        const reversedDays = days.reverse()
-        const translationsApiCalls = []
-        const translationsApiPrice = []
-        const summarizationsApiCalls = []
-        const summarizationsApiPrice = []
-        const correctionsApiCalls = []
-        const correctionsApiPrice = []
-        const visionApiCalls = []
-        const visionApiPrice = []
-        const imagesApiCalls = []
-        const imagesApiPrice = []
-        reversedDays.forEach((d, idx) => {
-            translationsApiCalls.push(translations[d]?.count || 0)
-            translationsApiPrice.push(translations[d]?.price || 0)
-            summarizationsApiCalls.push(summarizations[d]?.count || 0)
-            summarizationsApiPrice.push(summarizations[d]?.price || 0)
-            correctionsApiCalls.push(corrections[d]?.count || 0)
-            correctionsApiPrice.push(corrections[d]?.price || 0)
-            visionApiCalls.push(vision[d]?.count || 0)
-            visionApiPrice.push(vision[d]?.price || 0)
-            imagesApiCalls.push(images[d]?.count || 0)
-            imagesApiPrice.push(images[d]?.price || 0)
-            totalCost.push(
-                parseFloat(translations[d]?.price || 0) +
-                parseFloat(summarizations[d]?.price || 0) +
-                parseFloat(corrections[d]?.price || 0) +
-                parseFloat(vision[d]?.price || 0) +
-                parseFloat(images[d]?.price || 0) +
-                (idx === 0 ? 0 : totalCost[idx - 1])
-            )
-        })
-        Chart.defaults.font.family = "Inter Variable"
-        Chart.defaults.font.size = 14
-        Chart.defaults.font.weight = 500
-
-        aiChart = new Chart(ctx, {
-            plugins: [{
-                beforeInit(chart) {
-                    // Get a reference to the original fit function
-                    const originalFit = chart.legend.fit;
-
-                    // Override the fit function
-                    chart.legend.fit = function fit() {
-                      // Call the original function and bind scope in order to use `this` correctly inside it
-                      originalFit.bind(chart.legend)();
-                      // Change the height as suggested in other answers
-                      this.height += 15;
-                    }
-                }
-            }],
-            data: {
-                labels: reversedDays.map(d => d.substr(5)),
-                datasets: [{
-                    type: 'bar',
-                    label: Baton.T.get('TransApiCalls'),
-                    data: translationsApiCalls,
-                    yAxisID: 'y',
-                    backgroundColor: '#3ec6ff'
-                },
-                {
-                    type: 'bar',
-                    label: Baton.T.get('TransApiCost'),
-                    data: translationsApiPrice,
-                    yAxisID: 'y1',
-                    backgroundColor: '#5587ff'
-                },
-                {
-                    type: 'bar',
-                    label: Baton.T.get('SummApiCalls'),
-                    data: summarizationsApiCalls,
-                    yAxisID: 'y',
-                    backgroundColor: '#6bda82'
-                },
-                {
-                    type: 'bar',
-                    label: Baton.T.get('SummApiCost'),
-                    data: summarizationsApiPrice,
-                    yAxisID: 'y1',
-                    backgroundColor: '#09c22f'
-                },
-                {
-                    type: 'bar',
-                    label: Baton.T.get('CorrApiCalls'),
-                    data: correctionsApiCalls,
-                    yAxisID: 'y',
-                    backgroundColor: '#e79e9f'
-                },
-                {
-                    type: 'bar',
-                    label: Baton.T.get('CorrApiCost'),
-                    data: correctionsApiPrice,
-                    yAxisID: 'y1',
-                    backgroundColor: '#d03d3f'
-                },
-                {
-                    type: 'bar',
-                    label: Baton.T.get('VisionApiCalls'),
-                    data: visionApiCalls,
-                    yAxisID: 'y',
-                    backgroundColor: '#2acf87'
-                },
-                {
-                    type: 'bar',
-                    label: Baton.T.get('VisionApiCost'),
-                    data: visionApiPrice,
-                    yAxisID: 'y1',
-                    backgroundColor: '#1d8d4e'
-                },
-                {
-                    type: 'bar',
-                    label: Baton.T.get('ImagesApiCalls'),
-                    data: imagesApiCalls,
-                    yAxisID: 'y',
-                    backgroundColor: '#a4c3d7'
-                },
-                {
-                    type: 'bar',
-                    label: Baton.T.get('ImagesApiCost'),
-                    data: imagesApiPrice,
-                    yAxisID: 'y1',
-                    backgroundColor: '#4988ae'
-                },
-                {
-                    type: 'line',
-                    label: Baton.T.get('TotalCost'),
-                    data: totalCost,
-                    yAxisID: 'y1',
-                    fill: true,
-                    backgroundColor: 'rgba(210,210,210,0.4)',
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                    x: {
-                        ticks: {
-                            color: lightTextColor
-                        },
-                        title: {
-                            display: true,
-                            text: Baton.T.get('Date'),
-                            font: {
-                                weight: 700
-                            },
-                            color: textColor
-                        }
-                    },
-                    y: {
-                        beginAtZero: true,
-                        ticks: {
-                            color: lightTextColor
-                        },
-                        title: {
-                            display: true,
-                            text: Baton.T.get('Count'),
-                            font: {
-                                weight: 700
-                            },
-                            color: textColor
-                        }
-                    },
-                    y1: {
-                        beginAtZero: true,
-                        position: 'right',
-                        ticks: {
-                            color: lightTextColor
-                        },
-                        title: {
-                            display: true,
-                            text: Baton.T.get('Cost') + ' (€)',
-                            font: {
-                                weight: 700
-                            },
-                            color: textColor
-                        }
-                    }
-                },
-                plugins: {
-                    legend: {
-                        labels: {
-                            color: lightTextColor
-                        },
-                        position: 'right',
-                    }
-                }
-            }
-        });
-    }
-
-    var observer = new MutationObserver(function(mutations) {
-        mutations.forEach(function(mutation) {
-            if (mutation.type === "attributes") {
-                const theme = $('html').attr('data-bs-theme');
-                aiChart.destroy();
-                drawChart(theme); 
-            }
-        });
-    });
-
-    observer.observe($('html')[0], {
-      attributes: true //configure it to listen to attribute changes
-    });
-
-    drawChart($('html').attr('data-bs-theme'));
-})(Baton.jQuery)
-    </script>
+    {% if budget is not None %}
+      <span class="text-sm text-fg-muted">{% translate 'Credit' %} <strong class="font-semibold text-fg tabular-nums">€ {{ budget }}</strong></span>
     {% endif %}
-</div>
+  </div>
+  {% if error %}
+    <p class="m-0 flex items-start gap-2 px-4 py-3 text-sm text-fg-muted">{% baton_icon "triangle-alert" "mt-0.5 size-4 shrink-0 text-warning" %}{{ error }}</p>
+  {% else %}
+    <div class="grid gap-6 p-4 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <figure class="m-0">
+        <figcaption class="mb-2 flex items-baseline justify-between gap-2 text-xs text-fg-muted">
+          <span>{% blocktranslate count days=days|length %}Cost per day, last {{ days }} day{% plural %}Cost per day, last {{ days }} days{% endblocktranslate %}</span>
+          <span class="tabular-nums">{% translate 'Total' %} € {{ total }}</span>
+        </figcaption>
+        <svg class="baton-ai-stats-chart h-32 w-full" viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="{% translate 'Cost per day' %}">
+          <line x1="0" y1="100" x2="300" y2="100" class="baton-ai-stats-axis" />
+          {% for day in days %}
+            <rect x="{{ day.x|stringformat:'s' }}" y="{{ day.y|stringformat:'s' }}" width="{{ day.width|stringformat:'s' }}" height="{{ day.height|stringformat:'s' }}" rx="1" class="baton-ai-stats-bar">
+              <title>{{ day.day }}: € {{ day.cost }} · {% blocktranslate count calls=day.calls %}{{ calls }} request{% plural %}{{ calls }} requests{% endblocktranslate %}</title>
+            </rect>
+          {% endfor %}
+        </svg>
+        <div class="mt-1 flex justify-between text-[0.6875rem] text-fg-subtle tabular-nums" aria-hidden="true">
+          {% with last=days|last %}<span>{{ days.0.day }}</span><span>{{ last.day }}</span>{% endwith %}
+        </div>
+      </figure>
+      <div class="flex flex-col gap-4">
+        <table class="baton-ai-stats-table w-full text-sm">
+          <thead><tr><th scope="col">{% translate 'Feature' %}</th><th scope="col" class="text-end">{% translate 'Requests' %}</th><th scope="col" class="text-end">{% translate 'Cost' %}</th></tr></thead>
+          <tbody>
+            {% for feature in features %}
+              <tr><th scope="row" class="font-normal">{{ feature.label }}</th><td class="text-end tabular-nums">{{ feature.calls }}</td><td class="text-end tabular-nums">€ {{ feature.cost }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <details class="text-xs text-fg-muted">
+          <summary class="cursor-pointer">{% translate 'Models' %}</summary>
+          <dl class="m-0 mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1">
+            {% for label, model in models %}<dt>{{ label }}</dt><dd class="m-0 truncate font-mono text-fg">{{ model }}</dd>{% endfor %}
+          </dl>
+        </details>
+      </div>
+    </div>
+  {% endif %}
+</section>

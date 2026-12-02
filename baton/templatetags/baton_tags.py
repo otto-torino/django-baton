@@ -1,13 +1,10 @@
 from __future__ import annotations
 
 import json
-import time
-import hmac
-import base64
-import hashlib
 from typing import Any, cast
 
 import requests
+from datetime import date, timedelta
 from decimal import Decimal
 from django.urls import reverse
 from urllib.parse import urlencode
@@ -17,7 +14,7 @@ from django import template
 from django.template import Context
 from django.utils.safestring import SafeString, mark_safe
 from django.utils.text import capfirst
-from django.utils.translation import get_language
+from django.utils.translation import get_language, gettext as _, gettext_lazy
 from django.conf import settings
 from django.core.exceptions import FieldDoesNotExist
 from django.utils.module_loading import import_string
@@ -359,88 +356,84 @@ def to_json(python_dict: Any) -> str:
     return json.dumps(python_dict)
 
 
+STATS_FEATURES = (
+    ("translations", gettext_lazy("Translations")),
+    ("summarizations", gettext_lazy("Summaries")),
+    ("corrections", gettext_lazy("Corrections")),
+    ("vision", gettext_lazy("Image alt texts")),
+    ("images", gettext_lazy("Image generation")),
+)
+STATS_DAYS = 15
+
+
+def _stats_number(value: Any) -> Decimal:
+    try:
+        return Decimal(str(value or 0))
+    except Exception:  # noqa: BLE001 - whatever the service sent
+        return Decimal(0)
+
+
 @register.inclusion_tag('baton/ai_stats.html', takes_context=True)
 def baton_ai_stats(context: Context) -> dict[str, Any]:
-    user = context['user']
+    """The use of Baton AI in the last 15 days, by feature and by day, and the
+    credit left: {% baton_ai_stats %}, in the dashboard (baton/dashboard.html)."""
+    from ..views import BATON_AI_API_BASE_PATH, get_baton_ai_headers
 
-    error = False
-    errorMessage: str | None = None
-    status_code = 200
-    budget: Decimal | int = 0
-    translations = {}
-    summarizations = {}
-    corrections = {}
-    vision = {}
-    images = {}
-    response_json = {}
+    result: dict[str, Any] = {"error": "", "budget": None, "features": [], "days": [], "models": []}
+    headers, error_response = get_baton_ai_headers()
+    if error_response is not None or headers is None:
+        result["error"] = _("Baton AI credentials are not configured.")
+        return result
+    try:
+        response = requests.get(f"{BATON_AI_API_BASE_PATH.rstrip('/')}/stats/", headers=headers,
+                                timeout=(get_config("AI") or {}).get("CATALOG_TIMEOUT", 3))
+        data = response.json()
+        if response.status_code != 200:
+            result["error"] = str(data.get("message") or "") or _("The statistics of Baton AI are not available.")
+            return result
+    except (requests.RequestException, ValueError, AttributeError):
+        result["error"] = _("The statistics of Baton AI are not available.")
+        return result
 
-    # Credentials may be unset (BATON absent, or client id/secret missing). In
-    # that case degrade gracefully into the same error path the template already
-    # renders, instead of crashing, consistently with get_baton_ai_headers.
-    baton_settings = getattr(settings, "BATON", None) or {}
-    client_id = baton_settings.get('BATON_CLIENT_ID')
-    client_secret = baton_settings.get('BATON_CLIENT_SECRET')
+    today = date.today()
+    days = [(today - timedelta(days=offset)).isoformat() for offset in range(STATS_DAYS - 1, -1, -1)]
+    calls_by_day: dict[str, int] = dict.fromkeys(days, 0)
+    cost_by_day: dict[str, Decimal] = dict.fromkeys(days, Decimal(0))
+    for key, label in STATS_FEATURES:
+        series = data.get(key) or {}
+        calls, cost = 0, Decimal(0)
+        for day in days:
+            entry = series.get(day) or {}
+            day_calls, day_cost = int(_stats_number(entry.get("count"))), _stats_number(entry.get("price"))
+            calls += day_calls
+            cost += day_cost
+            calls_by_day[day] += day_calls
+            cost_by_day[day] += day_cost
+        result["features"].append({"label": str(label), "calls": calls, "cost": round(cost, 2)})
 
-    if not client_id or not client_secret:
-        error = True
-        errorMessage = "Missing BATON_CLIENT_ID or BATON_CLIENT_SECRET settings."
-    else:
-        # The API endpoint to communicate with
-        url_post = "https://baton.sqrt64.it/api/v1/stats/"
-        # url_post = "http://localhost:1323/api/v1/stats/"
-
-        # A GET request to the API
-        ts = str(int(time.time()))
-        h = hmac.new(client_secret.encode('utf-8'), ts.encode('utf-8'), hashlib.sha256)
-        sig = base64.b64encode(h.digest()).decode()
-
-        try:
-            response = requests.get(url_post, headers={
-                'X-Client-Id': client_id,
-                'X-Timestamp': ts,
-                'X-Signature': sig,
-            })
-
-            status_code = response.status_code
-            if status_code != 200:
-                error = True
-                try:
-                    errorMessage = response.json().get('message', None)
-                except Exception as e:
-                    errorMessage = str(e)
-            else:
-                response_json = response.json()
-                budget = round(Decimal(response_json.get('budget', 0.0)), 2)
-                translations = response_json.get('translations', {})
-                summarizations = response_json.get('summarizations', {})
-                vision = response_json.get('vision', {})
-                corrections = response_json.get('corrections', {})
-                images = response_json.get('images', {})
-        except Exception as e:
-            errorMessage = str(e)
-            error = True
-
-    ai_config = get_config('AI') or {}
-    ai_models = get_ai_models(ai_config)
-
-    return {
-        'user': user,
-        'csp_nonce': context.get('csp_nonce'),
-        'error': error,
-        'error_message': errorMessage,
-        'status_code': status_code,
-        'budget': budget,
-        'translations': translations,
-        'summarizations': summarizations,
-        'corrections': corrections,
-        'vision': vision,
-        'images': images,
-        'translations_model': ai_models.get('TRANSLATIONS_MODEL', AIModels.BATON_GPT_4O_MINI),
-        'corrections_model': ai_models.get('CORRECTIONS_MODEL', AIModels.BATON_GPT_4O_MINI),
-        'summarizations_model': ai_models.get('SUMMARIZATIONS_MODEL', AIModels.BATON_GPT_4O_MINI),
-        'images_model': ai_models.get('IMAGES_MODEL', AIModels.BATON_GPT_IMAGE_1_5),
-        'vision_model': ai_models.get('VISION_MODEL', AIModels.BATON_GPT_4O_MINI),
-    }
+    # the bars of the chart: an svg 300 wide, 100 high, without a script
+    highest = max(cost_by_day.values(), default=Decimal(0)) or Decimal(1)
+    width = Decimal(300) / STATS_DAYS
+    for index, day in enumerate(days):
+        cost = cost_by_day[day]
+        height = round(cost / highest * 96, 2) if cost else 0
+        result["days"].append({
+            "day": day,
+            "calls": calls_by_day[day],
+            "cost": round(cost, 2),
+            "x": round(width * index + 1, 2),
+            "y": round(100 - height, 2),
+            "width": round(width - 2, 2),
+            "height": height,
+        })
+    result["budget"] = round(_stats_number(data.get("budget")), 2)
+    result["total"] = round(sum((feature["cost"] for feature in result["features"]), Decimal(0)), 2)
+    models = configured_models(get_config("AI") or {})
+    result["models"] = [(label, models.get(f"{feature}_MODEL", "")) for feature, label in (
+        ("TRANSLATIONS", _("Translations")), ("SUMMARIZATIONS", _("Summaries")), ("CORRECTIONS", _("Corrections")),
+        ("VISION", _("Image alt texts")), ("TAG_SUGGESTIONS", _("Tag suggestions")), ("IMAGES", _("Image generation")),
+    )]
+    return result
 
 
 @register.simple_tag(takes_context=True)

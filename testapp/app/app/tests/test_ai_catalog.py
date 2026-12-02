@@ -155,3 +155,43 @@ class AIRequestTests(SimpleTestCase):
         response = TranslateView.as_view()(request)
         self.assertEqual(response.status_code, 302)
         post.assert_not_called()
+
+
+@override_settings(BATON=CONFIG)
+class AIStatsTests(SimpleTestCase):
+    """{% baton_ai_stats %}: drawn by the server, no script, no CDN."""
+
+    def render(self, language="en"):
+        from django.template import Context, Template
+        from django.utils import translation
+
+        with translation.override(language):
+            return Template("{% load baton_tags %}{% baton_ai_stats %}").render(Context({}))
+
+    def test_the_chart_and_the_features(self):
+        from datetime import date
+
+        today = date.today().isoformat()
+        payload = {"budget": "12.345", "translations": {today: {"count": 3, "price": "0.5"}},
+                   "summarizations": {today: {"count": 1, "price": 0.25}}}
+        response = Mock(status_code=200)
+        response.json.return_value = payload
+        with patch("baton.templatetags.baton_tags.requests.get", return_value=response) as get:
+            html = self.render("it")
+        self.assertTrue(get.call_args.args[0].endswith("/stats/"))
+        self.assertIn("timeout", get.call_args.kwargs)
+        self.assertEqual(html.count('class="baton-ai-stats-bar"'), 15)
+        # the last bar, today, is the highest: its attributes are numbers with a dot, in every language
+        self.assertIn('x="281.00" y="4.00" width="18.00" height="96.00"', html)
+        self.assertNotIn("<script", html)
+        # the amounts in the format of the language, the features translated
+        self.assertIn("€ 12,34", html)
+        self.assertIn(">Traduzioni</th>", html)
+
+    def test_an_error_of_the_service(self):
+        response = Mock(status_code=403)
+        response.json.return_value = {"message": "Subscription expired"}
+        with patch("baton.templatetags.baton_tags.requests.get", return_value=response):
+            html = self.render()
+        self.assertIn("Subscription expired", html)
+        self.assertNotIn("baton-ai-stats-bar", html)
