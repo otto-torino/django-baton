@@ -372,6 +372,8 @@ STATS_FEATURES = (
     ("images", gettext_lazy("Image generation")),
 )
 STATS_DAYS = 15
+# seconds the stats wait for the Baton AI service (AI["STATS_TIMEOUT"])
+AI_STATS_TIMEOUT = 5
 
 
 def _stats_number(value: Any) -> Decimal:
@@ -394,7 +396,7 @@ def baton_ai_stats(context: Context) -> dict[str, Any]:
         return result
     try:
         response = requests.get(f"{BATON_AI_API_BASE_PATH.rstrip('/')}/stats/", headers=headers,
-                                timeout=(get_config("AI") or {}).get("CATALOG_TIMEOUT", 3))
+                                timeout=(get_config("AI") or {}).get("STATS_TIMEOUT", AI_STATS_TIMEOUT))
         data = response.json()
         if response.status_code != 200:
             result["error"] = str(data.get("message") or "") or _("The statistics of Baton AI are not available.")

@@ -315,7 +315,7 @@ The tag works in a template of your own too:
     {% load baton_tags %}
     {% baton_ai_stats %}
 
-The server asks the service for the stats (``BATON_AI_API_BASE_PATH``) each time the widget is drawn, and draws the chart itself: the widget loads no script.
+The server asks the service for the stats (``BATON_AI_API_BASE_PATH``) each time the widget is drawn, waiting ``AI['STATS_TIMEOUT']`` seconds at most (5), and draws the chart itself: the widget loads no script.
 
 Rich Text Editors
 -----------------
