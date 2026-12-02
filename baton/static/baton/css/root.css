@@ -5,7 +5,7 @@
 
 .nav, [data-bs-theme="light"] {
     --bs-nav-link-color: #208075;
-    --bs-nav-link-hover-color: darken(#208075, 10%);
+    --bs-nav-link-hover-color: #165750;
 }
 :root, [data-bs-theme="light"] {
     /* main */
@@ -199,7 +199,7 @@
 
 [data-bs-theme="dark"] .nav {
     --bs-nav-link-color: #208075;
-    --bs-nav-link-hover-color: lighten(#208075, 10%);
+    --bs-nav-link-hover-color: #2aa99a;
 }
 
 [data-bs-theme="dark"] .nav-tabs {
