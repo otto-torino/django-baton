@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 14:26+0100\n"
+"POT-Creation-Date: 2026-12-02 14:32+0100\n"
 "PO-Revision-Date: 2024-09-12 17:00+0100\n"
 "Last-Translator: Your Name <your.email@example.com>\n"
 "Language-Team: fa\n"
@@ -86,31 +86,31 @@ msgid "Details"
 msgstr "جزئیات"
 
 #: ai_catalog.py:17 templatetags/baton_tags.py:360
-#: templatetags/baton_tags.py:433
+#: templatetags/baton_tags.py:434
 msgid "Translations"
 msgstr "ترجمه‌ها"
 
 #: ai_catalog.py:18 templatetags/baton_tags.py:361
-#: templatetags/baton_tags.py:433
+#: templatetags/baton_tags.py:434
 msgid "Summaries"
 msgstr "خلاصه‌ها"
 
 #: ai_catalog.py:19 templatetags/baton_tags.py:362
-#: templatetags/baton_tags.py:433
+#: templatetags/baton_tags.py:434
 msgid "Corrections"
 msgstr "اصلاح‌ها"
 
 #: ai_catalog.py:20 templatetags/baton_tags.py:363
-#: templatetags/baton_tags.py:434
+#: templatetags/baton_tags.py:435
 msgid "Image alt texts"
 msgstr "متن‌های جایگزین تصاویر"
 
-#: ai_catalog.py:21 i18n.py:102 templatetags/baton_tags.py:434
+#: ai_catalog.py:21 i18n.py:102 templatetags/baton_tags.py:435
 msgid "Tag suggestions"
 msgstr "پیشنهاد برچسب‌ها"
 
 #: ai_catalog.py:22 templatetags/baton_tags.py:364
-#: templatetags/baton_tags.py:434
+#: templatetags/baton_tags.py:435
 msgid "Image generation"
 msgstr "تولید تصویر"
 
@@ -706,7 +706,7 @@ msgid "Home"
 msgstr "شروع"
 
 #: templates/admin/app_list.html:13 templates/admin_doc/index.html:21
-#: templates/baton/ai_stats.html:44
+#: templates/baton/ai_stats.html:45
 msgid "Models"
 msgstr "مدل‌ها"
 
@@ -1203,25 +1203,29 @@ msgid "Total"
 msgstr "مجموع"
 
 #: templates/baton/ai_stats.html:22
+msgid "No requests in these days."
+msgstr "در این روزها درخواستی نبوده است."
+
+#: templates/baton/ai_stats.html:23
 msgid "Cost per day"
 msgstr "هزینه روزانه"
 
-#: templates/baton/ai_stats.html:26
+#: templates/baton/ai_stats.html:27
 #, python-format
 msgid "%(calls)s request"
 msgid_plural "%(calls)s requests"
 msgstr[0] "%(calls)s درخواست"
 msgstr[1] "%(calls)s درخواست"
 
-#: templates/baton/ai_stats.html:36
+#: templates/baton/ai_stats.html:37
 msgid "Feature"
 msgstr "قابلیت"
 
-#: templates/baton/ai_stats.html:36
+#: templates/baton/ai_stats.html:37
 msgid "Requests"
 msgstr "درخواست‌ها"
 
-#: templates/baton/ai_stats.html:36
+#: templates/baton/ai_stats.html:37
 msgid "Cost"
 msgstr "هزینه"
 

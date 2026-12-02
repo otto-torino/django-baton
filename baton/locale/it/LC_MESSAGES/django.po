@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 14:26+0100\n"
+"POT-Creation-Date: 2026-12-02 14:32+0100\n"
 "PO-Revision-Date: 2017-02-12 17:00+0100\n"
 "Last-Translator: Stefano Contini <abidibo@gmail.com>\n"
 "Language-Team: it\n"
@@ -86,31 +86,31 @@ msgid "Details"
 msgstr "Dettagli"
 
 #: ai_catalog.py:17 templatetags/baton_tags.py:360
-#: templatetags/baton_tags.py:433
+#: templatetags/baton_tags.py:434
 msgid "Translations"
 msgstr "Traduzioni"
 
 #: ai_catalog.py:18 templatetags/baton_tags.py:361
-#: templatetags/baton_tags.py:433
+#: templatetags/baton_tags.py:434
 msgid "Summaries"
 msgstr "Riassunti"
 
 #: ai_catalog.py:19 templatetags/baton_tags.py:362
-#: templatetags/baton_tags.py:433
+#: templatetags/baton_tags.py:434
 msgid "Corrections"
 msgstr "Correzioni"
 
 #: ai_catalog.py:20 templatetags/baton_tags.py:363
-#: templatetags/baton_tags.py:434
+#: templatetags/baton_tags.py:435
 msgid "Image alt texts"
 msgstr "Testi alternativi delle immagini"
 
-#: ai_catalog.py:21 i18n.py:102 templatetags/baton_tags.py:434
+#: ai_catalog.py:21 i18n.py:102 templatetags/baton_tags.py:435
 msgid "Tag suggestions"
 msgstr "Suggerimenti dei tag"
 
 #: ai_catalog.py:22 templatetags/baton_tags.py:364
-#: templatetags/baton_tags.py:434
+#: templatetags/baton_tags.py:435
 msgid "Image generation"
 msgstr "Generazione di immagini"
 
@@ -713,7 +713,7 @@ msgid "Home"
 msgstr "Pagina iniziale"
 
 #: templates/admin/app_list.html:13 templates/admin_doc/index.html:21
-#: templates/baton/ai_stats.html:44
+#: templates/baton/ai_stats.html:45
 msgid "Models"
 msgstr "Modelli"
 
@@ -1215,25 +1215,29 @@ msgid "Total"
 msgstr "Totale"
 
 #: templates/baton/ai_stats.html:22
+msgid "No requests in these days."
+msgstr "Nessuna richiesta in questi giorni."
+
+#: templates/baton/ai_stats.html:23
 msgid "Cost per day"
 msgstr "Costo al giorno"
 
-#: templates/baton/ai_stats.html:26
+#: templates/baton/ai_stats.html:27
 #, python-format
 msgid "%(calls)s request"
 msgid_plural "%(calls)s requests"
 msgstr[0] "%(calls)s richiesta"
 msgstr[1] "%(calls)s richieste"
 
-#: templates/baton/ai_stats.html:36
+#: templates/baton/ai_stats.html:37
 msgid "Feature"
 msgstr "Funzionalità"
 
-#: templates/baton/ai_stats.html:36
+#: templates/baton/ai_stats.html:37
 msgid "Requests"
 msgstr "Richieste"
 
-#: templates/baton/ai_stats.html:36
+#: templates/baton/ai_stats.html:37
 msgid "Cost"
 msgstr "Costo"
 

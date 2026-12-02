@@ -428,6 +428,7 @@ def baton_ai_stats(context: Context) -> dict[str, Any]:
         })
     result["budget"] = round(_stats_number(data.get("budget")), 2)
     result["total"] = round(sum((feature["cost"] for feature in result["features"]), Decimal(0)), 2)
+    result["calls"] = sum(feature["calls"] for feature in result["features"])
     models = configured_models(get_config("AI") or {})
     result["models"] = [(label, models.get(f"{feature}_MODEL", "")) for feature, label in (
         ("TRANSLATIONS", _("Translations")), ("SUMMARIZATIONS", _("Summaries")), ("CORRECTIONS", _("Corrections")),

@@ -13,13 +13,14 @@
   {% if error %}
     <p class="m-0 flex items-start gap-2 px-4 py-3 text-sm text-fg-muted">{% baton_icon "triangle-alert" "mt-0.5 size-4 shrink-0 text-warning" %}{{ error }}</p>
   {% else %}
-    <div class="grid gap-6 p-4 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+    <div class="grid gap-6 p-4 lg:grid-cols-2">
       <figure class="m-0">
         <figcaption class="mb-2 flex items-baseline justify-between gap-2 text-xs text-fg-muted">
           <span>{% blocktranslate count days=days|length %}Cost per day, last {{ days }} day{% plural %}Cost per day, last {{ days }} days{% endblocktranslate %}</span>
           <span class="tabular-nums">{% translate 'Total' %} € {{ total }}</span>
         </figcaption>
-        <svg class="baton-ai-stats-chart h-32 w-full" viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="{% translate 'Cost per day' %}">
+        {% if not calls %}<p class="m-0 mb-2 text-sm text-fg-muted">{% translate 'No requests in these days.' %}</p>{% endif %}
+        <svg class="baton-ai-stats-chart{% if calls %} h-32{% else %} h-8{% endif %} w-full" viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="{% translate 'Cost per day' %}">
           <line x1="0" y1="100" x2="300" y2="100" class="baton-ai-stats-axis" />
           {% for day in days %}
             <rect x="{{ day.x|stringformat:'s' }}" y="{{ day.y|stringformat:'s' }}" width="{{ day.width|stringformat:'s' }}" height="{{ day.height|stringformat:'s' }}" rx="1" class="baton-ai-stats-bar">
@@ -33,10 +34,10 @@
       </figure>
       <div class="flex flex-col gap-4">
         <table class="baton-ai-stats-table w-full text-sm">
-          <thead><tr><th scope="col">{% translate 'Feature' %}</th><th scope="col" class="text-end">{% translate 'Requests' %}</th><th scope="col" class="text-end">{% translate 'Cost' %}</th></tr></thead>
+          <thead><tr><th scope="col">{% translate 'Feature' %}</th><th scope="col" class="text-end">{% translate 'Requests' %}</th><th scope="col" class="ps-4 text-end">{% translate 'Cost' %}</th></tr></thead>
           <tbody>
             {% for feature in features %}
-              <tr><th scope="row" class="font-normal">{{ feature.label }}</th><td class="text-end tabular-nums">{{ feature.calls }}</td><td class="text-end tabular-nums">€ {{ feature.cost }}</td></tr>
+              <tr><th scope="row" class="font-normal">{{ feature.label }}</th><td class="whitespace-nowrap text-end tabular-nums">{{ feature.calls }}</td><td class="whitespace-nowrap ps-4 text-end tabular-nums">€ {{ feature.cost }}</td></tr>
             {% endfor %}
           </tbody>
         </table>
