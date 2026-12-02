@@ -447,10 +447,11 @@ const ChangeList = {
   },
   fixRangeFilter: function () {
     if (this.filtersForm) {
+      // the range filters are applied by the filters form button, their own forms are never submitted
       $('.admindatefilter .controls').remove()
-      $('.admindatefilter form').onSubmit = function () {
-        return false
-      }
+      $('.admindatefilter form').on('submit', function (e) {
+        e.preventDefault()
+      })
     }
   },
 }
