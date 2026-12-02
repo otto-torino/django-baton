@@ -66,7 +66,7 @@ const Navbar = {
         .css('cursor', 'pointer')
         .click(function () {
           const currentTheme = $('html').attr('data-bs-theme')
-          $('hmtl').attr('data-theme', currentTheme === 'dark' ? 'light' : 'dark')
+          $('html').attr('data-theme', currentTheme === 'dark' ? 'light' : 'dark')
           $('html').attr('data-bs-theme', currentTheme === 'dark' ? 'light' : 'dark')
           $(this).html(currentTheme === 'dark' ? self.t.get('darkTheme') : self.t.get('lightTheme'))
           localStorage.setItem('baton-theme', currentTheme === 'dark' ? 'light' : 'dark')
