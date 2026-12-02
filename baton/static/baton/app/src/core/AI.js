@@ -232,13 +232,13 @@ const AI = {
             alert(self.t.get('aiEmptyAnswer'))
           }
         } catch (err) {
-          console.log(err)
+          console.error(err)
           alert(self.t.get('error') + ': ' + err)
           overlay.remove()
         }
       })
       .fail(function (err) {
-        console.log(err)
+        console.error(err)
         alert(self.t.get('aiApiError') + ': ' + (err.responseJSON?.data?.message || err.statusText))
         overlay.remove()
       })
@@ -248,10 +248,8 @@ const AI = {
     const self = this
     const fields = $(fieldSelector)
 
-    console.log('FIELDS', fields)
     fields.each(function (_, f) {
       const field = $(f)
-      console.log('F', f)
       let target = null
       const id = field.attr('id')
       // inline?
@@ -332,7 +330,7 @@ const AI = {
       try {
         url = await this.urlToBase64(absoluteUrl)
       } catch (err) {
-        console.log(err)
+        console.error(err)
         url = absoluteUrl
       }
     }
@@ -364,14 +362,14 @@ const AI = {
             .val(data.data.description)
             .trigger('input')
         } catch (err) {
-          console.log(err)
+          console.error(err)
           alert(self.t.get('error') + ': ' + err)
           overlay.remove()
           return null
         }
       })
       .fail(function (err) {
-        console.log(err)
+        console.error(err)
         overlay.remove()
         alert(self.t.get('aiApiError') + ': ' + (err.responseJSON?.data?.message || err.statusText))
       })
@@ -490,7 +488,7 @@ const AI = {
               .trigger('input')
           }
         } catch (err) {
-          console.log(err)
+          console.error(err)
           alert(self.t.get('error') + ': ' + err)
           overlay.remove()
           return null
@@ -499,7 +497,7 @@ const AI = {
         modal.destroy()
       })
       .fail(function (err) {
-        console.log(err)
+        console.error(err)
         overlay.remove()
         alert(self.t.get('aiApiError') + ': ' + (err.responseJSON?.data?.message || err.statusText))
         modal.close()
@@ -618,7 +616,7 @@ const AI = {
         overlay.remove()
       })
       .fail(function (err) {
-        console.log(err)
+        console.error(err)
         alert(self.t.get('imageGenerationError') + ': ' + (err.responseJSON?.data?.message || err.statusText))
         overlay.remove()
         return null
@@ -724,7 +722,7 @@ const AI = {
         })
       })
       .fail(function (err) {
-        console.log(err)
+        console.error(err)
         overlay.remove()
         alert(self.t.get('aiApiError') + ': ' + (err.responseJSON?.data?.message || err.statusText))
       })
@@ -874,7 +872,7 @@ const AI = {
         cb(data.data?.tags || [])
       })
       .fail(function (err) {
-        console.log(err)
+        console.error(err)
         overlay.remove()
         alert(self.t.get('aiApiError') + ': ' + (err.responseJSON?.data?.message || err.statusText))
       })
@@ -1037,7 +1035,7 @@ const AI = {
         overlay.remove()
       })
       .fail(function (err) {
-        console.log(err)
+        console.error(err)
         overlay.remove()
         alert(self.t.get('aiApiError') + ': ' + (err.responseJSON?.data?.message || err.statusText))
       })
