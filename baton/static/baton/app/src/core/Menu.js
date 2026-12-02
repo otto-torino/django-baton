@@ -286,13 +286,19 @@ const Menu = {
             .done((data) => {
               container.removeClass('loading')
               dataList.empty()
-              data.data.forEach(
-                (r, index) =>
-                  dataList.append(`
-                    <div class="datalist-option${index === 0 ? ' selected' : ''}" onclick="location.href='${r.url}'" data-url="${r.url}">
-                        <a href="${r.url}">${r.label}</a>${r.icon ? `<i class="material-symbols-outlined" onclick="location.href='${r.url}'">${r.icon}</i>` : ''}
-                    </div>`), // eslint-disable-line
-              )
+              // the results are inserted as text, never as html
+              data.data.forEach((r, index) => {
+                const option = $('<div />', { class: 'datalist-option' + (index === 0 ? ' selected' : '') })
+                  .attr('data-url', r.url)
+                  .on('click', () => {
+                    location.href = r.url
+                  })
+                option.append($('<a />').attr('href', r.url).text(r.label))
+                if (r.icon) {
+                  option.append($('<i />', { class: 'material-symbols-outlined' }).text(r.icon))
+                }
+                dataList.append(option)
+              })
             })
             .fail((jqxhr, textStatus, err) => {
               console.log(err)
@@ -335,7 +341,7 @@ const Menu = {
     container.insertAfter('#user-tools')
     const username = $('#user-tools .dropdown-toggle').text()
     const userInfo = $('<div />', { class: 'user-info' })
-      .html('<div>' + username + '</div>')
+      .append($('<div />').text(username))
       .appendTo(container)
     // gravatar
     if (this.gravatarEnabled) {
@@ -479,7 +485,7 @@ const Menu = {
         .appendTo(li)
       // icon
       if (voice.icon) {
-        $(`<i class="material-symbols-outlined">${voice.icon}</i>`).prependTo(a)
+        $('<i />', { class: 'material-symbols-outlined' }).text(voice.icon).prependTo(a)
       } else {
         // shown in place of the icon when the sidebar is collapsed
         $('<i />', { class: 'voice-initial' }).text(voice.label.trim().charAt(0)).prependTo(a)
@@ -514,7 +520,7 @@ const Menu = {
             .appendTo(subLi)
           // icon
           if (model.icon) {
-            $(`<i class="material-symbols-outlined">${model.icon}</i>`).prependTo(a)
+            $('<i />', { class: 'material-symbols-outlined' }).text(model.icon).prependTo(a)
           }
           subLi.appendTo(subUl)
         })
