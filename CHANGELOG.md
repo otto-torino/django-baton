@@ -1,10 +1,19 @@
 # Changelog
 
-The notes of each release of django-baton. The releases before 5.13.2 are on [GitHub](https://github.com/otto-torino/django-baton/releases).
+The notes of each release of django-baton. The releases before 5.14.0 are on [GitHub](https://github.com/otto-torino/django-baton/releases).
 
-## 5.13.2 (2026-12-02)
+## 5.14.0 (2026-12-02)
 
-Bug fixes for Baton 5. Upgrading is recommended, especially if you use `SEARCH_FIELD`.
+The Analytics and AI tabs on the admin home, and bug fixes for Baton 5. Upgrading is recommended, especially if you use `SEARCH_FIELD`.
+
+### What is new
+
+- **Dashboard tabs:** configured, they take the place of the apps on the admin home, for all the staff; one alone shows without the bar of the tabs, none leaves the home as it was. A project with its own `admin/index.html` keeps it until it removes it.
+  - **Analytics:** a shared dashboard of Plausible, from `BATON['ANALYTICS']['PLAUSIBLE_URL']` (the link of the sharing; keep its `auth` in the environment), in the theme of the admin. `HEIGHT` sets the height of its frame (1600 pixels). With a Content Security Policy, allow the host of Plausible in `frame-src` and `script-src`.
+  - **AI:** the stats of Baton AI, when its credentials are set, and the templates of the project in `BATON['AI']['DASHBOARD_TEMPLATES']`.
+- The stats of Baton AI wait for the service up to `AI['STATS_TIMEOUT']` seconds (5): a slow service no longer blocks the admin home.
+
+### Fixes
 
 - **Security:** the results of `SEARCH_FIELD`, the icons of the menu voices and the username in the sidebar are inserted as text, no longer as HTML. A label containing markup could run script in the admin.
 - The search field of the sidebar no longer breaks when `SEARCH_FIELD` has no `label`: the placeholder is the translated "Search".
