@@ -82,3 +82,6 @@ jobs:
         app.tests.test_e2e_ai_catalog
         app.tests.test_e2e_textarea_counter
         app.tests.test_e2e_collapse_entry
+        app.tests.test_e2e_notify
+        app.tests.test_e2e_cl_sortable
+        app.tests.test_e2e_tabular_inline
