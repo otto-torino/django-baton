@@ -79,4 +79,29 @@
   .b-palette-footer .b-kbd {
     @apply me-0.5;
   }
+
+  /* the keyboard shortcuts ("?"), in a Baton.Modal */
+  .baton-shortcuts {
+    @apply flex flex-col gap-5;
+  }
+
+  .baton-shortcuts h3 {
+    @apply m-0 mb-2 text-xs font-semibold tracking-wide text-fg-muted uppercase;
+  }
+
+  .baton-shortcuts dl {
+    @apply m-0 flex flex-col divide-y divide-line-muted rounded-md border border-line;
+  }
+
+  .baton-shortcuts dl > div {
+    @apply flex items-center justify-between gap-4 px-3 py-2 text-sm;
+  }
+
+  .baton-shortcuts dt {
+    @apply order-last flex shrink-0 gap-1;
+  }
+
+  .baton-shortcuts dd {
+    @apply m-0;
+  }
 }

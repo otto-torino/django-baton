@@ -14,6 +14,7 @@ import { t } from '../core/i18n'
 import { icon } from '../core/icons'
 import theme from '../core/theme'
 import { pinnedPages } from './personal'
+import { isMac, openShortcuts, typing } from './shortcuts'
 
 const GROUPS = ['pinned', 'recent', 'pages', 'add', 'commands', 'custom', 'results']
 const LIMIT = 8
@@ -28,10 +29,6 @@ export const palette = {
   },
 }
 
-const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
-
-const typing = (target) => target instanceof HTMLElement &&
-  (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))
 
 // Higher is better, 0 is no match: a prefix, then the start of a word, then
 // anywhere, then the letters in order.
@@ -69,6 +66,7 @@ function commands (links) {
   if (links.site) list.push({ id: 'site', label: t('paletteViewSite'), icon: icon('external-link'), url: links.site })
   if (links.passwordChange) list.push({ id: 'password', label: t('paletteChangePassword'), icon: icon('key-round'), url: links.passwordChange })
   const logout = $('#logout-form')
+  list.push({ id: 'shortcuts', label: t('shortcutsTitle'), icon: icon('keyboard'), keywords: 'keyboard shortcuts keys help ?', action: openShortcuts })
   if (logout) list.push({ id: 'logout', label: t('paletteLogOut'), icon: icon('log-out'), keywords: 'logout sign out exit', action: () => logout.requestSubmit() })
   return list.map((item) => ({ group: 'commands', ...item }))
 }

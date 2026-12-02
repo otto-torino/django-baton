@@ -89,3 +89,22 @@ class TestBatonPalette(PlaywrightTestCase):
         page.keyboard.type("reindex")
         page.keyboard.press("Enter")
         self.assertTrue(page.evaluate("window.reindexed"))
+
+    def test_keyboard_shortcuts(self):
+        page = self.page
+        dialog = page.locator("dialog.baton-modal[open]")
+        # "?" opens them, not while typing in a field
+        page.locator("#searchbar").focus()
+        page.keyboard.press("Shift+?")
+        expect(dialog).to_have_count(0)
+        page.locator("#searchbar").blur()
+        page.keyboard.press("Shift+?")
+        expect(dialog.locator(".baton-modal-title")).to_have_text("Keyboard shortcuts")
+        expect(dialog.locator(".baton-shortcuts section")).to_have_count(3)
+        page.keyboard.press("Escape")
+        expect(dialog).to_have_count(0)
+        # a command of the palette too
+        page.keyboard.press("Control+k")
+        page.keyboard.type("shortcuts")
+        page.keyboard.press("Enter")
+        expect(dialog.locator(".baton-modal-title")).to_have_text("Keyboard shortcuts")

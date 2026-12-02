@@ -36,6 +36,7 @@ import sparkles from 'lucide-static/icons/sparkles.svg?raw'
 import spellCheck from 'lucide-static/icons/spell-check.svg?raw'
 import tags from 'lucide-static/icons/tags.svg?raw'
 import textQuote from 'lucide-static/icons/text-quote.svg?raw'
+import keyboard from 'lucide-static/icons/keyboard.svg?raw'
 
 const sources = {
   'triangle-alert': alertTriangle,
@@ -70,6 +71,7 @@ const sources = {
   'spell-check': spellCheck,
   tags,
   'text-quote': textQuote,
+  keyboard,
 }
 
 const cache = new Map()
