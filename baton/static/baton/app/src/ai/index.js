@@ -153,6 +153,11 @@ const AI = {
     for (const [method, args] of this.queued.splice(0)) this[method](...args)
   },
 
+  // a feature whose model the service cannot use (the warning above the page says so)
+  unavailable (feature) {
+    return (this.config.ai?.unavailableFeatures || []).includes(feature)
+  },
+
   later (method, args) {
     if (this.config) return false
     this.queued.push([method, args])
@@ -314,7 +319,7 @@ const AI = {
   },
 
   visionButton (field, conf) {
-    if (!conf?.target || !field?.id) return
+    if (!conf?.target || !field?.id || this.unavailable('VISION')) return
     let id = `vision-button-${field.id}`
     const first = byId(id)
     if (first && first.dataset.batonAiTarget !== conf.target) id = `${id}-${conf.target}`
@@ -383,6 +388,7 @@ const AI = {
   /** A button under conf.target writing in it a summary of fieldName. */
   addSummarization (fieldName, conf = {}) {
     if (this.later('addSummarization', [fieldName, conf])) return
+    if (this.unavailable('SUMMARIZATIONS')) return
     const fieldId = `id_${fieldName}`
     if (!conf.target || !this.hasField(fieldId)) return
     const button = makeButton({ iconName: 'text-quote', label: `${t('summarizeFrom')}: ${this.labelText(fieldId)}` })
@@ -491,6 +497,7 @@ const AI = {
   },
 
   imageGenerationButton (input) {
+    if (this.unavailable('IMAGES')) return
     const id = `generate-image-${input.name}`
     let button = byId(id)
     if (!button) {
@@ -613,6 +620,7 @@ const AI = {
 
   addTagSuggestions (fieldName, conf, appLabel, modelName) {
     if (this.later('addTagSuggestions', [fieldName, conf, appLabel, modelName])) return
+    if (this.unavailable('TAG_SUGGESTIONS')) return
     const field = byId(`id_${fieldName}`)
     const id = `suggest-tags-${fieldName}`
     if (!field || byId(id)) return

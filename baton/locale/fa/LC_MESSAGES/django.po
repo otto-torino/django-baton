@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 14:10+0100\n"
+"POT-Creation-Date: 2026-12-02 14:10+0100\n"
 "PO-Revision-Date: 2024-09-12 17:00+0100\n"
 "Last-Translator: Your Name <your.email@example.com>\n"
 "Language-Team: fa\n"
@@ -17,28 +17,27 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: admin.py:221 i18n.py:47
+#: admin.py:225 i18n.py:47
 msgid "Drag to reorder; use arrow keys to move"
-msgstr ""
-"برای تغییر ترتیب بکشید؛ برای جابه‌جایی از کلیدهای جهت‌نما استفاده کنید"
+msgstr "برای تغییر ترتیب بکشید؛ برای جابه‌جایی از کلیدهای جهت‌نما استفاده کنید"
 
-#: admin.py:313 admin.py:315 admin.py:318
+#: admin.py:317 admin.py:319 admin.py:322
 msgid "The order is not valid."
 msgstr "ترتیب معتبر نیست."
 
-#: admin.py:330
+#: admin.py:334
 msgid "The list has changed in the meantime: reload the page."
 msgstr "فهرست در این فاصله تغییر کرده است: صفحه را دوباره بارگذاری کنید."
 
-#: admin.py:342
+#: admin.py:346
 msgid "The order has been saved."
 msgstr "ترتیب ذخیره شد."
 
-#: admin.py:400
+#: admin.py:404
 msgid "Look"
 msgstr "ظاهر"
 
-#: admin.py:402
+#: admin.py:406
 msgid ""
 "The page shows the values while you change them. The empty ones keep the "
 "ones of the settings (BATON[\"THEME\"]) or of Baton."
@@ -46,45 +45,94 @@ msgstr ""
 "صفحه مقادیر را هم‌زمان با تغییرشان نشان می‌دهد. مقادیر خالی همان مقادیر "
 "تنظیمات (BATON[\"THEME\"]) یا Baton را نگه می‌دارند."
 
-#: admin.py:404
+#: admin.py:408
 msgid "Extra CSS"
 msgstr "CSS اضافی"
 
-#: admin.py:422
+#: admin.py:426
 msgid "App"
 msgstr "برنامه"
 
-#: admin.py:449 admin.py:510
+#: admin.py:453 admin.py:514
 msgid "Model"
 msgstr "مدل"
 
-#: admin.py:473 admin.py:505
+#: admin.py:477 admin.py:509
 msgid "Action"
 msgstr "اقدام"
 
-#: admin.py:474
+#: admin.py:478
 msgid "User"
 msgstr "کاربر"
 
-#: admin.py:477
+#: admin.py:481
 msgid "Date/time"
 msgstr "تاریخ/زمان"
 
-#: admin.py:483 models.py:97
+#: admin.py:487 models.py:97
 msgid "action"
 msgstr "فعالیت"
 
-#: admin.py:483
+#: admin.py:487
 msgid "actions"
 msgstr "فعالیت‌ها"
 
-#: admin.py:514
+#: admin.py:518
 msgid "Object"
 msgstr "شیء"
 
-#: admin.py:519
+#: admin.py:523
 msgid "Details"
 msgstr "جزئیات"
+
+#: ai_catalog.py:17
+msgid "Translations"
+msgstr "ترجمه‌ها"
+
+#: ai_catalog.py:18
+msgid "Summaries"
+msgstr "خلاصه‌ها"
+
+#: ai_catalog.py:19
+msgid "Corrections"
+msgstr "اصلاح‌ها"
+
+#: ai_catalog.py:20
+msgid "Image alt texts"
+msgstr "متن‌های جایگزین تصاویر"
+
+#: ai_catalog.py:21 i18n.py:88
+msgid "Tag suggestions"
+msgstr "پیشنهاد برچسب‌ها"
+
+#: ai_catalog.py:22
+msgid "Image generation"
+msgstr "تولید تصویر"
+
+#: ai_catalog.py:99
+msgid "Baton AI credentials are not configured."
+msgstr "اطلاعات ورود Baton AI پیکربندی نشده است."
+
+#: ai_catalog.py:114
+msgid "The AI model catalog is temporarily unavailable."
+msgstr "فهرست مدل‌های هوش مصنوعی موقتاً در دسترس نیست."
+
+#: ai_catalog.py:124
+#, python-format
+msgid ""
+"%(feature)s: the model \"%(model)s\" is unavailable or incompatible. This AI "
+"feature is unavailable. Retry later or choose another model in settings."
+msgstr "%(feature)s: مدل «%(model)s» در دسترس نیست یا سازگار نیست. این قابلیت هوش مصنوعی در دسترس نیست. بعداً دوباره تلاش کنید یا مدل دیگری را در تنظیمات انتخاب کنید."
+
+#: ai_catalog.py:134
+msgid "Using the last successfully retrieved catalog."
+msgstr "آخرین فهرستی که با موفقیت دریافت شد استفاده می‌شود."
+
+#: ai_catalog.py:135
+msgid ""
+"AI features are unavailable until the catalog can be retrieved. No model "
+"selection has been changed."
+msgstr "تا زمانی که فهرست دریافت نشود، قابلیت‌های هوش مصنوعی در دسترس نیستند. هیچ مدل انتخاب‌شده‌ای تغییر نکرده است."
 
 #: config.py:24
 msgid "Site administration"
@@ -129,19 +177,19 @@ msgstr "در حال بارگذاری…"
 msgid "Something went wrong"
 msgstr "مشکلی پیش آمد"
 
-#: i18n.py:18 templates/admin/base.html:110
+#: i18n.py:18 templates/admin/base.html:108
 msgid "Light"
 msgstr "روشن"
 
-#: i18n.py:19 templates/admin/base.html:111
+#: i18n.py:19 templates/admin/base.html:109
 msgid "Dark"
 msgstr "تیره"
 
-#: i18n.py:20 templates/admin/base.html:112
+#: i18n.py:20 templates/admin/base.html:110
 msgid "System"
 msgstr "سیستم"
 
-#: i18n.py:21 templates/admin/base.html:108 templates/admin/base.html:109
+#: i18n.py:21 templates/admin/base.html:106 templates/admin/base.html:107
 msgid "Theme"
 msgstr "پوسته"
 
@@ -149,7 +197,7 @@ msgstr "پوسته"
 msgid "Notifications"
 msgstr "اعلان‌ها"
 
-#: i18n.py:23 templates/admin/base.html:143 templates/admin/base.html:145
+#: i18n.py:23 templates/admin/base.html:141 templates/admin/base.html:143
 msgid "Collapse sidebar"
 msgstr "جمع کردن نوار کناری"
 
@@ -235,15 +283,15 @@ msgstr "استفاده از پوستهٔ تیره"
 msgid "Use the theme of the system"
 msgstr "استفاده از پوستهٔ سیستم"
 
-#: i18n.py:44 templates/admin/base.html:95
+#: i18n.py:44 templates/admin/base.html:93
 msgid "View site"
 msgstr "نمایش وبگاه"
 
-#: i18n.py:45 templates/admin/base.html:104
+#: i18n.py:45 templates/admin/base.html:102
 msgid "Change password"
 msgstr "تغییر گذرواژه"
 
-#: i18n.py:46 templates/admin/base.html:118
+#: i18n.py:46 templates/admin/base.html:116
 msgid "Log out"
 msgstr "خروج"
 
@@ -406,10 +454,6 @@ msgstr "سوژهٔ تصویر"
 msgid "Suggest tags"
 msgstr "پیشنهاد برچسب"
 
-#: i18n.py:88
-msgid "Tag suggestions"
-msgstr "برچسب‌های پیشنهادی"
-
 #: i18n.py:89
 msgid "Existing tags"
 msgstr "برچسب‌های موجود"
@@ -523,8 +567,7 @@ msgstr "قلم"
 msgid ""
 "A list of font families, e.g. Inter, sans-serif; the project loads the font."
 msgstr ""
-"فهرستی از خانواده‌های قلم، مثلاً Inter, sans-serif؛ بارگذاری قلم با پروژه "
-"است."
+"فهرستی از خانواده‌های قلم، مثلاً Inter, sans-serif؛ بارگذاری قلم با پروژه است."
 
 #: models.py:59
 msgid "extra CSS"
@@ -535,8 +578,8 @@ msgid ""
 "Added after the values above, for the rest: other --baton-* variables, also "
 "only in the dark theme (:root[data-theme='dark'])."
 msgstr ""
-"پس از مقادیر بالا افزوده می‌شود، برای بقیه: متغیرهای دیگر --baton-*، حتی فقط"
-" در پوستهٔ تیره (:root[data-theme='dark'])."
+"پس از مقادیر بالا افزوده می‌شود، برای بقیه: متغیرهای دیگر --baton-*، حتی فقط "
+"در پوستهٔ تیره (:root[data-theme='dark'])."
 
 #: models.py:65
 msgid "active"
@@ -624,43 +667,43 @@ msgstr "انتقال به محتوای اصلی"
 msgid "Open the menu"
 msgstr "باز کردن منو"
 
-#: templates/admin/base.html:70 templates/admin/base.html:190
+#: templates/admin/base.html:70 templates/admin/base.html:189
 msgid "Search or jump to…"
 msgstr "جستجو یا رفتن به…"
 
-#: templates/admin/base.html:81
+#: templates/admin/base.html:79
 msgid "Account"
 msgstr "حساب کاربری"
 
-#: templates/admin/base.html:100 templates/admin_doc/index.html:7
+#: templates/admin/base.html:98 templates/admin_doc/index.html:7
 msgid "Documentation"
 msgstr "مستندات"
 
-#: templates/admin/base.html:134
+#: templates/admin/base.html:132
 msgid "Sidebar"
 msgstr "ستون کناری"
 
-#: templates/admin/base.html:149
+#: templates/admin/base.html:147
 msgid "Close the menu"
 msgstr "بستن منو"
 
-#: templates/admin/base.html:187
+#: templates/admin/base.html:186
 msgid "Command palette"
 msgstr "پالت فرمان‌ها"
 
-#: templates/admin/base.html:193
+#: templates/admin/base.html:192
 msgid "Results"
 msgstr "نتایج"
 
-#: templates/admin/base.html:195
+#: templates/admin/base.html:194
 msgid "to navigate"
 msgstr "برای جابه‌جایی"
 
-#: templates/admin/base.html:196
+#: templates/admin/base.html:195
 msgid "to open"
 msgstr "برای باز کردن"
 
-#: templates/admin/base.html:197
+#: templates/admin/base.html:196
 msgid "to close"
 msgstr "برای بستن"
 
@@ -744,8 +787,7 @@ msgstr "حذف این فیلتر"
 msgid "Clear all filters"
 msgstr "پاک کردن همه فیلترها"
 
-#: templates/admin/change_list.html:124
-#: templates/baton/object_switcher.html:23
+#: templates/admin/change_list.html:124 templates/baton/object_switcher.html:23
 #, python-format
 msgid "No %(name)s match"
 msgstr "هیچ موردی در %(name)s یافت نشد"
@@ -803,8 +845,8 @@ msgstr ""
 #: templates/admin/delete_confirmation.html:25
 #, python-format
 msgid ""
-"Deleting the %(object_name)s “%(escaped_object)s” would require deleting the"
-" following protected related objects:"
+"Deleting the %(object_name)s “%(escaped_object)s” would require deleting the "
+"following protected related objects:"
 msgstr ""
 "حذف %(object_name)s «%(escaped_object)s» نیازمند حذف این اشیای مرتبط "
 "محافظت‌شده است:"
@@ -858,8 +900,8 @@ msgid ""
 "Deleting the selected %(objects_name)s would require deleting the following "
 "protected related objects:"
 msgstr ""
-"حذف %(objects_name)s انتخاب شده نیاز به حذف موجودیت‌های مرتبط محافظت شده ذیل"
-" دارد:"
+"حذف %(objects_name)s انتخاب شده نیاز به حذف موجودیت‌های مرتبط محافظت شده ذیل "
+"دارد:"
 
 #: templates/admin/delete_selected_confirmation.html:22
 #, python-format
@@ -937,8 +979,8 @@ msgstr "ورود به %(name)s"
 #: templates/admin/login.html:39
 #, python-format
 msgid ""
-"You are authenticated as %(username)s, but are not authorized to access this"
-" page. Would you like to login to a different account?"
+"You are authenticated as %(username)s, but are not authorized to access this "
+"page. Would you like to login to a different account?"
 msgstr ""
 "شما به عنوان %(username)sوارد شده اید. ولی اجازه مشاهده صفحه فوق را نداریدو "
 "آیا مایلید با کاربر دیگری وارد شوید؟"
@@ -974,11 +1016,11 @@ msgstr[1] "مورد"
 
 #: templates/admin/object_history.html:55
 msgid ""
-"This object doesn’t have a change history. It probably wasn’t added via this"
-" admin site."
+"This object doesn’t have a change history. It probably wasn’t added via this "
+"admin site."
 msgstr ""
-"این شیء هنوز تاریخچه تغییرات ندارد. ممکن است توسط این وب‌گاه مدیر ساخته نشده"
-" باشد."
+"این شیء هنوز تاریخچه تغییرات ندارد. ممکن است توسط این وب‌گاه مدیر ساخته نشده "
+"باشد."
 
 #: templates/admin/pagination.html:4
 #, python-format
@@ -1041,8 +1083,8 @@ msgstr "فیلترها"
 
 #: templates/admin_doc/index.html:17
 msgid ""
-"Filters are actions which can be applied to variables in a template to alter"
-" the output."
+"Filters are actions which can be applied to variables in a template to alter "
+"the output."
 msgstr ""
 "فیلترها عملیاتی هستند که میتوان روی متغیرها و قالب‌ها اعمال شود تا خروجی را "
 "تغییر دهند."
@@ -1067,8 +1109,8 @@ msgid ""
 "template is used to generate the page and which objects are available to "
 "that template."
 msgstr ""
-"هر صفحه در وبسایت عمومی با یک نمایش ساخته میشود. نمایش تعیین میکند کدام قالب"
-" برای ساخت صفحه استفاده شود و کدام شیء برای قالب در دسترس باشد."
+"هر صفحه در وبسایت عمومی با یک نمایش ساخته میشود. نمایش تعیین میکند کدام قالب "
+"برای ساخت صفحه استفاده شود و کدام شیء برای قالب در دسترس باشد."
 
 #: templates/admin_doc/index.html:29
 msgid "Bookmarklets"
@@ -1143,8 +1185,8 @@ msgstr "گذرواژهٔ شما تغییر یافت."
 
 #: templates/registration/password_change_form.html:16
 msgid ""
-"Please enter your old password, for security’s sake, and then enter your new"
-" password twice so we can verify you typed it in correctly."
+"Please enter your old password, for security’s sake, and then enter your new "
+"password twice so we can verify you typed it in correctly."
 msgstr ""
 "برای امنیت بیشتر٬ لطفا گذرواژه قدیمی خود را وارد کنید٬ سپس گذرواژه جدیدتان "
 "را دوبار وارد کنید تا ما بتوانیم چک کنیم که به درستی تایپ کرده‌اید. "
@@ -1169,3 +1211,9 @@ msgstr "یک رنگ CSS وارد کنید، مثلاً #0969da یا rgb(9 105 21
 #: theme.py:38
 msgid "Enter a list of font families, e.g. Inter, sans-serif."
 msgstr "فهرستی از خانواده‌های قلم وارد کنید، مثلاً Inter, sans-serif."
+
+#: views.py:92
+msgid ""
+"The selected AI model could not complete the request. Retry later. No other "
+"model was used."
+msgstr "مدل هوش مصنوعی انتخاب‌شده نتوانست درخواست را کامل کند. بعداً دوباره تلاش کنید. از مدل دیگری استفاده نشد."

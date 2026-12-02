@@ -101,3 +101,17 @@ class TestBatonClFiltersForm(PlaywrightTestCase):
             self.assertEqual(params["_popup"], ["1"])
             self.assertEqual(params["_to_field"], ["id"])
             self.assertEqual(params["status__exact"], ["1"])
+
+    def test_emptied_text_input_clears_the_filter(self):
+        # an input filter sent empty removes its param, the other filters stay
+        list_filter = (TitleFilter, ("status", ChoicesDropdownFilter))
+        with mock.patch.object(NewsAdmin, "list_filter", list_filter):
+            self.login("/admin/news/news/?title=Glen&status__exact=1")
+            self.page.wait_for_url(lambda url: "/login/" not in url)
+            self.wait_baton_ready()
+            self.page.click(".changelist-filter-toggler")
+            field = self.page.locator("#changelist-filter input[name='title']")
+            field.fill("")
+            field.press("Enter")
+            self.page.wait_for_url(lambda url: "title=" not in url)
+            self.assertEqual(parse_qs(urlparse(self.page.url).query), {"status__exact": ["1"]})

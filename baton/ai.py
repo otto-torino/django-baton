@@ -9,8 +9,8 @@ class AIModels:
     BATON_GPT_5_4 = 'gpt-5.4'
     BATON_GPT_IMAGE_1_5 = 'gpt-image-1.5'
 
-    # Retired by the provider: the Baton AI service no longer answers them,
-    # and the configurations still asking for them get the replacement.
+    # Historical replacement map, retained for compatibility. Selected models
+    # are never automatically replaced; unavailable models produce a warning.
     retired_models: dict[str, str] = {
         BATON_GPT_3_5_TURBO: BATON_GPT_4O_MINI,
         BATON_GPT_4_TURBO: BATON_GPT_4O_MINI,

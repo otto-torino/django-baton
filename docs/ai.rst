@@ -58,7 +58,7 @@ You can choose the model of each feature among the ones of ``baton.ai.AIModels``
         BATON_GPT_5_4 = 'gpt-5.4'  # translations, summarizations, corrections and image vision
         BATON_GPT_IMAGE_1_5 = 'gpt-image-1.5'  # images
 
-``BATON_GPT_3_5_TURBO`` and ``BATON_GPT_4_TURBO`` were retired by the provider: a configuration that still asks for them gets ``BATON_GPT_4O_MINI``, with a warning.
+``BATON_GPT_3_5_TURBO`` and ``BATON_GPT_4_TURBO`` were retired by the provider: a configuration that still asks for them keeps them, and their features are unavailable (see below).
 
 Set the models in the ``AI`` settings:
 
@@ -101,6 +101,32 @@ Or give the dotted path of a function which returns them:
         }
 
 A model that is not set is ``BATON_GPT_4O_MINI``, or ``BATON_GPT_IMAGE_1_5`` for the images.
+
+A model that cannot be used, retired or unknown to the service, stays chosen: Baton never picks another one by itself. A warning below the title of every admin page names the feature and the model, and the buttons of that feature are not shown; the other features keep working.
+
+Dynamic model catalog
+^^^^^^^^^^^^^^^^^^^^^
+
+With ``"DYNAMIC_MODELS": True`` in the ``AI`` settings, Baton asks the service which models it offers (``GET /models/`` of ``BATON_AI_API_BASE_PATH``, with the credentials of your subscription; it costs no credit) instead of using the lists of ``AIModels``.
+
+The models are then ids with their provider, as ``infomaniak:vendor/model``; a bare code (``gpt-4o-mini``) still works when only one provider has it. To let the users choose a model in a form of yours, take the choices of a feature from the catalog:
+
+.. code-block:: python
+
+    from baton.ai_catalog import get_model_catalog
+
+    class AISettingsForm(forms.ModelForm):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            # (value, label) pairs, the label with the provider
+            self.fields["translations_model"].widget = forms.Select(choices=get_model_catalog().choices("TRANSLATIONS"))
+
+The features are ``TRANSLATIONS``, ``SUMMARIZATIONS``, ``CORRECTIONS``, ``VISION``, ``TAG_SUGGESTIONS`` and ``IMAGES``. Keep the choice of a model that left the catalog when the form saves something else: Baton warns about it, it does not replace it. The function of ``"MODELS"`` returns the stored choices as before.
+
+- The catalog is cached for 900 seconds (``"CATALOG_CACHE_TIMEOUT"``), and its request waits 3 seconds at most (``"CATALOG_TIMEOUT"``).
+- When the service does not answer, Baton keeps using the last catalog it got, with a warning, and asks again after 30 seconds; without any catalog, the AI features are off until it answers. With several workers, a shared cache (Redis, the database…) shares that last catalog among them.
+- An empty catalog is an answer, not an outage: no model can be used.
+- Before calling the service, Baton checks that the model of the request is in the catalog and has the capability of the feature. A request waits 120 seconds at most (``"REQUEST_TIMEOUT"``), and is never retried with another model.
 
 Automatic Translations
 ----------------------

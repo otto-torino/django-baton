@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-baton\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 14:10+0100\n"
+"POT-Creation-Date: 2026-12-02 14:10+0100\n"
 "PO-Revision-Date: 2026-11-30 12:00+0100\n"
 "Last-Translator: \n"
 "Language-Team: es\n"
@@ -12,75 +12,125 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? "
+"1 : 2;\n"
 
-#: admin.py:221 i18n.py:47
+#: admin.py:225 i18n.py:47
 msgid "Drag to reorder; use arrow keys to move"
 msgstr "Arrastra para reordenar; usa las flechas para mover"
 
-#: admin.py:313 admin.py:315 admin.py:318
+#: admin.py:317 admin.py:319 admin.py:322
 msgid "The order is not valid."
 msgstr "El orden no es válido."
 
-#: admin.py:330
+#: admin.py:334
 msgid "The list has changed in the meantime: reload the page."
 msgstr "Mientras tanto la lista ha cambiado: recarga la página."
 
-#: admin.py:342
+#: admin.py:346
 msgid "The order has been saved."
 msgstr "El orden se ha guardado."
 
-#: admin.py:400
+#: admin.py:404
 msgid "Look"
 msgstr "Apariencia"
 
-#: admin.py:402
+#: admin.py:406
 msgid ""
 "The page shows the values while you change them. The empty ones keep the "
 "ones of the settings (BATON[\"THEME\"]) or of Baton."
 msgstr ""
-"La página muestra los valores mientras los cambias. Los vacíos mantienen los"
-" de los settings (BATON[\"THEME\"]) o los de Baton."
+"La página muestra los valores mientras los cambias. Los vacíos mantienen los "
+"de los settings (BATON[\"THEME\"]) o los de Baton."
 
-#: admin.py:404
+#: admin.py:408
 msgid "Extra CSS"
 msgstr "CSS adicional"
 
-#: admin.py:422
+#: admin.py:426
 msgid "App"
 msgstr "Aplicación"
 
-#: admin.py:449 admin.py:510
+#: admin.py:453 admin.py:514
 msgid "Model"
 msgstr "Modelo"
 
-#: admin.py:473 admin.py:505
+#: admin.py:477 admin.py:509
 msgid "Action"
 msgstr "Acción"
 
-#: admin.py:474
+#: admin.py:478
 msgid "User"
 msgstr "Usuario"
 
-#: admin.py:477
+#: admin.py:481
 msgid "Date/time"
 msgstr "Fecha/hora"
 
-#: admin.py:483 models.py:97
+#: admin.py:487 models.py:97
 msgid "action"
 msgstr "acción"
 
-#: admin.py:483
+#: admin.py:487
 msgid "actions"
 msgstr "acciones"
 
-#: admin.py:514
+#: admin.py:518
 msgid "Object"
 msgstr "Objeto"
 
-#: admin.py:519
+#: admin.py:523
 msgid "Details"
 msgstr "Detalles"
+
+#: ai_catalog.py:17
+msgid "Translations"
+msgstr "Traducciones"
+
+#: ai_catalog.py:18
+msgid "Summaries"
+msgstr "Resúmenes"
+
+#: ai_catalog.py:19
+msgid "Corrections"
+msgstr "Correcciones"
+
+#: ai_catalog.py:20
+msgid "Image alt texts"
+msgstr "Textos alternativos de las imágenes"
+
+#: ai_catalog.py:21 i18n.py:88
+msgid "Tag suggestions"
+msgstr "Sugerencias de etiquetas"
+
+#: ai_catalog.py:22
+msgid "Image generation"
+msgstr "Generación de imágenes"
+
+#: ai_catalog.py:99
+msgid "Baton AI credentials are not configured."
+msgstr "Las credenciales de Baton IA no están configuradas."
+
+#: ai_catalog.py:114
+msgid "The AI model catalog is temporarily unavailable."
+msgstr "El catálogo de modelos de IA no está disponible temporalmente."
+
+#: ai_catalog.py:124
+#, python-format
+msgid ""
+"%(feature)s: the model \"%(model)s\" is unavailable or incompatible. This AI "
+"feature is unavailable. Retry later or choose another model in settings."
+msgstr "%(feature)s: el modelo «%(model)s» no está disponible o no es compatible. Esta función de IA no está disponible. Inténtalo más tarde o elige otro modelo en la configuración."
+
+#: ai_catalog.py:134
+msgid "Using the last successfully retrieved catalog."
+msgstr "Se usa el último catálogo obtenido correctamente."
+
+#: ai_catalog.py:135
+msgid ""
+"AI features are unavailable until the catalog can be retrieved. No model "
+"selection has been changed."
+msgstr "Las funciones de IA no estarán disponibles hasta que se pueda obtener el catálogo. No se ha cambiado ningún modelo seleccionado."
 
 #: config.py:24
 msgid "Site administration"
@@ -125,19 +175,19 @@ msgstr "Cargando…"
 msgid "Something went wrong"
 msgstr "Algo ha salido mal"
 
-#: i18n.py:18 templates/admin/base.html:110
+#: i18n.py:18 templates/admin/base.html:108
 msgid "Light"
 msgstr "Claro"
 
-#: i18n.py:19 templates/admin/base.html:111
+#: i18n.py:19 templates/admin/base.html:109
 msgid "Dark"
 msgstr "Oscuro"
 
-#: i18n.py:20 templates/admin/base.html:112
+#: i18n.py:20 templates/admin/base.html:110
 msgid "System"
 msgstr "Sistema"
 
-#: i18n.py:21 templates/admin/base.html:108 templates/admin/base.html:109
+#: i18n.py:21 templates/admin/base.html:106 templates/admin/base.html:107
 msgid "Theme"
 msgstr "Tema"
 
@@ -145,7 +195,7 @@ msgstr "Tema"
 msgid "Notifications"
 msgstr "Notificaciones"
 
-#: i18n.py:23 templates/admin/base.html:143 templates/admin/base.html:145
+#: i18n.py:23 templates/admin/base.html:141 templates/admin/base.html:143
 msgid "Collapse sidebar"
 msgstr "Contraer la barra lateral"
 
@@ -231,15 +281,15 @@ msgstr "Usar el tema oscuro"
 msgid "Use the theme of the system"
 msgstr "Usar el tema del sistema"
 
-#: i18n.py:44 templates/admin/base.html:95
+#: i18n.py:44 templates/admin/base.html:93
 msgid "View site"
 msgstr "Ver el sitio"
 
-#: i18n.py:45 templates/admin/base.html:104
+#: i18n.py:45 templates/admin/base.html:102
 msgid "Change password"
 msgstr "Cambiar contraseña"
 
-#: i18n.py:46 templates/admin/base.html:118
+#: i18n.py:46 templates/admin/base.html:116
 msgid "Log out"
 msgstr "Cerrar sesión"
 
@@ -402,10 +452,6 @@ msgstr "Sujeto de la imagen"
 msgid "Suggest tags"
 msgstr "Sugerir etiquetas"
 
-#: i18n.py:88
-msgid "Tag suggestions"
-msgstr "Etiquetas sugeridas"
-
 #: i18n.py:89
 msgid "Existing tags"
 msgstr "Etiquetas existentes"
@@ -470,8 +516,7 @@ msgstr "color primario"
 #: models.py:32
 msgid "The main buttons (Save, Add). A CSS color, e.g. #1f883d."
 msgstr ""
-"Los botones principales (Guardar, Añadir). Un color CSS, por ejemplo "
-"#1f883d."
+"Los botones principales (Guardar, Añadir). Un color CSS, por ejemplo #1f883d."
 
 #: models.py:35
 msgid "accent color"
@@ -626,43 +671,43 @@ msgstr "Saltar al contenido principal"
 msgid "Open the menu"
 msgstr "Abrir el menú"
 
-#: templates/admin/base.html:70 templates/admin/base.html:190
+#: templates/admin/base.html:70 templates/admin/base.html:189
 msgid "Search or jump to…"
 msgstr "Buscar o ir a…"
 
-#: templates/admin/base.html:81
+#: templates/admin/base.html:79
 msgid "Account"
 msgstr "Cuenta"
 
-#: templates/admin/base.html:100 templates/admin_doc/index.html:7
+#: templates/admin/base.html:98 templates/admin_doc/index.html:7
 msgid "Documentation"
 msgstr "Documentación"
 
-#: templates/admin/base.html:134
+#: templates/admin/base.html:132
 msgid "Sidebar"
 msgstr "Barra lateral"
 
-#: templates/admin/base.html:149
+#: templates/admin/base.html:147
 msgid "Close the menu"
 msgstr "Cerrar el menú"
 
-#: templates/admin/base.html:187
+#: templates/admin/base.html:186
 msgid "Command palette"
 msgstr "Paleta de comandos"
 
-#: templates/admin/base.html:193
+#: templates/admin/base.html:192
 msgid "Results"
 msgstr "Resultados"
 
-#: templates/admin/base.html:195
+#: templates/admin/base.html:194
 msgid "to navigate"
 msgstr "para moverte"
 
-#: templates/admin/base.html:196
+#: templates/admin/base.html:195
 msgid "to open"
 msgstr "para abrir"
 
-#: templates/admin/base.html:197
+#: templates/admin/base.html:196
 msgid "to close"
 msgstr "para cerrar"
 
@@ -748,8 +793,7 @@ msgstr "Quitar este filtro"
 msgid "Clear all filters"
 msgstr "Borrar todos los filtros"
 
-#: templates/admin/change_list.html:124
-#: templates/baton/object_switcher.html:23
+#: templates/admin/change_list.html:124 templates/baton/object_switcher.html:23
 #, python-format
 msgid "No %(name)s match"
 msgstr "Ningún resultado en: %(name)s"
@@ -808,8 +852,8 @@ msgstr ""
 #: templates/admin/delete_confirmation.html:25
 #, python-format
 msgid ""
-"Deleting the %(object_name)s “%(escaped_object)s” would require deleting the"
-" following protected related objects:"
+"Deleting the %(object_name)s “%(escaped_object)s” would require deleting the "
+"following protected related objects:"
 msgstr ""
 "Eliminar %(object_name)s “%(escaped_object)s” requeriría eliminar los "
 "siguientes objetos relacionados protegidos:"
@@ -854,8 +898,8 @@ msgid ""
 "objects, but your account doesn't have permission to delete the following "
 "types of objects:"
 msgstr ""
-"La eliminación del %(objects_name)s seleccionado resultaría en el borrado de"
-" objetos relacionados, pero su cuenta no tiene permisos para borrar los "
+"La eliminación del %(objects_name)s seleccionado resultaría en el borrado de "
+"objetos relacionados, pero su cuenta no tiene permisos para borrar los "
 "siguientes tipos de objetos:"
 
 #: templates/admin/delete_selected_confirmation.html:19
@@ -864,8 +908,8 @@ msgid ""
 "Deleting the selected %(objects_name)s would require deleting the following "
 "protected related objects:"
 msgstr ""
-"La eliminación de %(objects_name)s seleccionado requeriría el borrado de los"
-" siguientes objetos protegidos relacionados:"
+"La eliminación de %(objects_name)s seleccionado requeriría el borrado de los "
+"siguientes objetos protegidos relacionados:"
 
 #: templates/admin/delete_selected_confirmation.html:22
 #, python-format
@@ -943,8 +987,8 @@ msgstr "Iniciar sesión en %(name)s"
 #: templates/admin/login.html:39
 #, python-format
 msgid ""
-"You are authenticated as %(username)s, but are not authorized to access this"
-" page. Would you like to login to a different account?"
+"You are authenticated as %(username)s, but are not authorized to access this "
+"page. Would you like to login to a different account?"
 msgstr ""
 "Se ha autenticado como %(username)s, pero no está autorizado a acceder a "
 "esta página. ¿Desea autenticarse con una cuenta diferente?"
@@ -981,8 +1025,8 @@ msgstr[2] "entradas"
 
 #: templates/admin/object_history.html:55
 msgid ""
-"This object doesn’t have a change history. It probably wasn’t added via this"
-" admin site."
+"This object doesn’t have a change history. It probably wasn’t added via this "
+"admin site."
 msgstr ""
 "Este objeto no tiene un historial de cambios. Probablemente no se agregó a "
 "través de este sitio de administración."
@@ -1048,8 +1092,8 @@ msgstr "Filtros"
 
 #: templates/admin_doc/index.html:17
 msgid ""
-"Filters are actions which can be applied to variables in a template to alter"
-" the output."
+"Filters are actions which can be applied to variables in a template to alter "
+"the output."
 msgstr ""
 "Los filtros son acciones que se pueden aplicar a variables en una plantilla "
 "para alterar el resultado."
@@ -1152,11 +1196,11 @@ msgstr "Su contraseña ha sido cambiada."
 
 #: templates/registration/password_change_form.html:16
 msgid ""
-"Please enter your old password, for security’s sake, and then enter your new"
-" password twice so we can verify you typed it in correctly."
+"Please enter your old password, for security’s sake, and then enter your new "
+"password twice so we can verify you typed it in correctly."
 msgstr ""
-"Ingrese su contraseña anterior, por razones de seguridad, y luego ingrese su"
-" nueva contraseña dos veces para que podamos verificar que la ingresó "
+"Ingrese su contraseña anterior, por razones de seguridad, y luego ingrese su "
+"nueva contraseña dos veces para que podamos verificar que la ingresó "
 "correctamente."
 
 #: templates/registration/password_change_form.html:29
@@ -1180,3 +1224,9 @@ msgstr "Introduce un color CSS, por ejemplo #0969da o rgb(9 105 218)."
 msgid "Enter a list of font families, e.g. Inter, sans-serif."
 msgstr ""
 "Introduce una lista de familias tipográficas, por ejemplo Inter, sans-serif."
+
+#: views.py:92
+msgid ""
+"The selected AI model could not complete the request. Retry later. No other "
+"model was used."
+msgstr "El modelo de IA seleccionado no pudo completar la solicitud. Inténtalo más tarde. No se ha usado ningún otro modelo."

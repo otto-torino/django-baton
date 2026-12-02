@@ -1,0 +1,12 @@
+{% load baton_tags %}
+{% if warnings %}
+{# the models of the AI that cannot be used (BATON['AI']), below the title of the page #}
+<div class="baton-ai-warnings mb-6 flex gap-3 rounded-md border border-warning/40 bg-warning-subtle px-4 py-3 text-sm" role="status">
+  {% baton_icon "triangle-alert" "mt-0.5 size-4 shrink-0 text-warning" %}
+  {% if warnings|length > 1 %}
+    <ul class="m-0 flex list-disc flex-col gap-1 ps-4">{% for warning in warnings %}<li>{{ warning }}</li>{% endfor %}</ul>
+  {% else %}
+    <p class="m-0">{{ warnings.0 }}</p>
+  {% endif %}
+</div>
+{% endif %}

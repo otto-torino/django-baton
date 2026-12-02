@@ -1,0 +1,157 @@
+import json
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
+
+import requests
+from django.core.cache import cache
+from django.test import RequestFactory, SimpleTestCase, override_settings
+
+from baton.ai_catalog import ModelCatalog, get_model_catalog, model_status
+from baton.views import TranslateView
+
+
+TEXT = {"id": "infomaniak:vendor/model", "provider": "infomaniak", "code": "vendor/model",
+        "label": "Mistral", "capabilities": ["text"]}
+VISION = {"id": "openai:vision", "provider": "openai", "code": "vision",
+          "label": "Vision", "capabilities": ["text", "vision", "json"]}
+CONFIG = {"BATON_CLIENT_ID": "catalog-test", "BATON_CLIENT_SECRET": "secret",
+          "AI": {"DYNAMIC_MODELS": True, "ENABLE_TRANSLATIONS": True,
+                 "ENABLE_CORRECTIONS": True, "ENABLE_IMAGE_GENERATION": False}}
+
+
+@override_settings(BATON=CONFIG)
+class CatalogTests(SimpleTestCase):
+    def setUp(self):
+        cache.clear()
+        self.addCleanup(cache.clear)
+
+    def response(self, models):
+        result = Mock()
+        result.json.return_value = {"models": models}
+        return result
+
+    def test_feature_capabilities_and_provider_labels(self):
+        catalog = ModelCatalog((TEXT, VISION))
+        self.assertEqual(catalog.choices("VISION"), [("openai:vision", "Vision (openai)")])
+        self.assertEqual(catalog.choices("TAG_SUGGESTIONS"), [("openai:vision", "Vision (openai)")])
+        self.assertIsNone(catalog.resolve(TEXT["id"], "VISION"))
+
+    def test_duplicate_codes_require_provider(self):
+        other = {**TEXT, "id": "openai:vendor/model", "provider": "openai"}
+        catalog = ModelCatalog((TEXT, other))
+        self.assertIsNone(catalog.resolve("vendor/model", "TRANSLATIONS"))
+        self.assertEqual(catalog.resolve(TEXT["id"], "TRANSLATIONS"), TEXT)
+
+    @patch("baton.ai_catalog.requests.get")
+    def test_discovery_is_signed_cached_and_separate_for_each_account(self, get):
+        get.return_value = self.response([TEXT])
+        self.assertEqual(get_model_catalog().models, (TEXT,))
+        get_model_catalog()
+        self.assertEqual(get.call_count, 1)
+        headers = get.call_args.kwargs["headers"]
+        self.assertEqual(headers["X-Client-Id"], "catalog-test")
+        self.assertTrue(headers["X-Signature"])
+        self.assertNotIn("secret", str(headers))
+        with override_settings(BATON={**CONFIG, "BATON_CLIENT_ID": "another-account"}):
+            get_model_catalog()
+        self.assertEqual(get.call_count, 2)
+
+    @patch("baton.ai_catalog.requests.get")
+    def test_failed_refresh_retains_last_success_without_switching_model(self, get):
+        config = {**CONFIG, "AI": {**CONFIG["AI"], "CATALOG_CACHE_TIMEOUT": 0}}
+        get.side_effect = [self.response([TEXT]), requests.ConnectionError("offline")]
+        with override_settings(BATON=config):
+            get_model_catalog()
+            catalog = get_model_catalog()
+            self.assertTrue(catalog.stale)
+            self.assertEqual(catalog.resolve(TEXT["id"], "TRANSLATIONS"), TEXT)
+            self.assertTrue(catalog.error)
+            get_model_catalog()
+        self.assertEqual(get.call_count, 2)  # Failure backoff.
+
+    @patch("baton.ai_catalog.requests.get")
+    def test_empty_successful_catalog_retires_previous_models(self, get):
+        config = {**CONFIG, "AI": {**CONFIG["AI"], "CATALOG_CACHE_TIMEOUT": 0}}
+        get.side_effect = [self.response([TEXT]), self.response([])]
+        with override_settings(BATON=config):
+            get_model_catalog()
+            catalog = get_model_catalog()
+        self.assertFalse(catalog.stale)
+        self.assertFalse(catalog.error)
+        self.assertIsNone(catalog.resolve(TEXT["id"], "TRANSLATIONS"))
+
+    @patch("baton.ai_catalog.requests.get")
+    def test_malformed_catalog_never_becomes_a_success(self, get):
+        get.return_value = self.response([{**TEXT, "id": "wrong"}])
+        catalog = get_model_catalog()
+        self.assertTrue(catalog.error)
+        self.assertFalse(catalog.models)
+
+    @patch("baton.ai_catalog.requests.get")
+    def test_missing_credentials_do_not_make_network_requests(self, get):
+        with override_settings(BATON={"AI": {"DYNAMIC_MODELS": True}}):
+            self.assertTrue(get_model_catalog().error)
+        get.assert_not_called()
+
+    @patch("baton.ai_catalog.get_model_catalog", return_value=ModelCatalog((TEXT, VISION)))
+    def test_only_affected_features_are_unavailable(self, _catalog):
+        models = {f"{key}_MODEL": VISION["id"] for key in
+                  ("TRANSLATIONS", "SUMMARIZATIONS", "CORRECTIONS", "VISION", "TAG_SUGGESTIONS", "IMAGES")}
+        models["TRANSLATIONS_MODEL"] = "infomaniak:removed"
+        unavailable, warnings = model_status(models)
+        self.assertEqual(unavailable, ["TRANSLATIONS"])
+        self.assertIn("infomaniak:removed", warnings[0])
+
+    @patch("baton.ai_catalog.get_model_catalog", return_value=ModelCatalog(error="Catalog unavailable"))
+    def test_missing_catalog_uses_one_warning_without_declaring_each_model_incompatible(self, _catalog):
+        models = {f"{key}_MODEL": TEXT["id"] for key in
+                  ("TRANSLATIONS", "SUMMARIZATIONS", "CORRECTIONS", "VISION", "TAG_SUGGESTIONS", "IMAGES")}
+        unavailable, warnings = model_status(models)
+        self.assertEqual(len(unavailable), 5)
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("Catalog unavailable", warnings[0])
+        self.assertNotIn("incompatible", warnings[0])
+
+
+@override_settings(BATON=CONFIG)
+class AIRequestTests(SimpleTestCase):
+    def request(self, identifier=TEXT["id"]):
+        request = RequestFactory().post("/translate/", data=json.dumps({"items": [], "model": identifier}),
+                                        content_type="application/json")
+        request.user = SimpleNamespace(is_active=True, is_staff=True)
+        return request
+
+    @patch("baton.views.requests.post")
+    @patch("baton.views.get_model_catalog", return_value=ModelCatalog(()))
+    def test_removed_model_blocks_request_without_calling_any_provider(self, _catalog, post):
+        response = TranslateView.as_view()(self.request())
+        self.assertEqual(response.status_code, 503)
+        self.assertIn(TEXT["id"], json.loads(response.content)["data"]["message"])
+        post.assert_not_called()
+
+    @patch("baton.views.requests.post", side_effect=requests.Timeout())
+    @patch("baton.views.get_model_catalog", return_value=ModelCatalog((TEXT,), stale=True))
+    def test_stale_catalog_allows_call_but_timeout_never_retries_another_provider(self, _catalog, post):
+        response = TranslateView.as_view()(self.request("vendor/model"))
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(post.call_count, 1)
+        self.assertEqual(post.call_args.kwargs["json"]["model"], TEXT["id"])
+
+    @patch("baton.views.requests.post")
+    @patch("baton.views.get_model_catalog", return_value=ModelCatalog((TEXT,)))
+    def test_upstream_model_error_is_returned_without_changing_provider(self, _catalog, post):
+        post.return_value.status_code = 502
+        post.return_value.json.return_value = {"message": "Infomaniak is unavailable"}
+        response = TranslateView.as_view()(self.request())
+        self.assertEqual(response.status_code, 502)
+        self.assertEqual(json.loads(response.content)["data"]["message"], "Infomaniak is unavailable")
+        self.assertEqual(post.call_count, 1)
+
+    @patch("baton.views.requests.post")
+    def test_anonymous_requests_are_still_rejected(self, post):
+        request = self.request()
+        request.user.is_staff = False
+        request.get_host = lambda: "testserver"
+        response = TranslateView.as_view()(request)
+        self.assertEqual(response.status_code, 302)
+        post.assert_not_called()

@@ -5,7 +5,6 @@ import time
 import hmac
 import base64
 import hashlib
-import warnings
 from typing import Any, cast
 
 import requests
@@ -20,12 +19,13 @@ from django.utils.safestring import SafeString, mark_safe
 from django.utils.text import capfirst
 from django.utils.translation import get_language
 from django.conf import settings
-from django.core.exceptions import FieldDoesNotExist, ImproperlyConfigured
+from django.core.exceptions import FieldDoesNotExist
 from django.utils.module_loading import import_string
 
 
 from ..config import DEFAULT_CORRECTION_SELECTORS, get_config
 from ..ai import AIModels
+from ..ai_catalog import configured_models, model_status
 from ..i18n import js_catalog
 from ..icons import render_icon
 from ..menu import _path_without_language, app_list, model_icon, page_icon, sidebar_menu, url_icons
@@ -36,45 +36,8 @@ from ..theme import get_theme, theme_css, theme_extra_css, theme_variables_css
 register = template.Library()
 
 def get_ai_models(ai_config: dict[str, Any]) -> dict[str, Any]:
-    models_hook = ai_config.get("MODELS")
-    if models_hook: # function hook
-        fn = import_string(models_hook)
-        models = fn()
-        translations_model = models.get('TRANSLATIONS_MODEL', AIModels.BATON_GPT_4O_MINI)
-        summarizations_model = models.get('SUMMARIZATIONS_MODEL', AIModels.BATON_GPT_4O_MINI)
-        corrections_model = models.get('CORRECTIONS_MODEL', AIModels.BATON_GPT_4O_MINI)
-        images_model = models.get('IMAGES_MODEL', AIModels.BATON_GPT_IMAGE_1_5)
-        vision_model = models.get('VISION_MODEL', AIModels.BATON_GPT_4O_MINI)
-        tag_suggestions_model = models.get('TAG_SUGGESTIONS_MODEL', AIModels.BATON_GPT_4O_MINI)
-    else: # config
-        translations_model = ai_config.get('TRANSLATIONS_MODEL', AIModels.BATON_GPT_4O_MINI)
-        summarizations_model = ai_config.get('SUMMARIZATIONS_MODEL', AIModels.BATON_GPT_4O_MINI)
-        corrections_model = ai_config.get('CORRECTIONS_MODEL', AIModels.BATON_GPT_4O_MINI)
-        images_model = ai_config.get('IMAGES_MODEL', AIModels.BATON_GPT_IMAGE_1_5)
-        vision_model = ai_config.get('VISION_MODEL', AIModels.BATON_GPT_4O_MINI)
-        tag_suggestions_model = ai_config.get('TAG_SUGGESTIONS_MODEL', AIModels.BATON_GPT_4O_MINI)
+    return configured_models(ai_config)
 
-    models = {
-        'TRANSLATIONS_MODEL': translations_model,
-        'SUMMARIZATIONS_MODEL': summarizations_model,
-        'CORRECTIONS_MODEL': corrections_model,
-        'IMAGES_MODEL': images_model,
-        'VISION_MODEL': vision_model,
-        'TAG_SUGGESTIONS_MODEL': tag_suggestions_model,
-    }
-    return {name: replace_retired_model(name, model) for name, model in models.items()}
-
-
-def replace_retired_model(name: str, model: str) -> str:
-    """The model to use instead of one the provider retired, with a warning."""
-    replacement = AIModels.retired_models.get(model)
-    if replacement is None:
-        return model
-    warnings.warn(
-        f"Baton AI: {name} {model} was retired by its provider, {replacement} is used instead",
-        stacklevel=2,
-    )
-    return replacement
 
 @register.simple_tag
 def baton_icon(name: str | None, css_class: str = "", label: str | None = None) -> str:
@@ -309,20 +272,15 @@ def baton_config() -> dict[str, Any]:
         "otherLanguages": other_languages,
     }
 
-    if conf['ai']['translationsModel'] not in AIModels.text_models:
-        raise ImproperlyConfigured('Unsupported AI translation model %s' % conf['ai']['translationsModel'])
-
-    if conf['ai']['correctionsModel'] not in AIModels.text_models:
-        raise ImproperlyConfigured('Unsupported AI correction model %s' % conf['ai']['correctionsModel'])
-
-    if conf['ai']['summarizationsModel'] not in AIModels.text_models:
-        raise ImproperlyConfigured('Unsupported AI summarization model %s' % conf['ai']['summarizationsModel'])
-
-    if conf['ai']['tagSuggestionsModel'] not in AIModels.tag_suggestion_models:
-        raise ImproperlyConfigured('Unsupported AI tag suggestions model %s' % conf['ai']['tagSuggestionsModel'])
-
-    if conf['ai']['imagesModel'] not in AIModels.image_models:
-        raise ImproperlyConfigured('Unsupported AI image model %s' % conf['ai']['imagesModel'])
+    if get_config('BATON_CLIENT_ID') and get_config('BATON_CLIENT_SECRET'):
+        unavailable, warnings = model_status(ai_models)
+    else:
+        unavailable, warnings = [], []
+    conf['ai']['unavailableFeatures'] = unavailable
+    conf['ai']['warnings'] = warnings
+    for feature, key in [('TRANSLATIONS', 'enableTranslations'), ('CORRECTIONS', 'enableCorrections'), ('IMAGES', 'enableImageGeneration')]:
+        if feature in unavailable:
+            conf['ai'][key] = False
 
     return conf
 
@@ -330,6 +288,13 @@ def baton_config() -> dict[str, Any]:
 @register.simple_tag
 def baton_config_value(key: str) -> Any:
     return get_config(key)
+
+
+@register.inclusion_tag("baton/ai_warnings.html", takes_context=True)
+def baton_ai_warnings(context: Context) -> dict[str, Any]:
+    if not context.get("has_permission"):
+        return {}
+    return {"warnings": baton_config()["ai"]["warnings"]}
 
 
 @register.simple_tag

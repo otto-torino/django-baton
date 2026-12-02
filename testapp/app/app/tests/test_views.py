@@ -394,3 +394,24 @@ class TestBatonDeletedObjects(TestCase):
         response = self.client.get(f"/admin/news/tag/{self.lonely.pk}/delete/", follow=True)
         self.assertContains(response, "No related items will be deleted.")
         self.assertNotContains(response, 'id="deleted-objects"')
+
+
+class TestBatonInputFilter(TestCase):
+    """The form of an InputFilter keeps the other params of the page, as hidden fields."""
+
+    def setUp(self):
+        User.objects.create_superuser("super", "super@otto.to.it", "super")
+        self.client.login(username="super", password="super")
+
+    def test_hidden_fields(self):
+        response = self.client.get(
+            "/admin/news/news/", {"status__in": "1", "o": "1", "_popup": "1", "_to_field": "id"}, follow=True
+        )
+        self.assertEqual(response.status_code, 200)
+        # one hidden field per value, not the list of the values ("['1']")
+        self.assertContains(response, '<input type="hidden" name="status__in" value="1">', html=False)
+        self.assertNotContains(response, "[&#x27;1&#x27;]")
+        # the search, the order, the popup of a related lookup
+        self.assertContains(response, '<input type="hidden" name="o" value="1">', html=False)
+        self.assertContains(response, '<input type="hidden" name="_popup" value="1">', html=False)
+        self.assertContains(response, '<input type="hidden" name="_to_field" value="id">', html=False)

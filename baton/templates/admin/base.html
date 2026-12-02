@@ -169,6 +169,7 @@
           </div>
           {% block object-tools %}{% endblock %}
         </div>
+        {% if not is_popup %}{% baton_ai_warnings %}{% endif %}
         {% block content %}
           {{ content }}
         {% endblock %}
