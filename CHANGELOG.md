@@ -2,6 +2,35 @@
 
 The notes of each release of django-baton. The releases before 5.13.2 are on [GitHub](https://github.com/otto-torino/django-baton/releases).
 
+## 6.0.0b1 (2026-12-02)
+
+The first beta of Baton 6, a rewrite of the admin UI. Try it on a staging copy of your project and tell us what breaks: the stable 6.0 follows once the beta has had some use.
+
+```bash
+pip install --pre "django-baton==6.0.0b1"
+```
+
+**Requirements:** Django 6.1 or later, Python 3.12 or later. On an older Django, stay on Baton 5 and pin it: `django-baton<6` (otherwise an upgrade of Baton would upgrade Django too). Baton 5 keeps getting fixes.
+
+**Before upgrading, read [MIGRATION.md](MIGRATION.md)**: it lists every change a project may have to act on (templates, settings, CSS variables, JS API). Then run `python manage.py migrate` (Baton 6 adds three migrations: the structured themes and the history).
+
+### What is new
+
+- **A new design**, light and dark, drawn by the server: Baton now overrides Django's admin templates, styled with Tailwind, instead of rewriting the page with JavaScript after it loads. No more flash on load, no Bootstrap, no jQuery in Baton's code, no requests to Google (icons and fonts are local).
+- **Command palette** (Ctrl+K / Cmd+K): go to any page, add an object, reopen the ones you changed lately, switch theme; your `SEARCH_FIELD` results show here. `?` lists the keyboard shortcuts.
+- **Header and sidebar:** breadcrumbs in the header, with a switch between the models of an app and between the objects of a model; pinned and recent pages in the sidebar; the sidebar collapses to a rail of icons.
+- **Changelist:** the filters in a drawer, the active filters as chips, a bar for the bulk actions, sortable rows.
+- **Change form:** fieldsets as boxes, the tabs rendered by the server (same classes as Baton 5), translated fields side by side (django-modeltranslation), a sticky save bar with unsaved changes and Ctrl+S / Cmd+S, the fields with an error listed as links after a failed save.
+- **Dashboard:** a greeting, the apps as boxes, the recent actions; your own widgets above the apps with a `baton/dashboard.html` template. `{% baton_ai_stats %}` is now drawn by the server, without chart.js.
+- **Themes:** `BatonTheme` and `BATON['THEME']` are structured (colors for light and dark, radius, density, font, extra CSS) with a live preview. Themes written for Baton 5 are deactivated by the migration: rewrite them with the new fields.
+- **History** (superusers): every action of every user in the admin, filterable, linked from each list and app.
+- **Baton AI:** the same features and Python API, on the new dialogs and toasts; rich text editors take part through editor adapters (django-editor-js brings its own). The model catalog of Baton 5.13 is included: a model that cannot be used stays chosen, with a warning, and only its feature is off.
+- **Accessibility and languages:** AA contrast in both themes, ARIA on tabs, menus and dialogs, right-to-left layouts; Italian, Spanish and Persian.
+
+### Gone
+
+`CHANGELIST_FILTERS_IN_MODAL`, `CHANGELIST_FILTERS_ALWAYS_OPEN`, `CHANGELIST_FILTERS_FORM`, `MENU_TITLE`, `COLLAPSABLE_USER_AREA`, `GRAVATAR_*`, `Baton.jQuery`, `window.bootstrap`, the `--bs-baton-*` CSS variables, the Material Symbols icons, the built-in CKEditor adapter and the legacy editor hooks. MIGRATION.md says what replaces each.
+
 ## 5.13.2 (2026-12-02)
 
 Bug fixes for Baton 5. Upgrading is recommended, especially if you use `SEARCH_FIELD`.

@@ -31,7 +31,7 @@ Django Baton replaces the look and the feel of the Django admin, keeping its URL
 * **Content Security Policy** ready: no inline styles or scripts without a nonce.
 * Translations in Italian, Spanish and Persian.
 
-Baton 6 needs **Django 6.1** or later. Upgrading from Baton 5? Read [MIGRATION.md](MIGRATION.md).
+Baton 6 needs **Django 6.1** or later. Upgrading from Baton 5? Read [MIGRATION.md](MIGRATION.md). What changed in each release: [CHANGELOG.md](CHANGELOG.md).
 
 ## 📋 Table of Contents
 
