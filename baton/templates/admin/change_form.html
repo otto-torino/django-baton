@@ -43,6 +43,16 @@ itself differs between Django versions, Baton redefines only its blocks.
 {% endblock %}
 
 {% block field_sets %}
+{% if errors %}{% baton_error_links adminform inline_admin_formsets as error_links %}{% if error_links %}
+  {# after Django's errornote: each field with an error, its link opens its tab or inline row #}
+  <nav class="baton-error-summary" aria-label="{% translate 'Fields with errors' %}" data-baton-controller="error-summary">
+    <ul>
+      {% for link in error_links %}
+        <li><a href="#{{ link.target }}" data-baton-error-target="{{ link.target }}">{{ link.label }}</a><span class="text-fg-muted">: {{ link.message }}</span></li>
+      {% endfor %}
+    </ul>
+  </nav>
+{% endif %}{% endif %}
 {% baton_form_layout adminform inline_admin_formsets as layout %}
 {% baton_form_includes adminform.model_admin as form_includes %}
 {% if layout.tabs %}

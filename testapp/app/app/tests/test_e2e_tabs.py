@@ -89,3 +89,28 @@ class TestBatonTabs(PlaywrightTestCase):
         self.assertEqual(
             description_att.inner_text(), "Add as many attachments as you want"
         )
+
+    def test_error_summary(self):
+        page = self.page
+
+        # an error in the Content tab, one in an inline row of the Attachments tab
+        page.click("#tab-fs-content")
+        page.locator("#id_title_en").fill("")
+        page.locator(".b-underline-nav .b-tab").nth(3).click()  # Attachments
+        page.locator("#id_attachments-1-caption").fill("test")
+        page.click("input[type=submit][name=_continue]")
+        self.wait_baton_ready()
+
+        links = page.locator(".baton-error-summary a")
+        expect(links).to_have_count(2)
+        expect(links.nth(0)).to_contain_text("Title")
+        expect(links.nth(1)).to_contain_text("Attachment 2 · ")
+
+        # each link opens the tab of its field and moves the focus to it
+        links.nth(0).click()
+        expect(page.locator("#id_title_en")).to_be_visible()
+        expect(page.locator("#id_title_en")).to_be_focused()
+        links.nth(1).click()
+        expect(page.locator("#id_title_en")).to_be_hidden()
+        focused = page.evaluate("document.activeElement.id")
+        self.assertTrue(focused.startswith("id_attachments-1-"), focused)

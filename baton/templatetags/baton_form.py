@@ -178,6 +178,47 @@ def baton_form_layout(adminform: Any, inline_admin_formsets: Any) -> FormLayout:
     return {"tabs": tabs, "top": top, "tabbed_inlines": tabbed_inlines}
 
 
+class ErrorLink(TypedDict):
+    # where the error is: the label of the field, after its inline row
+    label: str
+    message: str
+    # the id of the field (or of the inline row) the link leads to
+    target: str
+
+
+def _form_error_links(form: Any, prefix_label: str = "") -> list[ErrorLink]:
+    links: list[ErrorLink] = []
+    for name, errors in (getattr(form, "errors", None) or {}).items():
+        if name == "__all__" or name not in form.fields or not errors:
+            continue
+        bound = form[name]
+        label = str(capfirst(bound.label or name))
+        target = bound.id_for_label or bound.auto_id or ""
+        links.append({"label": f"{prefix_label}{label}", "message": str(errors[0]), "target": target})
+    return links
+
+
+@register.simple_tag
+def baton_error_links(adminform: Any, inline_admin_formsets: Any) -> list[ErrorLink]:
+    """The fields with an error, in the order of the form, then of its inlines,
+    for the summary above the form (the errors of the whole form are Django's)."""
+    form = getattr(adminform, "form", None)
+    links = _form_error_links(form) if form is not None else []
+    for inline in inline_admin_formsets or []:
+        formset = inline.formset
+        name = str(capfirst(inline.opts.verbose_name))
+        for index, inline_form in enumerate(getattr(formset, "forms", [])):
+            if not getattr(inline_form, "errors", None):
+                continue
+            row = f"{formset.prefix}-{index}"
+            links.extend(_form_error_links(inline_form, f"{name} {index + 1} · "))
+            for message in inline_form.non_field_errors():
+                links.append({"label": f"{name} {index + 1}", "message": str(message), "target": row})
+        for message in formset.non_form_errors():
+            links.append({"label": _inline_label(inline), "message": str(message), "target": f"{formset.prefix}-group"})
+    return links
+
+
 @register.simple_tag
 def baton_form_includes(model_admin: Any) -> dict[str, dict[str, list[str]]]:
     """baton_form_includes of the ModelAdmin, by field and position."""

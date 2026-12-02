@@ -96,6 +96,27 @@ controller('submit-bar', (bar, { config }) => {
   })
 })
 
+// The summary of the errors: a link shows its field (its tab, its collapsed
+// fieldset, its folded inline row) before moving the focus to it.
+controller('error-summary', (summary) => {
+  summary.addEventListener('click', (event) => {
+    const link = event.target.closest('a[data-baton-error-target]')
+    const target = link && document.getElementById(link.dataset.batonErrorTarget)
+    if (!target) return
+    event.preventDefault()
+    const panel = target.closest('[role="tabpanel"]')
+    if (panel?.hidden) document.querySelector(`[role="tab"][aria-controls="${CSS.escape(panel.id)}"]`)?.click()
+    for (let details = target.closest('details'); details; details = details.parentElement?.closest('details')) details.open = true
+    const row = target.closest('.inline-related.is-collapsed')
+    if (row) row.querySelector('.baton-inline-toggle')?.click()
+    const field = target.matches('input, select, textarea, button')
+      ? target
+      : $('input:not([type="hidden"]), select, textarea', target)
+    ;(field || target).focus({ preventScroll: true })
+    ;(target.closest('.form-row') || target).scrollIntoView({ block: 'center' })
+  })
+})
+
 // After a failed save, the first field with an error gets the focus.
 controller('submit-bar', (bar) => {
   const form = bar.closest('form')
