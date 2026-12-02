@@ -336,7 +336,7 @@ export default class Translator {
   get(key) {
     // check custom translations first
     const b = window.Baton
-    if (b.translations && b.translations[key] !== 'undefined') {
+    if (b.translations && typeof b.translations[key] !== 'undefined') {
       return b.translations[key]
     }
 
