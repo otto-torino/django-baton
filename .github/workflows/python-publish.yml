@@ -48,3 +48,35 @@ jobs:
         path: dist/
     - name: Publish to PyPI
       uses: pypa/gh-action-pypi-publish@release/v1
+
+  github-release:
+    name: GitHub release
+    needs: [build, publish]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+    - uses: actions/checkout@v7
+    - name: Download built distributions
+      uses: actions/download-artifact@v8
+      with:
+        name: dist
+        path: dist/
+    # The notes are the section of the tag in CHANGELOG.md ("## 5.13.2 (date)"
+    # up to the next "## "); a/b/rc versions are pre-releases.
+    - name: Create the release
+      env:
+        GH_TOKEN: ${{ github.token }}
+        TAG: ${{ github.ref_name }}
+      run: |
+        awk -v tag="$TAG" '
+          /^## / { if (found) exit; found = ($2 == tag) ; next }
+          found
+        ' CHANGELOG.md > notes.md
+        if [ ! -s notes.md ]; then
+          echo "::error::No section '## $TAG' in CHANGELOG.md"
+          exit 1
+        fi
+        prerelease=""
+        if echo "$TAG" | grep -Eq '(a|b|rc)[0-9]+$'; then prerelease="--prerelease"; fi
+        gh release create "$TAG" dist/* --verify-tag --title "$TAG" --notes-file notes.md $prerelease
