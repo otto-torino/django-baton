@@ -103,6 +103,12 @@ msgstr "پشتیبانی"
 msgid "Developed by %(powered_by)s"
 msgstr "توسعه داده شده توسط %(powered_by)s"
 
+msgid "Analytics"
+msgstr "تحلیل‌ها"
+
+msgid "AI"
+msgstr "هوش مصنوعی"
+
 #~ msgid "Name"
 #~ msgstr "نام"
 

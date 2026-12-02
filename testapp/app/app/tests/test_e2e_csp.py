@@ -84,6 +84,38 @@ class TestBatonCsp(PlaywrightTestCase):
                     frame.evaluate("window.__cspViolations || []"), [], f"{path} {frame.url}"
                 )
 
+    def test_the_tabs_of_the_home(self):
+        from django.utils.csp import CSP
+
+        # Plausible needs its origin among the frames and the scripts
+        policy = {
+            **settings.SECURE_CSP,
+            "script-src": [*settings.SECURE_CSP["script-src"], "https://plausible.test"],
+            "frame-src": [CSP.SELF, "https://plausible.test"],
+        }
+        baton = {
+            **settings.BATON,
+            "ANALYTICS": {"PLAUSIBLE_URL": "https://plausible.test/share/example.com?auth=abc"},
+            "AI": {**settings.BATON["AI"], "DASHBOARD_TEMPLATES": ["app/dashboard_ai.html"]},
+        }
+        self.page.route(
+            "https://plausible.test/**",
+            lambda route: route.fulfill(
+                status=200,
+                body="",
+                content_type="text/javascript" if route.request.url.endswith(".js") else "text/html",
+            ),
+        )
+        with override_settings(SECURE_CSP=policy, BATON=baton):
+            self.login("/admin/")
+            self.page.wait_for_url(lambda url: "/login/" not in url)
+            self.wait_baton_ready()
+            self.page.wait_for_function("document.querySelector('#analytics iframe').src.includes('theme=')")
+            self.page.click("#ai-tab")
+            self.assertTrue(self.page.locator("#dashboard-ai-notes").is_visible())
+            self.page.wait_for_load_state("load")
+            self.assertEqual(self.page.evaluate("window.__cspViolations"), [])
+
     def test_language_switcher(self):
         # on mobile the plain language form is shown, baton submits it on change
         self.page.set_viewport_size({"width": 480, "height": 800})

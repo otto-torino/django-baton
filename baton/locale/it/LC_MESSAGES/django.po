@@ -191,3 +191,9 @@ msgstr "Il modello IA selezionato non ha potuto completare la richiesta. Riprova
 
 msgid "AI features are unavailable until the catalog can be retrieved. No model selection has been changed."
 msgstr "Le funzionalità IA non sono disponibili finché non sarà possibile recuperare il catalogo. I modelli selezionati non sono stati cambiati."
+
+msgid "Analytics"
+msgstr "Analytics"
+
+msgid "AI"
+msgstr "AI"

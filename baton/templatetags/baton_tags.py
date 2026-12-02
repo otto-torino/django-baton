@@ -6,6 +6,7 @@ import hmac
 import base64
 import hashlib
 from typing import Any
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import requests
 from decimal import Decimal
@@ -17,6 +18,7 @@ from django.utils.text import capfirst
 from django.conf import settings
 from django.core.exceptions import FieldDoesNotExist
 from django.utils.module_loading import import_string
+from django.utils.translation import gettext as _
 
 from baton.models import BatonTheme
 
@@ -197,6 +199,65 @@ def to_json(python_dict: Any) -> str:
     return json.dumps(python_dict)
 
 
+# Seconds the AI stats wait for the Baton AI service (AI["STATS_TIMEOUT"]).
+AI_STATS_TIMEOUT = 5
+
+# Height in pixels of the Plausible dashboard (ANALYTICS["HEIGHT"]): the
+# embed script of Plausible resizes it once loaded.
+PLAUSIBLE_HEIGHT = 1600
+
+
+def plausible_embed(url: str) -> tuple[str, str]:
+    """The shared link of a Plausible dashboard as an embed, and the script
+    that resizes it, served by the same Plausible (also a self-hosted one).
+
+    The theme is added in the browser, following the one of the admin.
+    """
+    parts = urlsplit(url)
+    query = [
+        (key, value)
+        for key, value in parse_qsl(parts.query, keep_blank_values=True)
+        if key not in ("embed", "theme")
+    ]
+    query.append(("embed", "true"))
+    embed_url = urlunsplit(parts._replace(query=urlencode(query)))
+    return embed_url, f"{parts.scheme}://{parts.netloc}/js/embed.host.js"
+
+
+@register.simple_tag
+def baton_dashboard_tabs() -> list[dict[str, Any]]:
+    """The tabs of the admin home, in their order: Analytics, with the
+    Plausible dashboard of ANALYTICS["PLAUSIBLE_URL"], and AI, with the stats of
+    Baton AI when its credentials are set and the AI["DASHBOARD_TEMPLATES"] of
+    the project. Empty when none is configured: the home lists the apps."""
+    tabs: list[dict[str, Any]] = []
+
+    analytics = get_config('ANALYTICS') or {}
+    plausible_url = analytics.get('PLAUSIBLE_URL')
+    if plausible_url:
+        embed_url, script_url = plausible_embed(plausible_url)
+        tabs.append({
+            'id': 'analytics',
+            'label': _('Analytics'),
+            'plausible_url': embed_url,
+            'plausible_script': script_url,
+            'height': int(analytics.get('HEIGHT') or PLAUSIBLE_HEIGHT),
+        })
+
+    ai_config = get_config('AI') or {}
+    templates = list(ai_config.get('DASHBOARD_TEMPLATES') or [])
+    stats = bool(get_config('BATON_CLIENT_ID') and get_config('BATON_CLIENT_SECRET'))
+    if stats or templates:
+        tabs.append({
+            'id': 'ai',
+            'label': _('AI'),
+            'stats': stats,
+            'templates': templates,
+        })
+
+    return tabs
+
+
 @register.inclusion_tag('baton/ai_stats.html', takes_context=True)
 def baton_ai_stats(context: Context) -> dict[str, Any]:
     user = context['user']
@@ -233,11 +294,12 @@ def baton_ai_stats(context: Context) -> dict[str, Any]:
         sig = base64.b64encode(h.digest()).decode()
 
         try:
+            # the stats render with the admin home: a slow service must not hold it
             response = requests.get(url_post, headers={
                 'X-Client-Id': client_id,
                 'X-Timestamp': ts,
                 'X-Signature': sig,
-            })
+            }, timeout=(get_config('AI') or {}).get('STATS_TIMEOUT', AI_STATS_TIMEOUT))
 
             status_code = response.status_code
             if status_code != 200:
