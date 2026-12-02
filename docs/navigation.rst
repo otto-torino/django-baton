@@ -4,7 +4,7 @@ Navigation
 Command palette
 ---------------
 
-Ctrl+K / Cmd+K, the search field of the header, or ``/`` where the page has no search of its own. It finds the pages of the menu and of the admin, "Add ..." for the models the user can add, the objects they changed lately, the pinned pages, your ``SEARCH_FIELD`` (see :doc:`configuration`), and commands (theme, sidebar, view site, change password, log out). Arrows to move, Enter to go.
+Ctrl+K / Cmd+K, the search field of the header, or ``/`` where the page has no search of its own. It finds the pages of the menu and of the admin, "Add ..." for the models the user can add, the objects they changed lately, the pinned pages, your ``SEARCH_FIELD`` (see :doc:`configuration`), and commands (theme, sidebar, view site, change password, keyboard shortcuts, log out). Arrows to move, Enter to go.
 
 .. image:: screenshots/palette-light.png
    :alt: The command palette
@@ -24,10 +24,28 @@ Sidebar
 
 The sidebar collapses to a rail of icons on wide screens, and becomes a drawer on small ones.
 
+Keyboard shortcuts
+------------------
+
+``?`` (or "Keyboard shortcuts" in the palette) lists them: Ctrl+K / Cmd+K for the palette, ``/`` for the search, Ctrl+S / Cmd+S in a form, the arrows on the tabs.
+
 Dashboard
 ---------
 
 A greeting, the apps as boxes with "Add" on their models, and your recent actions; a superuser sees everyone's, with who did them, and a link to the history.
+
+Widgets of your own go above the apps: put them in a template ``baton/dashboard.html`` of your project, in an app listed before ``baton`` in ``INSTALLED_APPS`` or in a directory of ``TEMPLATES['DIRS']``. It gets the context of the index (``request``, ``user``, ``app_list``), and can use Baton's components (see :doc:`themes`) and the stats of Baton AI (see :doc:`ai`):
+
+.. code-block:: django
+
+    {# templates/baton/dashboard.html #}
+    {% load baton_tags %}
+    {% baton_ai_stats %}
+    <div class="mb-6 grid gap-3 sm:grid-cols-3">
+      <div class="b-card p-4">...</div>
+    </div>
+
+The testapp has an example: the articles by status, and the stats of Baton AI for the superusers.
 
 Deletions
 ---------

@@ -311,14 +311,24 @@ The full list, with Baton's values, is in [`theme.css`](baton/static/baton/app/s
 
 ## <a name="navigation">🧭 Navigation</a>
 
-* **Command palette:** Ctrl+K / Cmd+K, the search field of the header, or `/` where the page has no search of its own. It finds the pages of the menu and of the admin, "Add …" for the models the user can add, the objects they changed lately, the pinned pages, your `SEARCH_FIELD`, and commands (theme, sidebar, view site, change password, log out). Arrows to move, Enter to go.
+* **Command palette:** Ctrl+K / Cmd+K, the search field of the header, or `/` where the page has no search of its own. It finds the pages of the menu and of the admin, "Add …" for the models the user can add, the objects they changed lately, the pinned pages, your `SEARCH_FIELD`, and commands (theme, sidebar, view site, change password, keyboard shortcuts, log out). Arrows to move, Enter to go.
 
     ![The command palette](docs/screenshots/palette-light.png)
 
 * **Breadcrumbs** in the header. Beside the model, a button switches between the models of its app; on a change form, beside the object, one switches between the objects of the model: the first 20, and a search with the `search_fields` of its admin.
 * **Pinned and recent pages:** the pin next to the title of a list or of a form keeps the page at the top of the sidebar; the last pages visited are there too. The browser keeps them, and shows them in the current language.
 * **Sidebar:** collapses to a rail of icons on wide screens, becomes a drawer on small ones.
-* **Dashboard:** a greeting, the apps as boxes with "Add" on their models, and your recent actions; a superuser sees everyone's, with who did them.
+* **Keyboard shortcuts:** `?` (or "Keyboard shortcuts" in the palette) lists them.
+* **Dashboard:** a greeting, the apps as boxes with "Add" on their models, and your recent actions; a superuser sees everyone's, with who did them. Widgets of your own go above the apps: put them in a template `baton/dashboard.html` of your project (in an app listed before `baton`, or in a directory of `TEMPLATES['DIRS']`). It gets the context of the index (`request`, `user`, `app_list`), and can use Baton's components and `{% baton_ai_stats %}`:
+
+    ```django
+    {# templates/baton/dashboard.html #}
+    {% load baton_tags %}
+    {% baton_ai_stats %}
+    <div class="mb-6 grid gap-3 sm:grid-cols-3">
+      <div class="b-card p-4">…</div>
+    </div>
+    ```
 * **Deletions:** the confirmation lists what goes with the object, as links: the links of a many-to-many relation show the object on the other side, the objects edited inline in another page link that page.
 * **History** (`HISTORY`): for the superusers, every action of every user in the admin, read only, filtered by user, app, model, kind of action and date, and searched by object, details or user. The button "History" on the list of a model and on the page of an app opens it filtered by them. It is the model `baton.History` (Django's log under Baton's name): add it to `MENU` as `{"type": "model", "name": "history", "app": "baton"}`.
 
@@ -445,7 +455,7 @@ class CategoryAdmin(BatonSortableMixin, admin.ModelAdmin):  # the mixin first
 
 ## <a name="change-form">📝 Change Form</a>
 
-The form: the fieldsets as boxes with their title and description above, the labels above the fields, the save bar at the bottom (Ctrl+S / Cmd+S saves and continues), the first field with an error focused.
+The form: the fieldsets as boxes with their title and description above, the labels above the fields, the save bar at the bottom (Ctrl+S / Cmd+S saves and continues). After a failed save, the fields with an error are listed below the error note, each a link to its tab or inline row, and the first one is focused.
 
 ![A change form with tabs](docs/screenshots/changeform-light.png)
 
@@ -528,7 +538,7 @@ BATON = {
 }
 ```
 
-A field with `spellcheck="false"` never gets the correction. The models (`baton.ai.AIModels`) can also come from a function: `"MODELS": "myapp.ai.models_config"`. Errors and empty answers show as toasts.
+A field with `spellcheck="false"` never gets the correction. The models (`baton.ai.AIModels`) can also come from a function: `"MODELS": "myapp.ai.models_config"`, or from the catalog of the service with `"DYNAMIC_MODELS": True`. A model that cannot be used stays chosen: a warning below the title of the page says so, and only its feature is off. Errors and empty answers show as toasts.
 
 **Rich text editors** take part through an editor adapter. [django-editor-js](https://github.com/otto-torino/django-editor-js) (`dj-editor-js`) brings its own and works out of the box: it is the editor we recommend. For others (TinyMCE, CKEditor…), an adapter in a static file loaded by the `Media` of the admin registers with `Baton.AI.registerEditorAdapter({...})`.
 

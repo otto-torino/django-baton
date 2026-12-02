@@ -9,7 +9,8 @@ project may have to act on. It grows with the rewrite.
 
 - Django 6.1 or later, and so Python 3.12 or later: Baton 6 overrides the
   admin templates, and follows the markup of Django 6.1. Projects on an older
-  Django stay on Baton 5.
+  Django stay on Baton 5: pin it, `django-baton<6`, or an upgrade of Baton
+  would upgrade Django too.
 
 ## Templates
 
@@ -176,6 +177,8 @@ project may have to act on. It grows with the rewrite.
 - The save bar is sticky at the bottom (`CHANGEFORM_FIXED_SUBMIT_ROW`) and
   shows when the form has unsaved changes; Ctrl+S / Cmd+S saves and continues.
 - `onTabChanged` gets `{ tabId, panel }`; `onTabsReady` gets `{ tabs }`.
+- After a failed save, the fields with an error are listed below Django's
+  error note (`.baton-error-summary`), each a link to its tab or inline row.
 
 ## Header
 
@@ -197,7 +200,7 @@ project may have to act on. It grows with the rewrite.
 - Ctrl+K / Cmd+K (or the search field of the header) opens a command palette:
   the pages of the menu and of the admin, "Add …" for the models the user can
   add, the objects they changed lately (the admin log), and commands (theme,
-  sidebar, view site, change password, log out). `/` opens it too, where the
+  sidebar, view site, change password, keyboard shortcuts, log out). `/` opens it too, where the
   page has no search of its own.
 - `SEARCH_FIELD` no longer adds a search box to the sidebar: its results show
   in the palette, under "Search results", with its `label` beside them. The
@@ -234,6 +237,14 @@ project may have to act on. It grows with the rewrite.
   headings.
 
 ## Dashboard and secondary pages
+
+- Widgets of a project go above the apps of the dashboard, in its own
+  `templates/baton/dashboard.html` (empty in Baton), instead of an override of
+  `admin/index.html`.
+- `{% baton_ai_stats %}` is drawn by the server: a chart in svg, the requests
+  and the cost of each feature, the models. It loads no chart.js from a CDN
+  and needs no script; it asks `BATON_AI_API_BASE_PATH` for the stats, with a
+  timeout. Put it in `baton/dashboard.html`.
 
 - The dashboard greets the user, under the `INDEX_TITLE`, and shows the apps
   as boxes (`admin/app_list.html`, used by the index of each app too): each
@@ -329,6 +340,10 @@ project may have to act on. It grows with the rewrite.
     getWidget: widget,
   })
   ```
+- The warnings about the models that cannot be used (Baton 5.13) are drawn by
+  `admin/base.html`, below the title of the page: a project that added
+  `{% baton_ai_warnings %}` to the `messages` block of its
+  `admin/base_site.html` removes it, or they show twice.
 - `Baton.AI.editorFields` is computed on each read, so editors that start
   after Baton are seen too.
 - The AI image input (`BatonAiImageField`) has no inline style or script: the

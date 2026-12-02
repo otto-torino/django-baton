@@ -1,7 +1,7 @@
 Change Form
 ===========
 
-The form: the fieldsets as boxes with their title and description above, the labels above the fields, the save bar at the bottom (Ctrl+S / Cmd+S saves and continues), the first field with an error focused.
+The form: the fieldsets as boxes with their title and description above, the labels above the fields, the save bar at the bottom (Ctrl+S / Cmd+S saves and continues). After a failed save, the fields with an error are listed below the error note, each a link to its tab or inline row, and the first one is focused.
 
 .. image:: screenshots/changeform-light.png
    :alt: A change form with tabs

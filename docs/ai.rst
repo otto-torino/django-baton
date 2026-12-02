@@ -306,12 +306,14 @@ With this configuration, one (the number of targets) button will appear near the
 Stats
 -----
 
-Baton provides a new widget which can be used to display stats about AI usage. Just include it in your admin index template::
+``{% baton_ai_stats %}`` shows the use of Baton AI in the last 15 days: the credit left, the cost of each day as a chart, the requests and the cost of each feature, and the models in use. Put it in the widgets of the dashboard, ``templates/baton/dashboard.html`` of your project (see :doc:`navigation`):
+
+.. code-block:: django
 
     {% load baton_tags %}
     {% baton_ai_stats %}
 
-.. image:: images/baton-ai-stats.png
+The server asks the service for the stats (``BATON_AI_API_BASE_PATH``) each time the page is drawn, and draws the chart itself: the widget loads no script. Show it to the users who should see the costs, e.g. ``{% if user.is_superuser %}{% baton_ai_stats %}{% endif %}``.
 
 Rich Text Editors
 -----------------
