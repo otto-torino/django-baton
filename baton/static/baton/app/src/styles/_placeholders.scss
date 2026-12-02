@@ -1124,17 +1124,25 @@ body.menu-collapsed:not(.menu-mobile) {
 .change-form #content form.baton-fixed-submit-row {
   margin-bottom: 100px !important;
 
+  // aligned to the content column: col-lg-9 next to the col-lg-3 menu, col-xl-10 next to the col-xl-2 menu
   @include media-breakpoint-up(lg) {
     .submit-row {
       background: var(--bs-baton-changeform-submit-row-bg);
       border-radius: 0 6px 0 0;
       bottom: 0;
-      left: 16.66666667%;
+      left: 25%;
       padding: 1rem 2rem;
       position: fixed;
       transition: padding 0.2s linear;
-      width: 83.33333333%;
+      width: 75%;
       z-index: 1000;
+    }
+  }
+
+  @include media-breakpoint-up(xl) {
+    .submit-row {
+      left: 16.66666667%;
+      width: 83.33333333%;
     }
   }
 }
