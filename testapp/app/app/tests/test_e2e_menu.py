@@ -1,3 +1,5 @@
+from django.conf import settings
+from django.test import override_settings
 from playwright.sync_api import expect
 
 from .utils import PlaywrightTestCase
@@ -109,3 +111,59 @@ class TestBatonMenu(PlaywrightTestCase):
             root_voices.nth(3).locator("span.has-children").inner_text(),
             "construction\nTOOLS",
         )
+
+
+class TestBatonMenuSearchField(PlaywrightTestCase):
+    def setUp(self):
+        super().setUp()
+        self.login()
+        self.wait_baton_ready()
+
+    def search(self, text):
+        field = self.page.locator(".search-field-tool input")
+        field.fill(text)
+        field.press("End")  # the search starts on keyup
+        return self.page.locator("#admin-search-datalist .datalist-option")
+
+    def test_results(self):
+        page = self.page
+        options = self.search("sinner")
+        expect(options).to_have_count(1)
+        option = options.first
+        self.assertIn("selected", option.get_attribute("class").split())
+        expect(option.locator("a")).to_have_text("Jannik Sinner's year edit")
+        expect(option.locator("i.material-symbols-outlined")).to_have_text("edit")
+        url = option.get_attribute("data-url")
+        self.assertRegex(url, r"^/admin/news/news/\d+/change$")
+        expect(option.locator("a")).to_have_attribute("href", url)
+
+        # enter goes to the selected result
+        page.locator(".search-field-tool input").press("Enter")
+        page.wait_for_url(f"**{url}/")
+
+    def test_click_icon(self):
+        page = self.page
+        options = self.search("sinner")
+        url = options.first.get_attribute("data-url")
+        # the icon box has no height for playwright, though it is drawn
+        options.first.locator("i").dispatch_event("click")
+        page.wait_for_url(f"**{url}/")
+
+    def test_results_are_text(self):
+        from news.models import News
+
+        label = "<img src=x id=injected>'\""
+        news = News.objects.get(title_en="Glen Hansard")
+        News.objects.filter(pk=news.pk).update(title_en=label)
+        options = self.search("<img")
+        expect(options).to_have_count(1)
+        expect(options.first.locator("a")).to_have_text(label + " edit")
+        expect(self.page.locator("#injected")).to_have_count(0)
+
+
+@override_settings(BATON={**settings.BATON, "SEARCH_FIELD": {"url": "/admin/search/"}})
+class TestBatonMenuSearchFieldDefaultLabel(PlaywrightTestCase):
+    def test_placeholder(self):
+        self.login()
+        self.wait_baton_ready()
+        expect(self.page.locator(".search-field-tool input")).to_have_attribute("placeholder", "Search")
