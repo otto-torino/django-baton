@@ -121,6 +121,8 @@ Baton adds the nonce to its scripts and styles, including the styles injected at
 
 ``style-src-attr`` allows the ``style`` attributes set by Baton and by the Django admin.
 
+The Analytics tab of the admin home embeds Plausible: add its origin to ``frame-src`` and ``script-src``, e.g. ``"frame-src": [CSP.SELF, "https://plausible.io"]``.
+
 Third party apps written for `django-csp <https://django-csp.readthedocs.io/>`_ look for the nonce in ``request.csp_nonce`` (django-admin-rangefilter, for instance) and render an empty one with Django's policy. A small middleware, placed after ``ContentSecurityPolicyMiddleware``, exposes it there too: ::
 
     from django.middleware.csp import get_nonce

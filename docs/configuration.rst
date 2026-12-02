@@ -51,6 +51,10 @@ This is an example of configuration::
             'ENABLE_IMAGE_GENERATION': True,
             'CORRECTION_SELECTORS': ["textarea", "input[type=text]:not(.vDateField):not([name=username]):not([name*=subject_location])"],
             'CORRECTIONS_MODEL': AIModels.BATON_GPT_4O,
+            'DASHBOARD_TEMPLATES': ['myapp/admin/ai_status.html'],
+        },
+        'ANALYTICS': {
+            'PLAUSIBLE_URL': os.getenv('PLAUSIBLE_URL'),
         },
         'MENU': (
             { 'type': 'title', 'label': 'main', 'apps': ('auth', ) },
@@ -369,6 +373,32 @@ Summarizations, image vision and generation
 These functionalities area described in detail in the Baton AI section.
 
 Image generation is on by default near every ``BatonAiImageField``: set ``'ENABLE_IMAGE_GENERATION': False`` in the ``AI`` settings to turn it off.
+
+The templates of ``'DASHBOARD_TEMPLATES'`` are shown in the AI tab of the admin home, after the stats, with the context of the page: see the Analytics section below.
+
+Analytics
+---------
+
+The admin home shows tabs in place of the list of the apps, which the menu already offers:
+
+- **Analytics**, with the `Plausible <https://plausible.io>`_ dashboard of ``ANALYTICS['PLAUSIBLE_URL']``, its shared link (*Site settings → Visibility → Shared links*);
+- **AI**, with the stats of Baton AI when ``BATON_CLIENT_ID`` and ``BATON_CLIENT_SECRET`` are set, followed by the templates of ``AI['DASHBOARD_TEMPLATES']``. ::
+
+    BATON = {
+        # ...
+        'ANALYTICS': {
+            'PLAUSIBLE_URL': os.getenv('PLAUSIBLE_URL'),  # https://plausible.io/share/example.com?auth=...
+            'HEIGHT': 1600,  # optional, px
+        },
+    }
+
+Keep the shared link in the environment, out of the repository: whoever has it sees the stats. Baton embeds the dashboard following the light or dark theme of the admin, and loads the script that resizes it from the same Plausible, also a self-hosted one. ``HEIGHT`` is the height of the dashboard before that script resizes it.
+
+Every staff member sees the tabs; with a single tab the bar is not shown, and the address keeps the open tab (``/admin/#ai``). Without tabs, and in the page of an app, the home lists the apps as usual. A project overriding ``admin/index.html`` keeps its own home: remove the override to get the tabs.
+
+Under a Content Security Policy add the origin of Plausible to ``frame-src`` and ``script-src``.
+
+**Default**: None
 
 Menu
 ----

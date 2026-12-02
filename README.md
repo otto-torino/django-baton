@@ -170,7 +170,7 @@ Baton leverages Bootstrap 5 for styling and responsiveness, Google Material Symb
 
 ### Content Security Policy
 
-With Django >= 6.0 the admin can run under a nonce based [Content Security Policy](https://docs.djangoproject.com/en/stable/ref/csp/): enable `django.middleware.csp.ContentSecurityPolicyMiddleware` and the `django.template.context_processors.csp` context processor, and allow `CSP.NONCE` in `script-src` and `style-src`. Baton puts the nonce on its scripts and styles, the ones `baton.min.js` injects included. If you override `admin/base_site.html`, add `{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}` to the `<script>` and `<style>` tags you write there. See the [customization docs](docs/customization.rst) for a complete policy, and for the apps written for django-csp.
+With Django >= 6.0 the admin can run under a nonce based [Content Security Policy](https://docs.djangoproject.com/en/stable/ref/csp/): enable `django.middleware.csp.ContentSecurityPolicyMiddleware` and the `django.template.context_processors.csp` context processor, and allow `CSP.NONCE` in `script-src` and `style-src`. Baton puts the nonce on its scripts and styles, the ones `baton.min.js` injects included. If you override `admin/base_site.html`, add `{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}` to the `<script>` and `<style>` tags you write there. See the [customization docs](docs/customization.rst) for a complete policy, and for the apps written for django-csp. The [Analytics tab](#dashboard-tabs) embeds Plausible: add its origin to `frame-src` and `script-src`.
 
 ## ⚙️ <a name="configuration">Configuration</a>
 
@@ -219,6 +219,10 @@ BATON = {
             "input[type=text]:not(.vDateField):not([name=username]):not([name*=subject_location])"
         ],
         "CORRECTIONS_MODEL": AIModels.BATON_GPT_4O,
+        'DASHBOARD_TEMPLATES': ['myapp/admin/ai_status.html'], # More content in the AI tab of the home
+    },
+    'ANALYTICS': {
+        'PLAUSIBLE_URL': os.getenv('PLAUSIBLE_URL'), # The shared link of a Plausible dashboard
     },
     'MENU': (
         { 'type': 'title', 'label': 'Main Navigation', 'apps': ('auth', ), 'icon': 'apps'},
@@ -270,6 +274,7 @@ BATON = {
 * `FORCE_THEME` (Default: `None`): `'light'` or `'dark'` to force theme.
 * `BATON_CLIENT_ID`, `BATON_CLIENT_SECRET`: Subscription keys for AI features from [baton.sqrt64.it](https://baton.sqrt64.it).
 * `IMAGE_PREVIEW_WIDTH` (Default: `200`): Width (px) for `BatonAiImageField` preview.
+* `ANALYTICS` (Default: `None`): The Analytics tab of the admin home, see [Dashboard tabs](#dashboard-tabs).
 
 ### <a name="ai-configuration">AI Configuration</a>
 
@@ -552,7 +557,7 @@ Generate `alt` text for images.
 
 ### Stats Widget
 
-Display a widget showing AI feature usage statistics on your admin dashboard. Add the following to your admin index template (typically `admin/index.html` that you override):
+With `BATON_CLIENT_ID` and `BATON_CLIENT_SECRET` set, the AI tab of the admin home shows the usage of the AI features in the last 15 days, see [Dashboard tabs](#dashboard-tabs). The widget can also be placed in a template of your own:
 
 ```django
 {% load baton_tags %}
@@ -560,7 +565,31 @@ Display a widget showing AI feature usage statistics on your admin dashboard. Ad
 {% baton_ai_stats %}
 ```
 
+The stats wait for the Baton AI service up to `AI['STATS_TIMEOUT']` seconds (default `5`).
+
 ![Baton AI Stats Widget](docs/images/baton-ai-stats.png)
+
+### <a name="dashboard-tabs">Dashboard tabs</a>
+
+The admin home can show tabs in place of the list of the apps, which the menu already offers:
+
+* **Analytics**, with the [Plausible](https://plausible.io) dashboard of `ANALYTICS['PLAUSIBLE_URL']`: its shared link (*Site settings → Visibility → Shared links*), `https://plausible.io/share/example.com?auth=...`. Keep it out of the repository, in the environment: whoever has the link sees the stats. Baton embeds it, following the light or dark theme of the admin, and loads the script that resizes it from the same Plausible, also a self-hosted one. `ANALYTICS['HEIGHT']` (default `1600`) is its height in pixels before the script resizes it.
+* **AI**, with the stats of Baton AI when its credentials are set, followed by the templates of `AI['DASHBOARD_TEMPLATES']`, rendered with the context of the page: a place for the state of the services of the project.
+
+```python
+BATON = {
+    # ...
+    'ANALYTICS': {
+        'PLAUSIBLE_URL': os.getenv('PLAUSIBLE_URL'),
+    },
+    'AI': {
+        # ...
+        'DASHBOARD_TEMPLATES': ['myapp/admin/ai_status.html'],
+    },
+}
+```
+
+Every staff member sees the tabs; with a single tab the bar is not shown. The address keeps the open tab (`/admin/#ai`). Without tabs, and in the page of an app, the admin home lists the apps as usual. A project overriding `admin/index.html` keeps its own home: remove the override to get the tabs.
 
 ### Editor Adapters
 
