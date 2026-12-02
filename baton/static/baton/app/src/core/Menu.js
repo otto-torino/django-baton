@@ -219,7 +219,7 @@ const Menu = {
       class: 'form-control',
       type: 'text',
       list: 'admin-search-datalist',
-      placeholder: this.searchField.label || this.t('search'),
+      placeholder: this.searchField.label || this.t.get('search'),
     })
     const dataList = $('<div />', { id: 'admin-search-datalist' }).on('mouseover', (e) => {
       if ($(e.target).hasClass('datalist-option') || $(e.target).parent('.datalist-option').length) {
