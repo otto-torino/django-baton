@@ -34,18 +34,36 @@ Dashboard
 
 A greeting, the apps as boxes with "Add" on their models, and your recent actions; a superuser sees everyone's, with who did them, and a link to the history.
 
-Widgets of your own go above the apps: put them in a template ``baton/dashboard.html`` of your project, in an app listed before ``baton`` in ``INSTALLED_APPS`` or in a directory of ``TEMPLATES['DIRS']``. It gets the context of the index (``request``, ``user``, ``app_list``), and can use Baton's components (see :doc:`themes`) and the stats of Baton AI (see :doc:`ai`):
+Widgets of your own go above the apps: put them in a template ``baton/dashboard.html`` of your project, in an app listed before ``baton`` in ``INSTALLED_APPS`` or in a directory of ``TEMPLATES['DIRS']``. It gets the context of the index (``request``, ``user``, ``app_list``), and can use Baton's components (see :doc:`themes`):
 
 .. code-block:: django
 
     {# templates/baton/dashboard.html #}
-    {% load baton_tags %}
-    {% baton_ai_stats %}
     <div class="mb-6 grid gap-3 sm:grid-cols-3">
       <div class="b-card p-4">...</div>
     </div>
 
-The testapp has an example: the articles by status, and the stats of Baton AI for the superusers.
+The testapp has an example: the articles by status.
+
+Analytics and AI tabs
+~~~~~~~~~~~~~~~~~~~~~
+
+Configured, two tabs take the place of the apps on the dashboard (the sidebar lists them anyway), for all the staff. One alone shows without the bar of the tabs; with none the dashboard shows the apps.
+
+- **Analytics:** a shared dashboard of `Plausible <https://plausible.io>`_, from the link of its sharing, in the theme of the admin. The link holds a token (``auth``): keep it in the environment. A Plausible of your own works too: Baton loads ``/js/embed.host.js`` from the host of the link. ``HEIGHT`` is the height of the frame, 1600 pixels by default.
+- **AI:** the use of Baton AI (``{% baton_ai_stats %}``, see :doc:`ai`), when its credentials are set, and under it the templates of your project in ``AI['DASHBOARD_TEMPLATES']``, drawn with the context of the request. The tab loads when it opens, from the view ``baton-ai-dashboard`` (staff only), so the dashboard does not wait for Baton AI. The scripts in its templates do not run: put them in static files, as controllers (see :doc:`javascript`).
+
+.. code-block:: python
+
+    BATON = {
+        "ANALYTICS": {"PLAUSIBLE_URL": os.getenv("PLAUSIBLE_URL")},
+        "AI": {
+            # ...
+            "DASHBOARD_TEMPLATES": ["search/admin/semantic_search_status.html"],
+        },
+    }
+
+The open tab is in the address (``#analytics``, ``#ai``), so a reload keeps it.
 
 Deletions
 ---------

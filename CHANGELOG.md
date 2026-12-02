@@ -2,6 +2,10 @@
 
 The notes of each release of django-baton. The releases before 5.13.2 are on [GitHub](https://github.com/otto-torino/django-baton/releases).
 
+## Unreleased
+
+- **Dashboard tabs:** Analytics, a shared dashboard of Plausible (`BATON['ANALYTICS']['PLAUSIBLE_URL']`) in the theme of the admin, and AI, the use of Baton AI with the templates of the project (`BATON['AI']['DASHBOARD_TEMPLATES']`), loaded when the tab opens. Configured, they take the place of the apps on the dashboard, for all the staff: no more copies of `admin/index.html`.
+
 ## 6.0.0b1 (2026-12-02)
 
 The first beta of Baton 6, a rewrite of the admin UI. Try it on a staging copy of your project and tell us what breaks: the stable 6.0 follows once the beta has had some use.

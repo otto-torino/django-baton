@@ -244,7 +244,13 @@ project may have to act on. It grows with the rewrite.
 - `{% baton_ai_stats %}` is drawn by the server: a chart in svg, the requests
   and the cost of each feature, the models. It loads no chart.js from a CDN
   and needs no script; it asks `BATON_AI_API_BASE_PATH` for the stats, with a
-  timeout. Put it in `baton/dashboard.html`.
+  timeout. The AI tab of the dashboard shows it, see below.
+- The copies of `admin/index.html` that showed Plausible and
+  `{% baton_ai_stats %}` go: `BATON['ANALYTICS']['PLAUSIBLE_URL']` (the link
+  of the sharing, from the environment) gives the Analytics tab, the Baton AI
+  credentials the AI tab, with the templates of the project in
+  `BATON['AI']['DASHBOARD_TEMPLATES']`. The tabs take the place of the apps.
+  With a CSP, allow the host of Plausible in `frame-src` and `script-src`.
 
 - The dashboard greets the user, under the `INDEX_TITLE`, and shows the apps
   as boxes (`admin/app_list.html`, used by the index of each app too): each

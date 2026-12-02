@@ -36,6 +36,8 @@ Baton reads the ``BATON`` dictionary of the settings. Every key is optional.
         "BATON_CLIENT_ID": os.getenv("BATON_CLIENT_ID"),
         "BATON_CLIENT_SECRET": os.getenv("BATON_CLIENT_SECRET"),
         "AI": {...},  # see Baton AI
+        # the Analytics tab of the dashboard
+        "ANALYTICS": {"PLAUSIBLE_URL": os.getenv("PLAUSIBLE_URL")},
     }
 
 .. list-table::
@@ -108,6 +110,9 @@ Baton reads the ``BATON`` dictionary of the settings. Every key is optional.
    * - ``BATON_CLIENT_ID``, ``BATON_CLIENT_SECRET``, ``AI``
      - ``None``
      - Baton AI, see :doc:`ai`.
+   * - ``ANALYTICS``
+     - ``None``
+     - The Analytics tab of the dashboard: ``PLAUSIBLE_URL``, the link of a shared dashboard of Plausible, and ``HEIGHT``, of its frame in pixels (1600). See :doc:`navigation`.
 
 Menu
 ----

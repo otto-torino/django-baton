@@ -184,6 +184,7 @@ BATON = {
 | `SEARCH_FIELD` | `None` | A search of your own in the command palette, see [Search Field](#search-field). |
 | `MENU` | the apps | The sidebar, see [Menu](#menu). |
 | `BATON_CLIENT_ID`, `BATON_CLIENT_SECRET`, `AI` | `None` | Baton AI, see [Baton AI](#baton-ai). |
+| `ANALYTICS` | `None` | The Analytics tab of the dashboard: `{"PLAUSIBLE_URL": "https://plausible.io/share/<site>?auth=<token>", "HEIGHT": 1600}`, see the Dashboard in [Navigation](#navigation). |
 
 ### <a name="menu">Menu</a>
 
@@ -319,15 +320,23 @@ The full list, with Baton's values, is in [`theme.css`](baton/static/baton/app/s
 * **Pinned and recent pages:** the pin next to the title of a list or of a form keeps the page at the top of the sidebar; the last pages visited are there too. The browser keeps them, and shows them in the current language.
 * **Sidebar:** collapses to a rail of icons on wide screens, becomes a drawer on small ones.
 * **Keyboard shortcuts:** `?` (or "Keyboard shortcuts" in the palette) lists them.
-* **Dashboard:** a greeting, the apps as boxes with "Add" on their models, and your recent actions; a superuser sees everyone's, with who did them. Widgets of your own go above the apps: put them in a template `baton/dashboard.html` of your project (in an app listed before `baton`, or in a directory of `TEMPLATES['DIRS']`). It gets the context of the index (`request`, `user`, `app_list`), and can use Baton's components and `{% baton_ai_stats %}`:
+* **Dashboard:** a greeting, the apps as boxes with "Add" on their models, and your recent actions; a superuser sees everyone's, with who did them. Widgets of your own go above the apps: put them in a template `baton/dashboard.html` of your project (in an app listed before `baton`, or in a directory of `TEMPLATES['DIRS']`). It gets the context of the index (`request`, `user`, `app_list`), and can use Baton's components:
 
     ```django
     {# templates/baton/dashboard.html #}
-    {% load baton_tags %}
-    {% baton_ai_stats %}
     <div class="mb-6 grid gap-3 sm:grid-cols-3">
       <div class="b-card p-4">…</div>
     </div>
+    ```
+* **Analytics and AI tabs:** configured, they take the place of the apps on the dashboard (the sidebar lists them anyway), for all the staff; one alone shows without the bar of the tabs, none leaves the apps.
+    * **Analytics:** a shared dashboard of [Plausible](https://plausible.io), from the link of its sharing (`ANALYTICS["PLAUSIBLE_URL"]`, also of a Plausible of your own; keep its `auth` out of the code, in the environment), in the theme of the admin. `ANALYTICS["HEIGHT"]` is the height of its frame, 1600 pixels by default.
+    * **AI:** the use of Baton AI (`{% baton_ai_stats %}`), when its credentials are set, and under it the templates of your project in `AI["DASHBOARD_TEMPLATES"]`, drawn with the context of the request. The tab loads when it opens, so the dashboard does not wait for Baton AI; the scripts in its templates do not run.
+
+    ```python
+    BATON = {
+        "ANALYTICS": {"PLAUSIBLE_URL": os.getenv("PLAUSIBLE_URL")},
+        "AI": {..., "DASHBOARD_TEMPLATES": ["search/admin/semantic_search_status.html"]},
+    }
     ```
 * **Deletions:** the confirmation lists what goes with the object, as links: the links of a many-to-many relation show the object on the other side, the objects edited inline in another page link that page.
 * **History** (`HISTORY`): for the superusers, every action of every user in the admin, read only, filtered by user, app, model, kind of action and date, and searched by object, details or user. The button "History" on the list of a model and on the page of an app opens it filtered by them. It is the model `baton.History` (Django's log under Baton's name): add it to `MENU` as `{"type": "model", "name": "history", "app": "baton"}`.
@@ -595,7 +604,7 @@ Baton is translated in Italian, Spanish and Persian; the strings of its JS are t
 
 ## <a name="content-security-policy">🔒 Content Security Policy</a>
 
-Baton runs under a nonce based [Content Security Policy](https://docs.djangoproject.com/en/stable/ref/csp/): enable `django.middleware.csp.ContentSecurityPolicyMiddleware` and the `django.template.context_processors.csp` context processor, and allow `CSP.NONCE` in `script-src` and `style-src`. Baton puts the nonce on its scripts and styles; in your templates add `{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}` to the `<script>` and `<style>` you write, or better load files. See the [CSP docs](docs/csp.rst) for a complete policy.
+Baton runs under a nonce based [Content Security Policy](https://docs.djangoproject.com/en/stable/ref/csp/): enable `django.middleware.csp.ContentSecurityPolicyMiddleware` and the `django.template.context_processors.csp` context processor, and allow `CSP.NONCE` in `script-src` and `style-src`. Baton puts the nonce on its scripts and styles; in your templates add `{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}` to the `<script>` and `<style>` you write, or better load files. With the Analytics tab of the dashboard, allow the host of Plausible in `frame-src` and `script-src`. See the [CSP docs](docs/csp.rst) for a complete policy.
 
 ## <a name="tests">🧪 Tests</a>
 
