@@ -33,10 +33,6 @@ msgstr ""
 msgid "Accounts"
 msgstr "Account"
 
-#: models.py:10
-msgid "avatar"
-msgstr "avatar"
-
 #: models.py:14
 msgid "user"
 msgstr ""

@@ -150,7 +150,6 @@ BATON = {
     "MESSAGES_TOASTS": ["error"],
     "LOGIN_SPLASH": "/static/img/login-splash.jpg",
     "FORCE_THEME": None,
-    "AVATAR": "myapp.users.avatar_url",
     "HISTORY": True,
     "THEME": {"ACCENT": "#8250df", "RADIUS": "large"},
     "SEARCH_FIELD": {"label": "Search contents", "url": "/admin/search/"},
@@ -180,7 +179,6 @@ BATON = {
 | `MESSAGES_TOASTS` | `False` | The admin messages as toasts: `True` for all, or their levels (`["warning", "error"]`). |
 | `LOGIN_SPLASH` | `None` | An image filling the left half of the login on wide screens. |
 | `FORCE_THEME` | `None` | `"light"` or `"dark"`: no choice of the theme for the users. |
-| `AVATAR` | `None` | A callable (or its dotted path) `user -> url or None`: the avatar of the user in the header, else their initial. Baton keeps no avatar itself. |
 | `HISTORY` | `True` | The history of every action in the admin, by every user (Django's log), for the superusers: a page of Baton ("History") with filters by user, model, action and date, and everyone's recent actions on the dashboard. `False`: no such page. |
 | `THEME` | `None` | The theme of the admin, see [Themes](#themes). |
 | `SEARCH_FIELD` | `None` | A search of your own in the command palette, see [Search Field](#search-field). |

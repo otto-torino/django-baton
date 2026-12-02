@@ -37,7 +37,7 @@ A complete policy
     }
 
 - ``style-src-attr`` allows the ``style`` attributes that the Django admin and some widgets write in their markup.
-- ``img-src`` allows ``data:`` images, which Baton's styles use for some small icons and Baton AI for the images it generates, and ``https:`` images, such as the avatars given by ``AVATAR``: restrict the latter to your hosts if you can.
+- ``img-src`` allows ``data:`` images, which Baton's styles use for some small icons and Baton AI for the images it generates, and ``https:`` images: restrict the latter to your hosts if you can.
 - Baton's icons are inline svg and its fonts are the ones of the system: the policy needs no other host for Baton.
 
 Your templates

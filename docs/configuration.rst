@@ -28,7 +28,6 @@ Baton reads the ``BATON`` dictionary of the settings. Every key is optional.
         "MESSAGES_TOASTS": ["error"],
         "LOGIN_SPLASH": "/static/img/login-splash.jpg",
         "FORCE_THEME": None,
-        "AVATAR": "myapp.users.avatar_url",
         "HISTORY": True,
         "THEME": {"ACCENT": "#8250df", "RADIUS": "large"},
         "SEARCH_FIELD": {"label": "Search contents", "url": "/admin/search/"},
@@ -94,9 +93,6 @@ Baton reads the ``BATON`` dictionary of the settings. Every key is optional.
    * - ``FORCE_THEME``
      - ``None``
      - ``"light"`` or ``"dark"``: no choice of the theme for the users.
-   * - ``AVATAR``
-     - ``None``
-     - A callable (or its dotted path) ``user -> url or None``: the avatar of the user in the header, else their initial. Baton keeps no avatar itself.
    * - ``HISTORY``
      - ``True``
      - The history of every action in the admin, by every user (Django's log), for the superusers, see :doc:`navigation`. ``False``: no such page.

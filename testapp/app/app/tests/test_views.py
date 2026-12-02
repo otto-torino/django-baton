@@ -275,25 +275,6 @@ class TestBatonBooleans(TestCase):
         self.assertNotContains(response, "icon-yes.svg")
 
 
-class TestBatonAvatar(TestCase):
-    """The avatar of the user in the header, from BATON['AVATAR'] (the testapp: app.models.avatar_url)."""
-
-    def setUp(self):
-        self.user = User.objects.create_superuser("super", "super@otto.to.it", "super")
-        self.client.login(username="super", password="super")
-
-    def test_the_initial_without_an_avatar(self):
-        response = self.client.get("/admin/", follow=True)
-        self.assertNotContains(response, '<img src="/media/avatars/')
-        self.assertContains(response, 'class="baton-avatar size-8 cursor-pointer')
-
-    def test_the_avatar_of_the_user(self):
-        self.user.avatar.name = "avatars/super.png"
-        self.user.save()
-        response = self.client.get("/admin/", follow=True)
-        self.assertContains(response, '<img src="/media/avatars/super.png" alt="">')
-
-
 class TestBatonHistory(TestCase):
     """The history of every action of the admin (baton.History, BatonLogEntryAdmin), for the superusers."""
 

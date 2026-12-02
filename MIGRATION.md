@@ -52,7 +52,8 @@ project may have to act on. It grows with the rewrite.
   now only sets the default, until the user chooses.
 - `MENU_TITLE` is gone: the sections of the menu have their own titles.
 - `COLLAPSABLE_USER_AREA`, `GRAVATAR_ENABLED` and `GRAVATAR_DEFAULT_IMG` are
-  gone: the avatar shows the initial of the user.
+  gone, with the view `baton-gravatar-json` (`/baton/gravatar/`): the avatar
+  shows the initial of the user.
 - `MENU` voices: the icons are Lucide names (Material ones of Baton 5 are
   mapped where possible). A top-level voice without an icon gets one by its
   type. `GetAppListJsonView` still returns the menu as JSON, built by
@@ -190,15 +191,6 @@ project may have to act on. It grows with the rewrite.
   `{% baton_object_switcher %}` in `admin/base.html`.
 - A model voice of `MENU` without a `label` takes the name of the model (its
   `verbose_name_plural`, translated).
-
-## Avatar
-
-- The header shows the avatar of the user when the project gives it:
-  `BATON['AVATAR']`, a callable (or its dotted path) user -> url of an image,
-  or None; else, as without it, their initial. Baton keeps no avatar itself
-  (the testapp has a custom user with an avatar field, `app.models.avatar_url`).
-  `GRAVATAR_ENABLED` and `GRAVATAR_DEFAULT_IMG` are gone, with the view
-  `baton-gravatar-json` (`/baton/gravatar/`).
 
 ## Command palette
 

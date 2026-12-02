@@ -7,8 +7,7 @@ from .models import User
 
 @admin.register(User)
 class UserAdmin(DjangoUserAdmin):
-    # the fieldsets of Django's admin of the users, the avatar with the personal
-    # info, each in a tab of Baton
+    # the fieldsets of Django's admin of the users, each in a tab of Baton
     fieldsets = (
         (
             _("Account"),
@@ -22,7 +21,7 @@ class UserAdmin(DjangoUserAdmin):
                 ),
             },
         ),
-        (_("Personal info"), {"fields": ("avatar", "first_name", "last_name", "email"), "classes": ("tab-fs-personal",)}),
+        (_("Personal info"), {"fields": ("first_name", "last_name", "email"), "classes": ("tab-fs-personal",)}),
         (
             _("Permissions"),
             {

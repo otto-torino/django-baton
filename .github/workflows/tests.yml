@@ -91,5 +91,5 @@ jobs:
         app.tests.test_e2e_model_switcher
         app.tests.test_e2e_cl_actions
         app.tests.test_e2e_dates
-        app.tests.test_e2e_avatar
+        app.tests.test_e2e_users
         app.tests.test_e2e_tinymce

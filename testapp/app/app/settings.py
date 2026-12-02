@@ -166,8 +166,6 @@ BATON = {
     "MENU_ALWAYS_COLLAPSED": False,
     "MESSAGES_TOASTS": True,
     "FORCE_THEME": None,
-    # the avatar of the user of the testapp (app.models.User)
-    "AVATAR": "app.models.avatar_url",
     "LOGIN_SPLASH": "/static/app/bg.jpg",
     "SEARCH_FIELD": {
         "label": _("Search news"),
@@ -180,7 +178,7 @@ BATON = {
             "apps": ("auth", "app", "baton"),
             "default_open": True,
             "icon": "settings",
-            # the users of the testapp (app.User, with an avatar) and the groups of
+            # the users of the testapp (app.User) and the groups of
             # Django, with the names of the models, translated by Django
             "children": [
                 {"type": "model", "name": "user", "app": "app", "icon": "user"},
@@ -246,7 +244,7 @@ USE_L10N = True
 USE_TZ = True
 LANGUAGE_CODE = "en-us"
 
-# Django's user with an avatar
+# Django's user, as a custom user of the testapp
 AUTH_USER_MODEL = "app.User"
 
 MODELTRANSLATION_DEFAULT_LANGUAGE = "en"
