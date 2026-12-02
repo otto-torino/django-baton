@@ -1,6 +1,6 @@
 # Baton 6 – modernizzazione completa di UI/UX dell'admin
 
-Branch: `ui-modernization` (già creato da `master` @ 6ef20b77). **Solo locale: niente push, niente upstream.**
+Branch: `ui-modernization` (creato da `master` @ 6ef20b77, con `master` unito fino alla 5.13.2). **Solo locale: niente push, niente upstream.**
 Commit per fase, messaggi di una sola riga senza body e senza trailer; il bundle compilato va in commit separati `chore(dist): …` come oggi.
 
 ## Contesto
@@ -34,6 +34,16 @@ Obiettivo: una nuova major (Baton 6) con lo stile di **GitHub** (il design syste
 **Ordine di esecuzione** (aggiornato il 2026-11-27): l'admin deve restare usabile a ogni passo, quindi dopo la Fase 0 vengono prima le pagine di lavoro, poi la navigazione: 0 → 3 (changelist) → 4 (changeform e inline) → 1 (shell e navigazione) → 2 (command palette) → 5 → 6 → 7.
 
 Stato (2026-12-01): Fasi 0–7 completate (Baton 6 richiede Django 6.1): traduzioni (it, es, fa), accessibilità (contrasto AA, ARIA, RTL), BatonTheme strutturato con anteprima, selettori di modelli e oggetti nei breadcrumbs, README e docs riscritti per Baton 6 con screenshot nuovi.
+
+Stato (2026-12-02): pronta la **6.0.0b1** (solo locale, nessun tag). Dopo le fasi: `master` (5.13.0–5.13.2) unito nel branch, con il catalogo dei modelli di Baton AI portato nella nuova UI (avvisi sotto il titolo lato server, pulsanti nascosti per le funzionalità senza modello); riepilogo dei campi con errori nel changeform; elenco delle scorciatoie con `?`; widget del progetto nella dashboard (`baton/dashboard.html`); `{% baton_ai_stats %}` riscritto lato server (svg, niente chart.js da CDN).
+
+**Rimandato dopo la 6.0** (deciso il 2026-12-02):
+- indice laterale delle sezioni con scrollspy nel changeform: si sovrappone alle tab; semmai da valutare come layout automatico per i form lunghi *senza* tab;
+- scelta della densità nella toolbar della changelist: la densità è già nel tema (`BatonTheme`, `BATON['THEME']['DENSITY']`);
+- `g` + lettera per i preferiti: poco scopribile, la palette copre lo stesso bisogno;
+- pagina "styleguide" nella testapp: serve solo allo sviluppo.
+
+**Due versioni in parallelo:** al merge della 6 su `master`, un branch `5.x` dal tag 5.13.2 per la manutenzione della 5 (tag 5.13.x da lì); i fix comuni vanno fatti su entrambi (cherry-pick per il Python, a mano per JS e template).
 
 ### Fase 0 – Fondamenta
 - Vite + Tailwind v4 in `baton/static/baton/app/` (rimozione di webpack, sass, babel, bootstrap, jquery, style-loader dal `package.json`; ESLint flat config aggiornato). Dev server Vite con lo stesso flusso di `npm run dev` (Vite + `runserver`).
