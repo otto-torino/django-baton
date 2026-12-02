@@ -11,7 +11,7 @@ REPO_URL = "http://github.com/otto-torino/django-baton"
 
 setup(
     name="django-baton",
-    version="5.13.2",
+    version="6.0.0b1",
     packages=["baton", "baton.autodiscover", "baton.templatetags"],
     include_package_data=True,
     package_data={"baton": ["py.typed"]},
@@ -29,7 +29,7 @@ setup(
     ],
     python_requires=">=3.12",
     classifiers=[
-        "Development Status :: 5 - Production/Stable",
+        "Development Status :: 4 - Beta",
         "Environment :: Web Environment",
         "Framework :: Django",
         "Intended Audience :: Developers",
