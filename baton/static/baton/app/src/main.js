@@ -30,6 +30,7 @@ import './controllers/inlines'
 import './controllers/messages'
 import './controllers/image-input'
 import './controllers/theme-field'
+import './controllers/dashboard'
 import { placeSwitchers } from './controllers/switcher'
 import { palette } from './controllers/palette'
 

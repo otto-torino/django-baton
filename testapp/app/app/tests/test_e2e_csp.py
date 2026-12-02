@@ -85,6 +85,23 @@ class TestBatonCsp(PlaywrightTestCase):
                     frame.evaluate("window.__cspViolations || []"), [], f"{path} {frame.url}"
                 )
 
+    def test_the_tabs_of_the_dashboard(self):
+        # Plausible: its iframe and its script, from the host the policy allows
+        from django.utils.csp import CSP
+
+        from .test_e2e_index import UNREACHABLE_PLAUSIBLE
+        from .test_views import WITH_TABS
+
+        plausible = "http://127.0.0.1:9"
+        policy = csp_settings()["SECURE_CSP"]
+        policy = {**policy, "script-src": [*policy["script-src"], plausible], "frame-src": [CSP.SELF, plausible]}
+        with self.settings(SECURE_CSP=policy, BATON={**WITH_TABS, "ANALYTICS": UNREACHABLE_PLAUSIBLE}):
+            self.login("/admin/")
+            self.wait_baton_ready()
+            self.page.locator(".baton-dashboard-tabs [role=tab]").nth(1).click()
+            self.page.wait_for_selector("#ai-dashboard-example-title")
+            self.assertEqual(self.page.evaluate("window.__cspViolations"), [])
+
     def test_the_theme_form_previews_under_the_policy(self):
         # the extra CSS goes in a <style> with the nonce: its new text applies
         self.login("/admin/baton/batontheme/add/")

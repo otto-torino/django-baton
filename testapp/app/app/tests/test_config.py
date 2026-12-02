@@ -9,6 +9,7 @@ class TestBatonConfig(TestCase):
         self.assertEqual(default_config["CONFIRM_UNSAVED_CHANGES"], True)
         self.assertEqual(default_config["SHOW_MULTIPART_UPLOADING"], True)
         self.assertEqual(default_config["ENABLE_IMAGES_PREVIEW"], True)
+        self.assertIsNone(default_config["ANALYTICS"])
 
     def test_get_config(self):
         self.assertIn('alt="Baton Test App"', get_config("SITE_HEADER"))

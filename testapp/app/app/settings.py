@@ -151,6 +151,8 @@ BATON = {
         "ENABLE_TRANSLATIONS": True,
         "ENABLE_CORRECTIONS": True,
     },
+    # the Analytics tab of the dashboard: the link of a shared dashboard of Plausible
+    "ANALYTICS": {"PLAUSIBLE_URL": os.getenv("PLAUSIBLE_URL")},
     # the logo of Baton, one for each theme; the alt names the site
     "SITE_HEADER": '<img class="baton-logo-light" src="/static/baton/img/logo_dark.png" alt="Baton Test App">'
     '<img class="baton-logo-dark" src="/static/baton/img/logo.png" alt="Baton Test App">',

@@ -1,8 +1,12 @@
+from django.test import override_settings
 from playwright.sync_api import expect
 
+from .test_views import WITHOUT_TABS
 from .utils import PlaywrightTestCase
 
 
+# the apps on the dashboard: without its tabs, whatever the environment gives
+@override_settings(BATON=WITHOUT_TABS)
 class TestBatonPages(PlaywrightTestCase):
     viewport = {"width": 1400, "height": 900}
 

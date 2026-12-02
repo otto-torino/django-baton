@@ -415,3 +415,81 @@ class TestBatonInputFilter(TestCase):
         self.assertContains(response, '<input type="hidden" name="o" value="1">', html=False)
         self.assertContains(response, '<input type="hidden" name="_popup" value="1">', html=False)
         self.assertContains(response, '<input type="hidden" name="_to_field" value="id">', html=False)
+
+
+ANALYTICS = {"PLAUSIBLE_URL": "https://plausible.io/share/example.com?auth=token&theme=dark"}
+WITHOUT_TABS = {**settings.BATON, "BATON_CLIENT_ID": None, "BATON_CLIENT_SECRET": None, "ANALYTICS": None}
+WITH_TABS = {
+    **WITHOUT_TABS,
+    "ANALYTICS": ANALYTICS,
+    "AI": {**settings.BATON["AI"], "DASHBOARD_TEMPLATES": ["baton/ai_dashboard_example.html"]},
+}
+
+
+class TestBatonDashboardTabs(TestCase):
+    """The tabs Analytics and AI of the dashboard in place of the apps (baton/dashboard.py)."""
+
+    def setUp(self):
+        User.objects.create_user("staff", email="staff@otto.to.it", password="staff", is_staff=True)
+        User.objects.create_user("user", email="user@otto.to.it", password="user")
+
+    def test_the_embed_of_plausible(self):
+        from baton.dashboard import plausible_embed
+
+        url, script = plausible_embed("https://stats.example.com/share/site.it?auth=x&theme=dark&embed=false")
+        # the theme comes from the page, the embed is on
+        self.assertEqual(url, "https://stats.example.com/share/site.it?auth=x&embed=true")
+        self.assertEqual(script, "https://stats.example.com/js/embed.host.js")
+
+    def test_the_tabs_configured(self):
+        from baton.dashboard import dashboard_tabs
+
+        with self.settings(BATON=WITHOUT_TABS):
+            self.assertEqual(dashboard_tabs(), [])
+        with self.settings(BATON={**WITHOUT_TABS, "ANALYTICS": ANALYTICS}):
+            self.assertEqual([tab["id"] for tab in dashboard_tabs()], ["analytics"])
+            self.assertEqual(dashboard_tabs()[0]["height"], 1600)
+        with self.settings(BATON={**WITHOUT_TABS, "BATON_CLIENT_ID": "id", "BATON_CLIENT_SECRET": "secret"}):
+            self.assertEqual([tab["id"] for tab in dashboard_tabs()], ["ai"])
+        with self.settings(BATON=WITH_TABS):
+            self.assertEqual([tab["id"] for tab in dashboard_tabs()], ["analytics", "ai"])
+
+    def test_the_tabs_take_the_place_of_the_apps(self):
+        User.objects.create_superuser("super", "super@otto.to.it", "super")
+        self.client.login(username="super", password="super")
+        with self.settings(BATON=WITH_TABS):
+            response = self.client.get("/admin/", follow=True)
+            self.assertContains(response, 'role="tablist"')
+            self.assertContains(response, 'data-baton-plausible="https://plausible.io/share/example.com?auth=token&amp;embed=true"')
+            self.assertContains(response, '<script async src="https://plausible.io/js/embed.host.js"')
+            self.assertContains(response, f'data-baton-src="{reverse("baton-ai-dashboard")}"')
+            self.assertNotContains(response, "b-app-card")
+            # the index of an app keeps its apps
+            response = self.client.get("/admin/news/", follow=True)
+            self.assertNotContains(response, "baton-dashboard-tabs")
+        with self.settings(BATON=WITHOUT_TABS):
+            response = self.client.get("/admin/", follow=True)
+            self.assertNotContains(response, "baton-dashboard-tabs")
+            self.assertContains(response, "b-app-card")
+
+    def test_a_tab_alone_has_no_bar(self):
+        self.client.login(username="staff", password="staff")
+        with self.settings(BATON={**WITHOUT_TABS, "ANALYTICS": ANALYTICS}):
+            response = self.client.get("/admin/", follow=True)
+            self.assertContains(response, "baton-dashboard-tabs")
+            self.assertNotContains(response, 'role="tablist"')
+            self.assertContains(response, 'data-baton-controller="dashboard"')
+
+    def test_the_ai_tab(self):
+        url = reverse("baton-ai-dashboard")
+        with self.settings(BATON=WITH_TABS):
+            # only for the staff
+            self.assertRedirects(self.client.get(url), f"/en/admin/login/?next={url}")
+            self.client.login(username="user", password="user")
+            self.assertRedirects(self.client.get(url), f"/en/admin/login/?next={url}")
+            self.client.login(username="staff", password="staff")
+            response = self.client.get(url)
+            # the templates of the project, with the context of the request; without credentials no stats
+            self.assertContains(response, 'id="ai-dashboard-example-title"')
+            self.assertContains(response, "staff")
+            self.assertNotContains(response, "baton-ai-stats")

@@ -21,6 +21,7 @@ from django.utils.module_loading import import_string
 
 
 from ..config import DEFAULT_CORRECTION_SELECTORS, get_config
+from ..dashboard import ai_credentials_configured, dashboard_tabs
 from ..ai import AIModels
 from ..ai_catalog import configured_models, model_status
 from ..i18n import js_catalog
@@ -295,6 +296,13 @@ def baton_ai_warnings(context: Context) -> dict[str, Any]:
 
 
 @register.simple_tag
+def baton_dashboard_tabs() -> list[dict[str, Any]]:
+    """The tabs of the dashboard in place of the apps (baton/dashboard.py):
+    Analytics and AI, when they are configured; none, the apps."""
+    return dashboard_tabs()
+
+
+@register.simple_tag
 def baton_ai_credentials_configured() -> bool:
     """Whether the Baton AI credentials are set.
 
@@ -302,7 +310,7 @@ def baton_ai_credentials_configured() -> bool:
     change form only when this is true, so their buttons do not show up when the
     AI cannot be reached, consistently with translations and corrections.
     """
-    return bool(get_config('BATON_CLIENT_ID') and get_config('BATON_CLIENT_SECRET'))
+    return ai_credentials_configured()
 
 
 @register.simple_tag(takes_context=True)

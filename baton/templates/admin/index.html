@@ -28,8 +28,13 @@ Extends Django's own dashboard: a greeting, the apps as boxes
 {% block content %}
 <div id="content-main" class="app-list">
   {# the widgets of the project, above the apps: its own templates/baton/dashboard.html #}
-  {% if not app_label %}{% include "baton/dashboard.html" %}{% endif %}
-  {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+  {% if not app_label %}{% include "baton/dashboard.html" %}{% baton_dashboard_tabs as tabs %}{% endif %}
+  {# the tabs Analytics and AI, when configured, in place of the apps (baton/dashboard.py) #}
+  {% if tabs %}
+    {% include "baton/dashboard_tabs.html" %}
+  {% else %}
+    {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+  {% endif %}
 </div>
 {% endblock %}
 

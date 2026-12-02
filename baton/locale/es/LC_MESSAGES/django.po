@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-baton\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 14:32+0100\n"
+"POT-Creation-Date: 2026-12-02 15:02+0100\n"
 "PO-Revision-Date: 2026-11-30 12:00+0100\n"
 "Last-Translator: \n"
 "Language-Team: es\n"
@@ -83,36 +83,36 @@ msgstr "Objeto"
 msgid "Details"
 msgstr "Detalles"
 
-#: ai_catalog.py:17 templatetags/baton_tags.py:360
-#: templatetags/baton_tags.py:434
+#: ai_catalog.py:17 templatetags/baton_tags.py:368
+#: templatetags/baton_tags.py:442
 msgid "Translations"
 msgstr "Traducciones"
 
-#: ai_catalog.py:18 templatetags/baton_tags.py:361
-#: templatetags/baton_tags.py:434
+#: ai_catalog.py:18 templatetags/baton_tags.py:369
+#: templatetags/baton_tags.py:442
 msgid "Summaries"
 msgstr "Resúmenes"
 
-#: ai_catalog.py:19 templatetags/baton_tags.py:362
-#: templatetags/baton_tags.py:434
+#: ai_catalog.py:19 templatetags/baton_tags.py:370
+#: templatetags/baton_tags.py:442
 msgid "Corrections"
 msgstr "Correcciones"
 
-#: ai_catalog.py:20 templatetags/baton_tags.py:363
-#: templatetags/baton_tags.py:435
+#: ai_catalog.py:20 templatetags/baton_tags.py:371
+#: templatetags/baton_tags.py:443
 msgid "Image alt texts"
 msgstr "Textos alternativos de las imágenes"
 
-#: ai_catalog.py:21 i18n.py:102 templatetags/baton_tags.py:435
+#: ai_catalog.py:21 i18n.py:102 templatetags/baton_tags.py:443
 msgid "Tag suggestions"
 msgstr "Sugerencias de etiquetas"
 
-#: ai_catalog.py:22 templatetags/baton_tags.py:364
-#: templatetags/baton_tags.py:435
+#: ai_catalog.py:22 templatetags/baton_tags.py:372
+#: templatetags/baton_tags.py:443
 msgid "Image generation"
 msgstr "Generación de imágenes"
 
-#: ai_catalog.py:99 templatetags/baton_tags.py:385
+#: ai_catalog.py:99 templatetags/baton_tags.py:393
 msgid "Baton AI credentials are not configured."
 msgstr "Las credenciales de Baton IA no están configuradas."
 
@@ -146,6 +146,14 @@ msgstr ""
 msgid "Site administration"
 msgstr "Sitio administrativo"
 
+#: dashboard.py:51
+msgid "Analytics"
+msgstr "Analítica"
+
+#: dashboard.py:60
+msgid "AI"
+msgstr "IA"
+
 #: deletion.py:91
 #, python-format
 msgid "Link to %(model)s"
@@ -177,7 +185,7 @@ msgstr "Cancelar"
 msgid "Confirm"
 msgstr "Confirmar"
 
-#: i18n.py:16
+#: i18n.py:16 templates/baton/dashboard_tabs.html:26
 msgid "Loading…"
 msgstr "Cargando…"
 
@@ -1014,39 +1022,39 @@ msgstr "¡Buenas tardes, %(name)s!"
 msgid "Good evening, %(name)s!"
 msgstr "¡Buenas noches, %(name)s!"
 
-#: templates/admin/index.html:40
+#: templates/admin/index.html:45
 msgid "Recent actions"
 msgstr "Acciones recientes"
 
-#: templates/admin/index.html:43
+#: templates/admin/index.html:48
 msgid "All actions"
 msgstr "Todas las acciones"
 
-#: templates/admin/index.html:46
+#: templates/admin/index.html:51
 msgid "My actions"
 msgstr "Mis acciones"
 
-#: templates/admin/index.html:50
+#: templates/admin/index.html:55
 msgid "None available"
 msgstr "Ninguno disponible"
 
-#: templates/admin/index.html:55
+#: templates/admin/index.html:60
 msgid "Added:"
 msgstr "Agregado:"
 
-#: templates/admin/index.html:55
+#: templates/admin/index.html:60
 msgid "Changed:"
 msgstr "Modificado:"
 
-#: templates/admin/index.html:55
+#: templates/admin/index.html:60
 msgid "Deleted:"
 msgstr "Eliminado:"
 
-#: templates/admin/index.html:62
+#: templates/admin/index.html:67
 msgid "Unknown content"
 msgstr "Contenido desconocido"
 
-#: templates/admin/index.html:69
+#: templates/admin/index.html:74
 msgid "View the whole history"
 msgstr "Ver todo el historial"
 
@@ -1243,6 +1251,14 @@ msgstr "Solicitudes"
 msgid "Cost"
 msgstr "Coste"
 
+#: templates/baton/dashboard_tabs.html:10
+msgid "Dashboard"
+msgstr "Panel"
+
+#: templates/baton/dashboard_tabs.html:25
+msgid "The tab could not be loaded."
+msgstr "No se pudo cargar la pestaña."
+
 #: templates/baton/filters/input_filter.html:8
 msgid "type and press enter..."
 msgstr "escribe y pulsa intro…"
@@ -1322,7 +1338,7 @@ msgstr "Cambiar mi contraseña"
 msgid "Unknown"
 msgstr "Desconocido"
 
-#: templatetags/baton_tags.py:392 templatetags/baton_tags.py:395
+#: templatetags/baton_tags.py:400 templatetags/baton_tags.py:403
 msgid "The statistics of Baton AI are not available."
 msgstr "Las estadísticas de Baton IA no están disponibles."
 
@@ -1340,7 +1356,7 @@ msgid "Enter a list of font families, e.g. Inter, sans-serif."
 msgstr ""
 "Introduce una lista de familias tipográficas, por ejemplo Inter, sans-serif."
 
-#: views.py:92
+#: views.py:94
 msgid ""
 "The selected AI model could not complete the request. Retry later. No other "
 "model was used."

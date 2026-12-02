@@ -10,7 +10,8 @@ from typing import Any
 
 import requests
 from django.db.models import Model, QuerySet
-from django.http import HttpRequest, JsonResponse
+from django.http import HttpRequest, HttpResponse, JsonResponse
+from django.shortcuts import render
 from django.http.response import HttpResponseBase
 from django.apps import apps
 from django.contrib.admin import ModelAdmin, site
@@ -27,6 +28,7 @@ from django.utils.translation import gettext as _
 
 from .ai_catalog import AIModelUnavailable, get_model_catalog, model_problem
 from .config import get_config
+from .dashboard import ai_credentials_configured, ai_dashboard_templates
 from .menu import MenuBuilder
 from .switcher import object_choices
 
@@ -102,6 +104,22 @@ class GetAppListJsonView(View):
 
     def get(self, request: HttpRequest) -> JsonResponse:
         return JsonResponse(MenuBuilder(request).build(), safe=False)
+
+
+class AIDashboardView(View):
+    """The AI tab of the dashboard, loaded when it opens (baton/dashboard.py):
+    the use of Baton AI, when its credentials are set, and the templates of the
+    project in BATON['AI']['DASHBOARD_TEMPLATES'], with the context of the request."""
+
+    @method_decorator(staff_member_required)
+    def dispatch(self, *args: Any, **kwargs: Any) -> HttpResponseBase:
+        return super().dispatch(*args, **kwargs)
+
+    def get(self, request: HttpRequest) -> HttpResponse:
+        return render(request, "baton/ai_dashboard.html", {
+            "ai_ready": ai_credentials_configured(),
+            "templates": ai_dashboard_templates(),
+        })
 
 
 class ObjectSwitchView(View):
