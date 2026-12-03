@@ -14,13 +14,13 @@
     <p class="m-0 flex items-start gap-2 px-4 py-3 text-sm text-fg-muted">{% baton_icon "triangle-alert" "mt-0.5 size-4 shrink-0 text-warning" %}{{ error }}</p>
   {% else %}
     <div class="grid gap-6 p-4 lg:grid-cols-2">
-      <figure class="m-0">
+      <figure class="m-0 flex flex-col">
         <figcaption class="mb-2 flex items-baseline justify-between gap-2 text-xs text-fg-muted">
           <span>{% blocktranslate count days=days|length %}Cost per day, last {{ days }} day{% plural %}Cost per day, last {{ days }} days{% endblocktranslate %}</span>
           <span class="tabular-nums">{% translate 'Total' %} € {{ total }}</span>
         </figcaption>
         {% if not calls %}<p class="m-0 mb-2 text-sm text-fg-muted">{% translate 'No requests in these days.' %}</p>{% endif %}
-        <svg class="baton-ai-stats-chart{% if calls %} h-32{% else %} h-8{% endif %} w-full" viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="{% translate 'Cost per day' %}">
+        <svg class="baton-ai-stats-chart{% if calls %} h-32 lg:min-h-32 lg:flex-1{% else %} h-8{% endif %} w-full" viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="{% translate 'Cost per day' %}">
           <line x1="0" y1="100" x2="300" y2="100" class="baton-ai-stats-axis" />
           {% for day in days %}
             <rect x="{{ day.x|stringformat:'s' }}" y="{{ day.y|stringformat:'s' }}" width="{{ day.width|stringformat:'s' }}" height="{{ day.height|stringformat:'s' }}" rx="1" class="baton-ai-stats-bar">
