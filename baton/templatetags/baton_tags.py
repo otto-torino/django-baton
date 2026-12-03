@@ -246,7 +246,9 @@ def baton_config() -> dict[str, Any]:
             "tagSuggestionsModel": ai_models.get('TAG_SUGGESTIONS_MODEL', AIModels.BATON_GPT_4O_MINI),
             "enableTranslations": ai_config.get('ENABLE_TRANSLATIONS', False) if (get_config('BATON_CLIENT_ID') and get_config('BATON_CLIENT_SECRET')) else False,
             "enableCorrections": ai_config.get('ENABLE_CORRECTIONS', False) if (get_config('BATON_CLIENT_ID') and get_config('BATON_CLIENT_SECRET')) else False,
-            "enableImageGeneration": ai_config.get('ENABLE_IMAGE_GENERATION', True),
+            "enableImageGeneration": ai_config.get('ENABLE_IMAGE_GENERATION', True) if (get_config('BATON_CLIENT_ID') and get_config('BATON_CLIENT_SECRET')) else False,
+            # the credentials are set: without them no AI button is shown
+            "ready": bool(get_config('BATON_CLIENT_ID') and get_config('BATON_CLIENT_SECRET')),
             "correctionSelectors": ai_config.get('CORRECTION_SELECTORS', DEFAULT_CORRECTION_SELECTORS),
             "translateApiUrl": reverse('baton-translate'),
             "summarizeApiUrl": reverse('baton-summarize'),

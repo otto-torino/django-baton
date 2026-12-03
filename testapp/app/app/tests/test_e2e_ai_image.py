@@ -10,6 +10,11 @@ from playwright.sync_api import expect
 from .utils import PlaywrightTestCase
 
 
+# the buttons need the credentials of Baton AI (never used: the requests are routed)
+CREDENTIALS = {"BATON_CLIENT_ID": "e2e", "BATON_CLIENT_SECRET": "e2e"}
+
+
+@override_settings(BATON={**settings.BATON, **CREDENTIALS})
 class TestBatonAiImageInput(PlaywrightTestCase):
     viewport = {"width": 1400, "height": 900}
 
@@ -134,7 +139,7 @@ class TestBatonAiImageInput(PlaywrightTestCase):
         expect(page.locator("dialog.baton-modal[open] .baton-modal-title")).to_have_text("Generate image from AI")
 
 
-@override_settings(BATON={**settings.BATON, "AI": {**settings.BATON["AI"], "ENABLE_IMAGE_GENERATION": False}})
+@override_settings(BATON={**settings.BATON, **CREDENTIALS, "AI": {**settings.BATON["AI"], "ENABLE_IMAGE_GENERATION": False}})
 class TestBatonAiImageInputWithoutGeneration(PlaywrightTestCase):
     viewport = {"width": 1400, "height": 900}
 
@@ -145,3 +150,17 @@ class TestBatonAiImageInputWithoutGeneration(PlaywrightTestCase):
         self.assertGreater(page.locator("input[data-baton-ai-image]").count(), 1)
         expect(page.locator('[id^="generate-image-"]')).to_have_count(0)
         expect(page.locator("#vision-button-id_image")).to_have_count(1)
+
+
+@override_settings(BATON={**settings.BATON, "BATON_CLIENT_ID": None, "BATON_CLIENT_SECRET": None})
+class TestBatonAiImageWithoutCredentials(PlaywrightTestCase):
+    viewport = {"width": 1400, "height": 900}
+
+    def test_no_ai_button_the_subject_still(self):
+        self.login("/admin/news/news/1/change/")
+        self.wait_baton_ready()
+        page = self.page
+        expect(page.locator("[id^=generate-image-]")).to_have_count(0)
+        expect(page.locator("[id^=vision-button-]")).to_have_count(0)
+        # the pin of the subject does not need Baton AI
+        expect(page.locator(".baton-subject-pin")).not_to_have_count(0)

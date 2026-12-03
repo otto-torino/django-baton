@@ -18,9 +18,10 @@ import { t } from '../core/i18n'
 
 controller('ai-image', (input, { config }) => {
   if (!AI.config) return
-  if (config.ai?.enableImageGeneration) AI.imageGenerationButton(input)
+  // without the credentials of Baton AI, no button (the subject pin still works)
+  if (config.ai?.ready && config.ai?.enableImageGeneration) AI.imageGenerationButton(input)
   const altField = input.getAttribute('alt_field')
-  if (altField) {
+  if (altField && config.ai?.ready) {
     AI.visionButton(input, {
       target: altField,
       chars: input.getAttribute('alt_chars'),
