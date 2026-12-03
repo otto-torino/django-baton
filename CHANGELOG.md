@@ -2,10 +2,6 @@
 
 The notes of each release of django-baton. The releases before 5.14.0 are on [GitHub](https://github.com/otto-torino/django-baton/releases).
 
-## Unreleased
-
-- **Dashboard tabs:** Analytics, a shared dashboard of Plausible (`BATON['ANALYTICS']['PLAUSIBLE_URL']`) in the theme of the admin, and AI, the use of Baton AI with the templates of the project (`BATON['AI']['DASHBOARD_TEMPLATES']`), loaded when the tab opens. Configured, they take the place of the apps on the dashboard, for all the staff: no more copies of `admin/index.html`.
-
 ## 6.0.0b1 (2026-12-02)
 
 The first beta of Baton 6, a rewrite of the admin UI. Try it on a staging copy of your project and tell us what breaks: the stable 6.0 follows once the beta has had some use.
@@ -23,9 +19,10 @@ pip install --pre "django-baton==6.0.0b1"
 - **A new design**, light and dark, drawn by the server: Baton now overrides Django's admin templates, styled with Tailwind, instead of rewriting the page with JavaScript after it loads. No more flash on load, no Bootstrap, no jQuery in Baton's code, no requests to Google (icons and fonts are local).
 - **Command palette** (Ctrl+K / Cmd+K): go to any page, add an object, reopen the ones you changed lately, switch theme; your `SEARCH_FIELD` results show here. `?` lists the keyboard shortcuts.
 - **Header and sidebar:** breadcrumbs in the header, with a switch between the models of an app and between the objects of a model; pinned and recent pages in the sidebar; the sidebar collapses to a rail of icons.
-- **Changelist:** the filters in a drawer, the active filters as chips, a bar for the bulk actions, sortable rows.
+- **Changelist:** the filters in a drawer, the active filters as chips, a bar for the bulk actions, sortable rows, the header of the columns in sight while the list scrolls.
 - **Change form:** fieldsets as boxes, the tabs rendered by the server (same classes as Baton 5), translated fields side by side (django-modeltranslation), a sticky save bar with unsaved changes and Ctrl+S / Cmd+S, the fields with an error listed as links after a failed save.
-- **Dashboard:** a greeting, the apps as boxes, the recent actions; your own widgets above the apps with a `baton/dashboard.html` template. `{% baton_ai_stats %}` is now drawn by the server, without chart.js.
+- **Dashboard:** a greeting, shortcuts (the pinned pages, and "Add …" for the models you added to lately), the apps as boxes, the recent actions; your own widgets above the apps with a `baton/dashboard.html` template. `{% baton_ai_stats %}` is now drawn by the server, without chart.js.
+- **Dashboard tabs** (as in 5.14): Analytics, a shared dashboard of Plausible (`BATON['ANALYTICS']['PLAUSIBLE_URL']`) in the theme of the admin, and AI, the use of Baton AI with the templates of the project (`BATON['AI']['DASHBOARD_TEMPLATES']`), loaded when the tab opens. Configured, they take the place of the apps.
 - **Themes:** `BatonTheme` and `BATON['THEME']` are structured (colors for light and dark, radius, density, font, extra CSS) with a live preview. Themes written for Baton 5 are deactivated by the migration: rewrite them with the new fields.
 - **History** (superusers): every action of every user in the admin, filterable, linked from each list and app.
 - **Baton AI:** the same features and Python API, on the new dialogs and toasts; rich text editors take part through editor adapters (django-editor-js brings its own). The model catalog of Baton 5.13 is included: a model that cannot be used stays chosen, with a warning, and only its feature is off.
