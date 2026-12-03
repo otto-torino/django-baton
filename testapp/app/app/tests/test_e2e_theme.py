@@ -85,6 +85,18 @@ class TestBatonTheme(PlaywrightTestCase):
         # no spell check on the fields that are not prose
         self.assertEqual(page.locator("#correct-id_accent").count(), 0)
 
+    def test_an_empty_color_shows_its_fallback(self):
+        page = self.page
+        page.goto(self.url("/admin/baton/batontheme/1/change/"))
+        self.wait_baton_ready()
+        # the dark primary of the fixture is empty: the swatch shows the color
+        # it falls back to (the placeholder), not the black of an empty picker
+        field = page.locator("#id_primary_dark")
+        self.assertEqual(field.input_value(), "")
+        placeholder = field.get_attribute("placeholder")
+        self.assertRegex(placeholder, r"^#[0-9a-f]{6}$")
+        self.assertEqual(page.locator("#id_primary_dark + .baton-color-picker").input_value(), placeholder)
+
     def test_the_preview_follows_light_and_dark(self):
         page = self.page
         page.goto(self.url("/admin/baton/batontheme/add/"))

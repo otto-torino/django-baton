@@ -74,8 +74,10 @@ controller('theme-field', (field) => {
   picker.className = 'baton-color-picker'
   picker.tabIndex = -1
   picker.setAttribute('aria-hidden', 'true')
+  // an empty field shows the color it falls back to, its placeholder, not black
   const sync = () => {
-    if (HEX6.test(field.value.trim())) picker.value = field.value.trim()
+    const value = field.value.trim() || field.placeholder.trim()
+    if (HEX6.test(value)) picker.value = value
   }
   sync()
   field.addEventListener('input', sync)
