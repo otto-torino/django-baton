@@ -6,7 +6,6 @@ import hmac
 import base64
 import hashlib
 from typing import Any
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import requests
 from decimal import Decimal
@@ -14,9 +13,10 @@ from django.urls import reverse
 from django import template
 from django.template import Context
 from django.utils.html import escapejs
-from django.utils.text import capfirst
+from django.utils.safestring import SafeString, mark_safe
+from django.utils.text import capfirst, slugify
 from django.conf import settings
-from django.core.exceptions import FieldDoesNotExist
+from django.core.exceptions import FieldDoesNotExist, ImproperlyConfigured
 from django.utils.module_loading import import_string
 from django.utils.translation import gettext as _
 
@@ -202,60 +202,55 @@ def to_json(python_dict: Any) -> str:
 # Seconds the AI stats wait for the Baton AI service (AI["STATS_TIMEOUT"]).
 AI_STATS_TIMEOUT = 5
 
-# Height in pixels of the Plausible dashboard (ANALYTICS["HEIGHT"]): the
-# embed script of Plausible resizes it once loaded.
-PLAUSIBLE_HEIGHT = 1600
-
-
-def plausible_embed(url: str) -> tuple[str, str]:
-    """The shared link of a Plausible dashboard as an embed, and the script
-    that resizes it, served by the same Plausible (also a self-hosted one).
-
-    The theme is added in the browser, following the one of the admin.
-    """
-    parts = urlsplit(url)
-    query = [
-        (key, value)
-        for key, value in parse_qsl(parts.query, keep_blank_values=True)
-        if key not in ("embed", "theme")
-    ]
-    query.append(("embed", "true"))
-    embed_url = urlunsplit(parts._replace(query=urlencode(query)))
-    return embed_url, f"{parts.scheme}://{parts.netloc}/js/embed.host.js"
+def baton_dashboard_tab_list() -> list[dict[str, Any]]:
+    """The tabs of the admin home, from BATON['DASHBOARD_TABS'], in their order:
+    each with its label and its content, a template of the project (with the
+    variables of its "context") or the apps ("apps": True). Baton has no tab of
+    its own. "icon" and "lazy" are for Baton 6: Baton 5 ignores them. Empty
+    when none is configured: the home lists the apps."""
+    tabs: list[dict[str, Any]] = []
+    ids: set[str] = set()
+    for index, tab in enumerate(get_config('DASHBOARD_TABS') or []):
+        if not isinstance(tab, dict) or not tab.get('label'):
+            raise ImproperlyConfigured(f"BATON['DASHBOARD_TABS'][{index}]: a tab needs a label.")
+        apps = bool(tab.get('apps'))
+        template_name = tab.get('template')
+        if apps == bool(template_name):
+            raise ImproperlyConfigured(
+                f"BATON['DASHBOARD_TABS'][{index}]: a tab shows either a template or the apps (\"apps\": True)."
+            )
+        label = str(tab['label'])
+        # unique, also when two labels give the same slug or none
+        base = slugify(label) or f'tab-{index + 1}'
+        tab_id, n = base, 2
+        while tab_id in ids:
+            tab_id, n = f'{base}-{n}', n + 1
+        ids.add(tab_id)
+        tabs.append({
+            'id': tab_id,
+            'label': label,
+            'template': template_name,
+            'apps': apps,
+            'context': dict(tab.get('context') or {}),
+        })
+    return tabs
 
 
 @register.simple_tag
 def baton_dashboard_tabs() -> list[dict[str, Any]]:
-    """The tabs of the admin home, in their order: Analytics, with the
-    Plausible dashboard of ANALYTICS["PLAUSIBLE_URL"], and AI, with the stats of
-    Baton AI when its credentials are set and the AI["DASHBOARD_TEMPLATES"] of
-    the project. Empty when none is configured: the home lists the apps."""
-    tabs: list[dict[str, Any]] = []
+    """The tabs of the admin home (BATON['DASHBOARD_TABS'])."""
+    return baton_dashboard_tab_list()
 
-    analytics = get_config('ANALYTICS') or {}
-    plausible_url = analytics.get('PLAUSIBLE_URL')
-    if plausible_url:
-        embed_url, script_url = plausible_embed(plausible_url)
-        tabs.append({
-            'id': 'analytics',
-            'label': _('Analytics'),
-            'plausible_url': embed_url,
-            'plausible_script': script_url,
-            'height': int(analytics.get('HEIGHT') or PLAUSIBLE_HEIGHT),
-        })
 
-    ai_config = get_config('AI') or {}
-    templates = list(ai_config.get('DASHBOARD_TEMPLATES') or [])
-    stats = bool(get_config('BATON_CLIENT_ID') and get_config('BATON_CLIENT_SECRET'))
-    if stats or templates:
-        tabs.append({
-            'id': 'ai',
-            'label': _('AI'),
-            'stats': stats,
-            'templates': templates,
-        })
-
-    return tabs
+@register.simple_tag(takes_context=True)
+def baton_dashboard_tab_content(context: Context, tab: dict[str, Any]) -> SafeString:
+    """The template of a tab of the admin home, with the context of the page
+    and the variables of the tab ("context")."""
+    if not tab.get('template') or context.template is None:
+        return mark_safe('')
+    template_obj = context.template.engine.get_template(tab['template'])
+    with context.push(**tab['context']):
+        return mark_safe(template_obj.render(context))
 
 
 @register.inclusion_tag('baton/ai_stats.html', takes_context=True)

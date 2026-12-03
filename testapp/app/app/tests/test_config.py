@@ -49,56 +49,45 @@ class TestRetiredAIModels(TestCase):
 
 
 class TestDashboardTabs(TestCase):
-    """The tabs of the admin home, from ANALYTICS and AI."""
+    """The tabs of the admin home, as the project declares them (BATON['DASHBOARD_TABS'])."""
 
-    def tabs(self, **baton):
+    def tabs(self, tabs):
         from django.conf import settings
         from django.test import override_settings
 
         from baton.templatetags.baton_tags import baton_dashboard_tabs
 
-        config = {
-            **settings.BATON,
-            "BATON_CLIENT_ID": None,
-            "BATON_CLIENT_SECRET": None,
-            **baton,
-        }
-        with override_settings(BATON=config):
+        with override_settings(BATON={**settings.BATON, "DASHBOARD_TABS": tabs}):
             return baton_dashboard_tabs()
 
     def test_no_tabs_by_default(self):
-        self.assertIsNone(default_config["ANALYTICS"])
-        self.assertEqual(self.tabs(), [])
+        self.assertIsNone(default_config["DASHBOARD_TABS"])
+        self.assertEqual(self.tabs(None), [])
+        self.assertEqual(self.tabs([]), [])
 
-    def test_analytics_embeds_the_shared_link(self):
-        (tab,) = self.tabs(ANALYTICS={"PLAUSIBLE_URL": "https://plausible.io/share/example.com?auth=abc"})
+    def test_the_tabs_of_the_project_in_their_order(self):
+        tabs = self.tabs([
+            {"label": "Overview", "template": "app/dashboard_example.html", "context": {"message": "Hi."}},
+            {"label": "Applications", "apps": True},
+            # icon and lazy are for Baton 6
+            {"label": "AI", "icon": "sparkles", "template": "app/dashboard_example.html", "lazy": True},
+        ])
+        self.assertEqual([tab["label"] for tab in tabs], ["Overview", "Applications", "AI"])
+        self.assertEqual([tab["id"] for tab in tabs], ["overview", "applications", "ai"])
+        self.assertEqual([tab["apps"] for tab in tabs], [False, True, False])
+        self.assertEqual(tabs[0]["context"], {"message": "Hi."})
 
-        self.assertEqual(tab["id"], "analytics")
-        self.assertEqual(tab["plausible_url"], "https://plausible.io/share/example.com?auth=abc&embed=true")
-        self.assertEqual(tab["plausible_script"], "https://plausible.io/js/embed.host.js")
-        self.assertEqual(tab["height"], 1600)
+    def test_the_ids_are_unique(self):
+        tabs = self.tabs([
+            {"label": "Stats", "template": "a.html"},
+            {"label": "Stats", "template": "b.html"},
+            {"label": "✨", "template": "c.html"},
+        ])
+        self.assertEqual([tab["id"] for tab in tabs], ["stats", "stats-2", "tab-3"])
 
-    def test_a_self_hosted_plausible_serves_its_own_script(self):
-        (tab,) = self.tabs(
-            ANALYTICS={"PLAUSIBLE_URL": "https://stats.example.com/share/site?auth=x&embed=false&theme=dark", "HEIGHT": 900}
-        )
+    def test_a_tab_needs_a_label_and_one_content(self):
+        from django.core.exceptions import ImproperlyConfigured
 
-        # embed and theme are Baton's: the theme follows the admin
-        self.assertEqual(tab["plausible_url"], "https://stats.example.com/share/site?auth=x&embed=true")
-        self.assertEqual(tab["plausible_script"], "https://stats.example.com/js/embed.host.js")
-        self.assertEqual(tab["height"], 900)
-
-    def test_ai_with_the_credentials_or_the_templates_of_the_project(self):
-        (tab,) = self.tabs(BATON_CLIENT_ID="id", BATON_CLIENT_SECRET="secret")
-        self.assertEqual((tab["id"], tab["stats"], tab["templates"]), ("ai", True, []))
-
-        (tab,) = self.tabs(AI={"DASHBOARD_TEMPLATES": ["app/dashboard_ai.html"]})
-        self.assertEqual((tab["id"], tab["stats"], tab["templates"]), ("ai", False, ["app/dashboard_ai.html"]))
-
-    def test_analytics_comes_first(self):
-        tabs = self.tabs(
-            ANALYTICS={"PLAUSIBLE_URL": "https://plausible.io/share/example.com?auth=abc"},
-            BATON_CLIENT_ID="id",
-            BATON_CLIENT_SECRET="secret",
-        )
-        self.assertEqual([tab["id"] for tab in tabs], ["analytics", "ai"])
+        for tab in ({"template": "a.html"}, {"label": "Nothing"}, {"label": "Both", "template": "a.html", "apps": True}):
+            with self.subTest(tab=tab), self.assertRaises(ImproperlyConfigured):
+                self.tabs([tab])

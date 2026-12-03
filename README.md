@@ -23,7 +23,8 @@ Experience the features of Django Baton firsthand. Login with user `demo` and pa
 
 ## 📣 What's New?
 
-* **Baton 5.14:** Analytics and AI [tabs on the admin home](#dashboard-tabs); toasts above the submit row, the non-urgent ones going away on their own.
+* **Baton 5.15:** [Tabs of your own on the admin home](#dashboard-tabs), with your labels and templates.
+* **Baton 5.14:** toasts above the submit row, the non-urgent ones going away on their own.
 * **Baton 5.13:** [Dynamic model catalog](#dynamic-model-catalog) for Baton AI, with the models configured on the service.
 * **Baton 5.12:** [Drag-and-drop ordering of the changelist rows](#sortable-changelist) with `BatonSortableMixin`, and `Baton.notify` for a toast after the page has loaded.
 * **Baton 5.10 – 5.11:** Stacked and tabular inlines with a menu of actions and drag-and-drop ordering, stacked entries with a summary; toasts for the admin messages; actions and tools of the changelist in one bar, with the searched fields next to the search.
@@ -99,7 +100,7 @@ Baton is designed with a core principle: **minimize overriding Django templates*
   * Image generation with GPT Image.
   * *(Requires a Baton subscription key for AI features).*
 * **Customizable Menu:** Flexible, dict-configurable sidebar navigation, which can be collapsed to its icons on desktop, with a [language switcher](#menu-configuration) when the project has more than one language.
-* **Admin Home Tabs:** Analytics (a Plausible dashboard) and AI, see [Dashboard tabs](#dashboard-tabs).
+* **Admin Home Tabs:** tabs of your own on the admin home, see [Dashboard tabs](#dashboard-tabs).
 * **🎨 Theme Support:** Easily customize the look and feel.
 * **Enhanced Search:** Configurable global search field with autocomplete.
 * **Advanced List Filters:** Includes text input, dropdown, and multiple-choice filter options.
@@ -186,7 +187,7 @@ Baton leverages Bootstrap 5 for styling and responsiveness, Google Material Symb
 
 ### Content Security Policy
 
-With Django >= 6.0 the admin can run under a nonce based [Content Security Policy](https://docs.djangoproject.com/en/stable/ref/csp/): enable `django.middleware.csp.ContentSecurityPolicyMiddleware` and the `django.template.context_processors.csp` context processor, and allow `CSP.NONCE` in `script-src` and `style-src`. Baton puts the nonce on its scripts and styles, the ones `baton.min.js` injects included. If you override `admin/base_site.html`, add `{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}` to the `<script>` and `<style>` tags you write there. See the [customization docs](docs/customization.rst) for a complete policy, and for the apps written for django-csp. The [Analytics tab](#dashboard-tabs) embeds Plausible: add its origin to `frame-src` and `script-src`.
+With Django >= 6.0 the admin can run under a nonce based [Content Security Policy](https://docs.djangoproject.com/en/stable/ref/csp/): enable `django.middleware.csp.ContentSecurityPolicyMiddleware` and the `django.template.context_processors.csp` context processor, and allow `CSP.NONCE` in `script-src` and `style-src`. Baton puts the nonce on its scripts and styles, the ones `baton.min.js` injects included. If you override `admin/base_site.html`, add `{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}` to the `<script>` and `<style>` tags you write there. See the [customization docs](docs/customization.rst) for a complete policy, and for the apps written for django-csp. Something of another origin in a [tab of the admin home](#dashboard-tabs), as a frame or a script, needs that origin in `frame-src` or `script-src`.
 
 ## ⚙️ <a name="configuration">Configuration</a>
 
@@ -235,11 +236,11 @@ BATON = {
             "input[type=text]:not(.vDateField):not([name=username]):not([name*=subject_location])"
         ],
         "CORRECTIONS_MODEL": AIModels.BATON_GPT_4O,
-        'DASHBOARD_TEMPLATES': ['myapp/admin/ai_status.html'], # More content in the AI tab of the home
     },
-    'ANALYTICS': {
-        'PLAUSIBLE_URL': os.getenv('PLAUSIBLE_URL'), # The shared link of a Plausible dashboard
-    },
+    'DASHBOARD_TABS': [ # The tabs of the admin home, see Dashboard tabs
+        {'label': 'AI', 'template': 'myapp/admin/ai_status.html'},
+        {'label': 'Applications', 'apps': True},
+    ],
     'MENU': (
         { 'type': 'title', 'label': 'Main Navigation', 'apps': ('auth', ), 'icon': 'apps'},
         {
@@ -290,7 +291,7 @@ BATON = {
 * `FORCE_THEME` (Default: `None`): `'light'` or `'dark'` to force theme.
 * `BATON_CLIENT_ID`, `BATON_CLIENT_SECRET`: Subscription keys for AI features from [baton.sqrt64.it](https://baton.sqrt64.it).
 * `IMAGE_PREVIEW_WIDTH` (Default: `200`): Width (px) for `BatonAiImageField` preview.
-* `ANALYTICS` (Default: `None`): The Analytics tab of the admin home, see [Dashboard tabs](#dashboard-tabs).
+* `DASHBOARD_TABS` (Default: `None`): The tabs of the admin home, see [Dashboard tabs](#dashboard-tabs).
 
 ### <a name="ai-configuration">AI Configuration</a>
 
@@ -596,7 +597,7 @@ Generate `alt` text for images.
 
 ### Stats Widget
 
-With `BATON_CLIENT_ID` and `BATON_CLIENT_SECRET` set, the AI tab of the admin home shows the usage of the AI features in the last 15 days, see [Dashboard tabs](#dashboard-tabs). The widget can also be placed in a template of your own:
+A widget shows the usage of the AI features in the last 15 days. Place it in a template of your own, for instance the one of a [tab of the admin home](#dashboard-tabs):
 
 ```django
 {% load baton_tags %}
@@ -610,25 +611,20 @@ The stats wait for the Baton AI service up to `AI['STATS_TIMEOUT']` seconds (def
 
 ### <a name="dashboard-tabs">Dashboard tabs</a>
 
-The admin home can show tabs in place of the list of the apps, which the menu already offers:
-
-* **Analytics**, with the [Plausible](https://plausible.io) dashboard of `ANALYTICS['PLAUSIBLE_URL']`: its shared link (*Site settings → Visibility → Shared links*), `https://plausible.io/share/example.com?auth=...`. Keep it out of the repository, in the environment: whoever has the link sees the stats. Baton embeds it, following the light or dark theme of the admin, and loads the script that resizes it from the same Plausible, also a self-hosted one. `ANALYTICS['HEIGHT']` (default `1600`) is its height in pixels before the script resizes it.
-* **AI**, with the stats of Baton AI when its credentials are set, followed by the templates of `AI['DASHBOARD_TEMPLATES']`, rendered with the context of the page: a place for the state of the services of the project.
+The admin home can show tabs of your own in place of the list of the apps, which the menu already offers. They are yours, in your order, with your labels and contents: Baton has none of its own. Each tab has a `label` and its content, a `template` of your project, rendered with the context of the page and the variables of its `context`, or the apps (`'apps': True`). Without a tab of the apps they are not on the home.
 
 ```python
 BATON = {
     # ...
-    'ANALYTICS': {
-        'PLAUSIBLE_URL': os.getenv('PLAUSIBLE_URL'),
-    },
-    'AI': {
-        # ...
-        'DASHBOARD_TEMPLATES': ['myapp/admin/ai_status.html'],
-    },
+    'DASHBOARD_TABS': [
+        {'label': _('Overview'), 'template': 'myapp/admin/overview.html', 'context': {'report_url': os.getenv('REPORT_URL')}},
+        {'label': 'AI', 'template': 'myapp/admin/ai_status.html'},  # {% baton_ai_stats %} and the state of your services
+        {'label': _('Applications'), 'apps': True},
+    ],
 }
 ```
 
-Every staff member sees the tabs; with a single tab the bar is not shown. The address keeps the open tab (`/admin/#ai`). Without tabs, and in the page of an app, the admin home lists the apps as usual. A project overriding `admin/index.html` keeps its own home: remove the override to get the tabs.
+Every staff member sees the tabs; with a single tab the bar is not shown. The address keeps the open tab (`/admin/#dashboard-overview`, from the label). Without tabs, and in the page of an app, the admin home lists the apps as usual. A project overriding `admin/index.html` keeps its own home: remove the override to get the tabs. `icon` and `lazy` are options of Baton 6: Baton 5 ignores them, so the same setting works on both.
 
 ### Editor Adapters
 

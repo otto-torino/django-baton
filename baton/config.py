@@ -35,7 +35,8 @@ default_config: dict[str, Any] = {
     "BATON_CLIENT_ID": None,
     "BATON_CLIENT_SECRET": None,
     "AI": None,
-    "ANALYTICS": None,
+    # the tabs of the admin home: a list of {"label", "template" or "apps": True, "context"}
+    "DASHBOARD_TABS": None,
 }
 
 

@@ -196,7 +196,7 @@ With this configuration, one (the number of targets) button will appear near the
 Stats
 ----------------
 
-Baton provides a widget which displays the stats of the AI usage in the last 15 days. With ``BATON_CLIENT_ID`` and ``BATON_CLIENT_SECRET`` set it is shown in the AI tab of the admin home, followed by the templates of ``AI['DASHBOARD_TEMPLATES']`` (see the Analytics section of the configuration). It can also be included in a template of your own:::
+Baton provides a widget which displays the stats of the AI usage in the last 15 days. Include it in a template of your own, for instance the one of a tab of the admin home (see the Dashboard tabs section of the configuration):::
 
     {% load baton_tags %}
     {% baton_ai_stats %}

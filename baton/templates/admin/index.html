@@ -1,10 +1,9 @@
 {% extends "admin/index.html" %}
 {% comment %}
-The admin home: the tabs of baton_dashboard_tabs in place of the apps, which
-the menu already lists. Analytics shows the Plausible dashboard of
-ANALYTICS["PLAUSIBLE_URL"], AI the stats of Baton AI and the
-AI["DASHBOARD_TEMPLATES"] of the project. Without tabs, and in the page of an
-app (Django's app_index.html extends this template), Django's own content.
+The admin home: the tabs of the project (BATON['DASHBOARD_TABS']) in place of
+the apps, which the menu already lists; each shows a template of the project
+or the apps. Without tabs, and in the page of an app (Django's app_index.html
+extends this template), Django's own content.
 {% endcomment %}
 {% load i18n baton_tags %}
 
@@ -20,20 +19,18 @@ app (Django's app_index.html extends this template), Django's own content.
       <ul class="nav nav-tabs mb-3" role="tablist">
         {% for tab in dashboard_tabs %}
           <li class="nav-item" role="presentation">
-            <button type="button" class="nav-link{% if forloop.first %} active{% endif %}" id="{{ tab.id }}-tab" data-bs-toggle="tab" data-bs-target="#{{ tab.id }}" role="tab" aria-controls="{{ tab.id }}" aria-selected="{{ forloop.first|yesno:'true,false' }}">{{ tab.label }}</button>
+            <button type="button" class="nav-link{% if forloop.first %} active{% endif %}" id="dashboard-{{ tab.id }}-tab" data-bs-toggle="tab" data-bs-target="#dashboard-{{ tab.id }}" role="tab" aria-controls="dashboard-{{ tab.id }}" aria-selected="{{ forloop.first|yesno:'true,false' }}">{{ tab.label }}</button>
           </li>
         {% endfor %}
       </ul>
     {% endif %}
     <div class="tab-content">
       {% for tab in dashboard_tabs %}
-        <div class="tab-pane{% if forloop.first %} show active{% endif %}" id="{{ tab.id }}"{% if many %} role="tabpanel" aria-labelledby="{{ tab.id }}-tab" tabindex="0"{% endif %}>
-          {% if tab.id == "analytics" %}
-            <iframe plausible-embed data-baton-plausible="{{ tab.plausible_url }}" title="{{ tab.label }}" scrolling="no" frameborder="0" loading="lazy" style="width: 1px; min-width: 100%; height: {{ tab.height }}px;"></iframe>
-            <script async src="{{ tab.plausible_script }}"{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}></script>
+        <div class="tab-pane{% if forloop.first %} show active{% endif %}" id="dashboard-{{ tab.id }}"{% if many %} role="tabpanel" aria-labelledby="dashboard-{{ tab.id }}-tab" tabindex="0"{% endif %}>
+          {% if tab.apps %}
+            {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
           {% else %}
-            {% if tab.stats %}{% baton_ai_stats %}{% endif %}
-            {% for template_name in tab.templates %}{% include template_name %}{% endfor %}
+            {% baton_dashboard_tab_content tab %}
           {% endif %}
         </div>
       {% endfor %}
@@ -44,19 +41,6 @@ app (Django's app_index.html extends this template), Django's own content.
 <script{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>
 (function () {
   var dashboard = document.querySelector('[data-baton-dashboard]')
-  var html = document.documentElement
-
-  // Plausible follows the theme of the admin
-  var frame = dashboard.querySelector('iframe[data-baton-plausible]')
-  if (frame) {
-    var setSource = function () {
-      var url = new URL(frame.getAttribute('data-baton-plausible'), window.location.href)
-      url.searchParams.set('theme', html.getAttribute('data-bs-theme') === 'dark' ? 'dark' : 'light')
-      if (frame.getAttribute('src') !== url.href) frame.setAttribute('src', url.href)
-    }
-    setSource()
-    new MutationObserver(setSource).observe(html, { attributes: true, attributeFilter: ['data-bs-theme'] })
-  }
 
   // the hash keeps the tab across a reload
   var tabs = dashboard.querySelectorAll('[data-bs-toggle="tab"]')
