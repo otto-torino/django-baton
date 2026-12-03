@@ -126,3 +126,21 @@ class TestBatonLayout(PlaywrightTestCase):
         self.assertEqual(box.is_checked(), not checked)
         page.keyboard.press("Space")
         self.assertEqual(box.is_checked(), checked)
+
+
+class TestBatonTranslations(PlaywrightTestCase):
+    """Baton.translations overrides the strings of the JS: flat, or by language as in Baton 5."""
+
+    def test_flat_by_language_and_the_keys_of_baton_5(self):
+        self.login("/en/admin/")
+        self.wait_baton_ready()
+        t = lambda key: self.page.evaluate(f"Baton.t({key!r})")  # noqa: E731
+        self.assertEqual(t("close"), "Close")
+        self.page.evaluate("Baton.translations = { close: 'Shut' }")
+        self.assertEqual(t("close"), "Shut")
+        # by language: the one of the page wins, the others are ignored
+        self.page.evaluate("Baton.translations = { en: { close: 'Done' }, it: { close: 'Chiudi tutto' } }")
+        self.assertEqual(t("close"), "Done")
+        # a key of Baton 5 that Baton 6 renamed
+        self.page.evaluate("Baton.translations = { en: { lightTheme: 'Day' } }")
+        self.assertEqual(t("themeLight"), "Day")
