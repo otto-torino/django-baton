@@ -15,7 +15,7 @@ The Analytics and AI tabs on the admin home, and bug fixes for Baton 5. Upgradin
 ### What is new
 
 - **Dashboard tabs:** configured, they take the place of the apps on the admin home, for all the staff; one alone shows without the bar of the tabs, none leaves the home as it was. A project with its own `admin/index.html` keeps it until it removes it.
-  - **Analytics:** a shared dashboard of Plausible, from `BATON['ANALYTICS']['PLAUSIBLE_URL']` (the link of the sharing; keep its `auth` in the environment), in the theme of the admin. `HEIGHT` sets the height of its frame (1600 pixels). With a Content Security Policy, allow the host of Plausible in `frame-src` and `script-src`.
+  - **Analytics:** a shared analytics dashboard embedded from its link, `BATON['ANALYTICS']` (keep the link in the environment), in the theme of the admin. With a Content Security Policy, allow its host in `frame-src` and `script-src`.
   - **AI:** the stats of Baton AI, when its credentials are set, and the templates of the project in `BATON['AI']['DASHBOARD_TEMPLATES']`.
 - The stats of Baton AI wait for the service up to `AI['STATS_TIMEOUT']` seconds (5): a slow service no longer blocks the admin home.
 
