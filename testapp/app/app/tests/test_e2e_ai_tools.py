@@ -21,7 +21,9 @@ def answer(page, path, data, requests=None, status=200):
 
 
 # the tools show up only with the credentials, which the CI does not have: the tests answer the requests themselves
-@override_settings(BATON={**settings.BATON, "BATON_CLIENT_ID": "e2e", "BATON_CLIENT_SECRET": "e2e"})
+# fake credentials: the static catalog of the models, no request to the service
+@override_settings(BATON={**settings.BATON, "BATON_CLIENT_ID": "e2e", "BATON_CLIENT_SECRET": "e2e",
+                         "AI": {**settings.BATON["AI"], "DYNAMIC_MODELS": False}})
 class TestBatonAiTools(PlaywrightTestCase):
     viewport = {"width": 1400, "height": 900}
 

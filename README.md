@@ -541,8 +541,6 @@ Baton AI (a subscription of [baton.sqrt64.it](https://baton.sqrt64.it)) adds to 
 * **Images:** generation, and alt text from the image (`BatonAiImageField`, with a subject to crop around).
 
 ```python
-from baton.ai import AIModels
-
 BATON = {
     "BATON_CLIENT_ID": os.getenv("BATON_CLIENT_ID"),
     "BATON_CLIENT_SECRET": os.getenv("BATON_CLIENT_SECRET"),
@@ -550,8 +548,8 @@ BATON = {
         "ENABLE_TRANSLATIONS": True,
         "ENABLE_CORRECTIONS": True,
         "ENABLE_IMAGE_GENERATION": True,
-        "TRANSLATIONS_MODEL": AIModels.BATON_GPT_4O,
-        "CORRECTIONS_MODEL": AIModels.BATON_GPT_4O_MINI,
+        # an id of the catalog of the service, provider:model
+        "TRANSLATIONS_MODEL": "infomaniak:vendor/model",
         # the fields with corrections: by default the textareas and the text inputs
         # whose name is not of names, slugs, codes, urls, emails or passwords
         "CORRECTION_SELECTORS": ["textarea", "input[type=text]:not([name*=slug])"],
@@ -559,7 +557,7 @@ BATON = {
 }
 ```
 
-A field with `spellcheck="false"` never gets the correction. The models (`baton.ai.AIModels`) can also come from a function: `"MODELS": "myapp.ai.models_config"`, or from the catalog of the service with `"DYNAMIC_MODELS": True`. A model that cannot be used stays chosen: a warning below the title of the page says so, and only its feature is off. Errors and empty answers show as toasts.
+A field with `spellcheck="false"` never gets the correction. The models are the ones of the catalog of the service, which Baton asks for (cached, free of credit): ids with their provider, `provider:model`; a model not set is `gpt-4o-mini` (`gpt-image-1.5` for the images), a code that works when one provider alone has it. They can also come from a function: `"MODELS": "myapp.ai.models_config"`. `"DYNAMIC_MODELS": False` uses the static lists of `baton.ai.AIModels` instead, without asking the service, as Baton 5 did by default. A model that cannot be used stays chosen: a warning below the title of the page says so, and only its feature is off. Errors and empty answers show as toasts.
 
 **Stats:** `{% baton_ai_stats %}` shows the use of Baton AI in the last 15 days: the cost of each day by feature, the requests and the cost of each feature, the credit left. Put it in a tab of the dashboard (`DASHBOARD_TABS`, better a lazy one: the stats are a request to the service) or in a template of yours.
 

@@ -314,6 +314,12 @@ project may have to act on. It grows with the rewrite.
 
 ## AI tools and Baton.Modal
 
+- The models of Baton AI come from the catalog of the service by default
+  (`AI['DYNAMIC_MODELS']` is `True`): Baton asks it which models it offers
+  (cached, it costs no credit), and a model is an id with its provider,
+  `provider:model`. The codes of `AIModels` (`gpt-4o-mini`…) still work when
+  one provider alone has them. To keep the static lists of `AIModels` without
+  asking the service, as in Baton 5, set `"DYNAMIC_MODELS": False`.
 - `Baton.Modal` keeps its options (`title`, `subtitle`, `content`, `url`,
   `hideFooter`, `showBackBtn`, `backBtnCb`, `actionBtnLabel`, `actionBtnCb`,
   `onUrlLoaded`, `size`, `onClose`) and methods (`open`, `close`, `toggle`,

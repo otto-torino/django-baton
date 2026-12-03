@@ -88,6 +88,23 @@ class CatalogTests(SimpleTestCase):
         self.assertFalse(catalog.models)
 
     @patch("baton.ai_catalog.requests.get")
+    def test_the_catalog_of_the_service_by_default(self, get):
+        from baton.ai_catalog import dynamic_models
+
+        get.return_value = self.response([TEXT])
+        with override_settings(BATON={**CONFIG, "AI": {"ENABLE_TRANSLATIONS": True}}):
+            self.assertTrue(dynamic_models())
+            self.assertEqual(get_model_catalog().models, (TEXT,))
+        get.assert_called_once()
+        # the static lists of AIModels, without a request
+        get.reset_mock()
+        with override_settings(BATON={**CONFIG, "AI": {"DYNAMIC_MODELS": False}}):
+            self.assertFalse(dynamic_models())
+            self.assertTrue(get_model_catalog().models)
+            self.assertTrue(all(model["provider"] == "openai" for model in get_model_catalog().models))
+        get.assert_not_called()
+
+    @patch("baton.ai_catalog.requests.get")
     def test_missing_credentials_do_not_make_network_requests(self, get):
         with override_settings(BATON={"AI": {"DYNAMIC_MODELS": True}}):
             self.assertTrue(get_model_catalog().error)

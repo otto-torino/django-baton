@@ -18,8 +18,6 @@ The AI features need the ``BATON_CLIENT_ID`` and ``BATON_CLIENT_SECRET`` keys of
 
 .. code-block:: python
 
-    from baton.ai import AIModels
-
     BATON = {
         "BATON_CLIENT_ID": os.getenv("BATON_CLIENT_ID"),
         "BATON_CLIENT_SECRET": os.getenv("BATON_CLIENT_SECRET"),
@@ -27,8 +25,8 @@ The AI features need the ``BATON_CLIENT_ID`` and ``BATON_CLIENT_SECRET`` keys of
             "ENABLE_TRANSLATIONS": True,
             "ENABLE_CORRECTIONS": True,
             "ENABLE_IMAGE_GENERATION": True,
-            "TRANSLATIONS_MODEL": AIModels.BATON_GPT_4O,
-            "CORRECTIONS_MODEL": AIModels.BATON_GPT_4O_MINI,
+            # an id of the catalog of the service, provider:model (see Models)
+            "TRANSLATIONS_MODEL": "infomaniak:vendor/model",
             # the fields with corrections: by default the textareas and the text inputs
             # whose name is not of names, slugs, codes, urls, emails or passwords
             "CORRECTION_SELECTORS": ["textarea", "input[type=text]:not([name*=slug])"],
@@ -45,37 +43,23 @@ Baton uses the ``baton.sqrt64.it`` APIs to generate the answers, but the base pa
         # ...
     }
 
-Available models
-^^^^^^^^^^^^^^^^
+Models
+^^^^^^
 
-You can choose the model of each feature among the ones of ``baton.ai.AIModels`` (different models have different prices, see the `Baton site <https://baton.sqrt64.it>`_):
+Each feature has its model: ``TRANSLATIONS_MODEL``, ``SUMMARIZATIONS_MODEL``, ``CORRECTIONS_MODEL``, ``VISION_MODEL``, ``TAG_SUGGESTIONS_MODEL`` and ``IMAGES_MODEL`` in the ``AI`` settings. The models are the ones of the catalog of the service: Baton asks it which models it offers (``GET /models/`` of ``BATON_AI_API_BASE_PATH``, with the credentials of your subscription; it costs no credit). Different models have different prices, see the `Baton site <https://baton.sqrt64.it>`_.
 
-.. code-block:: python
-
-    class AIModels:
-        BATON_GPT_4O = 'gpt-4o'  # translations, summarizations and corrections
-        BATON_GPT_4O_MINI = 'gpt-4o-mini'  # translations, summarizations, corrections and image vision
-        BATON_GPT_5_4 = 'gpt-5.4'  # translations, summarizations, corrections and image vision
-        BATON_GPT_IMAGE_1_5 = 'gpt-image-1.5'  # images
-
-``BATON_GPT_3_5_TURBO`` and ``BATON_GPT_4_TURBO`` were retired by the provider: a configuration that still asks for them keeps them, and their features are unavailable (see below).
-
-Set the models in the ``AI`` settings:
+A model is an id with its provider, as ``infomaniak:vendor/model``; a bare code (``gpt-4o-mini``) works when only one provider has it. A model that is not set is ``gpt-4o-mini``, or ``gpt-image-1.5`` for the images.
 
 .. code-block:: python
 
     "AI": {
         # ...
-        "VISION_MODEL": AIModels.BATON_GPT_4O_MINI,
-        "IMAGES_MODEL": AIModels.BATON_GPT_IMAGE_1_5,
-        "SUMMARIZATIONS_MODEL": AIModels.BATON_GPT_4O_MINI,
-        "TRANSLATIONS_MODEL": AIModels.BATON_GPT_4O,
-        "CORRECTIONS_MODEL": AIModels.BATON_GPT_4O_MINI,
-        "TAG_SUGGESTIONS_MODEL": AIModels.BATON_GPT_4O_MINI,
+        "TRANSLATIONS_MODEL": "infomaniak:vendor/model",
+        "CORRECTIONS_MODEL": "gpt-4o-mini",
         # ...
     },
 
-Or give the dotted path of a function which returns them:
+Or give the dotted path of a function which returns them, for instance from a model of your project where the users choose them:
 
 .. code-block:: python
 
@@ -87,29 +71,14 @@ Or give the dotted path of a function which returns them:
     },
 
     # myapp/ai.py
-    from baton.ai import AIModels
-
-
     def models_config():
+        settings = AISettings.objects.get()
         return {
-            "VISION_MODEL": AIModels.BATON_GPT_4O_MINI,
-            "IMAGES_MODEL": AIModels.BATON_GPT_IMAGE_1_5,
-            "SUMMARIZATIONS_MODEL": AIModels.BATON_GPT_4O_MINI,
-            "TRANSLATIONS_MODEL": AIModels.BATON_GPT_4O,
-            "CORRECTIONS_MODEL": AIModels.BATON_GPT_4O_MINI,
-            "TAG_SUGGESTIONS_MODEL": AIModels.BATON_GPT_4O_MINI,
+            "TRANSLATIONS_MODEL": settings.translations_model,
+            "CORRECTIONS_MODEL": settings.corrections_model,
         }
 
-A model that is not set is ``BATON_GPT_4O_MINI``, or ``BATON_GPT_IMAGE_1_5`` for the images.
-
-A model that cannot be used, retired or unknown to the service, stays chosen: Baton never picks another one by itself. A warning below the title of every admin page names the feature and the model, and the buttons of that feature are not shown; the other features keep working.
-
-Dynamic model catalog
-^^^^^^^^^^^^^^^^^^^^^
-
-With ``"DYNAMIC_MODELS": True`` in the ``AI`` settings, Baton asks the service which models it offers (``GET /models/`` of ``BATON_AI_API_BASE_PATH``, with the credentials of your subscription; it costs no credit) instead of using the lists of ``AIModels``.
-
-The models are then ids with their provider, as ``infomaniak:vendor/model``; a bare code (``gpt-4o-mini``) still works when only one provider has it. To let the users choose a model in a form of yours, take the choices of a feature from the catalog:
+To let the users choose a model in a form of yours, take the choices of a feature from the catalog:
 
 .. code-block:: python
 
@@ -121,12 +90,43 @@ The models are then ids with their provider, as ``infomaniak:vendor/model``; a b
             # (value, label) pairs, the label with the provider
             self.fields["translations_model"].widget = forms.Select(choices=get_model_catalog().choices("TRANSLATIONS"))
 
-The features are ``TRANSLATIONS``, ``SUMMARIZATIONS``, ``CORRECTIONS``, ``VISION``, ``TAG_SUGGESTIONS`` and ``IMAGES``. Keep the choice of a model that left the catalog when the form saves something else: Baton warns about it, it does not replace it. The function of ``"MODELS"`` returns the stored choices as before.
+The features are ``TRANSLATIONS``, ``SUMMARIZATIONS``, ``CORRECTIONS``, ``VISION``, ``TAG_SUGGESTIONS`` and ``IMAGES``. Keep the choice of a model that left the catalog when the form saves something else: Baton warns about it, it does not replace it.
+
+A model that cannot be used, retired or unknown to the service, stays chosen: Baton never picks another one by itself. A warning below the title of every admin page names the feature and the model, and the buttons of that feature are not shown; the other features keep working.
 
 - The catalog is cached for 900 seconds (``"CATALOG_CACHE_TIMEOUT"``), and its request waits 3 seconds at most (``"CATALOG_TIMEOUT"``).
 - When the service does not answer, Baton keeps using the last catalog it got, with a warning, and asks again after 30 seconds; without any catalog, the AI features are off until it answers. With several workers, a shared cache (Redis, the database…) shares that last catalog among them.
 - An empty catalog is an answer, not an outage: no model can be used.
 - Before calling the service, Baton checks that the model of the request is in the catalog and has the capability of the feature. A request waits 120 seconds at most (``"REQUEST_TIMEOUT"``), and is never retried with another model.
+
+Static models
+^^^^^^^^^^^^^
+
+With ``"DYNAMIC_MODELS": False`` in the ``AI`` settings Baton does not ask the service: the models are the ones of the static lists of ``baton.ai.AIModels``, as in Baton 5 by default.
+
+.. code-block:: python
+
+    from baton.ai import AIModels
+
+    "AI": {
+        # ...
+        "DYNAMIC_MODELS": False,
+        "TRANSLATIONS_MODEL": AIModels.BATON_GPT_4O,
+        "CORRECTIONS_MODEL": AIModels.BATON_GPT_4O_MINI,
+        # ...
+    },
+
+The models of ``AIModels``:
+
+.. code-block:: python
+
+    class AIModels:
+        BATON_GPT_4O = 'gpt-4o'  # translations, summarizations and corrections
+        BATON_GPT_4O_MINI = 'gpt-4o-mini'  # translations, summarizations, corrections and image vision
+        BATON_GPT_5_4 = 'gpt-5.4'  # translations, summarizations, corrections and image vision
+        BATON_GPT_IMAGE_1_5 = 'gpt-image-1.5'  # images
+
+``BATON_GPT_3_5_TURBO`` and ``BATON_GPT_4_TURBO`` were retired by the provider: a configuration that still asks for them keeps them, and their features are unavailable.
 
 The AI features need ``BATON_CLIENT_ID`` and ``BATON_CLIENT_SECRET``: without them the AI buttons are not shown at all (translations, corrections, summaries, alt texts, image generation and tag suggestions; the subject of a ``BatonAiImageField`` still works). The views behind the buttons answer only to staff members.
 

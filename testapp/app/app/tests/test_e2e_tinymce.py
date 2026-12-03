@@ -8,7 +8,9 @@ from .test_e2e_ai_tools import answer
 from .utils import PlaywrightTestCase
 
 
-@override_settings(BATON={**settings.BATON, "BATON_CLIENT_ID": "e2e", "BATON_CLIENT_SECRET": "e2e"})
+# fake credentials: the static catalog of the models, no request to the service
+@override_settings(BATON={**settings.BATON, "BATON_CLIENT_ID": "e2e", "BATON_CLIENT_SECRET": "e2e",
+                         "AI": {**settings.BATON["AI"], "DYNAMIC_MODELS": False}})
 class TestBatonTinyMceAdapter(PlaywrightTestCase):
     viewport = {"width": 1400, "height": 900}
 

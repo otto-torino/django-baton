@@ -11,7 +11,8 @@ from .utils import PlaywrightTestCase
 
 
 # the buttons need the credentials of Baton AI (never used: the requests are routed)
-CREDENTIALS = {"BATON_CLIENT_ID": "e2e", "BATON_CLIENT_SECRET": "e2e"}
+# fake credentials: the static catalog of the models, no request to the service
+CREDENTIALS = {"BATON_CLIENT_ID": "e2e", "BATON_CLIENT_SECRET": "e2e", "AI": {**settings.BATON["AI"], "DYNAMIC_MODELS": False}}
 
 
 @override_settings(BATON={**settings.BATON, **CREDENTIALS})
@@ -139,7 +140,7 @@ class TestBatonAiImageInput(PlaywrightTestCase):
         expect(page.locator("dialog.baton-modal[open] .baton-modal-title")).to_have_text("Generate image from AI")
 
 
-@override_settings(BATON={**settings.BATON, **CREDENTIALS, "AI": {**settings.BATON["AI"], "ENABLE_IMAGE_GENERATION": False}})
+@override_settings(BATON={**settings.BATON, **CREDENTIALS, "AI": {**CREDENTIALS["AI"], "ENABLE_IMAGE_GENERATION": False}})
 class TestBatonAiImageInputWithoutGeneration(PlaywrightTestCase):
     viewport = {"width": 1400, "height": 900}
 

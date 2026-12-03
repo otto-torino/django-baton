@@ -87,9 +87,15 @@ def _validate_catalog(payload: Any) -> tuple[dict[str, Any], ...]:
     return tuple(models)
 
 
+def dynamic_models() -> bool:
+    """Whether the models come from the catalog of the service (the default),
+    or from the static lists of AIModels with AI['DYNAMIC_MODELS'] False."""
+    return bool((get_config("AI") or {}).get("DYNAMIC_MODELS", True))
+
+
 def get_model_catalog() -> ModelCatalog:
     config = get_config("AI") or {}
-    if not config.get("DYNAMIC_MODELS", False):
+    if not dynamic_models():
         return _static_catalog()
     # Import lazily: views also use the catalog to validate outgoing requests.
     from .views import BATON_AI_API_BASE_PATH, get_baton_ai_headers

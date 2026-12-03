@@ -26,7 +26,7 @@ from django.utils.text import slugify
 from django.utils import translation
 from django.utils.translation import gettext as _
 
-from .ai_catalog import AIModelUnavailable, get_model_catalog, model_problem
+from .ai_catalog import AIModelUnavailable, dynamic_models, get_model_catalog, model_problem
 from .config import get_config
 from .dashboard import dashboard_tab
 from .menu import MenuBuilder
@@ -79,7 +79,7 @@ def post_ai_request(url: str, *, json: dict[str, Any], headers: dict[str, str] |
     features = {"translate": "TRANSLATIONS", "summarize": "SUMMARIZATIONS", "correct": "CORRECTIONS",
                 "vision": "VISION", "image": "IMAGES", "tag-suggestions": "TAG_SUGGESTIONS"}
     feature = features[url.rstrip('/').rsplit('/', 1)[-1]]
-    if (get_config("AI") or {}).get("DYNAMIC_MODELS", False):
+    if dynamic_models():
         identifier = json.get("model") or ""
         model = get_model_catalog().resolve(identifier, feature)
         if model is None:

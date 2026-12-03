@@ -10,7 +10,9 @@ from .utils import PlaywrightTestCase
 
 
 # the buttons show up only with the credentials, which the CI does not have: the tests answer the requests to the service themselves
-@override_settings(BATON={**settings.BATON, "BATON_CLIENT_ID": "e2e", "BATON_CLIENT_SECRET": "e2e"})
+# fake credentials: the static catalog of the models, no request to the service
+@override_settings(BATON={**settings.BATON, "BATON_CLIENT_ID": "e2e", "BATON_CLIENT_SECRET": "e2e",
+                         "AI": {**settings.BATON["AI"], "DYNAMIC_MODELS": False}})
 class TestBatonAiSummary(PlaywrightTestCase):
     viewport = {"width": 1400, "height": 900}
 
