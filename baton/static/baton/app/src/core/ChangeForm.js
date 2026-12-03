@@ -201,7 +201,7 @@ const ChangeForm = {
     })
   },
   fixCollapseDetails: function () {
-    const details = $('fieldset:not(.collapse) details').attr('open', 'open')
+    $('fieldset:not(.collapse) details').attr('open', 'open')
     $('fieldset.collapsed > details').removeAttr('open')
   },
   activateEntryCollapsing: function () {
@@ -263,6 +263,13 @@ const ChangeForm = {
   },
   fixSubmitRow: function () {
     $('#content-main form').addClass('baton-fixed-submit-row')
+    // its height, which grows over the footer at the end of the page, lifts the toasts above it
+    const submitRow = document.querySelector('.baton-fixed-submit-row .submit-row')
+    if (submitRow && window.ResizeObserver) {
+      new ResizeObserver(() => {
+        document.documentElement.style.setProperty('--baton-fixed-submit-row-height', `${submitRow.offsetHeight}px`)
+      }).observe(submitRow, { box: 'border-box' }) // it grows in its padding
+    }
     const footerHeight = $('.site-footer').outerHeight()
     const fixPosition = function () {
       if ($(window).scrollTop() + $(window).height() > $(document).height() - footerHeight + 2) {

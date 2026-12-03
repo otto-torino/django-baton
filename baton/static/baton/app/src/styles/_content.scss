@@ -125,14 +125,17 @@
   }
 }
 
-// Notifications remain in view when the page scrolls, without taking layout space.
+// Notifications remain in view when the page scrolls, without taking layout space:
+// at the bottom, the newest nearest the edge, out of the way of the header and of the object tools.
 .baton-toast-container {
+  --baton-toast-offset: 0px;
+
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  inset-block-start: 0;
+  inset-block-end: var(--baton-toast-offset);
   inset-inline-end: 0;
-  max-height: 100dvh;
+  max-height: calc(100dvh - var(--baton-toast-offset));
   max-width: 100%;
   overflow-y: auto;
   padding: 1rem;
@@ -199,10 +202,17 @@
   }
 }
 
+// above the fixed submit row of the change form, not over its save buttons
+@include media-breakpoint-up(lg) {
+  body:has(.baton-fixed-submit-row) .baton-toast-container {
+    --baton-toast-offset: var(--baton-fixed-submit-row-height, 0px);
+  }
+}
+
 @keyframes baton-toast-enter {
   from {
     opacity: 0;
-    transform: translateY(-1rem);
+    transform: translateY(1rem);
   }
   to {
     opacity: 1;

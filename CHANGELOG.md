@@ -2,6 +2,12 @@
 
 The notes of each release of django-baton. The releases before 5.14.0 are on [GitHub](https://github.com/otto-torino/django-baton/releases).
 
+## Unreleased
+
+### Changes
+
+- **Toasts** (`MESSAGES_TOASTS` and `Baton.notify`) show at the bottom right, above the fixed submit row of the change form, no longer over the user menu and the object tools. Success, info and debug toasts go away after 5 seconds, not while the pointer or the focus is on them; warning and error toasts still stay until dismissed.
+
 ## 5.14.0 (2026-12-02)
 
 The Analytics and AI tabs on the admin home, and bug fixes for Baton 5. Upgrading is recommended, especially if you use `SEARCH_FIELD`.

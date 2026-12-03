@@ -3,7 +3,9 @@ import bootstrap from 'bootstrap/dist/js/bootstrap.bundle'
 import Translator from './i18n'
 
 const Messages = {
-  /** Move the enabled message levels into persistent, dismissible toasts. */
+  /** Milliseconds a success, info or debug toast stays; warnings and errors stay until dismissed. */
+  autohideDelay: 5000,
+  /** Move the enabled message levels into dismissible toasts. */
   init: function (opts) {
     this.t = new Translator($('html').attr('lang'))
     if (opts.messagesToasts) {
@@ -28,9 +30,15 @@ const Messages = {
       $('.messagelist').filter((_, el) => !el.children.length).remove()
     }
 
-    document.querySelectorAll('.toast').forEach((el) => {
-      bootstrap.Toast.getOrCreateInstance(el, { autohide: false }).show()
-    })
+    document.querySelectorAll('.toast').forEach((el) => this.show(el))
+  },
+  /**
+   * Baton's toasts carry their own autohide in data-bs-* attributes, which an
+   * explicit config would override; any other toast of the page stays until dismissed.
+   */
+  show (el) {
+    const config = el.classList.contains('baton-toast') ? {} : { autohide: false }
+    bootstrap.Toast.getOrCreateInstance(el, config).show()
   },
   /**
    * A toast for a message that comes after the page has loaded, as the
@@ -47,7 +55,7 @@ const Messages = {
     const toast = this.createToast(level, '')
     toast.find('.baton-toast-content').text(message)
     container.append(toast[0])
-    bootstrap.Toast.getOrCreateInstance(toast[0], { autohide: false }).show()
+    this.show(toast[0])
     return toast[0]
   },
   levelsMap: {
@@ -57,7 +65,7 @@ const Messages = {
     warning: { variant: 'warning', icon: 'warning' },
     error: { variant: 'danger', icon: 'error' },
   },
-  createToast(level, content) {
+  createToast (level, content) {
     if (!this.t) this.t = new Translator($('html').attr('lang'))
     const appearance = this.levelsMap[level] || this.levelsMap.info
     const urgent = level === 'error' || level === 'warning'
@@ -66,6 +74,9 @@ const Messages = {
       role: urgent ? 'alert' : 'status',
       'aria-live': urgent ? 'assertive' : 'polite',
       'aria-atomic': 'true',
+      // Bootstrap pauses the timer while the pointer or the focus is on the toast.
+      'data-bs-autohide': String(!urgent),
+      'data-bs-delay': this.autohideDelay,
     })
     const body = $('<div />', { class: 'toast-body' }).appendTo(toast)
     $('<i />', { class: 'material-symbols-outlined baton-toast-icon', 'aria-hidden': 'true' })

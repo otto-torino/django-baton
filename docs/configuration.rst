@@ -217,6 +217,8 @@ Messages toasts
 
 You can decide to show all or specific level admin messages in toasts. Set it to ``True`` to show all message in toasts. set it to ``['warning', 'error']`` to show only warning and error messages in toasts.
 
+Toasts slide in at the bottom right, above the fixed submit row of the change form, and stay in view when scrolling. Success, info and debug toasts go away after 5 seconds (not while the pointer or the focus is on them); warning and error toasts stay until dismissed with the close button.
+
 **Default**: False
 
 Gravatar default image

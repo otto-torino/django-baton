@@ -267,7 +267,7 @@ BATON = {
 * `COLLAPSABLE_USER_AREA`: If `True`, user area in sidebar is initially collapsed. (Check docs for default).
 * `MENU_ALWAYS_COLLAPSED` (Default: `False`): If `True`, menu is collapsed by default.
 * `MENU_TITLE` (Default: `'Menu'`): Sidebar menu title.
-* `MESSAGES_TOASTS` (Default: `False`): Use toasts for admin messages (`True` for all, or list like `['warning', 'error']`). Toasts slide in from the top right, remain visible until dismissed with the close button, and stay in view when scrolling.
+* `MESSAGES_TOASTS` (Default: `False`): Use toasts for admin messages (`True` for all, or list like `['warning', 'error']`). Toasts slide in at the bottom right, above the fixed submit row of the change form, and stay in view when scrolling. Success, info and debug toasts go away after 5 seconds (not while the pointer or the focus is on them); warning and error toasts stay until dismissed with the close button.
 * `GRAVATAR_DEFAULT_IMG` (Default: `'retro'`): Fallback Gravatar image.
 * `GRAVATAR_ENABLED` (Default: `True`): Show user Gravatar.
 * `LOGIN_SPLASH`: Path to login page background image.
@@ -839,7 +839,7 @@ myModal.open();
 
 ### Notify
 
-`Baton.notify(level, message)` shows a toast for something that happens after the page has loaded, as the outcome of a request: the same toast as the admin messages, which stays until dismissed. `level` is one of `debug`, `info`, `success`, `warning` or `error`; the message is plain text. It returns the element of the toast, to dismiss it from the code.
+`Baton.notify(level, message)` shows a toast for something that happens after the page has loaded, as the outcome of a request: the same toast as the admin messages: a success, info or debug one goes away after 5 seconds, a warning or error one stays until dismissed. `level` is one of `debug`, `info`, `success`, `warning` or `error`; the message is plain text. It returns the element of the toast, to dismiss it from the code.
 
 ```javascript
 const toast = Baton.notify('success', 'Order saved');
