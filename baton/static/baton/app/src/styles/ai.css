@@ -180,20 +180,64 @@
     @apply cursor-grabbing;
   }
 
-  /* {% baton_ai_stats %} */
-  .baton-ai-stats-bar {
-    fill: var(--baton-accent);
+  /* {% baton_ai_stats %}: a bar a day, stacked by feature. The colors of the
+     features, in a fixed order, checked for color blindness and contrast on
+     the surface of each theme; the table beside the chart names them */
+  .baton-ai-stats {
+    --baton-stats-1: #257de0;
+    --baton-stats-2: #f47230;
+    --baton-stats-3: #00b894;
+    --baton-stats-4: #f2a600;
+    --baton-stats-5: #ee7fac;
   }
 
-  .baton-ai-stats-bar:hover {
-    fill: var(--baton-link);
-    opacity: 0.8;
+  :root[data-theme='dark'] .baton-ai-stats {
+    --baton-stats-1: #338ced;
+    --baton-stats-2: #e76624;
+    --baton-stats-3: #00a888;
+    --baton-stats-4: #d28e05;
+    --baton-stats-5: #e24d8b;
+  }
+
+  .baton-ai-stats-series-1 { --baton-stats-color: var(--baton-stats-1); }
+  .baton-ai-stats-series-2 { --baton-stats-color: var(--baton-stats-2); }
+  .baton-ai-stats-series-3 { --baton-stats-color: var(--baton-stats-3); }
+  .baton-ai-stats-series-4 { --baton-stats-color: var(--baton-stats-4); }
+  .baton-ai-stats-series-5 { --baton-stats-color: var(--baton-stats-5); }
+
+  /* a line of the color of the surface between the segments, and between the bars */
+  .baton-ai-stats-segment {
+    fill: var(--baton-stats-color);
+    stroke: var(--baton-surface);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+    transition: opacity 75ms;
+  }
+
+  .baton-ai-stats-hit {
+    fill: transparent;
+  }
+
+  .baton-ai-stats-chart:hover .baton-ai-stats-day:not(:hover) .baton-ai-stats-segment {
+    opacity: 0.55;
+  }
+
+  .baton-ai-stats-grid {
+    stroke: var(--baton-border-muted);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+    vector-effect: non-scaling-stroke;
   }
 
   .baton-ai-stats-axis {
     stroke: var(--baton-border);
     stroke-width: 1;
     vector-effect: non-scaling-stroke;
+  }
+
+  .baton-ai-stats-swatch {
+    @apply inline-block size-2.5 shrink-0 rounded-full;
+    background: var(--baton-stats-color);
   }
 
   .baton-ai-stats-table th,

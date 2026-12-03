@@ -241,8 +241,9 @@ project may have to act on. It grows with the rewrite.
 - Widgets of a project go above the apps of the dashboard, in its own
   `templates/baton/dashboard.html` (empty in Baton), instead of an override of
   `admin/index.html`.
-- `{% baton_ai_stats %}` is drawn by the server: a chart in svg, the requests
-  and the cost of each feature, the models. It loads no chart.js from a CDN
+- `{% baton_ai_stats %}` is drawn by the server: a chart in svg (the cost of
+  each day stacked by feature, on a scale), the requests and the cost of each
+  feature, the models. It loads no chart.js from a CDN
   and needs no script; it asks `BATON_AI_API_BASE_PATH` for the stats, with a
   timeout. The AI tab of the dashboard shows it, see below.
 - The copies of `admin/index.html` that showed Plausible and

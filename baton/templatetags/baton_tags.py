@@ -410,6 +410,20 @@ def baton_ai_stats(context: Context) -> dict[str, Any]:
     return ai_stats(data)
 
 
+def _round_scale(value: Decimal) -> Decimal:
+    """The top of the scale: the first round value (1, 1.5, 2, 2.5, 3, 4, 5,
+    6, 8 × 10ⁿ) at least as high as the highest bar, so the labels of the
+    axis read easily and the bars use most of the height."""
+    if value <= 0:
+        return Decimal(1)
+    magnitude = Decimal(10) ** (value.adjusted())
+    for step in (Decimal(1), Decimal("1.5"), Decimal(2), Decimal("2.5"), Decimal(3), Decimal(4),
+                 Decimal(5), Decimal(6), Decimal(8), Decimal(10)):
+        if value <= step * magnitude:
+            return step * magnitude
+    return Decimal(10) * magnitude
+
+
 def ai_stats_error(message: str) -> dict[str, Any]:
     """The context of baton/ai_stats.html when the stats cannot be shown."""
     return {"error": message, "budget": None, "features": [], "days": [], "models": []}
@@ -422,35 +436,46 @@ def ai_stats(data: dict[str, Any], today: date | None = None) -> dict[str, Any]:
     result: dict[str, Any] = {"error": "", "budget": None, "features": [], "days": [], "models": []}
     today = today or date.today()
     days = [(today - timedelta(days=offset)).isoformat() for offset in range(STATS_DAYS - 1, -1, -1)]
-    calls_by_day: dict[str, int] = dict.fromkeys(days, 0)
-    cost_by_day: dict[str, Decimal] = dict.fromkeys(days, Decimal(0))
-    for key, label in STATS_FEATURES:
+    # by feature, then by day: (requests, cost)
+    usage: list[dict[str, tuple[int, Decimal]]] = []
+    for index, (key, label) in enumerate(STATS_FEATURES, start=1):
         series = data.get(key) or {}
-        calls, cost = 0, Decimal(0)
+        by_day = {}
         for day in days:
             entry = series.get(day) or {}
-            day_calls, day_cost = int(_stats_number(entry.get("count"))), _stats_number(entry.get("price"))
-            calls += day_calls
-            cost += day_cost
-            calls_by_day[day] += day_calls
-            cost_by_day[day] += day_cost
-        result["features"].append({"label": str(label), "calls": calls, "cost": round(cost, 2)})
+            by_day[day] = (int(_stats_number(entry.get("count"))), _stats_number(entry.get("price")))
+        usage.append(by_day)
+        result["features"].append({
+            "index": index,
+            "label": str(label),
+            "calls": sum(calls for calls, _cost in by_day.values()),
+            "cost": round(sum((cost for _calls, cost in by_day.values()), Decimal(0)), 2),
+        })
 
-    # the bars of the chart: an svg 300 wide, 100 high, without a script
-    highest = max(cost_by_day.values(), default=Decimal(0)) or Decimal(1)
+    # the chart: an svg 300 wide, 100 high, without a script; a bar a day,
+    # stacked by feature in the order of the table, on a round scale
+    highest = max((sum((usage[i][day][1] for i in range(len(usage))), Decimal(0)) for day in days), default=Decimal(0))
+    top = _round_scale(highest)
     width = Decimal(300) / STATS_DAYS
-    for index, day in enumerate(days):
-        cost = cost_by_day[day]
-        height = round(cost / highest * 96, 2) if cost else 0
+    for position, day in enumerate(days):
+        segments, base = [], Decimal(100)
+        for feature, by_day in zip(result["features"], usage):
+            calls, cost = by_day[day]
+            if cost <= 0:
+                continue
+            height = cost / top * 100
+            base -= height
+            segments.append({"index": feature["index"], "label": feature["label"], "calls": calls,
+                             "cost": round(cost, 2), "y": round(base, 2), "height": round(height, 2)})
         result["days"].append({
             "day": day,
-            "calls": calls_by_day[day],
-            "cost": round(cost, 2),
-            "x": round(width * index + 1, 2),
-            "y": round(100 - height, 2),
+            "calls": sum(calls for calls, _cost in (by_day[day] for by_day in usage)),
+            "cost": round(sum((cost for _calls, cost in (by_day[day] for by_day in usage)), Decimal(0)), 2),
+            "x": round(width * position + 1, 2),
             "width": round(width - 2, 2),
-            "height": height,
+            "segments": segments,
         })
+    result["scale"] = [round(top, 2), round(top / 2, 2)] if highest else []
     result["budget"] = round(_stats_number(data.get("budget")), 2)
     result["total"] = round(sum((feature["cost"] for feature in result["features"]), Decimal(0)), 2)
     result["calls"] = sum(feature["calls"] for feature in result["features"])

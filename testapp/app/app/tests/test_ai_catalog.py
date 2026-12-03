@@ -180,13 +180,20 @@ class AIStatsTests(SimpleTestCase):
             html = self.render("it")
         self.assertTrue(get.call_args.args[0].endswith("/stats/"))
         self.assertIn("timeout", get.call_args.kwargs)
-        self.assertEqual(html.count('class="baton-ai-stats-bar"'), 15)
-        # the last bar, today, is the highest: its attributes are numbers with a dot, in every language
-        self.assertIn('x="281.00" y="4.00" width="18.00" height="96.00"', html)
+        self.assertEqual(html.count('class="baton-ai-stats-day"'), 15)
+        # today € 0.75: the scale goes up to the round € 0.80, the bar of today is
+        # stacked by feature, in the order of the table, from the baseline up;
+        # the attributes are numbers with a dot, in every language
+        self.assertIn('x="281.00" y="37.50" width="18.00" height="62.50" class="baton-ai-stats-segment baton-ai-stats-series-1"', html)
+        self.assertIn('x="281.00" y="6.25" width="18.00" height="31.25" class="baton-ai-stats-segment baton-ai-stats-series-2"', html)
+        self.assertEqual(html.count("baton-ai-stats-segment "), 2)
+        self.assertIn("<span>€ 0,40</span>", html)
+        self.assertIn("€ 0,80</span>", html)
         self.assertNotIn("<script", html)
-        # the amounts in the format of the language, the features translated
+        # the amounts in the format of the language, the features translated,
+        # each with the color of its segments
         self.assertIn("€ 12,34", html)
-        self.assertIn(">Traduzioni</th>", html)
+        self.assertIn('baton-ai-stats-swatch baton-ai-stats-series-1" aria-hidden="true"></span>Traduzioni', html)
 
     def test_an_error_of_the_service(self):
         response = Mock(status_code=403)
@@ -194,4 +201,4 @@ class AIStatsTests(SimpleTestCase):
         with patch("baton.templatetags.baton_tags.requests.get", return_value=response):
             html = self.render()
         self.assertIn("Subscription expired", html)
-        self.assertNotIn("baton-ai-stats-bar", html)
+        self.assertNotIn("baton-ai-stats-day", html)

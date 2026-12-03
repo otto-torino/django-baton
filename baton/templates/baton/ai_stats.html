@@ -20,16 +20,33 @@
           <span class="tabular-nums">{% translate 'Total' %} € {{ total }}</span>
         </figcaption>
         {% if not calls %}<p class="m-0 mb-2 text-sm text-fg-muted">{% translate 'No requests in these days.' %}</p>{% endif %}
-        <svg class="baton-ai-stats-chart{% if calls %} h-32 lg:min-h-32 lg:flex-1{% else %} h-8{% endif %} w-full" viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="{% translate 'Cost per day' %}">
-          <line x1="0" y1="100" x2="300" y2="100" class="baton-ai-stats-axis" />
-          {% for day in days %}
-            <rect x="{{ day.x|stringformat:'s' }}" y="{{ day.y|stringformat:'s' }}" width="{{ day.width|stringformat:'s' }}" height="{{ day.height|stringformat:'s' }}" rx="1" class="baton-ai-stats-bar">
-              <title>{{ day.day }}: € {{ day.cost }} · {% blocktranslate count calls=day.calls %}{{ calls }} request{% plural %}{{ calls }} requests{% endblocktranslate %}</title>
-            </rect>
-          {% endfor %}
-        </svg>
-        <div class="mt-1 flex justify-between text-[0.6875rem] text-fg-subtle tabular-nums" aria-hidden="true">
-          {% with last=days|last %}<span>{{ days.0.day }}</span><span>{{ last.day }}</span>{% endwith %}
+        {# scale | chart, then nothing | the dates: the dates under the bars #}
+        <div class="mt-2 grid grid-rows-[minmax(0,1fr)_auto] gap-x-2 gap-y-1 {% if scale %}grid-cols-[auto_minmax(0,1fr)]{% else %}grid-cols-1{% endif %}{% if calls %} h-36 lg:min-h-36 lg:flex-1{% else %} h-12{% endif %}">
+          {% if scale %}
+            {# the scale: the text in html, as the svg stretches #}
+            <div class="flex flex-col justify-between text-end text-[0.6875rem] text-fg-subtle tabular-nums" aria-hidden="true">
+              <span class="-translate-y-1/2">€ {{ scale.0 }}</span><span>€ {{ scale.1 }}</span><span class="translate-y-1/2">0</span>
+            </div>
+          {% endif %}
+          <svg class="baton-ai-stats-chart h-full w-full" viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="{% translate 'Cost per day' %}">
+            {% if scale %}<line x1="0" y1="0" x2="300" y2="0" class="baton-ai-stats-grid" /><line x1="0" y1="50" x2="300" y2="50" class="baton-ai-stats-grid" />{% endif %}
+            <line x1="0" y1="100" x2="300" y2="100" class="baton-ai-stats-axis" />
+            {% for day in days %}
+              <g class="baton-ai-stats-day">
+                <title>{{ day.day }} · € {{ day.cost }} · {% blocktranslate count calls=day.calls %}{{ calls }} request{% plural %}{{ calls }} requests{% endblocktranslate %}{% for segment in day.segments %}
+{{ segment.label }}: € {{ segment.cost }} ({{ segment.calls }}){% endfor %}</title>
+                {# the whole height of the day answers the mouse, not only its bar #}
+                <rect x="{{ day.x|stringformat:'s' }}" y="0" width="{{ day.width|stringformat:'s' }}" height="100" class="baton-ai-stats-hit" />
+                {% for segment in day.segments %}
+                  <rect x="{{ day.x|stringformat:'s' }}" y="{{ segment.y|stringformat:'s' }}" width="{{ day.width|stringformat:'s' }}" height="{{ segment.height|stringformat:'s' }}" class="baton-ai-stats-segment baton-ai-stats-series-{{ segment.index }}" />
+                {% endfor %}
+              </g>
+            {% endfor %}
+          </svg>
+          {% if scale %}<span></span>{% endif %}
+          <div class="flex justify-between text-[0.6875rem] text-fg-subtle tabular-nums" aria-hidden="true">
+            {% with last=days|last %}<span>{{ days.0.day }}</span><span>{{ last.day }}</span>{% endwith %}
+          </div>
         </div>
       </figure>
       <div class="flex flex-col gap-4">
@@ -37,7 +54,7 @@
           <thead><tr><th scope="col">{% translate 'Feature' %}</th><th scope="col" class="text-end">{% translate 'Requests' %}</th><th scope="col" class="ps-4 text-end">{% translate 'Cost' %}</th></tr></thead>
           <tbody>
             {% for feature in features %}
-              <tr><th scope="row" class="font-normal">{{ feature.label }}</th><td class="whitespace-nowrap text-end tabular-nums">{{ feature.calls }}</td><td class="whitespace-nowrap ps-4 text-end tabular-nums">€ {{ feature.cost }}</td></tr>
+              <tr><th scope="row" class="font-normal"><span class="inline-flex items-center gap-2"><span class="baton-ai-stats-swatch baton-ai-stats-series-{{ feature.index }}" aria-hidden="true"></span>{{ feature.label }}</span></th><td class="whitespace-nowrap text-end tabular-nums">{{ feature.calls }}</td><td class="whitespace-nowrap ps-4 text-end tabular-nums">€ {{ feature.cost }}</td></tr>
             {% endfor %}
           </tbody>
         </table>
