@@ -1,6 +1,6 @@
 # Changelog
 
-The notes of each release of django-baton. The releases before 5.14.0 are on [GitHub](https://github.com/otto-torino/django-baton/releases).
+The notes of each release of django-baton, from 5.14.0. The notes of the releases up to 5.1.2 are on [GitHub](https://github.com/otto-torino/django-baton/releases); from 5.1.3 to 5.13.1 there are none, see the [commit history](https://github.com/otto-torino/django-baton/commits/master).
 
 ## 6.0.0b1 (2026-12-02)
 
@@ -31,6 +31,12 @@ pip install --pre "django-baton==6.0.0b1"
 ### Gone
 
 `CHANGELIST_FILTERS_IN_MODAL`, `CHANGELIST_FILTERS_ALWAYS_OPEN`, `CHANGELIST_FILTERS_FORM`, `MENU_TITLE`, `COLLAPSABLE_USER_AREA`, `GRAVATAR_*`, `Baton.jQuery`, `window.bootstrap`, the `--bs-baton-*` CSS variables, the Material Symbols icons, the built-in CKEditor adapter and the legacy editor hooks. MIGRATION.md says what replaces each.
+
+## 5.14.1 (2026-12-03)
+
+### Changes
+
+- **Toasts** (`MESSAGES_TOASTS` and `Baton.notify`) show at the bottom right, above the fixed submit row of the change form, no longer over the user menu and the object tools. Success, info and debug toasts go away after 5 seconds, not while the pointer or the focus is on them; warning and error toasts still stay until dismissed.
 
 ## 5.14.0 (2026-12-02)
 
