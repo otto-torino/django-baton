@@ -396,23 +396,31 @@ def baton_ai_stats(context: Context) -> dict[str, Any]:
     credit left: {% baton_ai_stats %}, in the dashboard (baton/dashboard.html)."""
     from ..views import BATON_AI_API_BASE_PATH, get_baton_ai_headers
 
-    result: dict[str, Any] = {"error": "", "budget": None, "features": [], "days": [], "models": []}
     headers, error_response = get_baton_ai_headers()
     if error_response is not None or headers is None:
-        result["error"] = _("Baton AI credentials are not configured.")
-        return result
+        return ai_stats_error(_("Baton AI credentials are not configured."))
     try:
         response = requests.get(f"{BATON_AI_API_BASE_PATH.rstrip('/')}/stats/", headers=headers,
                                 timeout=(get_config("AI") or {}).get("STATS_TIMEOUT", AI_STATS_TIMEOUT))
         data = response.json()
         if response.status_code != 200:
-            result["error"] = str(data.get("message") or "") or _("The statistics of Baton AI are not available.")
-            return result
+            return ai_stats_error(str(data.get("message") or "") or _("The statistics of Baton AI are not available."))
     except (requests.RequestException, ValueError, AttributeError):
-        result["error"] = _("The statistics of Baton AI are not available.")
-        return result
+        return ai_stats_error(_("The statistics of Baton AI are not available."))
+    return ai_stats(data)
 
-    today = date.today()
+
+def ai_stats_error(message: str) -> dict[str, Any]:
+    """The context of baton/ai_stats.html when the stats cannot be shown."""
+    return {"error": message, "budget": None, "features": [], "days": [], "models": []}
+
+
+def ai_stats(data: dict[str, Any], today: date | None = None) -> dict[str, Any]:
+    """The context of baton/ai_stats.html from the answer of the service
+    ({"budget", "translations": {"YYYY-MM-DD": {"count", "price"}}, …}): the
+    totals by feature, the bars of the chart by day, the models in use."""
+    result: dict[str, Any] = {"error": "", "budget": None, "features": [], "days": [], "models": []}
+    today = today or date.today()
     days = [(today - timedelta(days=offset)).isoformat() for offset in range(STATS_DAYS - 1, -1, -1)]
     calls_by_day: dict[str, int] = dict.fromkeys(days, 0)
     cost_by_day: dict[str, Decimal] = dict.fromkeys(days, Decimal(0))

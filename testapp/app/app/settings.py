@@ -237,6 +237,13 @@ BATON = {
     ),
 }
 
+# BATON_AI_DEMO=1: the AI tab of the dashboard shows the stats of Baton AI on
+# made-up data (app/templates/baton/ai_stats_demo.html), to see the widget
+# without an account; the real credentials are left aside meanwhile
+if os.getenv("BATON_AI_DEMO"):
+    BATON["BATON_CLIENT_ID"] = BATON["BATON_CLIENT_SECRET"] = None
+    BATON["AI"]["DASHBOARD_TEMPLATES"] = ["baton/ai_stats_demo.html"]
+
 # Internationalization
 # https://docs.djangoproject.com/en/3.0/topics/i18n/
 

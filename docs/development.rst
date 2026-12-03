@@ -25,6 +25,8 @@ Development
     pip install -e .. Django -r test-requirements.txt
     cd app && python manage.py migrate && python manage.py runserver   # user admin, password admin
 
+``BATON_AI_DEMO=1 python manage.py runserver`` shows the stats of Baton AI in the AI tab of the dashboard on made-up data, without an account.
+
 The frontend is in ``baton/static/baton/app`` (Vite, Tailwind CSS 4, plain JavaScript):
 
 .. code-block:: bash
