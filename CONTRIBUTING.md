@@ -53,26 +53,20 @@ Ready to contribute? Here's how to set up `django-baton` for local development.
 
     $ git clone git@github.com:your_name_here/django-baton.git
 
-3. Install your local copy into a virtualenv. Assuming you have virtualenvwrapper installed, this is how you set up your fork for local development
-
-    Start the test app (login admin:admin)::
+3. Install your local copy in a virtualenv, with the test app (log in as admin / admin, or create a superuser):
 
     ```
     $ cd testapp
     $ python3 -m venv .virtualenv
+    $ source .virtualenv/bin/activate
+    $ pip install -e ..
+    $ pip install Django -r test-requirements.txt
     $ cd app
-    $ pip install -r requirements.txt
+    $ python manage.py migrate
     $ python manage.py runserver
     ```
 
-    Switch the baton js path in `base_site.html`::
-
-    ```
-    <!-- <script src="{% static 'baton/app/dist/baton.min.js' %}"></script> comment the compiled src and uncomment the webpack served src -->
-    <script src="http://localhost:8080/dist/baton.min.js"></script>
-    ```
-
-    Start both the django testapp and the js app (the last one in watch mode)::
+    The admin loads the compiled bundle (`baton/static/baton/app/dist/`). To work on the frontend, rebuild it while you change it, and run the test app at the same time:
 
     ```
     $ cd baton/static/baton/app
@@ -80,7 +74,7 @@ Ready to contribute? Here's how to set up `django-baton` for local development.
     $ npm run dev
     ```
 
-    Now you'll see live all your changes in the testapp.
+    `npm run dev` rebuilds `dist/baton.js` and `dist/baton.css` at each change (Vite) and starts the test app: reload the page to see them.
 
 4. Create a branch for local development::
 
@@ -90,11 +84,14 @@ Ready to contribute? Here's how to set up `django-baton` for local development.
 
    Now you can make your changes locally.
 
-5. When you're done making changes, check that your changes pass all tests (with the test app running)::
+5. When you're done making changes, check them: lint and build the frontend, type check the Python, and run the tests (the end-to-end ones drive a browser with Playwright: `pip install -r ../requirements-e2e.txt` and `python -m playwright install chromium` once). The modules the CI runs are listed in `.github/workflows/tests.yml`.
 
     ```
+    $ cd baton/static/baton/app && npm run lint && npm run build && cd -
+    $ PYTHONPATH=. mypy
     $ cd testapp/app
-    $ python manage.py test
+    $ python manage.py test --noinput app.tests.test_config app.tests.test_views app.tests.test_urls
+    $ python manage.py test --noinput app.tests.test_e2e_index app.tests.test_e2e_menu
     ```
 
 6. Commit your changes and push your branch to GitHub::
@@ -112,10 +109,10 @@ Ready to contribute? Here's how to set up `django-baton` for local development.
 Before you submit a pull request, check that it meets these guidelines:
 
 1. The pull request should include tests.
-2. Python code should follow PEP8 guidelines, Javascript code should respect the `.eslintrc` configuration.
-3. If the pull request adds functionality, the docs should be updated. Put
-   your new functionality into a function with a docstring, and add the
-   feature to the list in README.md.
-4. The pull request should work for python >= 3, Django >= 2.1, and for PyPy. Check 
-   https://travis-ci.org/otto-torino/django-baton/pull_requests
-   and make sure that the tests pass for all supported Python versions.
+2. Python code should follow PEP8 and be fully typed (`mypy` is strict on `baton/`); JavaScript code should pass `npm run lint`.
+3. If the pull request adds functionality, the docs should be updated: the
+   README and the pages in `docs/`, and `MIGRATION.md` for a change that
+   breaks something.
+4. Baton 6 supports Django 6.1 and later, on Python 3.12 and later: the CI
+   (GitHub Actions) runs the tests on each pull request. Fixes for Baton 5 go
+   to the `5.x` branch.
