@@ -1,6 +1,6 @@
 # Baton 6 – modernizzazione completa di UI/UX dell'admin
 
-Branch: `ui-modernization` (creato da `master` @ 6ef20b77, con `master` unito fino alla 5.13.2). **Solo locale: niente push, niente upstream.**
+Branch: `baton-6` (creato da `master` @ 6ef20b77 come `ui-modernization`, rinominato e pushato su `origin` il 2026-12-03, con `master` unito fino alla 5.14.1). `master` resta su Baton 5 fino alla 6.0.0 finale: allora Baton 5 passa su `5.x` e `baton-6` entra in `master` con un merge `--no-ff`.
 Commit per fase, messaggi di una sola riga senza body e senza trailer; il bundle compilato va in commit separati `chore(dist): …` come oggi.
 
 ## Contesto
