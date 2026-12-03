@@ -493,3 +493,38 @@ class TestBatonDashboardTabs(TestCase):
             self.assertContains(response, 'id="ai-dashboard-example-title"')
             self.assertContains(response, "staff")
             self.assertNotContains(response, "baton-ai-stats")
+
+
+class TestBatonQuickAdd(TestCase):
+    """The "Add …" shortcuts of the dashboard: the models the user added to lately."""
+
+    def setUp(self):
+        from django.contrib.admin.models import ADDITION, LogEntry
+        from django.contrib.contenttypes.models import ContentType
+        from news.models import Category, Tag
+
+        self.staff = User.objects.create_user("staff", "staff@otto.to.it", "staff", is_staff=True)
+        self.staff.user_permissions.set(Permission.objects.filter(codename__in=(
+            "add_category", "view_category", "view_tag", "add_group", "view_group")))
+        add = lambda model, pk: LogEntry.objects.create(  # noqa: E731
+            user=self.staff, content_type=ContentType.objects.get_for_model(model), object_id=str(pk),
+            object_repr=str(pk), action_flag=ADDITION, change_message="[]")
+        from django.contrib.auth.models import Group
+        add(Group, 1)
+        add(Tag, 1)  # no longer allowed to add tags
+        add(Category, 1)
+        add(Category, 2)  # the same model once
+        self.client.login(username="staff", password="staff")
+
+    def test_the_models_added_to_lately(self):
+        response = self.client.get("/admin/", follow=True)
+        import re
+
+        chips = re.findall(r'class="b-chip baton-quick-add" href="([^"]+)"', response.content.decode())
+        # the most recent first, each model once, only where the user may still add
+        self.assertEqual(chips, ["/en/admin/news/category/add/", "/en/admin/auth/group/add/"])
+        self.assertNotIn("/tag/add/", response.content.decode())
+
+    def test_not_on_the_index_of_an_app(self):
+        response = self.client.get("/admin/news/", follow=True)
+        self.assertNotContains(response, "baton-dashboard-shortcuts")

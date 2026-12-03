@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 15:02+0100\n"
+"POT-Creation-Date: 2026-12-03 10:04+0100\n"
 "PO-Revision-Date: 2017-02-12 17:00+0100\n"
 "Last-Translator: Stefano Contini <abidibo@gmail.com>\n"
 "Language-Team: it\n"
@@ -85,36 +85,36 @@ msgstr "Oggetto"
 msgid "Details"
 msgstr "Dettagli"
 
-#: ai_catalog.py:17 templatetags/baton_tags.py:368
-#: templatetags/baton_tags.py:442
+#: ai_catalog.py:17 templatetags/baton_tags.py:375
+#: templatetags/baton_tags.py:451
 msgid "Translations"
 msgstr "Traduzioni"
 
-#: ai_catalog.py:18 templatetags/baton_tags.py:369
-#: templatetags/baton_tags.py:442
+#: ai_catalog.py:18 templatetags/baton_tags.py:376
+#: templatetags/baton_tags.py:451
 msgid "Summaries"
 msgstr "Riassunti"
 
-#: ai_catalog.py:19 templatetags/baton_tags.py:370
-#: templatetags/baton_tags.py:442
+#: ai_catalog.py:19 templatetags/baton_tags.py:377
+#: templatetags/baton_tags.py:451
 msgid "Corrections"
 msgstr "Correzioni"
 
-#: ai_catalog.py:20 templatetags/baton_tags.py:371
-#: templatetags/baton_tags.py:443
+#: ai_catalog.py:20 templatetags/baton_tags.py:378
+#: templatetags/baton_tags.py:452
 msgid "Image alt texts"
 msgstr "Testi alternativi delle immagini"
 
-#: ai_catalog.py:21 i18n.py:102 templatetags/baton_tags.py:443
+#: ai_catalog.py:21 i18n.py:102 templatetags/baton_tags.py:452
 msgid "Tag suggestions"
 msgstr "Suggerimenti dei tag"
 
-#: ai_catalog.py:22 templatetags/baton_tags.py:372
-#: templatetags/baton_tags.py:443
+#: ai_catalog.py:22 templatetags/baton_tags.py:379
+#: templatetags/baton_tags.py:452
 msgid "Image generation"
 msgstr "Generazione di immagini"
 
-#: ai_catalog.py:99 templatetags/baton_tags.py:393
+#: ai_catalog.py:99 templatetags/baton_tags.py:402
 msgid "Baton AI credentials are not configured."
 msgstr "Le credenziali di Baton IA non sono configurate."
 
@@ -148,13 +148,19 @@ msgstr ""
 msgid "Site administration"
 msgstr "Amministrazione sito"
 
-#: dashboard.py:51
+#: dashboard.py:52
 msgid "Analytics"
 msgstr "Analytics"
 
-#: dashboard.py:60
+#: dashboard.py:61
 msgid "AI"
 msgstr "AI"
+
+#: dashboard.py:104 palette.py:85 templates/admin/change_form.html:17
+#: templates/admin/change_list_object_tools.html:12
+#, python-format
+msgid "Add %(name)s"
+msgstr "Aggiungi %(name)s"
 
 #: deletion.py:91
 #, python-format
@@ -683,12 +689,6 @@ msgstr "temi dell'admin"
 msgid "history"
 msgstr "storico"
 
-#: palette.py:85 templates/admin/change_form.html:17
-#: templates/admin/change_list_object_tools.html:12
-#, python-format
-msgid "Add %(name)s"
-msgstr "Aggiungi %(name)s"
-
 #: templates/admin/actions.html:3
 msgid "Actions on the selected rows"
 msgstr "Azioni sulle righe selezionate"
@@ -1023,39 +1023,43 @@ msgstr "Buon pomeriggio, %(name)s!"
 msgid "Good evening, %(name)s!"
 msgstr "Buonasera, %(name)s!"
 
-#: templates/admin/index.html:45
+#: templates/admin/index.html:33
+msgid "Shortcuts"
+msgstr "Scorciatoie"
+
+#: templates/admin/index.html:52
 msgid "Recent actions"
 msgstr "Azioni recenti"
 
-#: templates/admin/index.html:48
+#: templates/admin/index.html:55
 msgid "All actions"
 msgstr "Tutte le azioni"
 
-#: templates/admin/index.html:51
+#: templates/admin/index.html:58
 msgid "My actions"
 msgstr "Le mie azioni"
 
-#: templates/admin/index.html:55
+#: templates/admin/index.html:62
 msgid "None available"
 msgstr "Nulla disponibile"
 
-#: templates/admin/index.html:60
+#: templates/admin/index.html:67
 msgid "Added:"
 msgstr "Aggiunto:"
 
-#: templates/admin/index.html:60
+#: templates/admin/index.html:67
 msgid "Changed:"
 msgstr "Modificato:"
 
-#: templates/admin/index.html:60
+#: templates/admin/index.html:67
 msgid "Deleted:"
 msgstr "Eliminato:"
 
-#: templates/admin/index.html:67
+#: templates/admin/index.html:74
 msgid "Unknown content"
 msgstr "Contenuto sconosciuto"
 
-#: templates/admin/index.html:74
+#: templates/admin/index.html:81
 msgid "View the whole history"
 msgstr "Vedi tutto lo storico"
 
@@ -1335,7 +1339,7 @@ msgstr "Modifica la mia password"
 msgid "Unknown"
 msgstr "Sconosciuto"
 
-#: templatetags/baton_tags.py:400 templatetags/baton_tags.py:403
+#: templatetags/baton_tags.py:409 templatetags/baton_tags.py:412
 msgid "The statistics of Baton AI are not available."
 msgstr "Le statistiche di Baton IA non sono disponibili."
 

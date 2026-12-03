@@ -21,7 +21,7 @@ from django.utils.module_loading import import_string
 
 
 from ..config import DEFAULT_CORRECTION_SELECTORS, get_config
-from ..dashboard import ai_credentials_configured, dashboard_tabs
+from ..dashboard import ai_credentials_configured, dashboard_tabs, quick_add
 from ..ai import AIModels
 from ..ai_catalog import configured_models, model_status
 from ..i18n import js_catalog
@@ -293,6 +293,13 @@ def baton_ai_warnings(context: Context) -> dict[str, Any]:
     if not context.get("has_permission"):
         return {}
     return {"warnings": baton_config()["ai"]["warnings"]}
+
+
+@register.simple_tag(takes_context=True)
+def baton_quick_add(context: Context) -> list[dict[str, str]]:
+    """"Add …" for the models the user added objects to lately (baton/dashboard.py)."""
+    request = context.get("request")
+    return quick_add(request) if request is not None else []
 
 
 @register.simple_tag

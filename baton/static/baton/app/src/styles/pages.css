@@ -153,4 +153,9 @@
   .b-form-stack .help ul {
     @apply m-0 list-disc ps-5;
   }
+
+  /* the shortcuts above the dashboard: pinned pages and "Add …" */
+  .baton-dashboard-shortcuts .b-icon {
+    @apply size-3.5 shrink-0 text-fg-muted;
+  }
 }

@@ -11,7 +11,8 @@ from __future__ import annotations
 from typing import Any
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-from django.urls import reverse
+from django.http import HttpRequest
+from django.urls import NoReverseMatch, reverse
 from django.utils.translation import gettext as _
 
 from .config import get_config
@@ -62,3 +63,48 @@ def dashboard_tabs() -> list[dict[str, Any]]:
             "url": reverse("baton-ai-dashboard"),
         })
     return tabs
+
+
+# the models a user added objects to lately: "Add …" on the dashboard
+QUICK_ADD = 4
+QUICK_ADD_SCAN = 50
+
+
+def quick_add(request: HttpRequest) -> list[dict[str, str]]:
+    """Up to QUICK_ADD models the user added objects to lately (Django's log),
+    most recent first, with the url of their add form: only the models of the
+    admin the user may still add to."""
+    from django.contrib.admin.models import ADDITION, LogEntry
+
+    from .menu import model_icon
+    from .switcher import model_admin_of
+
+    user = getattr(request, "user", None)
+    if user is None or not user.is_active or not user.is_staff:
+        return []
+    entries = (LogEntry.objects.filter(user_id=user.pk, action_flag=ADDITION, content_type__isnull=False)
+               .select_related("content_type").order_by("-action_time")[:QUICK_ADD_SCAN])
+    items: list[dict[str, str]] = []
+    seen: set[int] = set()
+    for entry in entries:
+        content_type = entry.content_type
+        if content_type is None or content_type.pk in seen:
+            continue
+        seen.add(content_type.pk)
+        model = content_type.model_class()
+        model_admin = model_admin_of(model) if model is not None else None
+        if model is None or model_admin is None or not model_admin.has_add_permission(request):
+            continue
+        opts = model._meta
+        try:
+            url = reverse(f"{model_admin.admin_site.name}:{opts.app_label}_{opts.model_name}_add")
+        except NoReverseMatch:
+            continue
+        items.append({
+            "label": _("Add %(name)s") % {"name": opts.verbose_name},
+            "url": url,
+            "icon": model_icon(request, opts),
+        })
+        if len(items) == QUICK_ADD:
+            break
+    return items

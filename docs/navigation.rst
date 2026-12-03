@@ -32,7 +32,7 @@ Keyboard shortcuts
 Dashboard
 ---------
 
-A greeting, the apps as boxes with "Add" on their models, and your recent actions; a superuser sees everyone's, with who did them, and a link to the history.
+A greeting, shortcuts (the pinned pages, and "Add ..." for the models the user added objects to lately, where they still may), the apps as boxes with "Add" on their models, and your recent actions; a superuser sees everyone's, with who did them, and a link to the history.
 
 Widgets of your own go above the apps: put them in a template ``baton/dashboard.html`` of your project, in an app listed before ``baton`` in ``INSTALLED_APPS`` or in a directory of ``TEMPLATES['DIRS']``. It gets the context of the index (``request``, ``user``, ``app_list``), and can use Baton's components (see :doc:`themes`):
 
