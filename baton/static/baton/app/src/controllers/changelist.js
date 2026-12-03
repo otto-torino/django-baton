@@ -221,3 +221,19 @@ controller('changelist', (changelist) => {
     if (column) field.setAttribute('aria-label', row ? `${column}: ${row}` : column)
   }
 })
+
+// The header of the columns sticks under the header of the page, but only when
+// the table fits in width: its box must not scroll sideways for that, and a
+// wider table keeps scrolling sideways, without it. Checked again when the
+// window or the columns (shown, hidden) change.
+controller('changelist', (changelist) => {
+  const box = $('.results', changelist)
+  const table = box && $('#result_list', box)
+  if (!table) return
+  const check = () => {
+    box.toggleAttribute('data-baton-sticky', table.scrollWidth <= box.clientWidth + 1)
+  }
+  check()
+  new ResizeObserver(check).observe(box)
+  new ResizeObserver(check).observe(table)
+})

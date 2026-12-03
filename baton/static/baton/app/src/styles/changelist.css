@@ -11,6 +11,27 @@
     @apply border-b border-line bg-muted px-3 py-2 text-start text-xs font-semibold whitespace-nowrap text-fg-muted;
   }
 
+  /* the header of the columns stays under the header of the page while the
+     list scrolls, when the table fits in width (the sticky-header controller):
+     a wider table scrolls sideways in its box, where sticky cannot work */
+  /* overflow here, not as a utility of the template: a utility would win
+     over the sticky state below */
+  .results {
+    @apply overflow-x-auto;
+  }
+
+  .results[data-baton-sticky] {
+    @apply overflow-x-visible;
+  }
+
+  .results[data-baton-sticky] #result_list thead th {
+    @apply sticky top-(--baton-header-h) z-10;
+  }
+
+  body.popup .results[data-baton-sticky] #result_list thead th {
+    @apply top-0;
+  }
+
   #result_list thead th .sort-link {
     @apply inline-flex items-center gap-1 text-fg-muted no-underline hover:text-fg hover:no-underline;
   }

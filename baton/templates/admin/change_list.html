@@ -113,7 +113,7 @@
     <form id="changelist-form" method="post"{% if cl.formset and cl.formset.is_multipart %} enctype="multipart/form-data"{% endif %} novalidate>{% csrf_token %}
       {% if cl.formset %}<div>{{ cl.formset.management_form }}</div>{% endif %}
 
-      <div class="b-card overflow-hidden">
+      <div class="b-card overflow-clip">
         {% block result_list %}
           {% if cl.result_count %}
             {% result_list cl %}
