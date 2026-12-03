@@ -18,5 +18,7 @@ django_settings_module = "mypy_django_settings"
 
 [[tool.mypy.overrides]]
 # requests non distribuisce stub inline; evitiamo di aggiungere types-requests.
-module = ["requests.*"]
+# modeltranslation è opzionale (import protetto in baton_form.py) e non è
+# installato nel job di type-checking.
+module = ["requests.*", "modeltranslation.*"]
 ignore_missing_imports = true
