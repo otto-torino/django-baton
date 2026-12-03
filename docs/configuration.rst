@@ -36,8 +36,8 @@ Baton reads the ``BATON`` dictionary of the settings. Every key is optional.
         "BATON_CLIENT_ID": os.getenv("BATON_CLIENT_ID"),
         "BATON_CLIENT_SECRET": os.getenv("BATON_CLIENT_SECRET"),
         "AI": {...},  # see Baton AI
-        # the Analytics tab of the dashboard
-        "ANALYTICS": {"PLAUSIBLE_URL": os.getenv("PLAUSIBLE_URL")},
+        # the tabs of the dashboard
+        "DASHBOARD_TABS": [...],  # see Navigation
     }
 
 .. list-table::
@@ -113,9 +113,9 @@ Baton reads the ``BATON`` dictionary of the settings. Every key is optional.
    * - ``BATON_AI_API_BASE_PATH``
      - ``https://baton.sqrt64.it/api/v1``
      - The address of the Baton AI service, for a service of your own. Read when Django starts.
-   * - ``ANALYTICS``
+   * - ``DASHBOARD_TABS``
      - ``None``
-     - The Analytics tab of the dashboard: ``PLAUSIBLE_URL``, the link of a shared dashboard of Plausible, and ``HEIGHT``, of its frame in pixels (1600). See :doc:`navigation`.
+     - The tabs of the dashboard, yours: a list of ``{"label", "icon", "template"`` or ``"apps": True, "lazy", "context"}``. See :doc:`navigation`.
 
 Menu
 ----

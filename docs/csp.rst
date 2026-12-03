@@ -39,7 +39,7 @@ A complete policy
 - ``style-src-attr`` allows the ``style`` attributes that the Django admin and some widgets write in their markup.
 - ``img-src`` allows ``data:`` images, which Baton's styles use for some small icons and Baton AI for the images it generates, and ``https:`` images: restrict the latter to your hosts if you can.
 - Baton's icons are inline svg and its fonts are the ones of the system: the policy needs no other host for Baton.
-- The Analytics tab of the dashboard (``BATON['ANALYTICS']``) embeds Plausible: add its host to ``frame-src`` and ``script-src``, e.g. ``"frame-src": [CSP.SELF, "https://plausible.io"]`` and ``"script-src": [CSP.SELF, CSP.NONCE, "https://plausible.io"]``.
+- Something of another host in a tab of the dashboard (``DASHBOARD_TABS``, see :doc:`navigation`), as a frame or a script, needs that host in ``frame-src`` or ``script-src``, e.g. ``"frame-src": [CSP.SELF, "https://stats.example.com"]``.
 
 Your templates
 --------------

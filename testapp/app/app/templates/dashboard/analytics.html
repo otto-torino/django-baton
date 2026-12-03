@@ -1,0 +1,3 @@
+{% load i18n %}
+{# The Analytics tab of the testapp's dashboard (BATON['DASHBOARD_TABS'] in settings.py): a shared dashboard of Plausible, the link of its sharing (with embed=true) from the environment #}
+<iframe class="block w-full border-0" src="{{ plausible_url }}" title="{% translate 'Analytics' %}" height="1600" loading="lazy"></iframe>

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 10:04+0100\n"
+"POT-Creation-Date: 2026-12-03 17:34+0100\n"
 "PO-Revision-Date: 2024-09-12 17:00+0100\n"
 "Last-Translator: Your Name <your.email@example.com>\n"
 "Language-Team: fa\n"
@@ -85,36 +85,36 @@ msgstr "شیء"
 msgid "Details"
 msgstr "جزئیات"
 
-#: ai_catalog.py:17 templatetags/baton_tags.py:375
-#: templatetags/baton_tags.py:451
+#: ai_catalog.py:17 templatetags/baton_tags.py:396
+#: templatetags/baton_tags.py:505
 msgid "Translations"
 msgstr "ترجمه‌ها"
 
-#: ai_catalog.py:18 templatetags/baton_tags.py:376
-#: templatetags/baton_tags.py:451
+#: ai_catalog.py:18 templatetags/baton_tags.py:397
+#: templatetags/baton_tags.py:505
 msgid "Summaries"
 msgstr "خلاصه‌ها"
 
-#: ai_catalog.py:19 templatetags/baton_tags.py:377
-#: templatetags/baton_tags.py:451
+#: ai_catalog.py:19 templatetags/baton_tags.py:398
+#: templatetags/baton_tags.py:505
 msgid "Corrections"
 msgstr "اصلاح‌ها"
 
-#: ai_catalog.py:20 templatetags/baton_tags.py:378
-#: templatetags/baton_tags.py:452
+#: ai_catalog.py:20 templatetags/baton_tags.py:399
+#: templatetags/baton_tags.py:506
 msgid "Image alt texts"
 msgstr "متن‌های جایگزین تصاویر"
 
-#: ai_catalog.py:21 i18n.py:102 templatetags/baton_tags.py:452
+#: ai_catalog.py:21 i18n.py:102 templatetags/baton_tags.py:506
 msgid "Tag suggestions"
 msgstr "پیشنهاد برچسب‌ها"
 
-#: ai_catalog.py:22 templatetags/baton_tags.py:379
-#: templatetags/baton_tags.py:452
+#: ai_catalog.py:22 templatetags/baton_tags.py:400
+#: templatetags/baton_tags.py:506
 msgid "Image generation"
 msgstr "تولید تصویر"
 
-#: ai_catalog.py:99 templatetags/baton_tags.py:402
+#: ai_catalog.py:99 templatetags/baton_tags.py:422
 msgid "Baton AI credentials are not configured."
 msgstr "اطلاعات ورود Baton AI پیکربندی نشده است."
 
@@ -148,15 +148,7 @@ msgstr ""
 msgid "Site administration"
 msgstr "مدیریت سایت"
 
-#: dashboard.py:52
-msgid "Analytics"
-msgstr "تحلیل‌ها"
-
-#: dashboard.py:61
-msgid "AI"
-msgstr "هوش مصنوعی"
-
-#: dashboard.py:104 palette.py:85 templates/admin/change_form.html:17
+#: dashboard.py:116 palette.py:85 templates/admin/change_form.html:17
 #: templates/admin/change_list_object_tools.html:12
 #, python-format
 msgid "Add %(name)s"
@@ -193,7 +185,7 @@ msgstr "انصراف"
 msgid "Confirm"
 msgstr "تأیید"
 
-#: i18n.py:16 templates/baton/dashboard_tabs.html:26
+#: i18n.py:16 templates/baton/dashboard_tabs.html:25
 msgid "Loading…"
 msgstr "در حال بارگذاری…"
 
@@ -714,7 +706,7 @@ msgid "Home"
 msgstr "شروع"
 
 #: templates/admin/app_list.html:13 templates/admin_doc/index.html:21
-#: templates/baton/ai_stats.html:45
+#: templates/baton/ai_stats.html:62
 msgid "Models"
 msgstr "مدل‌ها"
 
@@ -1014,43 +1006,43 @@ msgstr "عصر بخیر، %(name)s!"
 msgid "Good evening, %(name)s!"
 msgstr "شب بخیر، %(name)s!"
 
-#: templates/admin/index.html:33
+#: templates/admin/index.html:34
 msgid "Shortcuts"
 msgstr "میان‌برها"
 
-#: templates/admin/index.html:52
+#: templates/admin/index.html:54
 msgid "Recent actions"
 msgstr "فعالیتهای اخیر"
 
-#: templates/admin/index.html:55
+#: templates/admin/index.html:57
 msgid "All actions"
 msgstr "همهٔ فعالیت‌ها"
 
-#: templates/admin/index.html:58
+#: templates/admin/index.html:60
 msgid "My actions"
 msgstr "فعالیتهای من"
 
-#: templates/admin/index.html:62
+#: templates/admin/index.html:64
 msgid "None available"
 msgstr "چیزی در دسترس نیست"
 
-#: templates/admin/index.html:67
+#: templates/admin/index.html:69
 msgid "Added:"
 msgstr "اضافه شده:"
 
-#: templates/admin/index.html:67
+#: templates/admin/index.html:69
 msgid "Changed:"
 msgstr "ویرایش شده:"
 
-#: templates/admin/index.html:67
+#: templates/admin/index.html:69
 msgid "Deleted:"
 msgstr "حذف شده:"
 
-#: templates/admin/index.html:74
+#: templates/admin/index.html:76
 msgid "Unknown content"
 msgstr "محتوا ناشناخته"
 
-#: templates/admin/index.html:81
+#: templates/admin/index.html:83
 msgid "View the whole history"
 msgstr "مشاهدهٔ کل تاریخچه"
 
@@ -1218,34 +1210,34 @@ msgstr "مجموع"
 msgid "No requests in these days."
 msgstr "در این روزها درخواستی نبوده است."
 
-#: templates/baton/ai_stats.html:23
+#: templates/baton/ai_stats.html:31
 msgid "Cost per day"
 msgstr "هزینه روزانه"
 
-#: templates/baton/ai_stats.html:27
+#: templates/baton/ai_stats.html:36
 #, python-format
 msgid "%(calls)s request"
 msgid_plural "%(calls)s requests"
 msgstr[0] "%(calls)s درخواست"
 msgstr[1] "%(calls)s درخواست"
 
-#: templates/baton/ai_stats.html:37
+#: templates/baton/ai_stats.html:54
 msgid "Feature"
 msgstr "قابلیت"
 
-#: templates/baton/ai_stats.html:37
+#: templates/baton/ai_stats.html:54
 msgid "Requests"
 msgstr "درخواست‌ها"
 
-#: templates/baton/ai_stats.html:37
+#: templates/baton/ai_stats.html:54
 msgid "Cost"
 msgstr "هزینه"
 
-#: templates/baton/dashboard_tabs.html:10
+#: templates/baton/dashboard_tabs.html:11
 msgid "Dashboard"
 msgstr "داشبورد"
 
-#: templates/baton/dashboard_tabs.html:25
+#: templates/baton/dashboard_tabs.html:24
 msgid "The tab could not be loaded."
 msgstr "بارگذاری زبانه ممکن نشد."
 
@@ -1328,7 +1320,7 @@ msgstr "تغییر گذرواژهٔ من"
 msgid "Unknown"
 msgstr "ناشناخته"
 
-#: templatetags/baton_tags.py:409 templatetags/baton_tags.py:412
+#: templatetags/baton_tags.py:428 templatetags/baton_tags.py:430
 msgid "The statistics of Baton AI are not available."
 msgstr "آمار Baton AI در دسترس نیست."
 
@@ -1352,3 +1344,9 @@ msgid ""
 msgstr ""
 "مدل هوش مصنوعی انتخاب‌شده نتوانست درخواست را کامل کند. بعداً دوباره تلاش کنید. "
 "از مدل دیگری استفاده نشد."
+
+#~ msgid "Analytics"
+#~ msgstr "تحلیل‌ها"
+
+#~ msgid "AI"
+#~ msgstr "هوش مصنوعی"

@@ -10,7 +10,7 @@ from typing import Any
 
 import requests
 from django.db.models import Model, QuerySet
-from django.http import HttpRequest, HttpResponse, JsonResponse
+from django.http import Http404, HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import render
 from django.http.response import HttpResponseBase
 from django.apps import apps
@@ -28,7 +28,7 @@ from django.utils.translation import gettext as _
 
 from .ai_catalog import AIModelUnavailable, get_model_catalog, model_problem
 from .config import get_config
-from .dashboard import ai_credentials_configured, ai_dashboard_templates
+from .dashboard import dashboard_tab
 from .menu import MenuBuilder
 from .switcher import object_choices
 
@@ -106,20 +106,20 @@ class GetAppListJsonView(View):
         return JsonResponse(MenuBuilder(request).build(), safe=False)
 
 
-class AIDashboardView(View):
-    """The AI tab of the dashboard, loaded when it opens (baton/dashboard.py):
-    the use of Baton AI, when its credentials are set, and the templates of the
-    project in BATON['AI']['DASHBOARD_TEMPLATES'], with the context of the request."""
+class DashboardTabView(View):
+    """A lazy tab of the dashboard (BATON['DASHBOARD_TABS'], baton/dashboard.py),
+    loaded when it opens: its template with the context of the request and the
+    variables of the tab. Put in the page with innerHTML: its scripts do not run."""
 
     @method_decorator(staff_member_required)
     def dispatch(self, *args: Any, **kwargs: Any) -> HttpResponseBase:
         return super().dispatch(*args, **kwargs)
 
-    def get(self, request: HttpRequest) -> HttpResponse:
-        return render(request, "baton/ai_dashboard.html", {
-            "ai_ready": ai_credentials_configured(),
-            "templates": ai_dashboard_templates(),
-        })
+    def get(self, request: HttpRequest, index: int) -> HttpResponse:
+        tab = dashboard_tab(index)
+        if tab is None or tab["template"] is None:
+            raise Http404
+        return render(request, tab["template"], tab["context"])
 
 
 class ObjectSwitchView(View):

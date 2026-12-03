@@ -1,7 +1,7 @@
 from django.urls import path
 
 from .views import (
-    AIDashboardView,
+    DashboardTabView,
     GetAppListJsonView,
     ObjectSwitchView,
     SummarizeView,
@@ -16,7 +16,7 @@ from .views import (
 urlpatterns = [
     path("app-list-json/", GetAppListJsonView.as_view(), name="baton-app-list-json"),
     path("object-switch/", ObjectSwitchView.as_view(), name="baton-object-switch"),
-    path("ai-dashboard/", AIDashboardView.as_view(), name="baton-ai-dashboard"),
+    path("dashboard-tab/<int:index>/", DashboardTabView.as_view(), name="baton-dashboard-tab"),
     path("translate/", TranslateView.as_view(), name="baton-translate"),
     path("summarize/", SummarizeView.as_view(), name="baton-summarize"),
     path("vision/", VisionView.as_view(), name="baton-vision"),

@@ -24,18 +24,21 @@ from .utils import PlaywrightTestCase
 DEFAULT_DIR = Path(__file__).resolve().parents[4] / "docs" / "screenshots"
 
 # Baton AI on (its buttons in the forms) with credentials that are never used:
-# the static catalog of the models needs no request. No Analytics.
+# the static catalog of the models needs no request. No tabs on the dashboard.
 BATON = {
     **settings.BATON,
     "BATON_CLIENT_ID": "docs",
     "BATON_CLIENT_SECRET": "docs",
     "AI": {**settings.BATON.get("AI", {}), "DYNAMIC_MODELS": False},
-    "ANALYTICS": None,
+    "DASHBOARD_TABS": None,
 }
-# the dashboard as a project without Baton AI: the apps, not its tab
+# the dashboard as a project without Baton AI
 BATON_WITHOUT_AI = {**BATON, "BATON_CLIENT_ID": None, "BATON_CLIENT_SECRET": None}
 # the AI tab with the stats on made-up data (as BATON_AI_DEMO in settings.py)
-BATON_AI_DEMO = {**BATON_WITHOUT_AI, "AI": {**BATON["AI"], "DASHBOARD_TEMPLATES": ["baton/ai_stats_demo.html"]}}
+BATON_AI_DEMO = {
+    **BATON_WITHOUT_AI,
+    "DASHBOARD_TABS": [{"label": "AI", "icon": "sparkles", "template": "dashboard/ai_demo.html", "lazy": True}],
+}
 # the extra CSS of the theme of the screenshot: a dark violet sidebar, the
 # header and the page tinted, in both themes
 THEME_CSS = """:root {

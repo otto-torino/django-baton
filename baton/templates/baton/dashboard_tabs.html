@@ -1,8 +1,9 @@
 {% load i18n baton_tags %}
 {% comment %}
-The tabs of the dashboard in place of the apps (baton/dashboard.py), with the
-tabs controller of the change form; one alone without the bar. The dashboard
-controller sets the theme of Plausible and loads the AI tab when it opens.
+The tabs of the dashboard, from BATON['DASHBOARD_TABS'] (baton/dashboard.py),
+with the tabs controller of the change form; one alone without the bar. Each
+shows a template of the project or the apps; the dashboard controller loads a
+lazy tab when it opens.
 {% endcomment %}
 {% with several=tabs|length|add:"-1" %}
 <div class="baton-tabs baton-dashboard-tabs" data-baton-controller="{% if several %}tabs {% endif %}dashboard">
@@ -10,21 +11,21 @@ controller sets the theme of Plausible and loads the AI tab when it opens.
     <div class="b-underline-nav mb-6" role="tablist" aria-label="{% translate 'Dashboard' %}">
       {% for tab in tabs %}
         <button type="button" role="tab" class="b-tab" id="tab-dashboard-{{ tab.id }}" aria-controls="dashboard-{{ tab.id }}" data-baton-tab="{{ tab.id }}" aria-selected="{{ forloop.first|yesno:'true,false' }}"{% if not forloop.first %} tabindex="-1"{% endif %}>
-          {% baton_icon tab.icon "text-fg-muted" %}<span>{{ tab.label }}</span>
+          {% if tab.icon %}{% baton_icon tab.icon "text-fg-muted" %}{% endif %}<span>{{ tab.label }}</span>
         </button>
       {% endfor %}
     </div>
   {% endif %}
   {% for tab in tabs %}
     <div class="tab-pane" id="dashboard-{{ tab.id }}"{% if several %} role="tabpanel" aria-labelledby="tab-dashboard-{{ tab.id }}"{% if not forloop.first %} hidden{% endif %}{% endif %}>
-      {% if tab.id == "analytics" %}
-        {# the address and the height from the controller: no inline style for the CSP #}
-        <iframe plausible-embed class="block w-px min-w-full border-0" title="{{ tab.label }}" data-baton-plausible="{{ tab.plausible_url }}" data-baton-height="{{ tab.height }}" scrolling="no" loading="lazy"></iframe>
-        <script async src="{{ tab.plausible_script }}"{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}></script>
-      {% else %}
+      {% if tab.apps %}
+        {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+      {% elif tab.url %}
         <div data-baton-src="{{ tab.url }}" data-baton-error="{% translate 'The tab could not be loaded.' %}" aria-busy="true">
           <p class="m-0 text-sm text-fg-muted">{% translate 'Loading…' %}</p>
         </div>
+      {% else %}
+        {% baton_dashboard_tab_content tab %}
       {% endif %}
     </div>
   {% endfor %}

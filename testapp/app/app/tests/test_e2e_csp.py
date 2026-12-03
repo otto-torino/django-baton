@@ -86,16 +86,13 @@ class TestBatonCsp(PlaywrightTestCase):
                 )
 
     def test_the_tabs_of_the_dashboard(self):
-        # Plausible: its iframe and its script, from the host the policy allows
+        # a frame of the project in a tab, from the host the policy allows; a lazy tab
         from django.utils.csp import CSP
 
-        from .test_e2e_index import UNREACHABLE_PLAUSIBLE
-        from .test_views import WITH_TABS
+        from .test_e2e_index import UNREACHABLE_HOST, UNREACHABLE_TABS
 
-        plausible = "http://127.0.0.1:9"
-        policy = csp_settings()["SECURE_CSP"]
-        policy = {**policy, "script-src": [*policy["script-src"], plausible], "frame-src": [CSP.SELF, plausible]}
-        with self.settings(SECURE_CSP=policy, BATON={**WITH_TABS, "ANALYTICS": UNREACHABLE_PLAUSIBLE}):
+        policy = {**csp_settings()["SECURE_CSP"], "frame-src": [CSP.SELF, UNREACHABLE_HOST]}
+        with self.settings(SECURE_CSP=policy, BATON=UNREACHABLE_TABS):
             self.login("/admin/")
             self.wait_baton_ready()
             self.page.locator(".baton-dashboard-tabs [role=tab]").nth(1).click()

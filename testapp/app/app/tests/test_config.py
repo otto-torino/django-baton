@@ -9,7 +9,7 @@ class TestBatonConfig(TestCase):
         self.assertEqual(default_config["CONFIRM_UNSAVED_CHANGES"], True)
         self.assertEqual(default_config["SHOW_MULTIPART_UPLOADING"], True)
         self.assertEqual(default_config["ENABLE_IMAGES_PREVIEW"], True)
-        self.assertIsNone(default_config["ANALYTICS"])
+        self.assertIsNone(default_config["DASHBOARD_TABS"])
 
     def test_get_config(self):
         self.assertIn('alt="Baton Test App"', get_config("SITE_HEADER"))
@@ -48,57 +48,52 @@ class TestRetiredAIModels(TestCase):
 
 
 class TestDashboardTabs(TestCase):
-    """The tabs of the admin home, from ANALYTICS and AI."""
+    """The tabs of the admin home, as the project declares them (BATON['DASHBOARD_TABS'])."""
 
-    def tabs(self, **baton):
+    def tabs(self, tabs):
         from django.conf import settings
         from django.test import override_settings
 
         from baton.templatetags.baton_tags import baton_dashboard_tabs
 
-        config = {
-            **settings.BATON,
-            "BATON_CLIENT_ID": None,
-            "BATON_CLIENT_SECRET": None,
-            **baton,
-        }
-        with override_settings(BATON=config):
+        with override_settings(BATON={**settings.BATON, "DASHBOARD_TABS": tabs}):
             return baton_dashboard_tabs()
 
     def test_no_tabs_by_default(self):
-        self.assertIsNone(default_config["ANALYTICS"])
-        self.assertEqual(self.tabs(), [])
+        self.assertIsNone(default_config["DASHBOARD_TABS"])
+        self.assertEqual(self.tabs(None), [])
+        self.assertEqual(self.tabs([]), [])
 
-    def test_analytics_embeds_the_shared_link(self):
-        (tab,) = self.tabs(ANALYTICS={"PLAUSIBLE_URL": "https://plausible.io/share/example.com?auth=abc"})
+    def test_the_tabs_of_the_project_in_their_order(self):
+        tabs = self.tabs([
+            {"label": "Traffic", "icon": "chart-line", "template": "dashboard/analytics.html", "context": {"a": 1}},
+            {"label": "Applications", "apps": True},
+            {"label": "AI", "template": "dashboard/ai.html", "lazy": True},
+        ])
+        self.assertEqual([tab["label"] for tab in tabs], ["Traffic", "Applications", "AI"])
+        self.assertEqual([tab["id"] for tab in tabs], ["traffic", "applications", "ai"])
+        self.assertEqual([tab["icon"] for tab in tabs], ["chart-line", None, None])
+        self.assertEqual([tab["apps"] for tab in tabs], [False, True, False])
+        self.assertEqual(tabs[0]["context"], {"a": 1})
+        # only the lazy one is loaded apart, from its place in the list
+        self.assertEqual([tab["url"] for tab in tabs], [None, None, "/baton/dashboard-tab/2/"])
 
-        self.assertEqual(tab["id"], "analytics")
-        self.assertEqual(tab["plausible_url"], "https://plausible.io/share/example.com?auth=abc&embed=true")
-        self.assertEqual(tab["plausible_script"], "https://plausible.io/js/embed.host.js")
-        self.assertEqual(tab["height"], 1600)
+    def test_the_ids_are_unique(self):
+        tabs = self.tabs([
+            {"label": "Stats", "template": "a.html"},
+            {"label": "Stats", "template": "b.html"},
+            {"label": "✨", "template": "c.html"},
+        ])
+        self.assertEqual([tab["id"] for tab in tabs], ["stats", "stats-2", "tab-3"])
 
-    def test_a_self_hosted_plausible_serves_its_own_script(self):
-        (tab,) = self.tabs(
-            ANALYTICS={"PLAUSIBLE_URL": "https://stats.example.com/share/site?auth=x&embed=false&theme=dark", "HEIGHT": 900}
-        )
+    def test_a_tab_needs_a_label_and_one_content(self):
+        from django.core.exceptions import ImproperlyConfigured
 
-        # embed and theme are Baton's: the theme follows the admin
-        self.assertEqual(tab["plausible_url"], "https://stats.example.com/share/site?auth=x&embed=true")
-        self.assertEqual(tab["plausible_script"], "https://stats.example.com/js/embed.host.js")
-        self.assertEqual(tab["height"], 900)
-
-    def test_ai_with_the_credentials_or_the_templates_of_the_project(self):
-        # its content is loaded when the tab opens (AIDashboardView)
-        (tab,) = self.tabs(BATON_CLIENT_ID="id", BATON_CLIENT_SECRET="secret")
-        self.assertEqual((tab["id"], tab["url"]), ("ai", "/baton/ai-dashboard/"))
-
-        (tab,) = self.tabs(AI={"DASHBOARD_TEMPLATES": ["baton/ai_dashboard_example.html"]})
-        self.assertEqual(tab["id"], "ai")
-
-    def test_analytics_comes_first(self):
-        tabs = self.tabs(
-            ANALYTICS={"PLAUSIBLE_URL": "https://plausible.io/share/example.com?auth=abc"},
-            BATON_CLIENT_ID="id",
-            BATON_CLIENT_SECRET="secret",
-        )
-        self.assertEqual([tab["id"] for tab in tabs], ["analytics", "ai"])
+        for tab in (
+            {"template": "a.html"},
+            {"label": "Nothing"},
+            {"label": "Both", "template": "a.html", "apps": True},
+            {"label": "Lazy apps", "apps": True, "lazy": True},
+        ):
+            with self.subTest(tab=tab), self.assertRaises(ImproperlyConfigured):
+                self.tabs([tab])

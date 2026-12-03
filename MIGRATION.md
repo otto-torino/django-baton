@@ -273,13 +273,24 @@ project may have to act on. It grows with the rewrite.
   each day stacked by feature, on a scale), the requests and the cost of each
   feature, the models. It loads no chart.js from a CDN
   and needs no script; it asks `BATON_AI_API_BASE_PATH` for the stats, with a
-  timeout. The AI tab of the dashboard shows it, see below.
-- The copies of `admin/index.html` that showed Plausible and
-  `{% baton_ai_stats %}` go: `BATON['ANALYTICS']['PLAUSIBLE_URL']` (the link
-  of the sharing, from the environment) gives the Analytics tab, the Baton AI
-  credentials the AI tab, with the templates of the project in
-  `BATON['AI']['DASHBOARD_TEMPLATES']`. The tabs take the place of the apps.
-  With a CSP, allow the host of Plausible in `frame-src` and `script-src`.
+  timeout. Put it in a tab of the dashboard, see below.
+- The copies of `admin/index.html` that added content to the dashboard
+  (`{% baton_ai_stats %}`, a frame of analytics…) go: declare the tabs of the
+  dashboard in `BATON['DASHBOARD_TABS']`, each with its label, icon and
+  template (or the apps, `"apps": True`), and put that content in their
+  templates. A `"lazy": True` tab loads when it opens.
+- From 5.14: `BATON['ANALYTICS']` and `BATON['AI']['DASHBOARD_TEMPLATES']` are
+  gone, with the fixed Analytics and AI tabs (Baton 5.15 has
+  `DASHBOARD_TABS` too). The same dashboard, as tabs of your own, with the
+  frame of the shared dashboard and `{% baton_ai_stats %}` in your templates:
+
+  ```python
+  "DASHBOARD_TABS": [
+      {"label": _("Analytics"), "icon": "chart-line", "template": "admin/dashboard/analytics.html",
+       "context": {"report_url": os.getenv("ANALYTICS_REPORT_URL")}},
+      {"label": "AI", "icon": "sparkles", "template": "admin/dashboard/ai.html", "lazy": True},
+  ],
+  ```
 
 - The dashboard greets the user, under the `INDEX_TITLE`, and shows the apps
   as boxes (`admin/app_list.html`, used by the index of each app too): each

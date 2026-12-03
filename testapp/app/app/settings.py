@@ -151,8 +151,21 @@ BATON = {
         "ENABLE_TRANSLATIONS": True,
         "ENABLE_CORRECTIONS": True,
     },
-    # the Analytics tab of the dashboard: the link of a shared dashboard of Plausible
-    "ANALYTICS": {"PLAUSIBLE_URL": os.getenv("PLAUSIBLE_URL")},
+    # the tabs of the dashboard: the apps, the traffic of the site (the link of a
+    # shared dashboard of Plausible, with its token, from the environment) and Baton AI
+    "DASHBOARD_TABS": [
+        {"label": _("Applications"), "icon": "layout-grid", "apps": True},
+        *(
+            [{
+                "label": _("Analytics"),
+                "icon": "chart-line",
+                "template": "dashboard/analytics.html",
+                "context": {"plausible_url": os.getenv("PLAUSIBLE_URL")},
+            }]
+            if os.getenv("PLAUSIBLE_URL") else []
+        ),
+        {"label": "AI", "icon": "sparkles", "template": "dashboard/ai.html", "lazy": True},
+    ],
     # the logo of Baton, one for each theme; the alt names the site
     "SITE_HEADER": '<img class="baton-logo-light" src="/static/baton/img/logo_dark.png" alt="Baton Test App">'
     '<img class="baton-logo-dark" src="/static/baton/img/logo.png" alt="Baton Test App">',
@@ -240,11 +253,11 @@ BATON = {
 }
 
 # BATON_AI_DEMO=1: the AI tab of the dashboard shows the stats of Baton AI on
-# made-up data (app/templates/baton/ai_stats_demo.html), to see the widget
+# made-up data (app/templates/dashboard/ai_demo.html), to see the widget
 # without an account; the real credentials are left aside meanwhile
 if os.getenv("BATON_AI_DEMO"):
     BATON["BATON_CLIENT_ID"] = BATON["BATON_CLIENT_SECRET"] = None
-    BATON["AI"]["DASHBOARD_TEMPLATES"] = ["baton/ai_stats_demo.html"]
+    BATON["DASHBOARD_TABS"][-1]["template"] = "dashboard/ai_demo.html"
 
 # Internationalization
 # https://docs.djangoproject.com/en/3.0/topics/i18n/

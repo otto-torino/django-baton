@@ -187,7 +187,7 @@ BATON = {
 | `MENU` | the apps | The sidebar, see [Menu](#menu). |
 | `BATON_CLIENT_ID`, `BATON_CLIENT_SECRET`, `AI` | `None` | Baton AI, see [Baton AI](#baton-ai). |
 | `BATON_AI_API_BASE_PATH` | `https://baton.sqrt64.it/api/v1` | The address of the Baton AI service, for a service of your own. Read when Django starts. |
-| `ANALYTICS` | `None` | The Analytics tab of the dashboard: `{"PLAUSIBLE_URL": "https://plausible.io/share/<site>?auth=<token>", "HEIGHT": 1600}`, see the Dashboard in [Navigation](#navigation). |
+| `DASHBOARD_TABS` | `None` | The tabs of the dashboard, yours: a list of `{"label", "icon", "template"` or `"apps": True, "lazy", "context"}`, see the Dashboard in [Navigation](#navigation). |
 
 ### <a name="menu">Menu</a>
 
@@ -332,14 +332,16 @@ The full list, with Baton's values, is in [`theme.css`](baton/static/baton/app/s
       <div class="b-card p-4">…</div>
     </div>
     ```
-* **Analytics and AI tabs:** configured, they take the place of the apps on the dashboard (the sidebar lists them anyway), for all the staff; one alone shows without the bar of the tabs, none leaves the apps.
-    * **Analytics:** a shared dashboard of [Plausible](https://plausible.io), from the link of its sharing (`ANALYTICS["PLAUSIBLE_URL"]`, also of a Plausible of your own; keep its `auth` out of the code, in the environment), in the theme of the admin. `ANALYTICS["HEIGHT"]` is the height of its frame, 1600 pixels by default.
-    * **AI:** the use of Baton AI (`{% baton_ai_stats %}`), when its credentials are set, and under it the templates of your project in `AI["DASHBOARD_TEMPLATES"]`, drawn with the context of the request. The tab loads when it opens, so the dashboard does not wait for Baton AI; the scripts in its templates do not run.
+* **Dashboard tabs** (`DASHBOARD_TABS`): the tabs are yours, in your order, with your labels and contents; Baton has none of its own and puts nothing in them. Each tab has a `label`, an optional Lucide `icon`, and its content: a `template` of your project, drawn with the context of the page and the variables of its `context`, or the apps (`"apps": True`). Without a tab of the apps they are not on the dashboard (the sidebar lists them anyway). A `"lazy": True` tab loads when it opens, so the dashboard does not wait for it; the scripts in its template do not run. One tab alone shows without the bar; without tabs the dashboard shows the apps. Something embedded in a tab can follow the theme of the admin with the `baton:theme` event (see [JavaScript](#javascript)); `{% baton_ai_stats %}` fits in a tab too.
 
     ```python
     BATON = {
-        "ANALYTICS": {"PLAUSIBLE_URL": os.getenv("PLAUSIBLE_URL")},
-        "AI": {..., "DASHBOARD_TEMPLATES": ["search/admin/semantic_search_status.html"]},
+        "DASHBOARD_TABS": [
+            {"label": _("Traffic"), "icon": "chart-line", "template": "admin/dashboard/traffic.html",
+             "context": {"report_url": os.getenv("TRAFFIC_REPORT_URL")}},
+            {"label": _("Search"), "icon": "search", "template": "search/admin/semantic_search_status.html", "lazy": True},
+            {"label": _("Applications"), "icon": "layout-grid", "apps": True},
+        ],
     }
     ```
 * **Deletions:** the confirmation lists what goes with the object, as links: the links of a many-to-many relation show the object on the other side, the objects edited inline in another page link that page.
@@ -559,7 +561,7 @@ BATON = {
 
 A field with `spellcheck="false"` never gets the correction. The models (`baton.ai.AIModels`) can also come from a function: `"MODELS": "myapp.ai.models_config"`, or from the catalog of the service with `"DYNAMIC_MODELS": True`. A model that cannot be used stays chosen: a warning below the title of the page says so, and only its feature is off. Errors and empty answers show as toasts.
 
-**Stats:** the AI tab of the dashboard shows the use of Baton AI in the last 15 days (`{% baton_ai_stats %}`): the cost of each day by feature, the requests and the cost of each feature, the credit left.
+**Stats:** `{% baton_ai_stats %}` shows the use of Baton AI in the last 15 days: the cost of each day by feature, the requests and the cost of each feature, the credit left. Put it in a tab of the dashboard (`DASHBOARD_TABS`, better a lazy one: the stats are a request to the service) or in a template of yours.
 
 ![The stats of Baton AI](docs/screenshots/ai-stats-light.png)
 
@@ -620,7 +622,7 @@ Baton is translated in Italian, Spanish and Persian; the strings of its JS are t
 
 ## <a name="content-security-policy">🔒 Content Security Policy</a>
 
-Baton runs under a nonce based [Content Security Policy](https://docs.djangoproject.com/en/stable/ref/csp/): enable `django.middleware.csp.ContentSecurityPolicyMiddleware` and the `django.template.context_processors.csp` context processor, and allow `CSP.NONCE` in `script-src` and `style-src`. Baton puts the nonce on its scripts and styles; in your templates add `{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}` to the `<script>` and `<style>` you write, or better load files. With the Analytics tab of the dashboard, allow the host of Plausible in `frame-src` and `script-src`. See the [CSP docs](docs/csp.rst) for a complete policy.
+Baton runs under a nonce based [Content Security Policy](https://docs.djangoproject.com/en/stable/ref/csp/): enable `django.middleware.csp.ContentSecurityPolicyMiddleware` and the `django.template.context_processors.csp` context processor, and allow `CSP.NONCE` in `script-src` and `style-src`. Baton puts the nonce on its scripts and styles; in your templates add `{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}` to the `<script>` and `<style>` you write, or better load files. Something of another host in a tab of the dashboard (a frame, a script) needs that host in `frame-src` or `script-src`. See the [CSP docs](docs/csp.rst) for a complete policy.
 
 ## <a name="tests">🧪 Tests</a>
 

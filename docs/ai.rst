@@ -308,9 +308,7 @@ With this configuration, one (the number of targets) button will appear near the
 Stats
 -----
 
-``{% baton_ai_stats %}`` shows the use of Baton AI in the last 15 days: the credit left, the cost of each day as a bar stacked by feature (the details of the day on hover), the requests and the cost of each feature, and the models in use. With the credentials set, the AI tab of the dashboard shows it to all the staff, loaded when the tab opens, with the templates of your project in ``AI['DASHBOARD_TEMPLATES']`` under it (see :doc:`navigation`).
-
-The tag works in a template of your own too:
+``{% baton_ai_stats %}`` shows the use of Baton AI in the last 15 days: the credit left, the cost of each day as a bar stacked by feature (the details of the day on hover), the requests and the cost of each feature, and the models in use. Put it in a tab of the dashboard (``DASHBOARD_TABS``, see :doc:`navigation`), better a lazy one, as the stats are a request to the service, or in a template of your own:
 
 .. code-block:: django
 

@@ -1,0 +1,8 @@
+{% load i18n baton_tags %}
+{# The AI tab of the testapp's dashboard (BATON['DASHBOARD_TABS'] in settings.py), loaded when it opens: the use of Baton AI, when its credentials are set, and a box of the project under it #}
+{% baton_ai_credentials_configured as ai_ready %}
+{% if ai_ready %}{% baton_ai_stats %}{% endif %}
+<section class="b-card mb-6 p-4" aria-labelledby="ai-dashboard-example-title">
+  <h2 id="ai-dashboard-example-title" class="m-0 mb-2 text-sm font-semibold">{% translate 'Semantic search' %}</h2>
+  <p class="m-0 text-sm text-fg-muted">{{ user.get_username }}</p>
+</section>

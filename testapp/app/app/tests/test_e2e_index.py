@@ -3,11 +3,20 @@ import re
 from django.test import override_settings
 from playwright.sync_api import expect
 
-from .test_views import WITH_TABS, WITHOUT_TABS
+from .test_views import AI_TAB, ANALYTICS_TAB, APPS_TAB, WITH_TABS, WITHOUT_TABS
 from .utils import PlaywrightTestCase
 
-# a Plausible that does not answer: the tests make no request outside
-UNREACHABLE_PLAUSIBLE = {"PLAUSIBLE_URL": "http://127.0.0.1:9/share/example.com?auth=token"}
+# a host that does not answer: the tests make no request outside
+UNREACHABLE_HOST = "http://127.0.0.1:9"
+# the tabs of the project, with a frame of that host
+UNREACHABLE_TABS = {
+    **WITH_TABS,
+    "DASHBOARD_TABS": [
+        {**ANALYTICS_TAB, "context": {"plausible_url": f"{UNREACHABLE_HOST}/share/example.com?auth=token"}},
+        AI_TAB,
+        APPS_TAB,
+    ],
+}
 
 
 # the apps on the dashboard: without the tabs, whatever the environment gives
@@ -72,27 +81,23 @@ class TestBatonDashboardWidgets(PlaywrightTestCase):
 
 
 class TestBatonDashboardTabs(PlaywrightTestCase):
-    """The tabs Analytics and AI in place of the apps (baton/dashboard.py)."""
+    """The tabs of the dashboard, as the project declares them (baton/dashboard.py)."""
 
-    def test_analytics_and_ai(self):
-        with self.settings(BATON={**WITH_TABS, "ANALYTICS": UNREACHABLE_PLAUSIBLE}):
+    def test_the_tabs_of_the_project(self):
+        with self.settings(BATON=UNREACHABLE_TABS):
             self.login("/admin/")
             self.wait_baton_ready()
             page = self.page
             tabs = page.locator(".baton-dashboard-tabs [role=tab]")
-            expect(tabs).to_have_text(["Analytics", "AI"])
-            expect(page.locator(".b-app-card")).to_have_count(0)
+            expect(tabs).to_have_text(["Traffic", "AI", "Applications"])
             # the widgets of the project stay above the tabs
             expect(page.locator("#news-counts-title")).to_be_visible()
 
-            # Plausible in the theme of the admin, also when it changes
-            iframe = page.locator("iframe[data-baton-plausible]")
-            expect(iframe).to_have_attribute("src", re.compile(r"auth=token&embed=true&theme=light$"))
-            expect(iframe).to_have_attribute("style", re.compile("height: 1600px"))
-            page.evaluate("Baton.theme.setPreference('dark')")
-            expect(iframe).to_have_attribute("src", re.compile(r"theme=dark$"))
+            # the template of the first tab, with the variables of the tab
+            iframe = page.locator("#dashboard-traffic iframe")
+            expect(iframe).to_have_attribute("src", re.compile(r"/share/example\.com\?auth=token$"))
 
-            # the AI tab is loaded when it opens, and it stays open on reload
+            # the lazy tab is loaded when it opens, and it stays open on reload
             expect(page.locator("[data-baton-src]")).not_to_have_attribute("data-baton-loaded", "true")
             tabs.nth(1).click()
             expect(page.locator("#ai-dashboard-example-title")).to_be_visible()
@@ -102,12 +107,17 @@ class TestBatonDashboardTabs(PlaywrightTestCase):
             self.wait_baton_ready()
             expect(page.locator("#ai-dashboard-example-title")).to_be_visible()
 
+            # the apps in their tab
+            expect(page.locator(".b-app-card").first).to_be_hidden()
+            tabs.nth(2).click()
+            expect(page.locator(".b-app-card").first).to_be_visible()
+
     def test_a_tab_alone(self):
-        with self.settings(BATON={**WITHOUT_TABS, "AI": WITH_TABS["AI"]}):
+        with self.settings(BATON={**WITHOUT_TABS, "DASHBOARD_TABS": [AI_TAB]}):
             self.login("/admin/")
             self.wait_baton_ready()
             page = self.page
-            # no bar, the AI tab loaded at once
+            # no bar, the lazy tab loaded at once, no apps
             expect(page.locator(".baton-dashboard-tabs [role=tablist]")).to_have_count(0)
             expect(page.locator("#ai-dashboard-example-title")).to_be_visible()
             expect(page.locator(".b-app-card")).to_have_count(0)

@@ -21,7 +21,12 @@ from django.utils.module_loading import import_string
 
 
 from ..config import DEFAULT_CORRECTION_SELECTORS, get_config
-from ..dashboard import ai_credentials_configured, dashboard_tabs, quick_add
+from ..dashboard import (
+    DashboardTab,
+    ai_credentials_configured,
+    dashboard_tabs,
+    quick_add,
+)
 from ..ai import AIModels
 from ..ai_catalog import configured_models, model_status
 from ..i18n import js_catalog
@@ -305,10 +310,24 @@ def baton_quick_add(context: Context) -> list[dict[str, str]]:
 
 
 @register.simple_tag
-def baton_dashboard_tabs() -> list[dict[str, Any]]:
-    """The tabs of the dashboard in place of the apps (baton/dashboard.py):
-    Analytics and AI, when they are configured; none, the apps."""
+def baton_dashboard_tabs() -> list[DashboardTab]:
+    """The tabs of the dashboard, from BATON['DASHBOARD_TABS'] (baton/dashboard.py);
+    none, the apps."""
     return dashboard_tabs()
+
+
+@register.simple_tag(takes_context=True)
+def baton_dashboard_tab_content(context: Context, tab: DashboardTab) -> SafeString:
+    """The template of a tab of the dashboard, with the context of the page and
+    the variables of the tab ("context")."""
+    template_name = tab["template"]
+    if template_name is None:
+        return mark_safe("")
+    template_obj = context.template.engine.get_template(template_name) if context.template else None
+    if template_obj is None:
+        return mark_safe("")
+    with context.push(**tab["context"]):
+        return mark_safe(template_obj.render(context))
 
 
 @register.simple_tag

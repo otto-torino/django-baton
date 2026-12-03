@@ -38,7 +38,7 @@ Extends Django's own dashboard: a greeting, the apps as boxes
   {% endif %}
   {# the widgets of the project, above the apps: its own templates/baton/dashboard.html #}
   {% if not app_label %}{% include "baton/dashboard.html" %}{% baton_dashboard_tabs as tabs %}{% endif %}
-  {# the tabs Analytics and AI, when configured, in place of the apps (baton/dashboard.py) #}
+  {# the tabs of the project (BATON['DASHBOARD_TABS'], baton/dashboard.py); the apps are in them only if one says so #}
   {% if tabs %}
     {% include "baton/dashboard_tabs.html" %}
   {% else %}

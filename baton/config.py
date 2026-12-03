@@ -44,8 +44,9 @@ default_config: dict[str, Any] = {
     "BATON_CLIENT_ID": None,
     "BATON_CLIENT_SECRET": None,
     "AI": None,
-    # the Analytics tab of the dashboard (baton/dashboard.py): PLAUSIBLE_URL, HEIGHT
-    "ANALYTICS": None,
+    # the tabs of the dashboard (baton/dashboard.py): a list of
+    # {"label", "icon", "template" or "apps": True, "lazy", "context"}
+    "DASHBOARD_TABS": None,
 }
 
 

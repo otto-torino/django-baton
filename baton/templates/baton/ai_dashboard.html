@@ -1,4 +1,0 @@
-{% load baton_tags %}
-{# The AI tab of the dashboard, loaded when it opens (AIDashboardView): the use of Baton AI and the templates of the project (BATON['AI']['DASHBOARD_TEMPLATES']). Put in the page with innerHTML: their scripts do not run #}
-{% if ai_ready %}{% baton_ai_stats %}{% endif %}
-{% for template in templates %}{% include template %}{% endfor %}

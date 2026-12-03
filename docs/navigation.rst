@@ -73,25 +73,40 @@ Widgets of your own go above the apps: put them in a template ``baton/dashboard.
 
 The testapp has an example: the articles by status.
 
-Analytics and AI tabs
-~~~~~~~~~~~~~~~~~~~~~
+Tabs
+~~~~
 
-Configured, two tabs take the place of the apps on the dashboard (the sidebar lists them anyway), for all the staff. One alone shows without the bar of the tabs; with none the dashboard shows the apps.
+``DASHBOARD_TABS`` puts tabs on the dashboard: they are yours, in your order, with your labels and contents. Baton has no tab of its own and puts nothing in them; without ``DASHBOARD_TABS`` the dashboard shows the apps. Each tab is a dict:
 
-- **Analytics:** a shared dashboard of `Plausible <https://plausible.io>`_, from the link of its sharing, in the theme of the admin. The link holds a token (``auth``): keep it in the environment. A Plausible of your own works too: Baton loads ``/js/embed.host.js`` from the host of the link. ``HEIGHT`` is the height of the frame, 1600 pixels by default.
-- **AI:** the use of Baton AI (``{% baton_ai_stats %}``, see :doc:`ai`), when its credentials are set, and under it the templates of your project in ``AI['DASHBOARD_TEMPLATES']``, drawn with the context of the request. The tab loads when it opens, from the view ``baton-ai-dashboard`` (staff only), so the dashboard does not wait for Baton AI. The scripts in its templates do not run: put them in static files, as controllers (see :doc:`javascript`).
+- ``label``: the title of the tab (``gettext_lazy`` for a translated one).
+- ``icon``: optional, the name of a `Lucide <https://lucide.dev/icons>`_ icon.
+- ``template``: a template of your project, drawn with the context of the page (``request``, ``user``, ``app_list``) and the variables of ``context``;
+- or ``"apps": True``: the apps as boxes. Without a tab of the apps they are not on the dashboard; the sidebar lists them anyway.
+- ``context``: optional, the variables the tab gives its template, e.g. a link from the environment.
+- ``lazy``: optional, ``True`` loads the tab when it opens, from the view ``baton-dashboard-tab`` (staff only), so the dashboard does not wait for it: for a template that asks a slow service. Its template gets the context of the request; the scripts in it do not run: put them in static files, as controllers (see :doc:`javascript`).
+
+One tab alone shows without the bar of the tabs. The tabs show to all the staff; the widgets of ``baton/dashboard.html`` stay above them.
 
 .. code-block:: python
 
+    from django.utils.translation import gettext_lazy as _
+
     BATON = {
-        "ANALYTICS": {"PLAUSIBLE_URL": os.getenv("PLAUSIBLE_URL")},
-        "AI": {
-            # ...
-            "DASHBOARD_TEMPLATES": ["search/admin/semantic_search_status.html"],
-        },
+        "DASHBOARD_TABS": [
+            {
+                "label": _("Traffic"),
+                "icon": "chart-line",
+                "template": "admin/dashboard/traffic.html",
+                "context": {"report_url": os.getenv("TRAFFIC_REPORT_URL")},
+            },
+            {"label": _("Search"), "icon": "search", "template": "search/admin/semantic_search_status.html", "lazy": True},
+            {"label": _("Applications"), "icon": "layout-grid", "apps": True},
+        ],
     }
 
-The open tab is in the address (``#analytics``, ``#ai``), so a reload keeps it.
+Something embedded in a tab (a frame, a chart) can follow the theme of the admin with the ``baton:theme`` event (see :doc:`javascript`); with a CSP, its host goes in the policy (see :doc:`csp`). ``{% baton_ai_stats %}`` (see :doc:`ai`) fits in a tab too, better a lazy one: the stats are a request to the service.
+
+The open tab is in the address (``#traffic``, from its label), so a reload keeps it.
 
 Deletions
 ---------
