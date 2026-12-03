@@ -187,6 +187,8 @@ BATON = {
                 {"type": "model", "name": "group", "app": "auth", "icon": "users"},
                 # the history of every action of the admin, for the superusers
                 {"type": "model", "name": "history", "app": "baton", "icon": "history"},
+                # the themes of the admin (BATON['THEME'] aside)
+                {"type": "model", "name": "batontheme", "app": "baton", "icon": "palette"},
             ],
         },
         {

@@ -62,9 +62,9 @@ class TestBatonViews(TestCase):
         self.assertEqual(data[0].get("label"), "System")
         self.assertEqual(data[0].get("defaultOpen"), True)
         # no labels: the names of the models (the users of the testapp, the groups of
-        # Django, the history of Baton, for the superusers)
+        # Django, the history of Baton, for the superusers, and its themes)
         system = data[0].get("children")
-        self.assertEqual([voice.get("label") for voice in system], ["Users", "Groups", "History"])
+        self.assertEqual([voice.get("label") for voice in system], ["Users", "Groups", "History", "Admin themes"])
         self.assertEqual(data[1].get("label"), "News")
         self.assertEqual(data[1].get("children")[0].get("label"), "Categories")
         self.assertEqual(data[1].get("children")[1].get("label"), "Articles")

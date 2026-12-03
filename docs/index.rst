@@ -41,8 +41,8 @@ Screenshots
 .. image:: screenshots/filters-light.png
    :alt: The filters drawer
 
-.. image:: screenshots/theme-light.png
-   :alt: A theme being edited, with its preview
+.. image:: screenshots/theme.png
+   :alt: A theme being edited, with its preview, light and dark
 
 .. image:: screenshots/login-light.png
    :alt: The login

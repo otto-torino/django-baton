@@ -67,7 +67,7 @@ Baton 6 needs **Django 6.1** or later. Upgrading from Baton 5? Read [MIGRATION.m
 |---|---|
 | ![The dashboard, dark theme](docs/screenshots/dashboard-dark.png) | ![A change form with tabs](docs/screenshots/changeform-light.png) |
 | ![The command palette](docs/screenshots/palette-light.png) | ![The filters drawer](docs/screenshots/filters-light.png) |
-| ![A theme being edited, with its preview](docs/screenshots/theme-light.png) | ![The login](docs/screenshots/login-light.png) |
+| ![A theme being edited, with its preview, light and dark](docs/screenshots/theme.png) | ![The login](docs/screenshots/login-light.png) |
 
 ## <a name="installation">🛠️ Installation</a>
 
@@ -278,7 +278,7 @@ Baton derives the shades of the two colors (hover, subtle backgrounds, lighter l
 
 **In the admin:** *Baton → Admin themes* (`BatonTheme`). The active one applies to every page. Its change form shows the whole page in the theme being edited, and previews every value, the extra CSS too, while it changes.
 
-![A theme being edited](docs/screenshots/theme-light.png)
+![A theme being edited, light and dark](docs/screenshots/theme.png)
 
 **In the settings:** `BATON["THEME"]`, with the keys `PRIMARY`, `ACCENT`, `PRIMARY_DARK`, `ACCENT_DARK`, `RADIUS`, `DENSITY`, `FONT` and `CSS`. An active `BatonTheme` replaces each value it has. Invalid colors and fonts are ignored.
 

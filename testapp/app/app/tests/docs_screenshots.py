@@ -36,6 +36,31 @@ BATON = {
 BATON_WITHOUT_AI = {**BATON, "BATON_CLIENT_ID": None, "BATON_CLIENT_SECRET": None}
 # the AI tab with the stats on made-up data (as BATON_AI_DEMO in settings.py)
 BATON_AI_DEMO = {**BATON_WITHOUT_AI, "AI": {**BATON["AI"], "DASHBOARD_TEMPLATES": ["baton/ai_stats_demo.html"]}}
+# the extra CSS of the theme of the screenshot: a dark violet sidebar, the
+# header and the page tinted, in both themes
+THEME_CSS = """:root {
+  --baton-sidebar-bg: #2e1065;
+  --baton-sidebar-fg: #ede9fe;
+  --baton-sidebar-fg-muted: #c4b5fd;
+  --baton-sidebar-border: #2e1065;
+  --baton-sidebar-hover: #ffffff14;
+  --baton-sidebar-active-bg: #ffffff24;
+  --baton-sidebar-active-fg: #ffffff;
+  --baton-header-bg: #ede9fe;
+  --baton-canvas: #faf8ff;
+  --baton-muted: #f5f3ff;
+  --baton-border: #ddd6fe;
+}
+:root[data-theme='dark'] {
+  --baton-sidebar-bg: #1e0b45;
+  --baton-sidebar-border: #1e0b45;
+  --baton-header-bg: #150a2e;
+  --baton-canvas: #1a1527;
+  --baton-surface: #1a1527;
+  --baton-muted: #221b33;
+  --baton-inset: #120d1d;
+  --baton-border: #3a2f52;
+}"""
 
 
 @override_settings(BATON=BATON)
@@ -83,6 +108,27 @@ class DocsScreenshots(PlaywrightTestCase):
         target = self.page.locator(selector) if selector else self.page
         target.screenshot(path=str(self.directory / f"{name}.png"))
 
+    def diagonal(self, light: bytes, dark: bytes, name: str) -> None:
+        """One image of two shots of the same page: the light one above a
+        diagonal, the dark one below (the edge smoothed: the mask drawn larger,
+        then scaled down). The diagonal goes from the top right corner to the
+        bottom left one, across the sidebar too."""
+        from io import BytesIO
+
+        from PIL import Image, ImageDraw
+
+        first, second = Image.open(BytesIO(light)).convert("RGB"), Image.open(BytesIO(dark)).convert("RGB")
+        width, height = first.size
+        scale = 4
+        mask = Image.new("L", (width * scale, height * scale), 0)
+        ImageDraw.Draw(mask).polygon(
+            [(width * scale, 0), (width * scale, height * scale), (0, height * scale)],
+            fill=255,
+        )
+        Image.composite(second, first, mask.resize((width, height), Image.Resampling.LANCZOS)).save(
+            self.directory / f"{name}.png", optimize=True
+        )
+
     def test_screenshots(self) -> None:
         page = self.page
 
@@ -120,10 +166,21 @@ class DocsScreenshots(PlaywrightTestCase):
         self.shoot("palette-light")
         page.keyboard.press("Escape")
 
-        # a theme: its change form shows the page in it
-        self.go("/en/admin/baton/batontheme/1/change/")
-        self.settle()
-        self.shoot("theme-light")
+        # a theme: its change form shows the page in it. Not the Violet of the
+        # fixture (the e2e tests count on it), too close to the default one to
+        # show what a theme changes: a dark sidebar and a tinted page too
+        from baton.models import BatonTheme
+
+        BatonTheme.objects.filter(pk=1).update(primary="#7c3aed", accent="#db2777", primary_dark="#8b5cf6",
+                                               accent_dark="#f472b6", radius="large", css=THEME_CSS)
+        shots = []
+        for theme in ("light", "dark"):
+            page.evaluate(f"localStorage.setItem('baton-theme', '{theme}')")
+            self.go("/en/admin/baton/batontheme/1/change/")
+            self.settle()
+            shots.append(page.screenshot())
+        page.evaluate("localStorage.setItem('baton-theme', 'light')")
+        self.diagonal(*shots, "theme")
 
         # the dashboard, dark: the recent actions, "Add …" for the models added to
         self.recent_actions()

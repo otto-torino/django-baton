@@ -29,8 +29,8 @@ In the admin
 
 *Baton → Admin themes* (``BatonTheme``). The active one applies to every page. Its change form shows the whole page in the theme being edited, and previews every value, the extra CSS too, while it changes.
 
-.. image:: screenshots/theme-light.png
-   :alt: A theme being edited
+.. image:: screenshots/theme.png
+   :alt: A theme being edited, light and dark
 
 In the settings
 ---------------
