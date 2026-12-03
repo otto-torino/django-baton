@@ -97,9 +97,15 @@ class TestBatonLayout(PlaywrightTestCase):
         self.wait_baton_ready()
         labels = page.locator("#id_status label")
         initial = page.locator("#id_status input:checked").get_attribute("id")
-        # the options side by side, on one line
-        tops = {round(box["y"]) for box in (labels.nth(i).bounding_box() for i in range(labels.count()))}
-        self.assertEqual(len(tops), 1)
+        # the options side by side, on one line: measured all in one frame, as
+        # the editors above the field may still move the page between two
+        # measures
+        tops = page.evaluate(
+            """Array.from(document.querySelectorAll('#id_status label'))
+                .map(label => Math.round(label.getBoundingClientRect().top))"""
+        )
+        self.assertEqual(len(tops), labels.count())
+        self.assertEqual(len(set(tops)), 1)
         # a click on a segment chooses it; the arrows move the choice
         labels.nth(1).click()
         self.assertTrue(page.locator("#id_status_1").is_checked())
