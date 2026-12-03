@@ -315,6 +315,9 @@ The tag works in a template of your own too:
     {% load baton_tags %}
     {% baton_ai_stats %}
 
+.. image:: screenshots/ai-stats-light.png
+   :alt: The stats of Baton AI: the cost of each day stacked by feature, and the requests and the cost of each feature
+
 The server asks the service for the stats (``BATON_AI_API_BASE_PATH``) each time the widget is drawn, waiting ``AI['STATS_TIMEOUT']`` seconds at most (5), and draws the chart itself: the widget loads no script.
 
 Rich Text Editors

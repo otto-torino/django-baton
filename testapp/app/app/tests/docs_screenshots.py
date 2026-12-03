@@ -34,6 +34,8 @@ BATON = {
 }
 # the dashboard as a project without Baton AI: the apps, not its tab
 BATON_WITHOUT_AI = {**BATON, "BATON_CLIENT_ID": None, "BATON_CLIENT_SECRET": None}
+# the AI tab with the stats on made-up data (as BATON_AI_DEMO in settings.py)
+BATON_AI_DEMO = {**BATON_WITHOUT_AI, "AI": {**BATON["AI"], "DASHBOARD_TEMPLATES": ["baton/ai_stats_demo.html"]}}
 
 
 @override_settings(BATON=BATON)
@@ -77,8 +79,9 @@ class DocsScreenshots(PlaywrightTestCase):
         self.page.evaluate(f"Promise.all({target}.getAnimations({{subtree: true}}).map((a) => a.finished))")
         self.page.wait_for_timeout(150)
 
-    def shoot(self, name: str) -> None:
-        self.page.screenshot(path=str(self.directory / f"{name}.png"))
+    def shoot(self, name: str, selector: str | None = None) -> None:
+        target = self.page.locator(selector) if selector else self.page
+        target.screenshot(path=str(self.directory / f"{name}.png"))
 
     def test_screenshots(self) -> None:
         page = self.page
@@ -130,3 +133,11 @@ class DocsScreenshots(PlaywrightTestCase):
             self.settle()
             self.shoot("dashboard-dark")
             page.evaluate("localStorage.setItem('baton-theme', 'light')")
+
+        # the stats of Baton AI on made-up data (the dates under the chart are
+        # the ones of the day it is shot)
+        with override_settings(BATON=BATON_AI_DEMO):
+            self.go("/en/admin/")
+            page.locator(".baton-ai-stats").wait_for()
+            self.settle()
+            self.shoot("ai-stats-light", ".baton-ai-stats")

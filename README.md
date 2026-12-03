@@ -549,6 +549,10 @@ BATON = {
 
 A field with `spellcheck="false"` never gets the correction. The models (`baton.ai.AIModels`) can also come from a function: `"MODELS": "myapp.ai.models_config"`, or from the catalog of the service with `"DYNAMIC_MODELS": True`. A model that cannot be used stays chosen: a warning below the title of the page says so, and only its feature is off. Errors and empty answers show as toasts.
 
+**Stats:** the AI tab of the dashboard shows the use of Baton AI in the last 15 days (`{% baton_ai_stats %}`): the cost of each day by feature, the requests and the cost of each feature, the credit left.
+
+![The stats of Baton AI](docs/screenshots/ai-stats-light.png)
+
 **Rich text editors** take part through an editor adapter. [django-editor-js](https://github.com/otto-torino/django-editor-js) (`dj-editor-js`) brings its own and works out of the box: it is the editor we recommend. For others (TinyMCE, CKEditor…), an adapter in a static file loaded by the `Media` of the admin registers with `Baton.AI.registerEditorAdapter({...})`.
 
 Everything about Baton AI, the summaries, the tags, the images and the adapters (with examples for TinyMCE and CKEditor) is in the [AI documentation](docs/ai.rst).
