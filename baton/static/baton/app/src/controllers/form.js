@@ -117,6 +117,15 @@ controller('error-summary', (summary) => {
   })
 })
 
+// The fixed save bar lifts the toasts above it, by its height.
+controller('submit-bar', (bar) => {
+  if (!bar.classList.contains('is-fixed')) return
+  const root = document.documentElement
+  new ResizeObserver(() => {
+    root.style.setProperty('--baton-toast-offset', `${bar.offsetHeight}px`)
+  }).observe(bar)
+})
+
 // After a failed save, the first field with an error gets the focus.
 controller('submit-bar', (bar) => {
   const form = bar.closest('form')
