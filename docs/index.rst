@@ -68,11 +68,3 @@ Contents
    javascript
    csp
    development
-
-API reference
--------------
-
-.. toctree::
-   :maxdepth: 2
-
-   modules

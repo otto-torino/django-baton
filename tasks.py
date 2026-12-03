@@ -17,8 +17,6 @@ def docs(c):
     """
     Build the documentation and open it in the browser
     """
-    c.run("sphinx-apidoc -o docs/ baton")
-
     c.run("sphinx-build -E -b html docs docs/_build")
     open_browser(path='docs/_build/index.html')
 
