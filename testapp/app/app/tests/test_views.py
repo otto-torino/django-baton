@@ -525,6 +525,13 @@ class TestBatonQuickAdd(TestCase):
         self.assertEqual(chips, ["/en/admin/news/category/add/", "/en/admin/auth/group/add/"])
         self.assertNotIn("/tag/add/", response.content.decode())
 
+    def test_no_bar_without_additions(self):
+        from django.contrib.admin.models import LogEntry
+
+        LogEntry.objects.all().delete()
+        response = self.client.get("/admin/", follow=True)
+        self.assertNotContains(response, "baton-dashboard-shortcuts")
+
     def test_not_on_the_index_of_an_app(self):
         response = self.client.get("/admin/news/", follow=True)
         self.assertNotContains(response, "baton-dashboard-shortcuts")

@@ -42,19 +42,6 @@ class TestBatonPinnedAndRecent(PlaywrightTestCase):
             self.section("Recent").get_by_role("link", name="Tags").get_attribute("href").endswith("/en/admin/news/tag/")
         )
 
-    def test_pinned_among_the_shortcuts_of_the_dashboard(self):
-        page = self.page
-        shortcuts = page.locator(".baton-dashboard-shortcuts")
-        self.visit("/en/admin/")
-        # nothing pinned and nothing added by the user of the fixture: no bar
-        expect(shortcuts).to_be_hidden()
-        self.visit("/en/admin/news/news/")
-        page.locator("[data-baton-pin]").click()
-        self.visit("/en/admin/")
-        expect(shortcuts).to_be_visible()
-        expect(shortcuts.locator(".baton-pinned-chip")).to_have_text(["Articles"])
-        expect(shortcuts.locator(".baton-pinned-chip")).to_have_attribute("href", "/en/admin/news/news/")
-
     def test_pin_and_unpin(self):
         page = self.page
         self.visit("/en/admin/news/news/")

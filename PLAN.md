@@ -37,7 +37,7 @@ Stato (2026-12-01): Fasi 0–7 completate (Baton 6 richiede Django 6.1): traduzi
 
 Stato (2026-12-02): pronta la **6.0.0b1** (solo locale, nessun tag). Dopo le fasi: `master` (5.13.0–5.13.2) unito nel branch, con il catalogo dei modelli di Baton AI portato nella nuova UI (avvisi sotto il titolo lato server, pulsanti nascosti per le funzionalità senza modello); riepilogo dei campi con errori nel changeform; elenco delle scorciatoie con `?`; widget del progetto nella dashboard (`baton/dashboard.html`); `{% baton_ai_stats %}` riscritto lato server (svg, niente chart.js da CDN).
 
-Stato (2026-12-03): `master` unito fino alla **5.14.0** (le tab Analytics e AI della dashboard, già portate a parte nel branch). Completate le ultime voci del piano: intestazione delle colonne sticky nella changelist (quando la tabella sta in larghezza; una tabella più larga scorre di lato, senza), scorciatoie in dashboard (le pagine fissate e "Aggiungi …" per i modelli a cui l'utente ha aggiunto di recente). Tutte le voci delle fasi 0–7 sono fatte, rimandate o decise diversamente (sotto).
+Stato (2026-12-03): `master` unito fino alla **5.14.0** (le tab Analytics e AI della dashboard, già portate a parte nel branch). Completate le ultime voci del piano: intestazione delle colonne sticky nella changelist (quando la tabella sta in larghezza; una tabella più larga scorre di lato, senza), scorciatoie in dashboard ("Aggiungi …" per i modelli a cui l'utente ha aggiunto di recente; le pagine fissate no, sono già nella sidebar). Tutte le voci delle fasi 0–7 sono fatte, rimandate o decise diversamente (sotto).
 
 **Deciso diversamente dal piano:**
 - barra di salvataggio del changeform: tutti i pulsanti in fila, non "Salva + menu con gli altri" (commit 43bb9598);

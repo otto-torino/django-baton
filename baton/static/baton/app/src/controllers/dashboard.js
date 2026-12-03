@@ -6,10 +6,6 @@
 import { controller, mount } from '../core/controllers'
 import Dispatcher from '../core/dispatcher'
 import { $$ } from '../core/dom'
-import { pinnedPages } from './personal'
-
-// the pinned pages shown among the shortcuts of the dashboard, at most
-const PINNED_SHORTCUTS = 8
 
 // the iframe follows the theme of the admin: Plausible takes it in the address
 function plausible (iframe) {
@@ -56,25 +52,3 @@ controller('dashboard', (container) => {
   })
 })
 
-// The shortcuts above the dashboard: the pinned pages first (the browser keeps
-// them, so they are drawn here), then the "Add …" of the server. The bar shows
-// only when it has some; it follows the pins of the other tabs.
-controller('dashboard-shortcuts', (bar) => {
-  const render = () => {
-    for (const chip of $$('.baton-pinned-chip', bar)) chip.remove()
-    const chips = pinnedPages().slice(0, PINNED_SHORTCUTS).map((page) => {
-      const link = document.createElement('a')
-      link.className = 'b-chip baton-pinned-chip'
-      link.href = page.url
-      if (page.detail) link.title = `${page.label} · ${page.detail}`
-      link.innerHTML = page.icon
-      link.append(page.label)
-      return link
-    })
-    bar.prepend(...chips)
-    bar.hidden = !bar.children.length
-  }
-  render()
-  document.addEventListener('baton:pinned', render)
-  window.addEventListener('storage', (event) => { if (event.key === 'baton-pinned') render() })
-})

@@ -28,11 +28,13 @@ Extends Django's own dashboard: a greeting, the apps as boxes
 {% block content %}
 <div id="content-main" class="app-list">
   {% if not app_label %}
-    {# shortcuts: the pinned pages (drawn by the browser, which keeps them) and "Add …" for the models the user added to lately #}
+    {# "Add …" for the models the user added objects to lately (the pinned pages are in the sidebar) #}
     {% baton_quick_add as quick_add %}
-    <nav class="baton-dashboard-shortcuts mb-6 flex flex-wrap items-center gap-2" aria-label="{% translate 'Shortcuts' %}" data-baton-controller="dashboard-shortcuts"{% if not quick_add %} hidden{% endif %}>
-      {% for item in quick_add %}<a class="b-chip baton-quick-add" href="{{ item.url }}">{% baton_icon "plus" "size-3.5 text-fg-muted" %}{{ item.label }}</a>{% endfor %}
-    </nav>
+    {% if quick_add %}
+      <nav class="baton-dashboard-shortcuts mb-6 flex flex-wrap items-center gap-2" aria-label="{% translate 'Shortcuts' %}">
+        {% for item in quick_add %}<a class="b-chip baton-quick-add" href="{{ item.url }}">{% baton_icon "plus" "size-3.5 text-fg-muted" %}{{ item.label }}</a>{% endfor %}
+      </nav>
+    {% endif %}
   {% endif %}
   {# the widgets of the project, above the apps: its own templates/baton/dashboard.html #}
   {% if not app_label %}{% include "baton/dashboard.html" %}{% baton_dashboard_tabs as tabs %}{% endif %}

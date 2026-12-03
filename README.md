@@ -320,7 +320,7 @@ The full list, with Baton's values, is in [`theme.css`](baton/static/baton/app/s
 * **Pinned and recent pages:** the pin next to the title of a list or of a form keeps the page at the top of the sidebar; the last pages visited are there too. The browser keeps them, and shows them in the current language.
 * **Sidebar:** collapses to a rail of icons on wide screens, becomes a drawer on small ones.
 * **Keyboard shortcuts:** `?` (or "Keyboard shortcuts" in the palette) lists them.
-* **Dashboard:** a greeting, shortcuts (your pinned pages, and "Add …" for the models you added objects to lately), the apps as boxes with "Add" on their models, and your recent actions; a superuser sees everyone's, with who did them. Widgets of your own go above the apps: put them in a template `baton/dashboard.html` of your project (in an app listed before `baton`, or in a directory of `TEMPLATES['DIRS']`). It gets the context of the index (`request`, `user`, `app_list`), and can use Baton's components:
+* **Dashboard:** a greeting, "Add …" for the models you added objects to lately, the apps as boxes with "Add" on their models, and your recent actions; a superuser sees everyone's, with who did them. Widgets of your own go above the apps: put them in a template `baton/dashboard.html` of your project (in an app listed before `baton`, or in a directory of `TEMPLATES['DIRS']`). It gets the context of the index (`request`, `user`, `app_list`), and can use Baton's components:
 
     ```django
     {# templates/baton/dashboard.html #}
