@@ -323,6 +323,19 @@ Or you can set the path to the function which returns the models dictionary:::
 
 If you don't set any of the models, the default models (`BATON_GPT_4O_MINI` and `BATON_GPT_IMAGE_1_5`) will be used.
 
+Other settings
+^^^^^^^^^^^^^^
+
+- ``DYNAMIC_MODELS`` (default ``False``): discover the models configured on the Baton service instead of using the lists above, see the dynamic model catalog section in :doc:`ai`.
+- ``CATALOG_TIMEOUT`` (default ``3``) and ``CATALOG_CACHE_TIMEOUT`` (default ``900``): seconds allowed to the request of the catalog, and seconds it is cached.
+- ``REQUEST_TIMEOUT`` (default ``120``): seconds allowed to an AI request. A request that fails is reported, never retried with another model.
+- ``STATS_TIMEOUT`` (default ``5``): seconds the AI tab of the admin home waits for the stats of the service.
+
+Credentials and permissions
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Without ``BATON_CLIENT_ID`` and ``BATON_CLIENT_SECRET`` the AI buttons are not shown at all (translations, corrections, summaries, alt texts and tag suggestions), so a project can declare ``baton_summarize_fields`` and the like and set the keys only where AI is wanted. The views behind the buttons answer only to staff members.
+
 Translations
 ^^^^^^^^^^^^^
 
@@ -425,6 +438,16 @@ Title and free voices can have children. Children follow these rules:
 Voices with children can specify a ``default_open`` option, used to expand the submenu by default.
 
 On desktop the sidebar can be collapsed to the icons of the first level voices, using the toggle at the bottom of the screen; the browser remembers the choice. Voices with children, and the voices that follow a title without children, open in a panel next to their icon on hover (on click on touch devices); the user links open in the same way hovering the avatar. First level voices without an ``icon`` show their initial, so set an ``icon`` on every first level voice for the best result. The toggle is not available when ``MENU_ALWAYS_COLLAPSED`` is ``True``.
+
+When the project has more than one language in ``LANGUAGES`` and Django's ``set_language`` view is reachable, the sidebar shows a select to change the language of the admin. Include Django's i18n URLs to get it: ::
+
+    # urls.py
+    urlpatterns = [
+        path('i18n/', include('django.conf.urls.i18n')),
+        # ...
+    ]
+
+The switcher posts to ``set_language`` and brings the user back to the same page. It works under a Content Security Policy and with a project that overrides ``admin/base_site.html``.
 
 Title
 ^^^^^

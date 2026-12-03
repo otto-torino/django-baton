@@ -12,6 +12,8 @@ Starting from 4.0.0, the new AI functionalities are available:
 
 You can choose which AI model to use for each functionality, see the Configuration section.
 
+The AI features need ``BATON_CLIENT_ID`` and ``BATON_CLIENT_SECRET``: without them the AI buttons are not shown at all (translations, corrections, summaries, alt texts and tag suggestions). The views behind the buttons answer only to staff members.
+
 Automatic Translations
 ----------------------
 

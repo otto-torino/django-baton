@@ -1,6 +1,8 @@
 Installation
 ===============
 
+Baton 5 supports Django 4.2 to 6.1 on Python >= 3.10; the admin markup of Django 6.1 needs Baton >= 5.7.0. The package is type annotated and ships a ``py.typed`` marker, so mypy and the other type checkers read its annotations.
+
 Using pip
 ---------
 

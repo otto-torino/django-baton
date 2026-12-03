@@ -1,6 +1,6 @@
 # Changelog
 
-The notes of each release of django-baton. The releases before 5.14.0 are on [GitHub](https://github.com/otto-torino/django-baton/releases).
+The notes of each release of django-baton, from 5.14.0. The notes of the releases up to 5.1.2 are on [GitHub](https://github.com/otto-torino/django-baton/releases); from 5.1.3 to 5.13.1 there are none, see the [commit history](https://github.com/otto-torino/django-baton/commits/master).
 
 ## 5.14.1 (2026-12-03)
 

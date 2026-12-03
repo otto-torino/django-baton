@@ -21,3 +21,5 @@ Example: ::
 If your ``ModelAdmin`` already overrides ``get_changelist``, make it return (or extend) ``baton.admin.BatonChangeList`` yourself instead of using the mixin.
 
 The chosen page size is only ever accepted if it's part of ``list_per_page_choices``: any other value passed through the URL (``?ps=...``) is ignored and Baton falls back to ``list_per_page``, so this can't be used to force arbitrarily large queries.
+
+The "Show all" link of Django keeps working with the selector.

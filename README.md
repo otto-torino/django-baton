@@ -23,6 +23,14 @@ Experience the features of Django Baton firsthand. Login with user `demo` and pa
 
 ## 📣 What's New?
 
+* **Baton 5.14:** Analytics and AI [tabs on the admin home](#dashboard-tabs); toasts above the submit row, the non-urgent ones going away on their own.
+* **Baton 5.13:** [Dynamic model catalog](#dynamic-model-catalog) for Baton AI, with the models configured on the service.
+* **Baton 5.12:** [Drag-and-drop ordering of the changelist rows](#sortable-changelist) with `BatonSortableMixin`, and `Baton.notify` for a toast after the page has loaded.
+* **Baton 5.10 – 5.11:** Stacked and tabular inlines with a menu of actions and drag-and-drop ordering, stacked entries with a summary; toasts for the admin messages; actions and tools of the changelist in one bar, with the searched fields next to the search.
+* **Baton 5.6 – 5.9:** Changelist restyle with a [column chooser](#changelist-columns) and a [rows-per-page selector](#changelist-page-size); sidebar collapsible to its icons; word and character count under the textareas; nonce based Content Security Policy and Django 6.1 support.
+* **Baton 5.2 – 5.5:** Editor adapters (Editor.js), AI tag suggestions, a language switcher in the sidebar, type annotations (`py.typed`).
+
+  Every release is described in the [CHANGELOG](CHANGELOG.md).
 * **Baton 5.x:** Features a complete visual redesign and migrates from FontAwesome to Google Material Symbols for a sleek, modern icon set, see the [migration guide](https://github.com/otto-torino/django-baton/wiki/Migrate-from-v4-to-v5).
 * **Baton 4.2.1:** Integrates computer vision capabilities within the `BatonAiImageField`, includes various minor styling improvements, and incorporates several community pull requests.
 * **Baton 4.2.0:** Introduced computer vision for automatic generation of `alt` attributes for images.
@@ -59,6 +67,8 @@ Experience the features of Django Baton firsthand. Login with user `demo` and pa
 * [Changelist Includes](#changelist-includes)
 * [Changelist Filters Includes](#changelist-filters-includes)
 * [Changelist Row Attributes](#changelist-row-attributes)
+* [Changelist Page Size](#changelist-page-size)
+* [Changelist Columns](#changelist-columns)
 * [Sortable Changelist](#sortable-changelist)
 * [Form Tabs](#form-tabs)
 * [Form Includes](#form-includes)
@@ -73,7 +83,7 @@ Experience the features of Django Baton firsthand. Login with user `demo` and pa
 
 > **Compatibility Notes:**
 >
-> * For **Django >= 5.x**: Use Baton >= 5.0
+> * For **Django 4.2 to 6.1** (Python >= 3.10): Use Baton >= 5.0. The admin markup of Django 6.1 needs Baton >= 5.7.0.
 > * For **5.x > Django >= 2.1**: Use Baton == 4.x
 > * For **older Django versions (1.x)**: Use `django-baton==1.13.2`
 
@@ -88,10 +98,15 @@ Baton is designed with a core principle: **minimize overriding Django templates*
   * Image vision (description generation for `alt` text).
   * Image generation with GPT Image.
   * *(Requires a Baton subscription key for AI features).*
-* **Customizable Menu:** Flexible, dict-configurable sidebar navigation, which can be collapsed to its icons on desktop.
+* **Customizable Menu:** Flexible, dict-configurable sidebar navigation, which can be collapsed to its icons on desktop, with a [language switcher](#menu-configuration) when the project has more than one language.
+* **Admin Home Tabs:** Analytics (a Plausible dashboard) and AI, see [Dashboard tabs](#dashboard-tabs).
 * **🎨 Theme Support:** Easily customize the look and feel.
 * **Enhanced Search:** Configurable global search field with autocomplete.
 * **Advanced List Filters:** Includes text input, dropdown, and multiple-choice filter options.
+* **Changelist:**
+  * Actions and tools in one bar, and the fields the search looks in listed next to the search box.
+  * Column chooser, with columns hidden by default, and an opt-in rows-per-page selector.
+  * Drag-and-drop ordering of the rows.
 * **Improved Forms:**
   * Out-of-the-box tabbed interface for fieldsets and inlines.
   * Fixed submit row for better usability on long forms.
@@ -107,7 +122,8 @@ Baton is designed with a core principle: **minimize overriding Django templates*
   * Loading indicator for multipart form uploads.
   * Toast notifications for admin messages.
   * Gravatar support.
-* **Developer Friendly:** Customization via CSS variables or by recompiling the provided JS application for deeper changes.
+* **Developer Friendly:** Customization via CSS variables or by recompiling the provided JS application for deeper changes. Type annotated, with a `py.typed` marker for mypy and the other type checkers.
+* **Content Security Policy:** Works under a nonce based policy, see [Content Security Policy](#content-security-policy).
 * **Translations:** Includes Italian (IT) and Farsi (FA) translations.
 
 **Frontend Technologies:**
@@ -284,7 +300,7 @@ Django Baton integrates AI to assist with content creation and management.
 
 * `BATON_GPT_4O`, `BATON_GPT_5_4`: For translations, summarizations, corrections, tag suggestions.
 * `BATON_GPT_4O_MINI`: Default for non-image text tasks (including tag suggestions) and image vision.
-* `BATON_GPT_3_5_TURBO`, `BATON_GPT_4_TURBO`: Retired by the provider. A configuration that still asks for them gets `BATON_GPT_4O_MINI`, with a warning.
+* `BATON_GPT_3_5_TURBO`, `BATON_GPT_4_TURBO`: Retired by the provider. A configuration that still selects them keeps its choice and the affected features are reported as unavailable, with an admin warning: Baton never selects a replacement on its own.
 * `BATON_GPT_IMAGE_1_5`: Default for image generation.
 
 **Configuration:**
@@ -300,6 +316,13 @@ Set preferred models in `BATON['AI']`:
 ```
 
 Or use a function path via `"MODELS": "myapp.utils.get_ai_models_config"`.
+
+**Other `AI` settings:**
+
+* `DYNAMIC_MODELS` (Default: `False`): Discover the models configured on the Baton service instead of using the lists above, see [Dynamic Model Catalog](#dynamic-model-catalog).
+* `CATALOG_TIMEOUT` (Default: `3`) and `CATALOG_CACHE_TIMEOUT` (Default: `900`): Seconds allowed to the request of the catalog, and seconds it is cached.
+* `REQUEST_TIMEOUT` (Default: `120`): Seconds allowed to an AI request. A request that fails is reported, never retried with another model.
+* `STATS_TIMEOUT` (Default: `5`): Seconds the AI tab of the admin home waits for the stats of the service.
 
 **Translations:**
 Requires `django-modeltranslation`. Enable and set model:
@@ -363,6 +386,20 @@ On desktop the sidebar can be collapsed to the icons of the first level voices, 
 
 The toggle is not available when `MENU_ALWAYS_COLLAPSED` is `True`.
 
+**Language Switcher:**
+
+When the project has more than one language in `LANGUAGES` and Django's `set_language` view is reachable, the sidebar shows a select to change the language of the admin. Include Django's i18n URLs to get it:
+
+```python
+# urls.py
+urlpatterns = [
+    path('i18n/', include('django.conf.urls.i18n')),
+    # ...
+]
+```
+
+The switcher posts to `set_language` and brings the user back to the same page. It works under a Content Security Policy and with a project that overrides `admin/base_site.html`.
+
 ### <a name="search-field-configuration">Search Field Configuration</a>
 
 Add an autocomplete search field to the sidebar .
@@ -415,6 +452,8 @@ def admin_search_api(request):
 ## 🤖 <a name="baton-ai-in-depth">Baton AI In-Depth</a>
 
 AI features require `BATON_CLIENT_ID` and `BATON_CLIENT_SECRET`. See [AI Configuration](#ai-configuration) for model selection.
+
+Without the credentials the AI buttons are not shown at all (translations, corrections, summaries, alt texts and tag suggestions), so a project can declare `baton_summarize_fields` and the like and set the keys only where AI is wanted. The views behind the buttons answer only to staff members.
 
 Baton uses `baton.sqrt64.it` APIs to generate responses, but the endpoints base path can be changed with the setting:
 
@@ -735,6 +774,18 @@ BATON = {
 ```
 
 Then use an `EditorJSField` on your model (translatable via `django-modeltranslation`, or as a summarization target) and the AI buttons appear as for any other field. Under the hood the adapter converts Editor.js' block JSON to/from HTML so the AI sees clean prose; non-text blocks (images, tables, embeds, ...) are not sent to the AI.
+
+### <a name="dynamic-model-catalog">Dynamic Model Catalog</a>
+
+Set `BATON["AI"]["DYNAMIC_MODELS"] = True` to discover the models configured on the Baton service instead of using the built-in lists. The service must expose `GET /api/v1/models/` before you enable it. Discovery uses the Baton subscription credentials, never the provider ones, and needs no credit.
+
+Use `baton.ai_catalog.get_model_catalog().choices("TRANSLATIONS")` in the `__init__` of a form to get the `(value, label)` pairs of a feature. The features are `TRANSLATIONS`, `SUMMARIZATIONS`, `CORRECTIONS`, `VISION`, `TAG_SUGGESTIONS` and `IMAGES`: tag suggestions need text and JSON, vision and image generation have their own capabilities. The values are qualified IDs such as `infomaniak:vendor/model`, the labels include the provider; legacy bare codes are accepted only when unambiguous. The `MODELS` function keeps working, and should return the stored choice without substituting a default.
+
+* The catalog is cached for `CATALOG_CACHE_TIMEOUT` seconds (900), and its request has a timeout of `CATALOG_TIMEOUT` seconds (3). A failed refresh backs off for 30 seconds and keeps the last good catalog, with a persistent admin warning. Use a shared Django cache to share it between the workers: a local-memory cache keeps it only for the life of each process. The cache entries are kept apart by API base URL and credentials.
+* An empty catalog removes all the choices: it is not taken for an outage. A model removed or no longer compatible stays selected, with an admin warning and its AI controls unavailable; forms should keep such a selection when saving unrelated settings.
+* The catalog lists the configured capabilities, not the live health of the providers: an outage is reported when a call fails. AI requests time out after `REQUEST_TIMEOUT` seconds (120) and are never retried with another model or provider.
+
+Projects overriding `admin/base_site.html` can render the persistent warnings with `{% baton_ai_warnings %}` in their `messages` block, after `{{ block.super }}`. Otherwise the AI frontend draws them.
 
 ## 📄 <a name="page-detection">Page Detection</a>
 
@@ -1095,6 +1146,40 @@ class NewsAdmin(admin.ModelAdmin):
   * You can specify another selector (e.g., `'td'`, `'.field-my_field'`) to find a parent of the element matched by `selector`.
   * Set to `false` (boolean, not string) or an empty string to apply attributes directly to the element matched by `selector`.
 * **Other keys:** Treated as HTML attributes to be added to the target element.
+
+## 🔢 <a name="changelist-page-size">Changelist Page Size</a>
+
+Django fixes the page size of a changelist with `ModelAdmin.list_per_page`. Baton can add a "rows per page" selector to the pagination bar, opt-in per `ModelAdmin`: add `BatonListPerPageMixin` before `admin.ModelAdmin` (and the other mixins) and list the sizes to offer in `list_per_page_choices`.
+
+```python
+# admin.py
+from baton.admin import BatonListPerPageMixin
+
+class NewsAdmin(BatonListPerPageMixin, admin.ModelAdmin):
+    list_per_page = 25
+    list_per_page_choices = [10, 25, 50, 100]
+```
+
+> **Note:** Include `list_per_page` in `list_per_page_choices`, otherwise the selector has no option to preselect for the default view.
+
+If your `ModelAdmin` already overrides `get_changelist`, make it return (or extend) `baton.admin.BatonChangeList` instead of using the mixin. A size passed in the URL (`?ps=...`) is accepted only if it is one of `list_per_page_choices`, otherwise Baton falls back to `list_per_page`: the selector cannot be used to force arbitrarily large queries. The "Show all" link of Django keeps working with the selector.
+
+## 🏛️ <a name="changelist-columns">Changelist Columns</a>
+
+The changelist has one bar with the actions, the "Columns" button and the other tools, and next to the search box it lists the fields the search looks in: the names of `search_fields`, following the relations (`Author → Last name`).
+
+The "Columns" button opens a popup where the user shows and hides the columns of the list, all but the ones that link to the change form. The choices are stored in the browser, per changelist.
+
+All the columns are visible by default. Hide some of them by default, so that they are available in the popup without crowding the list, with `baton_cl_hidden_columns`:
+
+```python
+# admin.py
+class NewsAdmin(admin.ModelAdmin):
+    list_display = ('title', 'date', 'status', 'created', 'modified')
+    baton_cl_hidden_columns = ('created', 'modified')
+```
+
+The names are the ones of `list_display`. When the user shows a column hidden by default, or hides a visible one, the choice wins over the default.
 
 ## ↕️ <a name="sortable-changelist">Sortable Changelist</a>
 
