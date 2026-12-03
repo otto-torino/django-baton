@@ -19,10 +19,38 @@ Pinned and recent pages
 
 The pin next to the title of a list or of a form keeps the page at the top of the sidebar; the last pages visited are there too. The browser keeps them, and shows them in the current language.
 
+A page of your own (a view in the admin, with Baton's base template) takes part when its template describes it: it goes among the recent pages, and a button with ``data-baton-pin`` pins it:
+
+.. code-block:: django
+
+    {% load baton_tags %}
+    {% block content_title %}
+      <h1>{{ title }}
+        <button type="button" class="b-btn b-btn-ghost b-btn-icon b-btn-sm" data-baton-pin aria-pressed="false">{% baton_icon "pin" %}</button>
+      </h1>
+      {# the label, a detail shown beside it #}
+      {% baton_page_meta title "Reports" as page_meta %}{{ page_meta|json_script:"baton-page" }}
+    {% endblock %}
+
 Sidebar
 -------
 
-The sidebar collapses to a rail of icons on wide screens, and becomes a drawer on small ones.
+The sidebar collapses to a rail of icons on wide screens, and becomes a drawer on small ones. ``admin/base.html`` renders it with ``{% baton_menu %}``, and the switches of the breadcrumbs with ``{% baton_model_switcher %}`` and ``{% baton_object_switcher %}``: a project with a base template of its own uses the same tags.
+
+The browser keeps the choices of each user in ``localStorage``: ``baton-pinned`` and ``baton-recent`` (the pages), ``baton-sidebar`` (collapsed or not), ``baton-sections`` (the sections of the menu open or closed), ``baton-theme`` (light, dark or auto, mirrored in ``html[data-theme-preference]``).
+
+Language
+--------
+
+With more than one language in ``LANGUAGES`` and the view of Django that changes it in the URLs, the footer has a choice of the language:
+
+.. code-block:: python
+
+    # urls.py
+    urlpatterns = [
+        path("i18n/", include("django.conf.urls.i18n")),
+        # ...
+    ]
 
 Keyboard shortcuts
 ------------------

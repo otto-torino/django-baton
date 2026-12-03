@@ -128,7 +128,7 @@ The features are ``TRANSLATIONS``, ``SUMMARIZATIONS``, ``CORRECTIONS``, ``VISION
 - An empty catalog is an answer, not an outage: no model can be used.
 - Before calling the service, Baton checks that the model of the request is in the catalog and has the capability of the feature. A request waits 120 seconds at most (``"REQUEST_TIMEOUT"``), and is never retried with another model.
 
-The AI features need ``BATON_CLIENT_ID`` and ``BATON_CLIENT_SECRET``: without them the AI buttons are not shown at all (translations, corrections, summaries, alt texts and tag suggestions). The views behind the buttons answer only to staff members.
+The AI features need ``BATON_CLIENT_ID`` and ``BATON_CLIENT_SECRET``: without them the AI buttons are not shown at all (translations, corrections, summaries, alt texts, image generation and tag suggestions; the subject of a ``BatonAiImageField`` still works). The views behind the buttons answer only to staff members.
 
 Automatic Translations
 ----------------------

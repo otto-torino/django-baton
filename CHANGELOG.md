@@ -27,6 +27,7 @@ pip install --pre "django-baton==6.0.0b1"
 - **History** (superusers): every action of every user in the admin, filterable, linked from each list and app.
 - **Baton AI:** the same features and Python API, on the new dialogs and toasts; rich text editors take part through editor adapters (django-editor-js brings its own). The model catalog of Baton 5.13 is included: a model that cannot be used stays chosen, with a warning, and only its feature is off.
 - **Accessibility and languages:** AA contrast in both themes, ARIA on tabs, menus and dialogs, right-to-left layouts; Italian, Spanish and Persian.
+- **Toasts** as in 5.14.1: at the bottom right, above the save bar of a change form; success, info and debug go away after 5 seconds, warnings and errors stay until closed. `Baton.translations` still takes the strings by language, as in Baton 5.
 
 ### Gone
 

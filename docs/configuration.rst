@@ -110,6 +110,9 @@ Baton reads the ``BATON`` dictionary of the settings. Every key is optional.
    * - ``BATON_CLIENT_ID``, ``BATON_CLIENT_SECRET``, ``AI``
      - ``None``
      - Baton AI, see :doc:`ai`.
+   * - ``BATON_AI_API_BASE_PATH``
+     - ``https://baton.sqrt64.it/api/v1``
+     - The address of the Baton AI service, for a service of your own. Read when Django starts.
    * - ``ANALYTICS``
      - ``None``
      - The Analytics tab of the dashboard: ``PLAUSIBLE_URL``, the link of a shared dashboard of Plausible, and ``HEIGHT``, of its frame in pixels (1600). See :doc:`navigation`.

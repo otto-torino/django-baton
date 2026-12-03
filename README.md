@@ -92,7 +92,7 @@ Baton 6 needs Django 6.1 or later (and so Python 3.12 or later).
     ]
     ```
 
-3. **Run the migrations** (the themes of the admin):
+3. **Run the migrations** (the themes of the admin, the history):
 
     ```bash
     python manage.py migrate
@@ -112,6 +112,8 @@ Baton 6 needs Django 6.1 or later (and so Python 3.12 or later).
     ```
 
 **Why two entries?** `baton` comes before `django.contrib.admin` because it overrides the admin's templates. `baton.autodiscover` comes last because it replaces the admin site with Baton's (`BatonAdminSite`, which reads `SITE_HEADER` and the other settings), copying the models every app has already registered with Django's site: so your apps register as usual.
+
+**Typed:** Baton's Python code ships `py.typed`, so mypy and the other type checkers read its annotations in your project.
 
 Baton overrides Django's admin templates (`admin/base.html`, the list, the form, the login…) and keeps their blocks. A project overriding `admin/base_site.html` extends Baton's one and fills only the blocks it changes:
 
@@ -184,6 +186,7 @@ BATON = {
 | `SEARCH_FIELD` | `None` | A search of your own in the command palette, see [Search Field](#search-field). |
 | `MENU` | the apps | The sidebar, see [Menu](#menu). |
 | `BATON_CLIENT_ID`, `BATON_CLIENT_SECRET`, `AI` | `None` | Baton AI, see [Baton AI](#baton-ai). |
+| `BATON_AI_API_BASE_PATH` | `https://baton.sqrt64.it/api/v1` | The address of the Baton AI service, for a service of your own. Read when Django starts. |
 | `ANALYTICS` | `None` | The Analytics tab of the dashboard: `{"PLAUSIBLE_URL": "https://plausible.io/share/<site>?auth=<token>", "HEIGHT": 1600}`, see the Dashboard in [Navigation](#navigation). |
 
 ### <a name="menu">Menu</a>
@@ -317,8 +320,9 @@ The full list, with Baton's values, is in [`theme.css`](baton/static/baton/app/s
     ![The command palette](docs/screenshots/palette-light.png)
 
 * **Breadcrumbs** in the header. Beside the model, a button switches between the models of its app; on a change form, beside the object, one switches between the objects of the model: the first 20, and a search with the `search_fields` of its admin.
-* **Pinned and recent pages:** the pin next to the title of a list or of a form keeps the page at the top of the sidebar; the last pages visited are there too. The browser keeps them, and shows them in the current language.
-* **Sidebar:** collapses to a rail of icons on wide screens, becomes a drawer on small ones.
+* **Pinned and recent pages:** the pin next to the title of a list or of a form keeps the page at the top of the sidebar; the last pages visited are there too. The browser keeps them, and shows them in the current language. A page of your own takes part when its template renders `{% baton_page_meta label detail as page_meta %}{{ page_meta|json_script:"baton-page" }}`, and a button with `data-baton-pin` pins it (see the [navigation docs](docs/navigation.rst)).
+* **Sidebar:** collapses to a rail of icons on wide screens, becomes a drawer on small ones. The browser keeps the choices of each user in `localStorage`: `baton-pinned`, `baton-recent`, `baton-sidebar`, `baton-sections`, `baton-theme`.
+* **Language:** with more than one language in `LANGUAGES` and `path("i18n/", include("django.conf.urls.i18n"))` in the URLs, the footer has a choice of the language.
 * **Keyboard shortcuts:** `?` (or "Keyboard shortcuts" in the palette) lists them.
 * **Dashboard:** a greeting, "Add …" for the models you added objects to lately, the apps as boxes with "Add" on their models, and your recent actions; a superuser sees everyone's, with who did them. Widgets of your own go above the apps: put them in a template `baton/dashboard.html` of your project (in an app listed before `baton`, or in a directory of `TEMPLATES['DIRS']`). It gets the context of the index (`request`, `user`, `app_list`), and can use Baton's components:
 
@@ -343,7 +347,7 @@ The full list, with Baton's values, is in [`theme.css`](baton/static/baton/app/s
 
 ## <a name="changelist">📊 Changelist</a>
 
-The list: the search above it, the filters in a drawer (the button "Filters", with the count of the active ones), the active filters as chips that remove them, a bar for the bulk actions while rows are selected, the yes / no values as icons, the pagination with the choice of the page size.
+The list: the search above it, the filters in a drawer (the button "Filters", with the count of the active ones), the active filters as chips that remove them, a bar for the bulk actions while rows are selected, the yes / no values as icons, the pagination with the choice of the page size. The search field says, on hover, in which fields it looks (the `search_fields` of the admin, by their names: "Author › Last name").
 
 ![The filters drawer](docs/screenshots/filters-light.png)
 
@@ -410,6 +414,8 @@ class StatusFilter(MultipleChoiceListFilter):
         list_per_page_choices = [20, 50, 100]
     ```
 
+    The choice is the `ps` parameter of the URL, taken only when it is one of the choices; put `list_per_page` among them, as it is the size of the first page. "Show all" of Django still works. An admin that has its own `get_changelist` returns `baton.admin.BatonChangeList` (or a subclass of it).
+
 ### <a name="changelist-includes">Changelist Includes</a>
 
 Templates of your own in the list, with the context of the changelist:
@@ -443,7 +449,8 @@ class NewsAdmin(admin.ModelAdmin):
 ```
 
 * `class` adds classes: `row-success`, `row-info`, `row-warning`, `row-danger` color the row (Baton 5's `table-*` classes still work).
-* `selector` finds another element (default: the row of the object), `getParent` its parent to change (default `tr`, `False` for the element itself). The other keys are attributes.
+* By default the attributes go to the row of the object, found by its checkbox of the actions: a list without `actions` has none, so give it a `selector`.
+* `selector` finds other elements (a CSS selector, e.g. `".field-status"`), `getParent` the parent of each to change (default `tr`, `False` for the element itself). The other keys are attributes.
 
 ### <a name="sortable-changelist">Sortable Changelist</a>
 
@@ -458,9 +465,12 @@ class CategoryAdmin(BatonSortableMixin, admin.ModelAdmin):  # the mixin first
     sortable_field = "position"
 ```
 
-* The column becomes a handle: drag the row, or use the arrow keys on it. The order is saved at once, with `bulk_update` (no `save()` nor signals for the reordered objects).
-* The rows can be dragged while the list is ordered by the field, ascending; with filters, a search or pages, the visible rows swap their places.
-* The field is read only in the form, new objects go to the end, and it cannot be in `list_editable` (check `baton.E002`). Users without the change permission see the values only.
+* The column of the field becomes a handle, with its value; without the field in `list_display` the handle is the first column. Its header orders the list by the field.
+* Drag the row, or use the arrow keys on its handle. The order is saved at once, with `bulk_update` (no `save()` nor signals for the reordered objects): every object gets its number again, from 1, without gaps.
+* The rows can be dragged while the list is ordered by the field, ascending. Ordered by another column, the handles are off and a notice above the list offers to order it by the field. With filters, a search or pages, the visible rows swap their places.
+* With unsaved changes in `list_editable`, a drop is undone with a warning: the reload after the save would lose them.
+* The field is read only in the form, new objects go to the end, and it cannot be in `list_editable`. Users without the change permission see the values only.
+* System checks: `baton.E001` when `sortable_field` is not a field of the model, `baton.E002` when it is in `list_editable`, `baton.W001` when the admin (or the model) is not ordered by it.
 
 ## <a name="change-form">📝 Change Form</a>
 
@@ -516,7 +526,7 @@ class NewsAdmin(admin.ModelAdmin):
 
 * Each object of a stacked inline is a box of its own, with a header: its name, a summary of its fields, a toggle and a menu (delete, restore, move). Tabular inlines keep their table, with the same menu.
 * `classes = ("collapse-entry",)` starts the existing objects collapsed, `"expand-first"` keeps the first one open; the new ones and the ones with errors stay open.
-* An editable `position`, `sort_order` or `order` field is hidden and the objects move by dragging, with the arrow keys or with Move up / Move down. The model orders by that field.
+* An editable `position`, `sort_order` or `order` field is hidden and the objects move by dragging, with the arrow keys or with Move up / Move down. The model orders by that field. Moving an object moves its box in the page, which reloads the iframes in it: a rich text editor that writes its field only on submit loses the text typed since the page opened. An editor that keeps its field up to date as it changes loses nothing; with the others, save before moving the objects.
 
 ## <a name="baton-ai">🤖 Baton AI</a>
 
@@ -561,7 +571,7 @@ Everything about Baton AI, the summaries, the tags, the images and the adapters 
 
 Baton loads one script in the `<head>`: `window.Baton` exists right away, so the scripts of a project (in the `extrahead` block, or in the `Media` of an admin) configure it, and Baton starts by itself once the page is parsed.
 
-**Events**, with `Baton.Dispatcher.register(event, callback)`: the callback gets the data of the event; registered after its event ran, it is called at once:
+**Events**, with `Baton.Dispatcher.register(event, callback)`: the callback gets the data of the event. `register` returns a function that removes the callback (as `Baton.Dispatcher.unregister(event, callback)` does). The one-off events, `onReady`, `onMenuReady` and `onTabsReady`, also call at once a callback registered after them; the others reach only the callbacks registered before they happen:
 
 | Event | When | Data |
 |---|---|---|
@@ -579,9 +589,11 @@ Baton.Dispatcher.register('onReady', ({ page }) => {
 })
 ```
 
+Two events on `document` too: `baton:theme` when the theme changes (`event.detail.theme`, `light` or `dark`) and `baton:pinned` when the pinned pages change.
+
 **The page**: `Baton.page()` returns its type: `dashboard`, `app_index`, `changelist`, `add_form`, `change_form`, `changehistory`, `delete_confirmation`, `login`, `logout`, `password_change`, `password_change_success`, `admindocs` or `default`. `Baton.detectPageHook = (detect) => …` gives a type to pages of your own.
 
-**Toasts:** `Baton.notify(level, message)`, with `level` among `debug`, `info`, `success`, `warning`, `error`; it returns the toast.
+**Toasts:** `Baton.notify(level, message, { timeout })`, with `level` among `debug`, `info`, `success`, `warning`, `error`; the message is text, not HTML, and it returns the toast. Success, info and debug toasts go away after 5 seconds, not while the pointer or the focus is on them; warnings and errors stay until closed. `timeout` changes the time, in milliseconds (`0`: until closed). The toasts sit at the bottom right, above the save bar of a change form; the messages of Django become toasts too with `MESSAGES_TOASTS`.
 
 **Dialogs:** `Baton.Modal`, a native `<dialog>`:
 
@@ -600,7 +612,7 @@ modal.open()
 
 **Icons:** `Baton.icon('name', 'classes')` returns the svg of a Lucide icon among the ones Baton bundles.
 
-**Translations:** `Baton.translations = { key: 'text' }` replaces a string of Baton's JS (see `baton/i18n.py` for the keys).
+**Translations:** `Baton.translations = { key: 'text' }` replaces a string of Baton's JS (see `baton/i18n.py` for the keys). By language, as in Baton 5, works too: `{ it: { close: 'Chiudi' }, en: { … } }`, for the language of the page (or its base language: `it` for `it-ch`).
 
 ## <a name="translations">🌐 Translations</a>
 

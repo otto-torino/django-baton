@@ -52,6 +52,9 @@ project may have to act on. It grows with the rewrite.
   choice is stored in `localStorage['baton-sidebar']`. `MENU_ALWAYS_COLLAPSED`
   now only sets the default, until the user chooses.
 - `MENU_TITLE` is gone: the sections of the menu have their own titles.
+- The choice of the language is in the footer, no longer in the sidebar. It
+  shows with more than one language in `LANGUAGES` and Django's `set_language`
+  view in the URLs (`path("i18n/", include("django.conf.urls.i18n"))`).
 - `COLLAPSABLE_USER_AREA`, `GRAVATAR_ENABLED` and `GRAVATAR_DEFAULT_IMG` are
   gone, with the view `baton-gravatar-json` (`/baton/gravatar/`): the avatar
   shows the initial of the user.
@@ -134,6 +137,10 @@ project may have to act on. It grows with the rewrite.
   chips that remove them.
 - Long filters (more than 8 choices) become a select. `MultipleChoiceListFilter`
   works as a list of checkboxes.
+- The dropdown filters (`SimpleDropdownFilter`, `DropdownFilter`,
+  `ChoicesDropdownFilter`, `RelatedDropdownFilter`,
+  `RelatedOnlyDropdownFilter`) are a select whatever the number of their
+  choices; in Baton 5 they were a select from 3 choices.
 - The bulk actions are in a bar that appears while rows are selected.
 - The changelist includes (`baton_cl_includes`, `baton_cl_filters_includes`,
   `baton_cl_object_tools_include`) are rendered by the template, no longer
@@ -149,10 +156,31 @@ project may have to act on. It grows with the rewrite.
 - `Baton.Dispatcher` keeps `register(event, callback)` and `emit(event, data)`,
   but a callback gets only the data of the event (`callback(data)`), no longer
   its name first (`callback(eventName, data)`). A callback registered after
-  `onReady` fired runs right away.
+  `onReady`, `onMenuReady` or `onTabsReady` fired runs right away (the other
+  events only reach the callbacks registered before them). `register` returns
+  a function that removes the callback; `unregister(event, callback)` is new.
+- `onNavbarReady` and `onMenuError` are gone: the header and the menu are
+  rendered by the server, ready with the page (use `onReady`).
 - `Baton.init()` is called by Baton itself; calling it again does nothing.
-- `Baton.translations` overrides any string of Baton's JS by key, as before;
-  the strings themselves are now translated by Django (`baton/i18n.py`).
+- `Baton.translations` overrides the strings of Baton's JS by key, flat
+  (`{ close: 'Shut' }`) or by language as in Baton 5 (`{ en: { close: 'Shut' } }`).
+  The strings themselves are translated by Django now (`baton/i18n.py`, the
+  keys), in the catalogs of the other strings.
+  - `lightTheme`, `darkTheme`, `collapseMenu` and `expandMenu` are now
+    `themeLight`, `themeDark`, `collapseSidebar` and `expandSidebar`; the old
+    keys still work.
+  - Gone, as the text is in the templates now and Django translates it there:
+    `filter`, `search`, `searchFields`, `columns`, `rowsPerPage`, `showAll`,
+    `language`, `unsavedChangesAlert`, `cannotCopyToClipboardMessage`,
+    `retrieveDataError`, and the strings of the AI stats chart (`Date`,
+    `Count`, `Cost`, `TotalCost`, `TransApiCalls`, `TransApiCost`,
+    `SummApiCalls`, `SummApiCost`, `CorrApiCalls`, `CorrApiCost`,
+    `VisionApiCalls`, `VisionApiCost`, `ImagesApiCalls`, `ImagesApiCost`).
+    To change them, translate them in the catalogs of your project
+    (`LOCALE_PATHS`), which come before Baton's.
+- `Baton.notify(level, message, { timeout })`: the toasts behave as in 5.14.1
+  (success, info and debug go away after 5 seconds, warnings and errors stay),
+  and `timeout` sets another time.
 - Page types: `changehistory`, `delete_confirmation` and `app_index` join the
   list; `filer` (never returned) is gone.
 

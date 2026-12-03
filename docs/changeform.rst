@@ -57,4 +57,4 @@ Inlines
 
 - Each object of a stacked inline is a box of its own, with a header: its name, a summary of its fields, a toggle and a menu (delete, restore, move). Tabular inlines keep their table, with the same menu.
 - ``classes = ("collapse-entry",)`` starts the existing objects collapsed, ``"expand-first"`` keeps the first one open; the new ones and the ones with errors stay open.
-- An editable ``position``, ``sort_order`` or ``order`` field is hidden and the objects move by dragging, with the arrow keys or with Move up / Move down. The model orders by that field.
+- An editable ``position``, ``sort_order`` or ``order`` field is hidden and the objects move by dragging, with the arrow keys or with Move up / Move down. The model orders by that field. Moving an object moves its box in the page, which reloads the iframes in it: a rich text editor that writes its field only on submit loses the text typed since the page opened. An editor that keeps its field up to date as it changes loses nothing; with the others, save before moving the objects.

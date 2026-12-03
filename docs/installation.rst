@@ -22,7 +22,7 @@ Baton 6 needs Django 6.1 or later (and so Python 3.12 or later).
            "baton.autodiscover",  # the last one
        ]
 
-3. **Run the migrations** (the themes of the admin):
+3. **Run the migrations** (the themes of the admin, the history):
 
    .. code-block:: bash
 
@@ -59,3 +59,8 @@ Baton overrides Django's admin templates (``admin/base.html``, the list, the for
       {{ block.super }}
       <script src="{% static 'myapp/admin.js' %}"></script>
     {% endblock %}
+
+Type checking
+-------------
+
+Baton's Python code is typed and ships ``py.typed``: mypy and the other type checkers read its annotations in your project (``BatonSortableMixin``, ``BatonAiImageField``, the filters...).

@@ -6,7 +6,7 @@ Baton loads one script in the ``<head>``: ``window.Baton`` exists right away, so
 Events
 ------
 
-Register a callback with ``Baton.Dispatcher.register(event, callback)``: the callback gets the data of the event; registered after its event ran, it is called at once.
+Register a callback with ``Baton.Dispatcher.register(event, callback)``: the callback gets the data of the event. ``register`` returns a function that removes the callback (as ``Baton.Dispatcher.unregister(event, callback)`` does). The one-off events, ``onReady``, ``onMenuReady`` and ``onTabsReady``, also call at once a callback registered after them; the others reach only the callbacks registered before they happen.
 
 .. list-table::
    :header-rows: 1
@@ -43,6 +43,8 @@ Register a callback with ``Baton.Dispatcher.register(event, callback)``: the cal
       if (page === 'change_form') console.log('a change form')
     })
 
+Two events on ``document`` too: ``baton:theme`` when the theme changes (``event.detail.theme``, ``light`` or ``dark``) and ``baton:pinned`` when the pinned pages change.
+
 Page Detection
 --------------
 
@@ -51,7 +53,11 @@ Page Detection
 Toasts
 ------
 
-``Baton.notify(level, message)``, with ``level`` among ``debug``, ``info``, ``success``, ``warning``, ``error``; it returns the toast.
+``Baton.notify(level, message, { timeout })``, with ``level`` among ``debug``, ``info``, ``success``, ``warning``, ``error``; the message is text, not HTML, and it returns the toast.
+
+- Success, info and debug toasts go away after 5 seconds, not while the pointer or the focus is on them; warnings and errors stay until closed. ``timeout`` changes the time, in milliseconds (``0``: until closed).
+- The toasts sit at the bottom right, above the save bar of a change form.
+- The messages of Django become toasts too with ``MESSAGES_TOASTS`` (see :doc:`configuration`).
 
 Dialogs
 -------
@@ -82,4 +88,4 @@ Icons
 Translations
 ------------
 
-``Baton.translations = { key: 'text' }`` replaces a string of Baton's JS (see ``baton/i18n.py`` for the keys).
+``Baton.translations = { key: 'text' }`` replaces a string of Baton's JS (see ``baton/i18n.py`` for the keys). By language, as in Baton 5, works too: ``{ it: { close: 'Chiudi' }, en: { ... } }``, for the language of the page (or its base language: ``it`` for ``it-ch``).
