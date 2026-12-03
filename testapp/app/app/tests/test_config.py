@@ -66,12 +66,12 @@ class TestDashboardTabs(TestCase):
 
     def test_the_tabs_of_the_project_in_their_order(self):
         tabs = self.tabs([
-            {"label": "Traffic", "icon": "chart-line", "template": "dashboard/analytics.html", "context": {"a": 1}},
+            {"label": "Overview", "icon": "chart-line", "template": "dashboard/example.html", "context": {"a": 1}},
             {"label": "Applications", "apps": True},
             {"label": "AI", "template": "dashboard/ai.html", "lazy": True},
         ])
-        self.assertEqual([tab["label"] for tab in tabs], ["Traffic", "Applications", "AI"])
-        self.assertEqual([tab["id"] for tab in tabs], ["traffic", "applications", "ai"])
+        self.assertEqual([tab["label"] for tab in tabs], ["Overview", "Applications", "AI"])
+        self.assertEqual([tab["id"] for tab in tabs], ["overview", "applications", "ai"])
         self.assertEqual([tab["icon"] for tab in tabs], ["chart-line", None, None])
         self.assertEqual([tab["apps"] for tab in tabs], [False, True, False])
         self.assertEqual(tabs[0]["context"], {"a": 1})

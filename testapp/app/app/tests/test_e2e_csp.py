@@ -86,13 +86,10 @@ class TestBatonCsp(PlaywrightTestCase):
                 )
 
     def test_the_tabs_of_the_dashboard(self):
-        # a frame of the project in a tab, from the host the policy allows; a lazy tab
-        from django.utils.csp import CSP
+        # the tabs of the project, a lazy one loaded when it opens
+        from .test_views import WITH_TABS
 
-        from .test_e2e_index import UNREACHABLE_HOST, UNREACHABLE_TABS
-
-        policy = {**csp_settings()["SECURE_CSP"], "frame-src": [CSP.SELF, UNREACHABLE_HOST]}
-        with self.settings(SECURE_CSP=policy, BATON=UNREACHABLE_TABS):
+        with self.settings(BATON=WITH_TABS):
             self.login("/admin/")
             self.wait_baton_ready()
             self.page.locator(".baton-dashboard-tabs [role=tab]").nth(1).click()

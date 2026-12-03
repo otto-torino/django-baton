@@ -1,22 +1,8 @@
-import re
-
 from django.test import override_settings
 from playwright.sync_api import expect
 
-from .test_views import AI_TAB, ANALYTICS_TAB, APPS_TAB, WITH_TABS, WITHOUT_TABS
+from .test_views import AI_TAB, WITH_TABS, WITHOUT_TABS
 from .utils import PlaywrightTestCase
-
-# a host that does not answer: the tests make no request outside
-UNREACHABLE_HOST = "http://127.0.0.1:9"
-# the tabs of the project, with a frame of that host
-UNREACHABLE_TABS = {
-    **WITH_TABS,
-    "DASHBOARD_TABS": [
-        {**ANALYTICS_TAB, "context": {"plausible_url": f"{UNREACHABLE_HOST}/share/example.com?auth=token"}},
-        AI_TAB,
-        APPS_TAB,
-    ],
-}
 
 
 # the apps on the dashboard: without the tabs, whatever the environment gives
@@ -84,25 +70,25 @@ class TestBatonDashboardTabs(PlaywrightTestCase):
     """The tabs of the dashboard, as the project declares them (baton/dashboard.py)."""
 
     def test_the_tabs_of_the_project(self):
-        with self.settings(BATON=UNREACHABLE_TABS):
+        with self.settings(BATON=WITH_TABS):
             self.login("/admin/")
             self.wait_baton_ready()
             page = self.page
             tabs = page.locator(".baton-dashboard-tabs [role=tab]")
-            expect(tabs).to_have_text(["Traffic", "AI", "Applications"])
+            expect(tabs).to_have_text(["Overview", "AI", "Applications"])
             # the widgets of the project stay above the tabs
             expect(page.locator("#news-counts-title")).to_be_visible()
 
             # the template of the first tab, with the variables of the tab
-            iframe = page.locator("#dashboard-traffic iframe")
-            expect(iframe).to_have_attribute("src", re.compile(r"/share/example\.com\?auth=token$"))
+            example = page.locator("#dashboard-example")
+            expect(example).to_have_text("From the context of the tab")
 
             # the lazy tab is loaded when it opens, and it stays open on reload
             expect(page.locator("[data-baton-src]")).not_to_have_attribute("data-baton-loaded", "true")
             tabs.nth(1).click()
             expect(page.locator("#ai-dashboard-example-title")).to_be_visible()
             self.assertTrue(page.url.endswith("#ai"))
-            expect(iframe).to_be_hidden()
+            expect(example).to_be_hidden()
             page.reload()
             self.wait_baton_ready()
             expect(page.locator("#ai-dashboard-example-title")).to_be_visible()

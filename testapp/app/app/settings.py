@@ -151,19 +151,9 @@ BATON = {
         "ENABLE_TRANSLATIONS": True,
         "ENABLE_CORRECTIONS": True,
     },
-    # the tabs of the dashboard: the apps, the traffic of the site (the link of a
-    # shared dashboard of Plausible, with its token, from the environment) and Baton AI
+    # the tabs of the dashboard: the apps, and Baton AI loaded when its tab opens
     "DASHBOARD_TABS": [
         {"label": _("Applications"), "icon": "layout-grid", "apps": True},
-        *(
-            [{
-                "label": _("Analytics"),
-                "icon": "chart-line",
-                "template": "dashboard/analytics.html",
-                "context": {"plausible_url": os.getenv("PLAUSIBLE_URL")},
-            }]
-            if os.getenv("PLAUSIBLE_URL") else []
-        ),
         {"label": "AI", "icon": "sparkles", "template": "dashboard/ai.html", "lazy": True},
     ],
     # the logo of Baton, one for each theme; the alt names the site

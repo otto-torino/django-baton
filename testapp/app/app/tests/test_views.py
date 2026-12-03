@@ -417,18 +417,17 @@ class TestBatonInputFilter(TestCase):
         self.assertContains(response, '<input type="hidden" name="_to_field" value="id">', html=False)
 
 
-ANALYTICS_URL = "https://stats.example.com/share/example.com?auth=token&embed=true"
 # the tabs of a project, in an order of its own: the apps last
-ANALYTICS_TAB = {
-    "label": "Traffic",
+EXAMPLE_TAB = {
+    "label": "Overview",
     "icon": "chart-line",
-    "template": "dashboard/analytics.html",
-    "context": {"plausible_url": ANALYTICS_URL},
+    "template": "dashboard/example.html",
+    "context": {"message": "From the context of the tab"},
 }
 AI_TAB = {"label": "AI", "icon": "sparkles", "template": "dashboard/ai.html", "lazy": True}
 APPS_TAB = {"label": "Applications", "icon": "layout-grid", "apps": True}
 WITHOUT_TABS = {**settings.BATON, "BATON_CLIENT_ID": None, "BATON_CLIENT_SECRET": None, "DASHBOARD_TABS": None}
-WITH_TABS = {**WITHOUT_TABS, "DASHBOARD_TABS": [ANALYTICS_TAB, AI_TAB, APPS_TAB]}
+WITH_TABS = {**WITHOUT_TABS, "DASHBOARD_TABS": [EXAMPLE_TAB, AI_TAB, APPS_TAB]}
 
 
 class TestBatonDashboardTabs(TestCase):
@@ -445,9 +444,9 @@ class TestBatonDashboardTabs(TestCase):
             response = self.client.get("/admin/", follow=True)
             self.assertContains(response, 'role="tablist"')
             labels = [tab.split("</span>")[0] for tab in response.content.decode().split('role="tab"')[1:]]
-            self.assertEqual([label.rsplit(">", 1)[-1] for label in labels], ["Traffic", "AI", "Applications"])
+            self.assertEqual([label.rsplit(">", 1)[-1] for label in labels], ["Overview", "AI", "Applications"])
             # the template of the tab, with the variables of the tab
-            self.assertContains(response, 'src="https://stats.example.com/share/example.com?auth=token&amp;embed=true"')
+            self.assertContains(response, "From the context of the tab")
             # the lazy one is loaded when it opens
             self.assertContains(response, f'data-baton-src="{reverse("baton-dashboard-tab", args=[1])}"')
             self.assertNotContains(response, "ai-dashboard-example-title")
@@ -464,12 +463,12 @@ class TestBatonDashboardTabs(TestCase):
     def test_without_a_tab_of_the_apps_no_apps(self):
         # a tab alone: no bar; the apps are in the sidebar
         self.client.login(username="staff", password="staff")
-        with self.settings(BATON={**WITHOUT_TABS, "DASHBOARD_TABS": [ANALYTICS_TAB]}):
+        with self.settings(BATON={**WITHOUT_TABS, "DASHBOARD_TABS": [EXAMPLE_TAB]}):
             response = self.client.get("/admin/", follow=True)
             self.assertContains(response, "baton-dashboard-tabs")
             self.assertNotContains(response, 'role="tablist"')
             self.assertContains(response, 'data-baton-controller="dashboard"')
-            self.assertContains(response, 'src="https://stats.example.com/share/')
+            self.assertContains(response, "From the context of the tab")
             self.assertNotContains(response, "b-app-card")
 
     def test_a_lazy_tab(self):
@@ -490,11 +489,11 @@ class TestBatonDashboardTabs(TestCase):
                 self.assertEqual(self.client.get(reverse("baton-dashboard-tab", args=[index])).status_code, 404)
 
     def test_a_lazy_tab_has_its_variables(self):
-        tabs = [{**ANALYTICS_TAB, "lazy": True}]
+        tabs = [{**EXAMPLE_TAB, "lazy": True}]
         self.client.login(username="staff", password="staff")
         with self.settings(BATON={**WITHOUT_TABS, "DASHBOARD_TABS": tabs}):
             response = self.client.get(reverse("baton-dashboard-tab", args=[0]))
-            self.assertContains(response, 'src="https://stats.example.com/share/')
+            self.assertContains(response, "From the context of the tab")
 
 
 class TestBatonQuickAdd(TestCase):
