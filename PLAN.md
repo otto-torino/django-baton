@@ -37,13 +37,20 @@ Stato (2026-12-01): Fasi 0–7 completate (Baton 6 richiede Django 6.1): traduzi
 
 Stato (2026-12-02): pronta la **6.0.0b1** (solo locale, nessun tag). Dopo le fasi: `master` (5.13.0–5.13.2) unito nel branch, con il catalogo dei modelli di Baton AI portato nella nuova UI (avvisi sotto il titolo lato server, pulsanti nascosti per le funzionalità senza modello); riepilogo dei campi con errori nel changeform; elenco delle scorciatoie con `?`; widget del progetto nella dashboard (`baton/dashboard.html`); `{% baton_ai_stats %}` riscritto lato server (svg, niente chart.js da CDN).
 
+Stato (2026-12-03): `master` unito fino alla **5.14.0** (le tab Analytics e AI della dashboard, già portate a parte nel branch). Completate le ultime voci del piano: intestazione delle colonne sticky nella changelist (quando la tabella sta in larghezza; una tabella più larga scorre di lato, senza), scorciatoie in dashboard (le pagine fissate e "Aggiungi …" per i modelli a cui l'utente ha aggiunto di recente). Tutte le voci delle fasi 0–7 sono fatte, rimandate o decise diversamente (sotto).
+
+**Deciso diversamente dal piano:**
+- barra di salvataggio del changeform: tutti i pulsanti in fila, non "Salva + menu con gli altri" (commit 43bb9598);
+- cambio lingua nel footer, non nel menu utente;
+- attività recenti della dashboard come colonna laterale compatta, non come timeline (commit 48dced2b).
+
 **Rimandato dopo la 6.0** (deciso il 2026-12-02):
 - indice laterale delle sezioni con scrollspy nel changeform: si sovrappone alle tab; semmai da valutare come layout automatico per i form lunghi *senza* tab;
 - scelta della densità nella toolbar della changelist: la densità è già nel tema (`BatonTheme`, `BATON['THEME']['DENSITY']`);
 - `g` + lettera per i preferiti: poco scopribile, la palette copre lo stesso bisogno;
 - pagina "styleguide" nella testapp: serve solo allo sviluppo.
 
-**Due versioni in parallelo:** al merge della 6 su `master`, un branch `5.x` dal tag 5.13.2 per la manutenzione della 5 (tag 5.13.x da lì); i fix comuni vanno fatti su entrambi (cherry-pick per il Python, a mano per JS e template).
+**Due versioni in parallelo:** al merge della 6 su `master`, un branch `5.x` dall'ultimo tag della 5 (oggi 5.14.0) per la manutenzione (tag 5.x.y da lì; la worktree `../django-baton-5`); i fix comuni vanno fatti su entrambi (cherry-pick per il Python, a mano per JS e template).
 
 ### Fase 0 – Fondamenta
 - Vite + Tailwind v4 in `baton/static/baton/app/` (rimozione di webpack, sass, babel, bootstrap, jquery, style-loader dal `package.json`; ESLint flat config aggiornato). Dev server Vite con lo stesso flusso di `npm run dev` (Vite + `runserver`).
