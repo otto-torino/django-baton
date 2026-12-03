@@ -33,6 +33,27 @@ pip install --pre "django-baton==6.0.0b1"
 
 `CHANGELIST_FILTERS_IN_MODAL`, `CHANGELIST_FILTERS_ALWAYS_OPEN`, `CHANGELIST_FILTERS_FORM`, `MENU_TITLE`, `COLLAPSABLE_USER_AREA`, `GRAVATAR_*`, `Baton.jQuery`, `window.bootstrap`, the `--bs-baton-*` CSS variables, the Material Symbols icons, the built-in CKEditor adapter and the legacy editor hooks. MIGRATION.md says what replaces each.
 
+## 5.15.0 (2026-12-03)
+
+The tabs of the admin home are now the project's. If you configured the Analytics or AI tab of 5.14, read **Removed** below before upgrading.
+
+### What is new
+
+- **Dashboard tabs** (`BATON['DASHBOARD_TABS']`): the project declares the tabs of the admin home, in its order, each with its `label` and its content: a `template` of the project, rendered with the context of the page and the variables of its `context`, or the apps (`"apps": True`). Baton has no tab of its own. The setting is the same as in Baton 6: `icon` and `lazy`, options of Baton 6, are ignored.
+
+  ```python
+  BATON = {
+      "DASHBOARD_TABS": [
+          {"label": "AI", "template": "myapp/admin/ai_status.html"},  # {% baton_ai_stats %} and more
+          {"label": "Applications", "apps": True},
+      ],
+  }
+  ```
+
+### Removed
+
+- `BATON['ANALYTICS']` and `BATON['AI']['DASHBOARD_TEMPLATES']`, with the fixed Analytics and AI tabs of 5.14: they are ignored. Declare the tabs in `DASHBOARD_TABS` instead, with templates of your own (the frame of your analytics dashboard in one, `{% baton_ai_stats %}` and your templates in another).
+
 ## 5.14.1 (2026-12-03)
 
 ### Changes
