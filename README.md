@@ -639,7 +639,7 @@ npm run lint
 npm run build   # the production build
 ```
 
-The Python code is type checked with `PYTHONPATH=. mypy` from the root; the documentation builds with `pip install invoke sphinx_rtd_theme && invoke docs`.
+The Python code is type checked with `PYTHONPATH=. mypy` from the root; the documentation builds with `pip install invoke sphinx_rtd_theme && invoke docs`. The screenshots of the documentation are shot on the data of the e2e fixture, the same at each run: `BATON_DOCS_SCREENSHOTS=1 python manage.py test --noinput app.tests.docs_screenshots` from `testapp/app` writes them in `docs/screenshots`.
 
 ## <a name="contributing">🤝 Contributing</a>
 
