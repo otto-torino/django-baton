@@ -27,7 +27,7 @@ Obiettivo: una nuova major (Baton 6) con lo stile di **GitHub** (il design syste
 - **Componenti come Primer:** Button, TextInput, Counter (`b-badge`), Label (`b-tag`), Box (`b-card`, `b-card-header`), ActionList (`b-menu-item`), Overlay (`b-panel`), UnderlineNav per le tab, nav laterale con la barra blu sulla voce attiva.
 - **Tema chiaro/scuro/sistema** con un unico attributo `html[data-theme]` (lo stesso di Django, così anche i widget di Django lo seguono), script inline anti-flash in `base.html` come oggi, toggle a tre stati.
 - **Personalizzazione**: ~20 variabili CSS pubbliche (`--baton-accent`, `--baton-radius`, `--baton-sidebar-bg`, …) al posto delle 146. `BatonTheme` diventa strutturato (accento, radius, densità, font + campo CSS extra opzionale) con anteprima; `BATON['THEME']` per lo stesso in settings.
-- **Componenti di base** (partial template + classi): button (primary/secondary/ghost/danger, sm/md), input/select/textarea/checkbox/switch, badge, card, tabella, dropdown, dialog, drawer, toast, tooltip, empty state, skeleton, kbd. Una pagina "styleguide" nascosta nella testapp per rivederli tutti insieme in chiaro e scuro.
+- **Componenti di base** (partial template + classi): button (primary/secondary/ghost/danger, sm/md), input/select/textarea/checkbox/switch, badge, card, tabella, dropdown, dialog, drawer, toast, tooltip, empty state, skeleton, kbd.
 
 ## Fasi
 
@@ -37,18 +37,12 @@ Stato (2026-12-01): Fasi 0–7 completate (Baton 6 richiede Django 6.1): traduzi
 
 Stato (2026-12-02): pronta la **6.0.0b1** (solo locale, nessun tag). Dopo le fasi: `master` (5.13.0–5.13.2) unito nel branch, con il catalogo dei modelli di Baton AI portato nella nuova UI (avvisi sotto il titolo lato server, pulsanti nascosti per le funzionalità senza modello); riepilogo dei campi con errori nel changeform; elenco delle scorciatoie con `?`; widget del progetto nella dashboard (`baton/dashboard.html`); `{% baton_ai_stats %}` riscritto lato server (svg, niente chart.js da CDN).
 
-Stato (2026-12-03): `master` unito fino alla **5.14.0** (le tab Analytics e AI della dashboard, già portate a parte nel branch). Completate le ultime voci del piano: intestazione delle colonne sticky nella changelist (quando la tabella sta in larghezza; una tabella più larga scorre di lato, senza), scorciatoie in dashboard ("Aggiungi …" per i modelli a cui l'utente ha aggiunto di recente; le pagine fissate no, sono già nella sidebar). Tutte le voci delle fasi 0–7 sono fatte, rimandate o decise diversamente (sotto).
+Stato (2026-12-03): `master` unito fino alla **5.14.0** (le tab Analytics e AI della dashboard, già portate a parte nel branch). Completate le ultime voci del piano: intestazione delle colonne sticky nella changelist (quando la tabella sta in larghezza; una tabella più larga scorre di lato, senza), scorciatoie in dashboard ("Aggiungi …" per i modelli a cui l'utente ha aggiunto di recente; le pagine fissate no, sono già nella sidebar). Tutte le voci delle fasi 0–7 sono fatte o decise diversamente (sotto); quelle rimandate sono state tolte dal piano il 2026-12-03 (indice delle sezioni con scrollspy, densità nella toolbar, `g` + lettera, pagina styleguide).
 
 **Deciso diversamente dal piano:**
 - barra di salvataggio del changeform: tutti i pulsanti in fila, non "Salva + menu con gli altri" (commit 43bb9598);
 - cambio lingua nel footer, non nel menu utente;
 - attività recenti della dashboard come colonna laterale compatta, non come timeline (commit 48dced2b).
-
-**Rimandato dopo la 6.0** (deciso il 2026-12-02):
-- indice laterale delle sezioni con scrollspy nel changeform: si sovrappone alle tab; semmai da valutare come layout automatico per i form lunghi *senza* tab;
-- scelta della densità nella toolbar della changelist: la densità è già nel tema (`BatonTheme`, `BATON['THEME']['DENSITY']`);
-- `g` + lettera per i preferiti: poco scopribile, la palette copre lo stesso bisogno;
-- pagina "styleguide" nella testapp: serve solo allo sviluppo.
 
 **Due versioni in parallelo:** al merge della 6 su `master`, un branch `5.x` dall'ultimo tag della 5 (oggi 5.14.0) per la manutenzione (tag 5.x.y da lì; la worktree `../django-baton-5`); i fix comuni vanno fatti su entrambi (cherry-pick per il Python, a mano per JS e template).
 
@@ -68,11 +62,11 @@ Stato (2026-12-03): `master` unito fino alla **5.14.0** (le tab Analytics e AI d
 - `<dialog>` con input, risultati raggruppati e navigazione da tastiera, ricerca fuzzy lato client.
 - Sorgenti: modelli visibili (vai alla lista), "Aggiungi <modello>" se c'è il permesso di add, preferiti e recenti, comandi (tema, lingua, logout, vai al sito), e il `SEARCH_FIELD` esistente come sorgente remota (debounce, risultati renderizzati come testo, non HTML: corregge l'XSS attuale di `Menu.js:291`).
 - Estendibile: `Baton.palette.register({ id, group, label, icon, keywords, action | url })`.
-- Altre scorciatoie: `/` per la ricerca della changelist, `g` + lettera per i preferiti, `?` per l'elenco delle scorciatoie.
+- Altre scorciatoie: `/` per la ricerca della changelist, `?` per l'elenco delle scorciatoie.
 
 ### Fase 3 – Changelist
 - Header: titolo + conteggio, pulsante "Aggiungi" primario, object tools come menu secondario.
-- Toolbar sticky: ricerca (con tooltip dei campi cercati da `baton_search_fields`), pulsante Filtri con contatore, scelta colonne, densità, per-page.
+- Toolbar sticky: ricerca (con tooltip dei campi cercati da `baton_search_fields`), pulsante Filtri con contatore, scelta colonne, per-page.
 - Filtri in un **drawer laterale** (sostituisce `CHANGELIST_FILTERS_IN_MODAL`/`ALWAYS_OPEN`/`FORM`: un'unica modalità con "Applica" e reset), filtri attivi come **chip rimovibili** sopra la tabella; supporto di `InputFilter`, `MultipleChoiceListFilter`, dropdown, rangefilter, `date_hierarchy` come chip/segmenti.
 - Tabella: header sticky, righe hover, celle numeriche allineate a destra, `list_editable` con input compatti, attributi riga (`baton_cl_rows_attributes`) mappati su varianti di colore, colonne nascoste (`baton_cl_hidden_columns`), ordinamento drag (`BatonSortableMixin`, SortableJS resta).
 - **Azioni bulk** in una barra flottante che compare quando ci sono righe selezionate ("3 selezionati · Azione ▾ · Esegui · Deseleziona").
@@ -80,7 +74,7 @@ Stato (2026-12-03): `master` unito fino alla **5.14.0** (le tab Analytics e AI d
 - Include (`baton_cl_includes`, `baton_cl_filters_includes`, `baton_cl_object_tools_include`) resi direttamente nei punti giusti del template, non più tramite `<template>` + JS.
 
 ### Fase 4 – Changeform e inline
-- Header: titolo oggetto, stato (nuovo/modificato), link Storia e "Vedi sul sito", object tools; con molte sezioni, **navigazione tra sezioni** (indice laterale con scrollspy) come alternativa alle tab.
+- Header: titolo oggetto, stato (nuovo/modificato), link Storia e "Vedi sul sito", object tools.
 - Fieldset come card con titolo e descrizione; righe a 1–2 colonne a seconda del campo (multi-field row di Django), label sopra il campo, help text sotto, campi obbligatori marcati.
 - Tab: stessa semantica di classi (`baton-tabs-init`, `baton-tab-fs-*`, `baton-tab-inline-*`, `baton-tab-group-*`, `order-N`) ma rese dal template `change_form.html`, non spostando nodi; deep link nell'hash; badge di errore sulle tab che ne contengono.
 - **Barra di salvataggio sticky** in basso: indicatore "modifiche non salvate" (sostituisce il `beforeunload` cieco), Salva primario, gli altri pulsanti in un menu, Elimina separato; ⌘S per salvare.
