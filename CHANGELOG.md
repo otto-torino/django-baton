@@ -2,7 +2,7 @@
 
 The notes of each release of django-baton. The releases before 5.14.0 are on [GitHub](https://github.com/otto-torino/django-baton/releases).
 
-## Unreleased
+## 5.14.1 (2026-12-03)
 
 ### Changes
 
