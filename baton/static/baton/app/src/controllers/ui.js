@@ -40,14 +40,23 @@ controller('dialog', (dialog) => {
  */
 export function placePopover (panel, invoker) {
   const anchor = invoker.getBoundingClientRect()
-  const box = panel.getBoundingClientRect()
+  panel.style.maxHeight = ''
+  let box = panel.getBoundingClientRect()
   const gap = 6
   const margin = 8
   // what is fixed at the bottom of the window (the save bar) covers the page
   const bar = document.querySelector('.baton-submit-bar.is-fixed')
   const bottom = window.innerHeight - margin - (bar ? bar.getBoundingClientRect().height : 0)
-  let top = panel.dataset.batonPlacement === 'top' ? anchor.top - box.height - gap : anchor.bottom + gap
-  if (top + box.height > bottom) top = Math.max(margin, anchor.top - box.height - gap)
+  const below = bottom - anchor.bottom - gap
+  const above = anchor.top - gap - margin
+  const up = panel.dataset.batonPlacement === 'top' ? box.height <= above || above >= below : box.height > below && above > below
+  // taller than the room on both sides: on the larger one, shortened (its list scrolls), never over the invoker
+  const room = up ? above : below
+  if (box.height > room) {
+    panel.style.maxHeight = `${Math.floor(Math.max(room, 120))}px`
+    box = panel.getBoundingClientRect()
+  }
+  const top = up ? Math.max(margin, anchor.top - box.height - gap) : anchor.bottom + gap
   // aligned to the end of the invoker, or to its start (data-baton-align="start")
   const rtl = document.documentElement.dir === 'rtl'
   const start = panel.dataset.batonAlign === 'start'

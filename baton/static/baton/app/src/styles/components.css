@@ -189,8 +189,9 @@
 }
 
 /* a [popover] panel positioned by the popover controller */
+/* shortened by the controller when the window is too low: it scrolls */
 @utility b-popover {
-  @apply b-panel fixed m-0;
+  @apply b-panel fixed m-0 overflow-y-auto;
   inset: auto;
 }
 

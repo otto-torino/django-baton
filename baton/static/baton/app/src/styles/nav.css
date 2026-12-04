@@ -56,15 +56,21 @@
     @apply w-72 p-0 font-normal;
   }
 
+  /* shortened to the room in the window, the list scrolls, the search stays */
+  .baton-switcher:popover-open {
+    @apply flex flex-col overflow-hidden;
+  }
+
   .baton-switcher-title {
     @apply m-0 px-3 pt-3 pb-2 text-xs font-semibold text-fg;
   }
 
   .baton-switcher-list {
-    @apply m-0 max-h-80 list-none overflow-y-auto border-t border-line p-1;
+    @apply m-0 max-h-80 min-h-0 list-none overflow-y-auto border-t border-line p-1;
   }
 
-  .baton-switcher-list [aria-current='page'] {
+  /* the current page of a switch, the chosen option of a select */
+  .baton-switcher-list [aria-current] {
     @apply bg-selected font-medium;
   }
 
