@@ -2,7 +2,13 @@
 
 The notes of each release of django-baton, from 5.14.0. The notes of the releases up to 5.1.2 are on [GitHub](https://github.com/otto-torino/django-baton/releases); from 5.1.3 to 5.13.1 there are none, see the [commit history](https://github.com/otto-torino/django-baton/commits/master).
 
-## 6.0.0b2 (unreleased)
+## 6.0.0b2 (2026-12-04)
+
+The second beta: the fixes found migrating a real project (from Baton 4) to Baton 6, and a migration guide to follow in order.
+
+```bash
+pip install --pre "django-baton==6.0.0b2"
+```
 
 ### Fixes
 
