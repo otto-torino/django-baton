@@ -43,6 +43,14 @@ class BatonTheme(models.Model):
         _("accent color (dark)"), max_length=64, blank=True, validators=[validate_color],
         help_text=_("The accent color in the dark theme; empty for the one above."),
     )
+    sidebar = models.CharField(
+        _("sidebar color"), max_length=64, blank=True, validators=[validate_color],
+        help_text=_("The background of the sidebar; its text, borders and hover follow. A CSS color, e.g. #0b3a46."),
+    )
+    sidebar_dark = models.CharField(
+        _("sidebar color (dark)"), max_length=64, blank=True, validators=[validate_color],
+        help_text=_("The sidebar in the dark theme; empty for the one above, darkened."),
+    )
     radius = models.CharField(
         _("corner radius"), max_length=16, blank=True, choices=RADIUS_CHOICES,
         help_text=_("Of buttons, fields and cards; empty for the default (medium)."),
@@ -71,7 +79,7 @@ class BatonTheme(models.Model):
         # a color of the dark theme needs its light one: the light theme would have none
         errors = {
             f"{color}_dark": _("Give the color of the light theme too.")
-            for color in ("primary", "accent")
+            for color in ("primary", "accent", "sidebar")
             if getattr(self, f"{color}_dark") and not getattr(self, color)
         }
         if errors:

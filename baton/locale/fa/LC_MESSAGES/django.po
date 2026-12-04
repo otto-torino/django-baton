@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 11:44+0100\n"
+"POT-Creation-Date: 2026-12-04 12:48+0100\n"
 "PO-Revision-Date: 2024-09-12 17:00+0100\n"
 "Last-Translator: Your Name <your.email@example.com>\n"
 "Language-Team: fa\n"
@@ -33,11 +33,11 @@ msgstr "فهرست در این فاصله تغییر کرده است: صفحه �
 msgid "The order has been saved."
 msgstr "ترتیب ذخیره شد."
 
-#: admin.py:404
+#: admin.py:406
 msgid "Look"
 msgstr "ظاهر"
 
-#: admin.py:406
+#: admin.py:408
 msgid ""
 "The page shows the values while you change them. The empty ones keep the "
 "ones of the settings (BATON[\"THEME\"]) or of Baton."
@@ -45,43 +45,43 @@ msgstr ""
 "صفحه مقادیر را هم‌زمان با تغییرشان نشان می‌دهد. مقادیر خالی همان مقادیر "
 "تنظیمات (BATON[\"THEME\"]) یا Baton را نگه می‌دارند."
 
-#: admin.py:408
+#: admin.py:410
 msgid "Extra CSS"
 msgstr "CSS اضافی"
 
-#: admin.py:426
+#: admin.py:428
 msgid "App"
 msgstr "برنامه"
 
-#: admin.py:453 admin.py:514
+#: admin.py:455 admin.py:516
 msgid "Model"
 msgstr "مدل"
 
-#: admin.py:477 admin.py:509
+#: admin.py:479 admin.py:511
 msgid "Action"
 msgstr "اقدام"
 
-#: admin.py:478
+#: admin.py:480
 msgid "User"
 msgstr "کاربر"
 
-#: admin.py:481
+#: admin.py:483
 msgid "Date/time"
 msgstr "تاریخ/زمان"
 
-#: admin.py:487 models.py:97
+#: admin.py:489 models.py:105
 msgid "action"
 msgstr "فعالیت"
 
-#: admin.py:487
+#: admin.py:489
 msgid "actions"
 msgstr "فعالیت‌ها"
 
-#: admin.py:518
+#: admin.py:520
 msgid "Object"
 msgstr "شیء"
 
-#: admin.py:523
+#: admin.py:525
 msgid "Details"
 msgstr "جزئیات"
 
@@ -629,36 +629,56 @@ msgid "The accent color in the dark theme; empty for the one above."
 msgstr "رنگ تأکید در پوستهٔ تیره؛ خالی برای استفاده از رنگ بالا."
 
 #: models.py:47
+msgid "sidebar color"
+msgstr "رنگ نوار کناری"
+
+#: models.py:48
+msgid ""
+"The background of the sidebar; its text, borders and hover follow. A CSS "
+"color, e.g. #0b3a46."
+msgstr ""
+"پس‌زمینهٔ نوار کناری؛ متن، حاشیه‌ها و حالت hover با آن هماهنگ می‌شوند. یک رنگ "
+"CSS، مثلاً #0b3a46."
+
+#: models.py:51
+msgid "sidebar color (dark)"
+msgstr "رنگ نوار کناری (تیره)"
+
+#: models.py:52
+msgid "The sidebar in the dark theme; empty for the one above, darkened."
+msgstr "نوار کناری در پوستهٔ تیره؛ خالی برای رنگ بالا، تیره‌شده."
+
+#: models.py:55
 msgid "corner radius"
 msgstr "شعاع گوشه‌ها"
 
-#: models.py:48
+#: models.py:56
 msgid "Of buttons, fields and cards; empty for the default (medium)."
 msgstr "برای دکمه‌ها، فیلدها و کارت‌ها؛ خالی برای مقدار پیش‌فرض (متوسط)."
 
-#: models.py:51
+#: models.py:59
 msgid "density"
 msgstr "تراکم"
 
-#: models.py:52
+#: models.py:60
 msgid "Compact lowers the fields, the buttons and the rows of the lists."
 msgstr "حالت فشرده ارتفاع فیلدها، دکمه‌ها و ردیف‌های فهرست‌ها را کم می‌کند."
 
-#: models.py:55
+#: models.py:63
 msgid "font"
 msgstr "قلم"
 
-#: models.py:56
+#: models.py:64
 msgid ""
 "A list of font families, e.g. Inter, sans-serif; the project loads the font."
 msgstr ""
 "فهرستی از خانواده‌های قلم، مثلاً Inter, sans-serif؛ بارگذاری قلم با پروژه است."
 
-#: models.py:59
+#: models.py:67
 msgid "extra CSS"
 msgstr "CSS اضافی"
 
-#: models.py:61
+#: models.py:69
 msgid ""
 "Added after the values above, for the rest: other --baton-* variables, also "
 "only in the dark theme (:root[data-theme='dark'])."
@@ -666,23 +686,23 @@ msgstr ""
 "پس از مقادیر بالا افزوده می‌شود، برای بقیه: متغیرهای دیگر --baton-*، حتی فقط "
 "در پوستهٔ تیره (:root[data-theme='dark'])."
 
-#: models.py:65
+#: models.py:73
 msgid "active"
 msgstr "فعال"
 
-#: models.py:73
+#: models.py:81
 msgid "Give the color of the light theme too."
 msgstr "رنگ پوستهٔ روشن را هم وارد کنید."
 
-#: models.py:87
+#: models.py:95
 msgid "admin theme"
 msgstr "پوستهٔ مدیریت"
 
-#: models.py:88
+#: models.py:96
 msgid "admin themes"
 msgstr "پوسته‌های مدیریت"
 
-#: models.py:98 templates/admin/app_index.html:19
+#: models.py:106 templates/admin/app_index.html:19
 #: templates/admin/change_list_object_tools.html:6
 msgid "history"
 msgstr "تاریخچه"
@@ -1342,11 +1362,11 @@ msgstr "آمار Baton AI در دسترس نیست."
 msgid "The %(name)s “%(obj)s” was deleted successfully."
 msgstr "%(name)s·\"%(obj)s\" با موفقیت حذف شد."
 
-#: theme.py:33
+#: theme.py:35
 msgid "Enter a CSS color, e.g. #0969da or rgb(9 105 218)."
 msgstr "یک رنگ CSS وارد کنید، مثلاً #0969da یا rgb(9 105 218)."
 
-#: theme.py:38
+#: theme.py:40
 msgid "Enter a list of font families, e.g. Inter, sans-serif."
 msgstr "فهرستی از خانواده‌های قلم وارد کنید، مثلاً Inter, sans-serif."
 

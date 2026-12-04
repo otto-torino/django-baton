@@ -2,8 +2,8 @@
  * The fields of a BatonTheme: the page previews their values while they change,
  * through the same variables and attributes as baton/theme.html (set with the
  * CSSOM, which a Content Security Policy allows). In the dark theme the colors
- * are the dark ones when given, else the light ones. The color fields get a
- * picker beside them.
+ * are the dark ones when given, else the light ones (the sidebar: theme.css
+ * darkens it, as on the other pages). The color fields get a picker beside them.
  */
 import { controller } from '../core/controllers'
 
@@ -11,6 +11,7 @@ import { controller } from '../core/controllers'
 const RADIUS = { none: '0', small: '0.25rem', medium: '0.375rem', large: '0.75rem' }
 const HEX6 = /^#[0-9a-f]{6}$/i
 const COLORS = ['primary', 'accent']
+const COLOR_FIELDS = /^(primary|accent|sidebar)(_dark)?$/
 
 const root = document.documentElement
 // the values of the fields of the form, by name
@@ -28,6 +29,26 @@ function previewColors () {
     if (valid) root.setAttribute(`data-baton-${name}`, '')
     else if (!light) root.removeAttribute(`data-baton-${name}`)
   }
+  previewSidebar()
+}
+
+// as on the page: both colors as variables, theme.css picks the one of the theme
+function previewSidebar () {
+  const light = values.sidebar || ''
+  const dark = values.sidebar_dark || ''
+  if (!light) {
+    root.removeAttribute('data-baton-sidebar')
+    root.style.removeProperty('--baton-theme-sidebar')
+    root.style.removeProperty('--baton-theme-sidebar-dark')
+    return
+  }
+  // an invalid value while typing: the last valid one stays
+  if (CSS.supports('color', light)) {
+    root.style.setProperty('--baton-theme-sidebar', light)
+    root.setAttribute('data-baton-sidebar', '')
+  }
+  if (!dark) root.style.removeProperty('--baton-theme-sidebar-dark')
+  else if (CSS.supports('color', dark)) root.style.setProperty('--baton-theme-sidebar-dark', dark)
 }
 
 function preview (name, value) {
@@ -68,7 +89,7 @@ controller('theme-field', (field) => {
   update()
   watchTheme()
 
-  if (!name.startsWith('primary') && !name.startsWith('accent')) return
+  if (!COLOR_FIELDS.test(name)) return
   const picker = document.createElement('input')
   picker.type = 'color'
   picker.className = 'baton-color-picker'

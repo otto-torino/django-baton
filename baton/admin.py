@@ -387,6 +387,8 @@ class BatonThemeForm(forms.ModelForm):
             'accent': forms.TextInput(attrs=_theme_field('accent', placeholder='#0969da', autocomplete='off', spellcheck='false')),
             'primary_dark': forms.TextInput(attrs=_theme_field('primary_dark', placeholder='#347d39', autocomplete='off', spellcheck='false')),
             'accent_dark': forms.TextInput(attrs=_theme_field('accent_dark', placeholder='#316dca', autocomplete='off', spellcheck='false')),
+            'sidebar': forms.TextInput(attrs=_theme_field('sidebar', placeholder='#ffffff', autocomplete='off', spellcheck='false')),
+            'sidebar_dark': forms.TextInput(attrs=_theme_field('sidebar_dark', placeholder='#212830', autocomplete='off', spellcheck='false')),
             'radius': forms.Select(attrs=_theme_field('radius')),
             'density': forms.Select(attrs=_theme_field('density')),
             'font': forms.TextInput(attrs=_theme_field('font', placeholder='Inter, sans-serif', spellcheck='false')),
@@ -402,7 +404,7 @@ class BatonThemeAdmin(admin.ModelAdmin):
     fieldsets = (
         (None, {'fields': ('name', 'active')}),
         (gettext_lazy('Look'), {
-            'fields': (('primary', 'accent'), ('primary_dark', 'accent_dark'), ('radius', 'density'), 'font'),
+            'fields': (('primary', 'accent'), ('primary_dark', 'accent_dark'), ('sidebar', 'sidebar_dark'), ('radius', 'density'), 'font'),
             'description': gettext_lazy('The page shows the values while you change them. The empty ones keep the ones of the settings (BATON["THEME"]) or of Baton.'),
         }),
         (gettext_lazy('Extra CSS'), {'fields': ('css',)}),

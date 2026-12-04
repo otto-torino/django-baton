@@ -7,9 +7,11 @@ The notes of each release of django-baton, from 5.14.0. The notes of the release
 ### What is new
 
 - **Long selects get a search:** a select with more than 20 options (`SELECT_SEARCH_THRESHOLD`) opens the panel of the switches of the breadcrumbs: a search field, the options filtered while typing, the chosen one checked, and the panel under the field or above it, always inside the window. The select stays in the form, so Django's scripts (the links of related fields, a new object from their popup) and the project's keep working. Not for the multiple selects, Django's `autocomplete_fields` or a select with `data-baton-native-select`; `0` keeps them all native.
+- **The color of the sidebar in the theme:** a sidebar color (and its dark version) in `BatonTheme` and `BATON['THEME']` (`SIDEBAR`, `SIDEBAR_DARK`). Its text, borders, hover and current voice follow it, light on a dark color and dark on a light one; the dark theme without its own color has the same one darkened. Before, a colored sidebar took a dozen variables in the extra CSS.
 
 ### Fixes
 
+- `--baton-sidebar-active-fg` colors the current voice of the sidebar (it was declared, never used).
 - The fields of one line of a change form all take the row up to the same width: a select took the whole row, a text field of the project (a plain `TextInput`) stayed at its 20 characters.
 - A popover taller than the room above and below its button (the switches of the breadcrumbs) is shortened, with its list scrolling, instead of covering the button.
 

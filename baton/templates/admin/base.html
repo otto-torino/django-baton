@@ -1,6 +1,6 @@
 {% load i18n static tz baton_tags %}<!DOCTYPE html>
 {% get_current_language as LANGUAGE_CODE %}{% get_current_language_bidi as LANGUAGE_BIDI %}{% baton_config as baton_conf %}{% baton_i18n as baton_catalog %}{% baton_theme as baton_theme %}
-<html lang="{{ LANGUAGE_CODE|default:"en-us" }}" dir="{{ LANGUAGE_BIDI|yesno:'rtl,ltr,auto' }}" data-theme="light"{% if baton_theme.primary %} data-baton-primary{% endif %}{% if baton_theme.accent %} data-baton-accent{% endif %}{% if baton_theme.density == 'compact' %} data-density="compact"{% endif %}>
+<html lang="{{ LANGUAGE_CODE|default:"en-us" }}" dir="{{ LANGUAGE_BIDI|yesno:'rtl,ltr,auto' }}" data-theme="light"{% if baton_theme.primary %} data-baton-primary{% endif %}{% if baton_theme.accent %} data-baton-accent{% endif %}{% if baton_theme.sidebar %} data-baton-sidebar{% endif %}{% if baton_theme.density == 'compact' %} data-density="compact"{% endif %}>
 <head>
 <meta charset="utf-8">
 <title>{% block title %}{% endblock %}</title>

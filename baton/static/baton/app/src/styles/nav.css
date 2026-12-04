@@ -169,6 +169,11 @@
     @apply text-fg;
   }
 
+  .baton-sidebar .b-nav-item[aria-current='page'],
+  .baton-sidebar .b-nav-item[aria-current='page'] .b-nav-icon {
+    color: var(--baton-sidebar-active-fg);
+  }
+
   /* the branch holding the current page, when closed */
   .baton-menu-voice.is-active > details:not([open]) > summary {
     @apply font-semibold;

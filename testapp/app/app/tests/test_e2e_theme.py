@@ -115,3 +115,122 @@ class TestBatonTheme(PlaywrightTestCase):
         self.wait_baton_ready()
         page.fill("#id_css", ":root { --baton-sidebar-bg: #7c2d12; }")
         page.wait_for_function("getComputedStyle(document.documentElement).getPropertyValue('--baton-sidebar-bg').trim() === '#7c2d12'")
+
+
+# the color of a CSS color, as the screen shows it: [r, g, b]
+RGB = """(color) => {
+  const context = document.createElement('canvas').getContext('2d')
+  context.fillStyle = color
+  context.fillRect(0, 0, 1, 1)
+  return [...context.getImageData(0, 0, 1, 1).data].slice(0, 3)
+}"""
+
+
+def luminance(rgb):
+    def channel(value):
+        value /= 255
+        return value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4
+
+    r, g, b = (channel(value) for value in rgb)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def contrast(one, other):
+    light, dark = sorted((luminance(one), luminance(other)), reverse=True)
+    return (light + 0.05) / (dark + 0.05)
+
+
+class TestBatonThemeSidebar(PlaywrightTestCase):
+    viewport = {"width": 1400, "height": 900}
+
+    def open(self, theme):
+        context = self.browser.new_context(viewport=self.viewport)
+        context.add_init_script(f"localStorage.setItem('baton-theme', '{theme}')")
+        page = context.new_page()
+        page.goto(self.url("/admin/"))
+        page.fill("#id_username", "admin")
+        page.fill("#id_password", "admin")
+        page.click("input[type=submit]")
+        page.wait_for_selector("body.baton-ready")
+        # a page with its voice in the sidebar
+        page.goto(self.url("/admin/news/news/"))
+        page.wait_for_selector("body.baton-ready")
+        return context, page
+
+    def colors(self, page):
+        """The background of the sidebar, the text of a voice and of the current one, of a heading."""
+        sidebar = page.locator(".baton-sidebar")
+        style = lambda locator, prop: page.evaluate(RGB, locator.evaluate(f"e => getComputedStyle(e).{prop}"))  # noqa: E731
+        return {
+            "bg": style(sidebar, "backgroundColor"),
+            "fg": style(sidebar.locator(".b-nav-item:not([aria-current])").first, "color"),
+            "muted": style(sidebar.locator(".b-nav-heading").first, "color"),
+            "current": style(sidebar.locator(".b-nav-item[aria-current='page']").first, "color")
+            if sidebar.locator(".b-nav-item[aria-current='page']").count() else None,
+        }
+
+    def test_a_dark_sidebar_gets_light_text_in_both_themes(self):
+        BatonTheme.objects.create(name="Ocean", sidebar="#0b3a46", active=True)
+        for theme in ("light", "dark"):
+            with self.subTest(theme=theme):
+                context, page = self.open(theme)
+                colors = self.colors(page)
+                if theme == "light":
+                    self.assertEqual(colors["bg"], [11, 58, 70])
+                # the dark theme: the same color, no lighter than its surfaces
+                self.assertLess(luminance(colors["bg"]), 0.06)
+                for name in ("fg", "current"):
+                    self.assertGreater(luminance(colors[name]), luminance(colors["bg"]))
+                    self.assertGreaterEqual(contrast(colors[name], colors["bg"]), 7, name)
+                self.assertGreaterEqual(contrast(colors["muted"], colors["bg"]), 4.5)
+                context.close()
+
+    def test_a_light_sidebar_gets_dark_text_and_is_darkened_in_the_dark_theme(self):
+        BatonTheme.objects.create(name="Wood", sidebar="#e3e9d2", active=True)
+        context, page = self.open("light")
+        colors = self.colors(page)
+        self.assertEqual(colors["bg"], [227, 233, 210])
+        self.assertLess(luminance(colors["fg"]), luminance(colors["bg"]))
+        self.assertGreaterEqual(contrast(colors["fg"], colors["bg"]), 7)
+        self.assertGreaterEqual(contrast(colors["muted"], colors["bg"]), 4.5)
+        context.close()
+
+        context, page = self.open("dark")
+        colors = self.colors(page)
+        # not a light sidebar on a dark page: its hue, darkened, and light text
+        self.assertLess(luminance(colors["bg"]), 0.06)
+        self.assertGreater(colors["bg"][1], colors["bg"][2])
+        self.assertGreaterEqual(contrast(colors["fg"], colors["bg"]), 7)
+        context.close()
+
+    def test_the_sidebar_of_the_dark_theme_when_given(self):
+        BatonTheme.objects.create(name="Ocean", sidebar="#e3f1f5", sidebar_dark="#082a34", active=True)
+        context, page = self.open("dark")
+        self.assertEqual(self.colors(page)["bg"], [8, 42, 52])
+        context.close()
+
+    def test_the_extra_css_still_changes_the_derived_colors(self):
+        BatonTheme.objects.create(name="Ocean", sidebar="#0b3a46", css=":root { --baton-sidebar-fg: #ffd700; }", active=True)
+        context, page = self.open("light")
+        self.assertEqual(self.colors(page)["fg"], [255, 215, 0])
+        context.close()
+
+    def test_the_form_of_a_theme_previews_the_sidebar(self):
+        context, page = self.open("light")
+        page.goto(self.url("/admin/baton/batontheme/add/"))
+        page.wait_for_selector("body.baton-ready")
+        page.fill("#id_sidebar", "#2e1065")
+        self.assertEqual(self.colors(page)["bg"], [46, 16, 101])
+        self.assertGreater(luminance(self.colors(page)["fg"]), 0.8)
+        # the dark theme, switched while editing: a light color darkened
+        page.fill("#id_sidebar", "#c4b5fd")
+        page.evaluate("document.documentElement.setAttribute('data-theme', 'dark')")
+        self.assertLess(luminance(self.colors(page)["bg"]), 0.06)
+        page.fill("#id_sidebar_dark", "#2e1065")
+        self.assertEqual(self.colors(page)["bg"], [46, 16, 101])
+        page.evaluate("document.documentElement.setAttribute('data-theme', 'light')")
+        # the picker beside it
+        self.assertEqual(page.locator("#id_sidebar + .baton-color-picker").input_value(), "#c4b5fd")
+        page.fill("#id_sidebar", "")
+        self.assertEqual(self.colors(page)["bg"], [255, 255, 255])
+        context.close()

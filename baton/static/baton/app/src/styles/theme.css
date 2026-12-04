@@ -61,7 +61,8 @@
   --baton-sidebar-border: var(--baton-border);
   --baton-sidebar-hover: var(--baton-hover);
   --baton-sidebar-active-bg: var(--baton-selected);
-  --baton-sidebar-active-fg: var(--baton-fg);
+  /* the sidebar's own text: a theme that changes it changes the current voice too */
+  --baton-sidebar-active-fg: var(--baton-sidebar-fg);
   --baton-sidebar-overlay: var(--baton-overlay);
 
   /* status */
@@ -179,6 +180,30 @@
   --baton-link: color-mix(in oklab, var(--baton-theme-accent) 60%, white);
   --baton-accent-text: color-mix(in oklab, var(--baton-theme-accent) 60%, white);
   --baton-accent-subtle: color-mix(in srgb, var(--baton-theme-accent) 22%, transparent);
+}
+
+/*
+ * The color of the sidebar (--baton-theme-sidebar), its own in the dark theme
+ * (--baton-theme-sidebar-dark) or else the same one darkened, no lighter than
+ * the dark surfaces and less saturated. The rest follows the background: light
+ * text on a dark one, dark text on a light one (the switch is at an OKLCH
+ * lightness of 0.62: white text keeps 4.5:1 below it), tinted with its hue.
+ * :where(): no more specific than :root, so the extra CSS of a theme, after
+ * this file, still changes any of them.
+ */
+:root:where([data-baton-sidebar]) {
+  --baton-sidebar-bg: var(--baton-theme-sidebar);
+  --baton-sidebar-fg: oklch(from var(--baton-sidebar-bg) clamp(0.22, (0.62 - l) * 1000, 0.97) min(c, 0.02) h);
+  --baton-sidebar-fg-muted: color-mix(in oklab, var(--baton-sidebar-fg) 78%, var(--baton-sidebar-bg));
+  --baton-sidebar-border: color-mix(in oklab, var(--baton-sidebar-fg) 12%, var(--baton-sidebar-bg));
+  --baton-sidebar-hover: color-mix(in srgb, var(--baton-sidebar-fg) 9%, transparent);
+  --baton-sidebar-active-bg: color-mix(in srgb, var(--baton-sidebar-fg) 15%, transparent);
+  --baton-sidebar-active-fg: var(--baton-sidebar-fg);
+  --baton-sidebar-overlay: color-mix(in oklab, var(--baton-sidebar-bg) 92%, var(--baton-sidebar-fg));
+}
+
+:root:where([data-baton-sidebar])[data-theme='dark'] {
+  --baton-sidebar-bg: var(--baton-theme-sidebar-dark, oklch(from var(--baton-theme-sidebar) min(l, 0.3) min(c, 0.08) h));
 }
 
 /* Tailwind utilities (bg-surface, text-fg-muted, border-line, rounded-md…) */

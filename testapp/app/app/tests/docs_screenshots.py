@@ -39,24 +39,15 @@ BATON_AI_DEMO = {
     **BATON_WITHOUT_AI,
     "DASHBOARD_TABS": [{"label": "AI", "icon": "sparkles", "template": "dashboard/ai_demo.html", "lazy": True}],
 }
-# the extra CSS of the theme of the screenshot: a dark violet sidebar, the
-# header and the page tinted, in both themes
+# the extra CSS of the theme of the screenshot: the header and the page tinted,
+# in both themes (the sidebar has its color, a field of the theme)
 THEME_CSS = """:root {
-  --baton-sidebar-bg: #2e1065;
-  --baton-sidebar-fg: #ede9fe;
-  --baton-sidebar-fg-muted: #c4b5fd;
-  --baton-sidebar-border: #2e1065;
-  --baton-sidebar-hover: #ffffff14;
-  --baton-sidebar-active-bg: #ffffff24;
-  --baton-sidebar-active-fg: #ffffff;
   --baton-header-bg: #ede9fe;
   --baton-canvas: #faf8ff;
   --baton-muted: #f5f3ff;
   --baton-border: #ddd6fe;
 }
 :root[data-theme='dark'] {
-  --baton-sidebar-bg: #1e0b45;
-  --baton-sidebar-border: #1e0b45;
   --baton-header-bg: #150a2e;
   --baton-canvas: #1a1527;
   --baton-surface: #1a1527;
@@ -175,7 +166,8 @@ class DocsScreenshots(PlaywrightTestCase):
         from baton.models import BatonTheme
 
         BatonTheme.objects.filter(pk=1).update(primary="#7c3aed", accent="#db2777", primary_dark="#8b5cf6",
-                                               accent_dark="#f472b6", radius="large", css=THEME_CSS)
+                                               accent_dark="#f472b6", sidebar="#2e1065", sidebar_dark="#1e0b45",
+                                               radius="large", css=THEME_CSS)
         shots = []
         for theme in ("light", "dark"):
             page.evaluate(f"localStorage.setItem('baton-theme', '{theme}')")

@@ -21,7 +21,7 @@ class TestBatonTheme(TestCase):
 
     def test_invalid_values_are_dropped(self):
         theme = clean({"primary": "red;}", "accent": "#0969da", "radius": "huge", "density": "compact", "font": "Inter; x{"})
-        self.assertEqual(theme, {"primary": "", "accent": "#0969da", "primary_dark": "", "accent_dark": "", "radius": "", "density": "compact", "font": "", "css": ""})
+        self.assertEqual(theme, {"primary": "", "accent": "#0969da", "primary_dark": "", "accent_dark": "", "sidebar": "", "sidebar_dark": "", "radius": "", "density": "compact", "font": "", "css": ""})
 
     def test_the_style_of_a_theme(self):
         css = theme_css(clean({"accent": "#8250df", "radius": "large", "font": "Inter, sans-serif", "css": "a { color: red } </style>"}))
@@ -90,3 +90,21 @@ class TestBatonTheme(TestCase):
         # elsewhere, the active theme
         response = self.client.get("/admin/", follow=True)
         self.assertContains(response, "--baton-theme-accent: #0969da;")
+
+    def test_the_color_of_the_sidebar(self):
+        css = theme_css(clean({"sidebar": "#0b3a46"}))
+        self.assertIn("--baton-theme-sidebar: #0b3a46;", css)
+        # no color of its own in the dark theme: theme.css darkens this one
+        self.assertNotIn("--baton-theme-sidebar-dark", css)
+        css = theme_css(clean({"sidebar": "#e3f1f5", "sidebar_dark": "#082a34"}))
+        self.assertIn("--baton-theme-sidebar-dark: #082a34;", css)
+        self.assertEqual(clean({"sidebar_dark": "#082a34"})["sidebar_dark"], "")
+        self.assertEqual(clean({"sidebar": "red;}"})["sidebar"], "")
+        with self.assertRaises(ValidationError):
+            BatonTheme(name="Dark only", sidebar_dark="#082a34").full_clean()
+
+    @override_settings(BATON={**settings.BATON, "THEME": {"SIDEBAR": "#0b3a46"}})
+    def test_the_page_carries_the_color_of_the_sidebar(self):
+        response = self.client.get("/admin/", follow=True)
+        self.assertContains(response, " data-baton-sidebar")
+        self.assertContains(response, "--baton-theme-sidebar: #0b3a46;")

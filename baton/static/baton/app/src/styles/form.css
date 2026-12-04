@@ -383,7 +383,7 @@
   }
 
   /* already so before the JS groups them: the field does not change on load */
-  .b-field-control > input:is([data-baton-theme-field^='primary'], [data-baton-theme-field^='accent']) {
+  .b-field-control > input:is([data-baton-theme-field^='primary'], [data-baton-theme-field^='accent'], [data-baton-theme-field^='sidebar']) {
     @apply max-w-[calc(var(--container-xs)-var(--baton-control-h)+1px)]! flex-1 rounded-e-none!;
   }
 

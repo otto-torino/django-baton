@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-baton\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 11:44+0100\n"
+"POT-Creation-Date: 2026-12-04 12:48+0100\n"
 "PO-Revision-Date: 2026-11-30 12:00+0100\n"
 "Last-Translator: \n"
 "Language-Team: es\n"
@@ -31,11 +31,11 @@ msgstr "Mientras tanto la lista ha cambiado: recarga la página."
 msgid "The order has been saved."
 msgstr "El orden se ha guardado."
 
-#: admin.py:404
+#: admin.py:406
 msgid "Look"
 msgstr "Apariencia"
 
-#: admin.py:406
+#: admin.py:408
 msgid ""
 "The page shows the values while you change them. The empty ones keep the "
 "ones of the settings (BATON[\"THEME\"]) or of Baton."
@@ -43,43 +43,43 @@ msgstr ""
 "La página muestra los valores mientras los cambias. Los vacíos mantienen los "
 "de los settings (BATON[\"THEME\"]) o los de Baton."
 
-#: admin.py:408
+#: admin.py:410
 msgid "Extra CSS"
 msgstr "CSS adicional"
 
-#: admin.py:426
+#: admin.py:428
 msgid "App"
 msgstr "Aplicación"
 
-#: admin.py:453 admin.py:514
+#: admin.py:455 admin.py:516
 msgid "Model"
 msgstr "Modelo"
 
-#: admin.py:477 admin.py:509
+#: admin.py:479 admin.py:511
 msgid "Action"
 msgstr "Acción"
 
-#: admin.py:478
+#: admin.py:480
 msgid "User"
 msgstr "Usuario"
 
-#: admin.py:481
+#: admin.py:483
 msgid "Date/time"
 msgstr "Fecha/hora"
 
-#: admin.py:487 models.py:97
+#: admin.py:489 models.py:105
 msgid "action"
 msgstr "acción"
 
-#: admin.py:487
+#: admin.py:489
 msgid "actions"
 msgstr "acciones"
 
-#: admin.py:518
+#: admin.py:520
 msgid "Object"
 msgstr "Objeto"
 
-#: admin.py:523
+#: admin.py:525
 msgid "Details"
 msgstr "Detalles"
 
@@ -628,40 +628,61 @@ msgid "The accent color in the dark theme; empty for the one above."
 msgstr "El color de acento en el tema oscuro; vacío para usar el de arriba."
 
 #: models.py:47
+msgid "sidebar color"
+msgstr "color de la barra lateral"
+
+#: models.py:48
+msgid ""
+"The background of the sidebar; its text, borders and hover follow. A CSS "
+"color, e.g. #0b3a46."
+msgstr ""
+"El fondo de la barra lateral; el texto, los bordes y el hover se adaptan. Un "
+"color CSS, p. ej. #0b3a46."
+
+#: models.py:51
+msgid "sidebar color (dark)"
+msgstr "color de la barra lateral (oscuro)"
+
+#: models.py:52
+msgid "The sidebar in the dark theme; empty for the one above, darkened."
+msgstr ""
+"La barra lateral en el tema oscuro; vacío para el de arriba, oscurecido."
+
+#: models.py:55
 msgid "corner radius"
 msgstr "radio de las esquinas"
 
-#: models.py:48
+#: models.py:56
 msgid "Of buttons, fields and cards; empty for the default (medium)."
 msgstr ""
 "De botones, campos y tarjetas; vacío para el valor predeterminado (mediano)."
 
-#: models.py:51
+#: models.py:59
 msgid "density"
 msgstr "densidad"
 
-#: models.py:52
+#: models.py:60
 msgid "Compact lowers the fields, the buttons and the rows of the lists."
 msgstr ""
 "Compacta reduce la altura de los campos, los botones y las filas de las "
 "listas."
 
-#: models.py:55
+#: models.py:63
 msgid "font"
 msgstr "fuente"
 
-#: models.py:56
+#: models.py:64
 msgid ""
 "A list of font families, e.g. Inter, sans-serif; the project loads the font."
 msgstr ""
 "Una lista de familias tipográficas, por ejemplo Inter, sans-serif; el "
 "proyecto carga la fuente."
 
-#: models.py:59
+#: models.py:67
 msgid "extra CSS"
 msgstr "CSS adicional"
 
-#: models.py:61
+#: models.py:69
 msgid ""
 "Added after the values above, for the rest: other --baton-* variables, also "
 "only in the dark theme (:root[data-theme='dark'])."
@@ -670,23 +691,23 @@ msgstr ""
 "variables --baton-*, también solo en el tema oscuro (:root[data-"
 "theme='dark'])."
 
-#: models.py:65
+#: models.py:73
 msgid "active"
 msgstr "activo"
 
-#: models.py:73
+#: models.py:81
 msgid "Give the color of the light theme too."
 msgstr "Indica también el color del tema claro."
 
-#: models.py:87
+#: models.py:95
 msgid "admin theme"
 msgstr "tema del admin"
 
-#: models.py:88
+#: models.py:96
 msgid "admin themes"
 msgstr "temas del admin"
 
-#: models.py:98 templates/admin/app_index.html:19
+#: models.py:106 templates/admin/app_index.html:19
 #: templates/admin/change_list_object_tools.html:6
 msgid "history"
 msgstr "historial"
@@ -1356,11 +1377,11 @@ msgstr "Las estadísticas de Baton IA no están disponibles."
 msgid "The %(name)s “%(obj)s” was deleted successfully."
 msgstr "El%(name)s “%(obj)s” fue eliminado con éxito."
 
-#: theme.py:33
+#: theme.py:35
 msgid "Enter a CSS color, e.g. #0969da or rgb(9 105 218)."
 msgstr "Introduce un color CSS, por ejemplo #0969da o rgb(9 105 218)."
 
-#: theme.py:38
+#: theme.py:40
 msgid "Enter a list of font families, e.g. Inter, sans-serif."
 msgstr ""
 "Introduce una lista de familias tipográficas, por ejemplo Inter, sans-serif."

@@ -15,8 +15,10 @@ from django.utils.translation import gettext_lazy as _
 
 from .config import get_config
 
-# primary_dark and accent_dark: the colors of the dark theme (empty: derived from the light ones)
-KEYS = ("primary", "accent", "primary_dark", "accent_dark", "radius", "density", "font", "css")
+# the *_dark: the colors of the dark theme (empty: derived from the light ones)
+KEYS = ("primary", "accent", "primary_dark", "accent_dark", "sidebar", "sidebar_dark", "radius", "density", "font", "css")
+# the colors with a version for the dark theme
+COLORS = ("primary", "accent", "sidebar")
 
 RADIUS = {"none": "0", "small": "0.25rem", "medium": "0.375rem", "large": "0.75rem"}
 DENSITY = ("comfortable", "compact")
@@ -41,7 +43,7 @@ def validate_font(value: str) -> None:
 def clean(values: dict[str, Any]) -> dict[str, str]:
     """The valid values among the given ones, as strings ('' when missing or invalid)."""
     theme = {key: str(values.get(key) or "").strip() for key in KEYS}
-    colors = ("primary", "accent", "primary_dark", "accent_dark")
+    colors = [*COLORS, *(f"{color}_dark" for color in COLORS)]
     for key, validator in [(color, validate_color) for color in colors] + [("font", validate_font)]:
         if theme[key]:
             try:
@@ -49,7 +51,7 @@ def clean(values: dict[str, Any]) -> dict[str, str]:
             except ValidationError:
                 theme[key] = ""
     # a color of the dark theme only with its light one: the light theme would have none
-    for color in ("primary", "accent"):
+    for color in COLORS:
         if not theme[color]:
             theme[f"{color}_dark"] = ""
     if theme["radius"] not in RADIUS:
@@ -98,6 +100,11 @@ def theme_variables_css(theme: dict[str, str]) -> str:
         variables.append(f"--baton-theme-primary: {theme['primary']};")
     if theme["accent"]:
         variables.append(f"--baton-theme-accent: {theme['accent']};")
+    # the sidebar in the dark theme: its own color, or theme.css darkens the light one
+    if theme["sidebar"]:
+        variables.append(f"--baton-theme-sidebar: {theme['sidebar']};")
+    if theme["sidebar_dark"]:
+        variables.append(f"--baton-theme-sidebar-dark: {theme['sidebar_dark']};")
     if theme["radius"]:
         variables.append(f"--baton-radius: {RADIUS[theme['radius']]};")
     if theme["font"]:
