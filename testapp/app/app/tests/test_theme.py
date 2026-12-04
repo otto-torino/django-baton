@@ -56,6 +56,16 @@ class TestBatonTheme(TestCase):
         self.assertContains(response, " data-baton-primary data-baton-accent data-density=\"compact\">")
         self.assertContains(response, "--baton-theme-accent: #8250df;")
 
+    def test_the_theme_tag_of_an_old_base_site_prints_nothing(self):
+        # Baton 4 and 5 had {% baton_theme %} in the admin/base_site.html of the projects
+        from django.template import Context, Template
+
+        BatonTheme.objects.create(name="Violet", primary="#8250df", active=True)
+        out = Template("{% load baton_tags %}<head>{% baton_theme %}</head>").render(Context({}))
+        self.assertEqual(out, "<head></head>")
+        out = Template("{% load baton_tags %}{% baton_theme as theme %}{{ theme.primary }}").render(Context({}))
+        self.assertEqual(out, "#8250df")
+
     def test_the_colors_of_the_dark_theme(self):
         css = theme_css(clean({"primary": "#0f766e", "accent": "#0e7490", "accent_dark": "#22d3ee"}))
         self.assertIn("--baton-theme-accent: #0e7490;", css)

@@ -341,8 +341,17 @@ def baton_ai_credentials_configured() -> bool:
     return ai_credentials_configured()
 
 
+class ThemeValues(dict[str, Any]):
+    """The values of {% baton_theme as … %}. Written out, nothing: Baton 4 and 5
+    had the projects put {% baton_theme %} in their admin/base_site.html, which
+    would otherwise print this dict at the top of every page."""
+
+    def __str__(self) -> str:
+        return ""
+
+
 @register.simple_tag(takes_context=True)
-def baton_theme(context: Context) -> dict[str, Any]:
+def baton_theme(context: Context) -> ThemeValues:
     """The theme of the admin (BATON['THEME'] and the active BatonTheme): its
     values, for the attributes of <html>, and its <style> (see baton/theme.html).
     On the change form of a BatonTheme, the theme being edited, the whole page
@@ -354,13 +363,13 @@ def baton_theme(context: Context) -> dict[str, Any]:
     editing = getattr(opts, "model", None) is BatonTheme and context.get("adminform") is not None
     theme = get_theme(context.get("original"), editing=editing)
     # the values are validated (baton/theme.py); the extra CSS cannot close the <style>
-    return {
+    return ThemeValues({
         **theme,
         'editing': editing,
         'style': mark_safe(theme_css(theme)),
         'style_variables': mark_safe(theme_variables_css(theme)),
         'style_extra': mark_safe(theme_extra_css(theme)),
-    }
+    })
 
 @register.inclusion_tag('baton/footer.html', takes_context=True)
 def footer(context: Context) -> dict[str, Any]:
