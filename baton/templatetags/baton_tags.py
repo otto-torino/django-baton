@@ -520,7 +520,7 @@ def baton_history_url(context: Context, opts: Any = None, app_label: str | None 
         url = reverse("admin:baton_history_changelist")
     except NoReverseMatch:
         return ""
-    if opts is not None:
+    if opts:
         from django.contrib.contenttypes.models import ContentType
 
         if opts.label_lower == "baton.history":

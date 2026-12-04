@@ -30,6 +30,8 @@
 {% block coltype %}{% endblock %}
 
 {% block content_title %}
+  {# a view of the project may extend this template without a ChangeList: its title then, as in Django's #}
+  {% if cl %}
   <h1 class="flex items-center gap-2.5">
     {% baton_page_icon as page_icon %}{% if page_icon %}<span class="b-page-icon">{{ page_icon }}</span>{% endif %}
     {{ cl.opts.verbose_name_plural|capfirst }}
@@ -38,6 +40,7 @@
     {% if not is_popup %}<button type="button" class="b-btn b-btn-ghost b-btn-icon b-btn-sm baton-pin" data-baton-pin aria-pressed="false" title="{% translate 'Pin to the sidebar' %}" aria-label="{% translate 'Pin to the sidebar' %}">{% baton_icon "pin" %}</button>{% endif %}
   </h1>
   {% if not is_popup %}{% baton_page_meta cl.opts.verbose_name_plural|capfirst cl.opts.app_config.verbose_name as page_meta %}{{ page_meta|json_script:"baton-page" }}{% endif %}
+  {% else %}{{ block.super }}{% endif %}
 {% endblock %}
 
 {% block object-tools %}

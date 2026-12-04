@@ -536,3 +536,29 @@ class TestBatonQuickAdd(TestCase):
     def test_not_on_the_index_of_an_app(self):
         response = self.client.get("/admin/news/", follow=True)
         self.assertNotContains(response, "baton-dashboard-shortcuts")
+
+
+class TestBatonChangeListWithoutChangeList(TestCase):
+    """A view of the project can extend admin/change_list.html without a ChangeList,
+    as with Django's template: its title then, no crash on the counter."""
+
+    def test_a_page_of_the_project_on_the_change_list_template(self):
+        from django.contrib import admin
+        from django.template import engines
+        from django.template.response import TemplateResponse
+        from django.test import RequestFactory
+
+        # as a page of the project does: its breadcrumbs and its content, Django's would fail on them too
+        template = engines["django"].from_string(
+            '{% extends "admin/change_list.html" %}'
+            "{% block breadcrumbs %}{% endblock %}"
+            '{% block content %}<p id="contents">The blocks</p>{% endblock %}'
+        )
+        request = RequestFactory().get("/admin/news/news/contents/")
+        request.user = User.objects.create_superuser("super", "super@otto.to.it", "super")
+        from news.models import News
+
+        context = {**admin.site.each_context(request), "title": "Contents of the page", "opts": News._meta}
+        response = TemplateResponse(request, template, context).render()
+        self.assertContains(response, "<h1>Contents of the page</h1>", html=True)
+        self.assertContains(response, '<p id="contents">The blocks</p>', html=True)
