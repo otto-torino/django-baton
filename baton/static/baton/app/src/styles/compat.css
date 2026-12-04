@@ -394,6 +394,7 @@
   /* an empty list that a third-party script fills with a table of its own
      (django-cabinet lists the folders where Django renders no results) */
   .changelist-empty:has(~ .results) {
-    display: none;
+    /* !important: the element is a flex utility, and utilities win over components */
+    display: none !important;
   }
 }
