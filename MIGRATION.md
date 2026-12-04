@@ -344,6 +344,11 @@ something and ask nothing of a project.
 - The form includes (`baton_form_includes`, `baton_form_object_tools_include`)
   are rendered by the templates, no longer moved by JS; object tools includes
   are `<li>` items.
+- The JS no longer moves into a tab any element with a `tab-fs-NAME` class
+  (a template added to the change form to make a tab of it): give the tab an
+  empty fieldset (`"fields": ()`, class `tab-fs-NAME`) and the template to
+  `baton_fieldset_includes = [("app/template.html", "tab-fs-NAME",
+  "bottom")]` (positions `top` and `bottom`).
 - The save bar is sticky at the bottom (`CHANGEFORM_FIXED_SUBMIT_ROW`) and
   shows when the form has unsaved changes; Ctrl+S / Cmd+S saves and continues.
 - `onTabChanged` gets `{ tabId, panel }`; `onTabsReady` gets `{ tabs }`.

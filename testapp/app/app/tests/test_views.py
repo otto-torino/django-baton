@@ -562,3 +562,34 @@ class TestBatonChangeListWithoutChangeList(TestCase):
         self.assertContains(response, '<p id="contents">The blocks</p>', html=True)
         # the object tools of a list are not there, as in Django's template (they live in its content)
         self.assertNotContains(response, 'class="object-tools"')
+
+
+class TestBatonFieldsetIncludes(TestCase):
+    """baton_fieldset_includes: templates of the project in a fieldset, here a
+    tab with no fields of its own (the activity of a user, app/admin.py)."""
+
+    def setUp(self):
+        self.admin = User.objects.create_superuser("admin", "admin@otto.to.it", "admin")
+        self.client.force_login(self.admin)
+
+    def test_a_tab_made_of_a_template(self):
+        from django.contrib.admin.models import ADDITION, LogEntry
+
+        LogEntry.objects.log_actions(
+            self.admin.pk, [self.admin], ADDITION, change_message="", single_object=True
+        )
+        response = self.client.get(f"/admin/app/user/{self.admin.pk}/change/", follow=True)
+        self.assertContains(response, 'id="tab-fs-activity"')
+        content = response.content.decode()
+        start = content.index('class="module aligned b-fieldset tab-fs-activity"')
+        fieldset = content[start:content.index("</fieldset>", start)]
+        # the template, at the bottom of the fieldset
+        self.assertIn('class="baton-fieldset-include baton-fieldset-include-bottom mt-4"', fieldset)
+        self.assertIn("baton-user-activity", fieldset)
+        self.assertIn("admin", fieldset)
+        # no fields: no empty box of fields
+        self.assertNotIn("b-fieldset-body", fieldset)
+
+    def test_only_the_fieldsets_with_the_class(self):
+        response = self.client.get(f"/admin/app/user/{self.admin.pk}/change/", follow=True)
+        self.assertContains(response, "class=\"baton-fieldset-include ", count=1)

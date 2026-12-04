@@ -52,6 +52,19 @@ Templates of your own around the fields of the form, with ``original`` in their 
         ]  # positions: top, bottom (in the row), above, below (around it), right (beside the field)
         baton_form_object_tools_include = ("news/admin_form_tools.html", "left")  # an <li> of the tools: left, right
 
+Templates around the fields of a fieldset, chosen by one of its classes, and a tab made of a template: a fieldset without fields shows only its templates.
+
+.. code-block:: python
+
+    class NewsAdmin(admin.ModelAdmin):
+        fieldsets = (
+            ("Main", {"fields": ("title", "body"), "classes": ("baton-tabs-init", "baton-tab-fs-stats")}),
+            ("Stats", {"fields": (), "classes": ("tab-fs-stats",)}),
+        )
+        baton_fieldset_includes = [
+            ("news/admin_stats.html", "tab-fs-stats", "bottom"),
+        ]  # positions: top (before the fields), bottom (after them)
+
 Inlines
 -------
 

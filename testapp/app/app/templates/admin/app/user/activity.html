@@ -1,0 +1,22 @@
+{% load i18n %}
+{% comment %}
+The tab "Activity" of a user (UserAdmin.baton_fieldset_includes): the last
+changes the user made in the admin, from the log of Django.
+{% endcomment %}
+{% with entries=original.logentry_set.all|slice:":10" %}
+  {% if entries %}
+    <ul class="b-card baton-user-activity">
+      {% for entry in entries %}
+        <li class="flex items-center justify-between gap-4 border-b border-line px-4 py-3 last:border-b-0">
+          <span class="min-w-0 truncate">
+            {% if entry.is_addition %}{% translate 'Added' %}{% elif entry.is_change %}{% translate 'Changed' %}{% else %}{% translate 'Deleted' %}{% endif %}
+            {% if entry.is_deletion or not entry.get_admin_url %}{{ entry.object_repr }}{% else %}<a href="{{ entry.get_admin_url }}">{{ entry.object_repr }}</a>{% endif %}
+          </span>
+          <time class="shrink-0 text-xs text-fg-muted" datetime="{{ entry.action_time|date:'c' }}">{{ entry.action_time }}</time>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="b-card p-4 text-fg-muted">{% translate 'No changes made in the admin yet.' %}</p>
+  {% endif %}
+{% endwith %}

@@ -538,6 +538,19 @@ class NewsAdmin(admin.ModelAdmin):
     baton_form_object_tools_include = ("news/admin_form_tools.html", "left")  # an <li> of the tools: left, right
 ```
 
+Templates around the fields of a fieldset, chosen by one of its classes, and a tab made of a template: a fieldset without fields shows only its templates.
+
+```python
+class NewsAdmin(admin.ModelAdmin):
+    fieldsets = (
+        ("Main", {"fields": ("title", "body"), "classes": ("baton-tabs-init", "baton-tab-fs-stats")}),
+        ("Stats", {"fields": (), "classes": ("tab-fs-stats",)}),
+    )
+    baton_fieldset_includes = [
+        ("news/admin_stats.html", "tab-fs-stats", "bottom"),
+    ]  # positions: top (before the fields), bottom (after them)
+```
+
 ### <a name="inlines">Inlines</a>
 
 * Each object of a stacked inline is a box of its own, with a header: its name, a summary of its fields, a toggle and a menu (delete, restore, move). Tabular inlines keep their table, with the same menu.

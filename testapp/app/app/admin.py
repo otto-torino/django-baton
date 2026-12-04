@@ -18,6 +18,7 @@ class UserAdmin(DjangoUserAdmin):
                     "baton-tab-fs-personal",
                     "baton-tab-fs-permissions",
                     "baton-tab-fs-dates",
+                    "baton-tab-fs-activity",
                 ),
             },
         ),
@@ -30,11 +31,17 @@ class UserAdmin(DjangoUserAdmin):
             },
         ),
         (_("Important dates"), {"fields": ("last_login", "date_joined"), "classes": ("tab-fs-dates",)}),
+        # no fields: a tab made of a template (baton_fieldset_includes)
+        (_("Activity"), {"fields": (), "classes": ("tab-fs-activity",)}),
     )
+    baton_fieldset_includes = [
+        ("admin/app/user/activity.html", "tab-fs-activity", "bottom"),
+    ]
     list_display = ("username", "email", "first_name", "last_name", "is_staff", "is_superuser")
     baton_tab_icons = {
         "main-tab": "key-round",
         "fs-personal": "user",
         "fs-permissions": "shield-check",
         "fs-dates": "calendar",
+        "fs-activity": "history",
     }

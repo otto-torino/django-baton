@@ -229,6 +229,20 @@ def baton_form_includes(model_admin: Any) -> dict[str, dict[str, list[str]]]:
 
 
 @register.simple_tag
+def baton_fieldset_includes(fieldset: Any, position: str) -> list[str]:
+    """The templates of baton_fieldset_includes of the ModelAdmin for this
+    fieldset, chosen by one of its classes (tab-fs-NAME, or one of the
+    project), at a position: top (before its fields), bottom (after them)."""
+    classes = set(_classes(fieldset))
+    model_admin = getattr(fieldset, "model_admin", None)
+    return [
+        str(template_name)
+        for template_name, css_class, where in getattr(model_admin, "baton_fieldset_includes", None) or ()
+        if where == position and css_class in classes
+    ]
+
+
+@register.simple_tag
 def baton_line_includes(includes: Any, line: Any, position: str) -> list[str]:
     """The includes of the fields of a fieldset line, at a position."""
     if not includes:

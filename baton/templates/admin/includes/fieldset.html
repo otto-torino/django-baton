@@ -3,7 +3,9 @@ A fieldset as a Box: heading and description on top, then one row per line
 (baton/fieldline.html). Django's classes (module, aligned, form-row, fieldBox,
 field-NAME, errors) stay, for the projects and the scripts that rely on them.
 The versions of a field in several languages (modeltranslation) share a row,
-unless BATON['GROUP_TRANSLATED_FIELDS'] is False.
+unless BATON['GROUP_TRANSLATED_FIELDS'] is False. Templates of the project
+(baton_fieldset_includes) go before and after the fields; a fieldset with no
+fields, a tab made of templates, has no box of fields.
 {% endcomment %}<fieldset class="module aligned b-fieldset {{ fieldset.classes }}"{% if fieldset.name %} aria-labelledby="{{ prefix }}-{{ id_prefix }}-{{ id_suffix }}-heading"{% endif %}>
   {% if fieldset.name %}
     {% if fieldset.is_collapsible %}<details><summary class="b-fieldset-header">{% else %}<div class="b-fieldset-header">{% endif %}
@@ -13,8 +15,10 @@ unless BATON['GROUP_TRANSLATED_FIELDS'] is False.
   {% if fieldset.description %}
     <div class="description">{{ fieldset.description|safe }}</div>
   {% endif %}
-  <div class="b-fieldset-body">
+  {% baton_fieldset_includes fieldset 'top' as includes_top %}{% for template in includes_top %}<div class="baton-fieldset-include baton-fieldset-include-top mb-4">{% include template %}</div>{% endfor %}
   {% baton_fieldset_rows fieldset as rows %}
+  {% if rows %}
+  <div class="b-fieldset-body">
   {% for row in rows %}
     {% if row.translated %}
       {% for line in row.lines %}{% baton_line_includes form_includes line 'above' as includes_above %}{% for template in includes_above %}<div class="baton-form-include baton-form-include-above">{% include template %}</div>{% endfor %}{% endfor %}
@@ -27,5 +31,7 @@ unless BATON['GROUP_TRANSLATED_FIELDS'] is False.
     {% endif %}
   {% endfor %}
   </div>
+  {% endif %}
+  {% baton_fieldset_includes fieldset 'bottom' as includes_bottom %}{% for template in includes_bottom %}<div class="baton-fieldset-include baton-fieldset-include-bottom mt-4">{% include template %}</div>{% endfor %}
   {% if fieldset.name and fieldset.is_collapsible %}</details>{% endif %}
 </fieldset>
