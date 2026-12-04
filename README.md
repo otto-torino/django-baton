@@ -245,7 +245,7 @@ from django.utils.translation import gettext_lazy as _
 | `model` | `name` and `app`; `label` (default: the plural name of the model); `icon` |
 | `free` | `label`, `url`; `perms`; `re` (a regex of the paths where it is the current voice); `children`, `default_open`; `icon` |
 
-* The icons are [Lucide](https://lucide.dev/icons/) names. A voice without one gets the icon of its type; the Material Symbols names of Baton 5 menus are mapped where possible.
+* The icons are [Lucide](https://lucide.dev/icons/) names. A voice without one gets the icon of its type; the Material Symbols names of Baton 5 menus and the Font Awesome classes of Baton 4 menus (`fa fa-user`) are mapped where possible.
 * Use `gettext_lazy` for the labels, or leave them out for apps and models: their names come translated by Django.
 * The menu is built by the server (`baton.menu.MenuBuilder`), only with what the user may see, and marks the current voice.
 * Every titled section opens and closes, and the browser remembers it; the section of the current page is open. `MENU_SECTIONS_ALWAYS_OPEN` keeps them open.

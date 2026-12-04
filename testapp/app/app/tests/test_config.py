@@ -97,3 +97,23 @@ class TestDashboardTabs(TestCase):
         ):
             with self.subTest(tab=tab), self.assertRaises(ImproperlyConfigured):
                 self.tabs([tab])
+
+
+class TestBatonIcons(TestCase):
+    """The icons of an older MENU, mapped onto Lucide (baton/icons.py)."""
+
+    def test_the_icons_of_older_menus(self):
+        from baton.icons import FALLBACK, resolve_icon
+
+        self.assertEqual(resolve_icon("settings"), "settings")
+        # Material Symbols, Baton 5
+        self.assertEqual(resolve_icon("people"), "users")
+        self.assertEqual(resolve_icon("shopping_cart"), "shopping-cart")
+        # Font Awesome classes, Baton 4: the name as it is, or its alias
+        self.assertEqual(resolve_icon("fa fa-user"), "user")
+        self.assertEqual(resolve_icon(" fa fa-shopping-cart"), "shopping-cart")
+        self.assertEqual(resolve_icon("fa fa-bars"), "menu")
+        self.assertEqual(resolve_icon("fa-solid fa-map-location-dot"), "map-pinned")
+        self.assertEqual(resolve_icon("fa fas fa-file-lines"), "file-text")
+        self.assertEqual(resolve_icon("fa fa-no-such-icon"), FALLBACK)
+        self.assertEqual(resolve_icon(None), FALLBACK)

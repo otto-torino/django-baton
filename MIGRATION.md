@@ -58,8 +58,9 @@ project may have to act on. It grows with the rewrite.
 - `COLLAPSABLE_USER_AREA`, `GRAVATAR_ENABLED` and `GRAVATAR_DEFAULT_IMG` are
   gone, with the view `baton-gravatar-json` (`/baton/gravatar/`): the avatar
   shows the initial of the user.
-- `MENU` voices: the icons are Lucide names (Material ones of Baton 5 are
-  mapped where possible). A top-level voice without an icon gets one by its
+- `MENU` voices: the icons are Lucide names (the Material ones of Baton 5 and
+  the Font Awesome classes of Baton 4, `fa fa-user`, are mapped where
+  possible). A top-level voice without an icon gets one by its
   type. `GetAppListJsonView` still returns the menu as JSON, built by
   `baton.menu.MenuBuilder`; its `get_menu` hook is gone.
 
@@ -119,8 +120,10 @@ project may have to act on. It grows with the rewrite.
   mirrored in `html[data-theme-preference]`.
 - Icons are Lucide icons, inlined as svg with `{% baton_icon "name" %}`, instead
   of the Material Symbols font loaded from Google. The common Material names of
-  Baton 5 menus are mapped (see `baton/icons.py`); others fall back to a
-  placeholder icon.
+  Baton 5 menus and the Font Awesome classes of Baton 4 menus (`fa fa-user`,
+  `fa-solid fa-gear`) are mapped (see `baton/icons.py`); others fall back to a
+  placeholder icon. Font Awesome is not loaded: an `<i class="fa …">` in a
+  template of the project shows nothing, use `{% baton_icon "name" %}`.
 - A light and a dark theme, with the system fonts: Baton makes no request to
   Google any more.
 - Templates of a project (includes, custom pages) can use the `b-*` components

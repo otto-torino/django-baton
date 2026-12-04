@@ -66,6 +66,43 @@ ALIASES: dict[str, str] = {
 }
 
 
+# Font Awesome names of the Baton 4 menus ("fa fa-user", "fa-solid fa-gear"):
+# the icon is the last fa-* class, its name tried as a Lucide one (many are the
+# same: user, users, link, book, calendar…), these where they differ.
+FONT_AWESOME_ALIASES: dict[str, str] = {
+    "bars": "menu",
+    "bullhorn": "megaphone",
+    "cog": "settings",
+    "cogs": "settings",
+    "computer": "monitor",
+    "edit": "pencil",
+    "envelope": "mail",
+    "file-alt": "file-text",
+    "file-lines": "file-text",
+    "gear": "settings",
+    "gears": "settings",
+    "home": "house",
+    "language": "languages",
+    "location-dot": "map-pin",
+    "map-location-dot": "map-pinned",
+    "map-marker": "map-pin",
+    "map-marker-alt": "map-pin",
+    "mountain-sun": "mountain-snow",
+    "pen": "pencil",
+    "share-alt": "share-2",
+    "share-nodes": "share-2",
+    "sign-out": "log-out",
+    "sliders-h": "sliders-horizontal",
+    "tachometer-alt": "gauge",
+    "trash": "trash-2",
+    "trash-alt": "trash-2",
+    "tree": "trees",
+    "user-circle": "circle-user",
+    "user-group": "users-round",
+}
+
+_FONT_AWESOME = re.compile(r"(?:^|\s)fa-([a-z0-9-]+)\s*$")
+
 _ALIAS = re.compile(r'^<use href="#([^"]+)"\s*/>$')
 
 
@@ -90,10 +127,15 @@ def _symbols() -> dict[str, str]:
 
 
 def resolve_icon(name: str | None) -> str:
-    """The Lucide name to use for a (possibly Material or unknown) icon name."""
+    """The Lucide name to use for a (possibly Material, Font Awesome or unknown) icon name."""
     symbols = _symbols()
     if name:
-        for candidate in (name, ALIASES.get(name, ""), name.replace("_", "-")):
+        candidates = [name, ALIASES.get(name, ""), name.replace("_", "-")]
+        font_awesome = _FONT_AWESOME.search(name.strip())
+        if font_awesome:
+            fa_name = font_awesome.group(1)
+            candidates += [FONT_AWESOME_ALIASES.get(fa_name, ""), fa_name]
+        for candidate in candidates:
             if candidate and candidate in symbols:
                 return candidate
     return FALLBACK
