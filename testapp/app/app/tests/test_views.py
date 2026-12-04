@@ -556,9 +556,9 @@ class TestBatonChangeListWithoutChangeList(TestCase):
         )
         request = RequestFactory().get("/admin/news/news/contents/")
         request.user = User.objects.create_superuser("super", "super@otto.to.it", "super")
-        from news.models import News
-
-        context = {**admin.site.each_context(request), "title": "Contents of the page", "opts": News._meta}
+        context = {**admin.site.each_context(request), "title": "Contents of the page"}
         response = TemplateResponse(request, template, context).render()
         self.assertContains(response, "<h1>Contents of the page</h1>", html=True)
         self.assertContains(response, '<p id="contents">The blocks</p>', html=True)
+        # the object tools of a list are not there, as in Django's template (they live in its content)
+        self.assertNotContains(response, 'class="object-tools"')

@@ -44,6 +44,8 @@
 {% endblock %}
 
 {% block object-tools %}
+  {# in Django's template the object tools are inside the content: a view of the project that replaces it, without a ChangeList, has none #}
+  {% if cl %}
   {% with include=cl.model_admin.baton_cl_object_tools_include %}
   <ul class="object-tools">
     {% if include and include.1 == 'left' %}{% include include.0 %}{% endif %}
@@ -53,6 +55,7 @@
     {% if include and include.1 != 'left' %}{% include include.0 %}{% endif %}
   </ul>
   {% endwith %}
+  {% endif %}
 {% endblock %}
 
 {% block content %}
