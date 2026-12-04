@@ -38,6 +38,17 @@ const readable = (data) => {
 }
 const lang = () => document.documentElement.lang || undefined
 
+// a color written as #rgb, #rrggbb (with alpha too): a dot of that color
+const COLOR = /^#(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})$/i
+const swatch = (color) => {
+  const dot = element('span', 'baton-inline-swatch')
+  dot.style.backgroundColor = color
+  dot.setAttribute('role', 'img')
+  dot.setAttribute('aria-label', color)
+  dot.title = color
+  return dot
+}
+
 const plain = (value) => {
   if (!value) return ''
   try {
@@ -281,18 +292,21 @@ class InlineGroup {
 
   summarize (row) {
     const { otherLanguages = [], defaultLanguage } = this.options
-    const fields = $$('input[type="text"],input[type="email"],input[type="url"],textarea,select', row)
+    const fields = $$('input[type="text"],input[type="email"],input[type="url"],input[type="color"],textarea,select', row)
       .filter((field) => !/subject_location$/.test(field.name))
       .filter((field) => !otherLanguages.some((language) => language !== defaultLanguage && field.name.endsWith(`_${language}`)))
     const values = fields.map((field) => field.tagName === 'SELECT'
       ? (field.value ? [...field.selectedOptions].map((option) => option.textContent).join(', ') : '')
       : plain(field.value)).filter(Boolean)
-    const name = row.batonInline.name || values[0]?.split(' · ')[0] || `${row.batonInline.type} ${this.rows.indexOf(row) + 1}`
+    const name = row.batonInline.name || values.find((value) => !COLOR.test(value))?.split(' · ')[0] || `${row.batonInline.type} ${this.rows.indexOf(row) + 1}`
     row.querySelector('.baton-inline-name').textContent = name
     const summaries = [...new Set(values.map((value) => value === name ? '' : value.startsWith(`${name} · `) ? value.slice(name.length + 3) : value).filter(Boolean))]
     const summary = row.querySelector('.baton-inline-summary')
-    summary.textContent = summaries.slice(0, 3).join(' · ')
-    summary.hidden = !summary.textContent
+    summary.replaceChildren(...summaries.slice(0, 3).flatMap((value, index) => {
+      const part = COLOR.test(value) ? swatch(value) : value
+      return index ? [' · ', part] : [part]
+    }))
+    summary.hidden = !summaries.length
   }
 
   // The header of the column of the menu, and the cells that span the table,

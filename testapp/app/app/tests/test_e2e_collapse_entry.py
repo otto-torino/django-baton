@@ -143,3 +143,22 @@ class TestBatonCollapseEntry(PlaywrightTestCase):
         field.fill('{"lat": 44.953015345236, "lng": 6.952414512634, "extra": {"skip": 1}}')
         expect(summary).to_contain_text("lat: 44.95302; lng: 6.95241")
         self.assertNotIn("skip", summary.text_content())
+
+    def test_a_color_is_a_dot(self):
+        self.login("/admin/news/news/1/change/")
+        self.wait_baton_ready()
+        self.open_tab(4)
+        row = self.page.locator("#videos-0")
+        self.page.evaluate("""() => {
+            const input = document.createElement('input')
+            input.type = 'text'
+            input.name = 'videos-0-color'
+            document.querySelector('#videos-0 fieldset').append(input)
+        }""")
+        row.locator("input[name='videos-0-color']").fill("#FF1897")
+        dot = row.locator(".baton-inline-summary .baton-inline-swatch")
+        expect(dot).to_have_attribute("aria-label", "#FF1897")
+        self.assertEqual(dot.evaluate("e => getComputedStyle(e).backgroundColor"), "rgb(255, 24, 151)")
+        self.assertNotIn("#FF1897", row.locator(".baton-inline-summary").text_content())
+        # not the name of the row
+        self.assertNotIn("#FF1897", row.locator(".baton-inline-name").text_content())

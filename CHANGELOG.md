@@ -15,7 +15,7 @@ The notes of each release of django-baton, from 5.14.0. The notes of the release
 ### Fixes
 
 - A textarea that a widget replaces with its own control (a map, an editor) and hides with the `hidden` attribute or a class has no counter of words under it: only an inline `display: none` was seen, and the counter of an invisible field showed over the next label.
-- The summary of a collapsed row of an inline reads a value of JSON (the coordinates of a map widget): a list by how many elements it has, an object by its plain values with the numbers rounded, instead of the raw JSON.
+- The summary of a collapsed row of an inline reads a value of JSON (the coordinates of a map widget): a list by how many elements it has, an object by its plain values with the numbers rounded, instead of the raw JSON; a color (#rrggbb) is a dot of that color.
 - `--baton-sidebar-active-fg` colors the current voice of the sidebar (it was declared, never used).
 - The fields of one line of a change form all take the row up to the same width: a select took the whole row, a text field of the project (a plain `TextInput`) stayed at its 20 characters.
 - A popover taller than the room above and below its button (the switches of the breadcrumbs) is shortened, with its list scrolling, instead of covering the button.

@@ -107,6 +107,12 @@
     @apply min-w-0 truncate text-xs text-fg-muted;
   }
 
+  /* a color of the row (inlines.js): a dot, outlined for a white on a white page */
+  .baton-inline-swatch {
+    @apply inline-block size-2.5 rounded-full align-[-0.0625rem];
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--baton-fg) 20%, transparent);
+  }
+
   .baton-inline-toggle svg {
     @apply transition-transform duration-150;
   }
