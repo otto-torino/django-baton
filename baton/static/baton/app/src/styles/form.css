@@ -167,13 +167,15 @@
     @apply border-line! bg-muted!;
   }
 
-  /* controls */
-  .b-field-control > input.vTextField,
-  .b-field-control > input.vURLField,
-  .b-field-control > input[type='email'],
-  .b-field-control > input[type='url'],
-  .b-field-control > select:not([multiple]) {
-    @apply max-w-2xl flex-1;
+  /*
+   * controls: the fields of one line take the row, up to a readable width,
+   * whatever their widget (Django's vTextField or a plain TextInput of the
+   * project); #content: over the classic inputs of compat.css (w-auto), which
+   * would leave a plain input at its 20 characters and a select at the full row
+   */
+  #content .b-field-control > input:is([type='text'], [type='url'], [type='email'], [type='password'], [type='search'], [type='tel']):not([size], .vDateField, .vTimeField),
+  #content .b-field-control > select:not([multiple]) {
+    @apply w-full max-w-2xl flex-1;
   }
 
   .b-field-control > textarea,
