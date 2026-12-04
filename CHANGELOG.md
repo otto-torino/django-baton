@@ -8,6 +8,8 @@ The notes of each release of django-baton, from 5.14.0. The notes of the release
 
 - A view of the project that extends `admin/change_list.html` without a `ChangeList` (a page of its own, with its title) no longer fails on the counter of the title.
 - `{% baton_theme %}`, left in the `admin/base_site.html` of a Baton 4 or 5 project, no longer prints its values at the top of every page.
+- A list without results that a third-party script fills with a table of its own (django-cabinet, with its folders) no longer shows the empty state above it.
+- A view of the project that extends `admin/change_list.html` and replaces its content, without a `ChangeList`, no longer gets the object tools of a list (they were in that content in Django's template).
 - The Font Awesome classes of Baton 4 menus (`fa fa-user`, `fa-solid fa-gear`) are mapped onto Lucide icons, as the Material names of Baton 5 already were.
 
 ## 6.0.0b1 (2026-12-04)
