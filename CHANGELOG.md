@@ -2,13 +2,18 @@
 
 The notes of each release of django-baton, from 5.14.0. The notes of the releases up to 5.1.2 are on [GitHub](https://github.com/otto-torino/django-baton/releases); from 5.1.3 to 5.13.1 there are none, see the [commit history](https://github.com/otto-torino/django-baton/commits/master).
 
-## 6.0.0b3 (unreleased)
+## 6.0.0b3 (2026-12-04)
+
+The third beta: a search in the long selects, the color of the sidebar in the theme, templates in the fieldsets (and tabs made of one), more room for the fields in several languages, and the fixes of a second project migrated to Baton 6.
+
+```bash
+pip install --pre "django-baton==6.0.0b3"
+```
 
 ### What is new
 
 - **Long selects get a search:** a select with more than 20 options (`SELECT_SEARCH_THRESHOLD`) opens the panel of the switches of the breadcrumbs: a search field, the options filtered while typing, the chosen one checked, and the panel under the field or above it, always inside the window. The select stays in the form, so Django's scripts (the links of related fields, a new object from their popup) and the project's keep working. Not for the multiple selects, Django's `autocomplete_fields` or a select with `data-baton-native-select`; `0` keeps them all native.
 - **The color of the sidebar in the theme:** a sidebar color (and its dark version) in `BatonTheme` and `BATON['THEME']` (`SIDEBAR`, `SIDEBAR_DARK`). Its text, borders, hover and current voice follow it, light on a dark color and dark on a light one; the dark theme without its own color has the same one darkened. Before, a colored sidebar took a dozen variables in the extra CSS.
-
 - **The languages of a field have the room:** a form with the versions of fields in several languages side by side takes the width of the screen (up to 96rem), a field alone keeping its own; when a column would be narrower than 18rem (26rem for a textarea or an editor) the languages of the row all go one under the other, never some beside and some below. Three editors are side by side on a wide screen, one under the other on a laptop, while their titles stay side by side.
 - **Templates in the fieldsets, and tabs made of a template:** `baton_fieldset_includes` on the ModelAdmin puts templates of the project at the top or the bottom of a fieldset chosen by one of its classes, with the context of the form; a fieldset without fields shows only them, so a tab can hold a list, a widget or any page of the project. Baton 5 got there by moving with JS an element with a `tab-fs-NAME` class.
 - **Textareas:** as wide as the other fields (42rem) instead of their 40 columns, and the user widens them by the corner up to the row, not only makes them taller; the counter below follows.
