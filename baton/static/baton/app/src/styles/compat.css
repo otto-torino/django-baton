@@ -390,4 +390,10 @@
   .inlineviewlink {
     @apply no-underline;
   }
+
+  /* an empty list that a third-party script fills with a table of its own
+     (django-cabinet lists the folders where Django renders no results) */
+  .changelist-empty:has(~ .results) {
+    display: none;
+  }
 }
