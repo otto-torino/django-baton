@@ -12,6 +12,10 @@ The notes of each release of django-baton, from 5.14.0. The notes of the release
 - A view of the project that extends `admin/change_list.html` and replaces its content, without a `ChangeList`, no longer gets the object tools of a list (they were in that content in Django's template).
 - The Font Awesome classes of Baton 4 menus (`fa fa-user`, `fa-solid fa-gear`) are mapped onto Lucide icons, as the Material names of Baton 5 already were.
 
+### Docs
+
+- [MIGRATION.md](MIGRATION.md) starts with the steps of a migration, in order, then a table of the settings and one from Bootstrap to Baton's classes; it covers a migration from Baton 4 too.
+
 ## 6.0.0b1 (2026-12-04)
 
 The first beta of Baton 6, a rewrite of the admin UI. Try it on a staging copy of your project and tell us what breaks: the stable 6.0 follows once the beta has had some use.

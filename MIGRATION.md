@@ -1,35 +1,158 @@
-# Migrating from Baton 5 to Baton 6
+# Migrating to Baton 6
 
 Baton 6 is a rewrite of the admin UI: a new design, server-rendered markup
 (Baton now overrides Django's admin templates), Tailwind CSS instead of
-Bootstrap, and no jQuery in Baton's own code. This file lists every change a
-project may have to act on. It grows with the rewrite.
+Bootstrap, and no jQuery in Baton's own code. This is the guide for 6.0: the
+steps first, then every change in detail. It was tried on a real project, and
+from Baton 4 as well as Baton 5; if your project needs something it does not
+say, please [open an issue](https://github.com/otto-torino/django-baton/issues).
 
-## Requirements
+## Before you start
 
-- Django 6.1 or later, and so Python 3.12 or later: Baton 6 overrides the
-  admin templates, and follows the markup of Django 6.1. Projects on an older
-  Django stay on Baton 5: pin it, `django-baton<6`, or an upgrade of Baton
-  would upgrade Django too.
+- Baton 6 needs **Django 6.1** or later, and so **Python 3.12** or later: it
+  overrides the admin templates and follows the markup of Django 6.1. Projects
+  that stay on an older Django stay on Baton 5: pin it, `django-baton<6`, or an
+  upgrade of Baton would upgrade Django too.
+- From an older Django, upgrade in **two steps**: first Django 6.1 (and your
+  other packages) with Baton 5, which supports Django 4.2 to 6.1, then Baton 6
+  on the same Django. The errors of the two jumps do not mix.
+- What does not change: the order of `INSTALLED_APPS` (`baton` before
+  `django.contrib.admin`, `baton.autodiscover` last), `admin` imported from
+  `baton.autodiscover` in `urls.py`, `path("baton/", include("baton.urls"))`,
+  the options of your `ModelAdmin`s (tabs as classes of the fieldsets, the
+  includes, the filters, `baton_summarize_fields`…), `BatonAiImageField`.
 
-## Templates
+## Step by step
+
+1. Install the version and migrate:
+
+   ```bash
+   pip install --pre "django-baton==6.0.0b2"
+   python manage.py migrate   # 0003_structured_theme, 0005_history
+   ```
+
+2. **`admin/base_site.html`**: make it extend Baton's and keep only what is
+   yours. Remove the scripts and styles of Baton (`baton.min.js`,
+   `init_baton.js`, the `baton-config` JSON, the theme script, the Material
+   Symbols font, `{% baton_theme %}`), the `title` block, and the `footer` block
+   with `{% footer %}`: Baton's `base_site.html` does all of it. A logo goes in
+   `SITE_HEADER` (step 3), not in a `branding` block. What is left:
+
+   ```django
+   {% extends "admin/base_site.html" %}
+   {% load static %}
+   {% block extrahead %}
+     {{ block.super }}
+     <link rel="stylesheet" href="{% static 'myproject/admin.css' %}">
+     <script src="{% static 'myproject/admin.js' %}"></script>
+   {% endblock %}
+   ```
+
+   (A template can extend the template with its own name: Django resolves it
+   to the next one, Baton's.) Inline `<script>`s still run, but not under a
+   Content Security Policy: prefer static files, see the CSP docs.
+3. **Settings**: go through the table below. `SITE_HEADER` deserves a look:
+   the header is now light, and the same `SITE_HEADER` is the brand of the
+   header and of the login, with an image for each theme:
+
+   ```python
+   "SITE_HEADER": (
+       '<img class="baton-logo-light" src="/static/img/logo-dark-text.png" alt="ACME">'
+       '<img class="baton-logo-dark" src="/static/img/logo-white.png" alt="ACME">'
+   ),
+   ```
+
+4. **`admin/index.html`**: if the project overrides it, remove it. It would
+   replace Baton's dashboard (the greeting, the tabs, the recent actions); its
+   content goes in the tabs of `DASHBOARD_TABS` or in `baton/dashboard.html`,
+   see [Dashboard](#dashboard-and-secondary-pages). A tab that differs by user
+   is a template with an `{% if request.user… %}`.
+5. **JavaScript**: `Baton.jQuery` is gone, use `django.jQuery`; a rich text
+   editor takes part in the AI tools through an adapter (CKEditor 4 needs one);
+   `Baton.Modal` does not run the scripts of the html it loads. See
+   [JavaScript](#javascript) and [AI tools](#ai-tools-and-batonmodal).
+6. **Templates of the project**: Bootstrap and Font Awesome are not loaded any
+   more. Every `btn`, `d-flex`, `row`/`col-*`, `card`, collapse, dropdown and
+   `<i class="fa …">` in your admin templates (and in the html your
+   `list_display` methods build) needs rewriting: see
+   [Bootstrap in your templates](#bootstrap-in-your-templates).
+7. **CSS of the project**: the dark theme is `html[data-theme="dark"]`, no
+   longer `html[data-bs-theme="dark"]`; the `--bs-baton-*` variables are now
+   `--baton-*` ([Styles and theming](#styles-and-theming)).
+8. **Look at every page** of the admin, with the browser console open: the
+   custom pages, the widgets, the dashboard, the login, in both themes.
+
+## Settings
+
+| Setting | In Baton 6 | What to do |
+|---|---|---|
+| `SITE_HEADER` | the brand of the light header and of the login | an image for each theme (step 3) |
+| `MENU` icons | Lucide names | rename them; the Material names of Baton 5 and the Font Awesome classes of Baton 4 (`fa fa-user`) are mapped where possible |
+| `MENU_TITLE` | gone | remove: the sections of the menu have their own titles |
+| `MENU_ALWAYS_COLLAPSED` | the default only, until the user chooses | nothing |
+| `COLLAPSABLE_USER_AREA`, `GRAVATAR_ENABLED`, `GRAVATAR_DEFAULT_IMG` | gone | remove: the avatar is the initial of the user |
+| `CHANGELIST_FILTERS_IN_MODAL`, `CHANGELIST_FILTERS_ALWAYS_OPEN`, `CHANGELIST_FILTERS_FORM` | gone | remove: the filters are in a drawer |
+| `ANALYTICS`, `AI['DASHBOARD_TEMPLATES']` | gone (from 5.14) | `DASHBOARD_TABS` |
+| `SEARCH_FIELD` | its results are in the command palette | nothing |
+| `AI['DYNAMIC_MODELS']` | `True` by default: the models come from the service | `False` for the static lists of `AIModels` |
+| `AI['CORRECTION_SELECTORS']` | the default leaves out names, slugs, codes, URLs | nothing, or set your own |
+| `DASHBOARD_TABS`, `THEME`, `HISTORY`, `GROUP_TRANSLATED_FIELDS`, `MENU_SECTIONS_ALWAYS_OPEN` | new | optional, see the README |
+
+## Bootstrap in your templates
+
+Baton 6 has no Bootstrap and no Font Awesome. Templates of a project
+(includes, custom pages, widgets) use Baton's `b-*` components and the Tailwind
+utilities its stylesheet always contains (the `@source inline` lines of
+`src/styles/baton.css`); other Tailwind classes exist only if Baton happens to
+use them, so anything else goes in a CSS file of yours.
+
+| Bootstrap | Baton 6 |
+|---|---|
+| `btn btn-secondary`, `btn btn-sm` | `b-btn`, `b-btn b-btn-sm` |
+| `btn btn-primary`, `btn btn-danger` | `b-btn b-btn-primary`, `b-btn b-btn-danger` |
+| an icon-only `btn` | `b-btn b-btn-ghost b-btn-icon b-btn-sm`, with an `aria-label` |
+| `form-control`, `form-select` | `b-input`, `b-select` |
+| `card`, `card-body` | `b-card`, with `p-4` inside |
+| `badge` | `b-badge` (or `b-tag`) |
+| `alert alert-danger` | Django's `errornote`, or a toast (`Baton.notify`) |
+| `collapse`, accordion (`data-bs-toggle`) | `<details>` and `<summary>`: no script |
+| `dropdown` | `<details>`, or a `<select>` |
+| `modal` | `Baton.Modal` |
+| `d-flex`, `d-block`, `d-none` | `flex`, `block`, `hidden` |
+| `justify-content-between`, `align-items-center`, `flex-column` | `justify-between`, `items-center`, `flex-col` |
+| `row` and `col-md-6` | `grid md:grid-cols-2 gap-4` |
+| `me-2`, `ms-2`, `mx-4`, `p-3`… | the same names, from 0 to 8 |
+| `text-truncate`, `fw-bold` | `truncate`, `font-semibold` |
+| `img-fluid`, `w-100` | `w-full`, or a rule of yours (`max-width: 100%`) |
+| `<i class="fa fa-pen">` | `{% load baton_tags %}{% baton_icon "pencil" "size-4" %}` ([Lucide](https://lucide.dev/icons/) names) |
+| the same in Python (`list_display`, `format_html`) | `from baton.icons import render_icon`; `render_icon("pencil", "size-4")` |
+
+An object tool of yours (`object-tools-items`, `baton_*_object_tools_include`)
+is an `<li>` with a link, as Django's: it gets the look of the others.
+
+## From Baton 4
+
+Everything in this guide applies; in addition:
+
+- Baton 4 loaded Font Awesome: the `fa` icons of your templates disappear, see
+  the table above. The `fa` classes of `MENU` are mapped onto Lucide icons.
+- `{% footer %}` in the `footer` block of `admin/base_site.html` came from
+  Baton: remove the block, Baton's `base_site.html` has it.
+- The theme attribute of Baton 4 and 5, `data-bs-theme`, is now `data-theme`.
+
+## Every change, in detail
+
+The sections below list every change, area by area. Those marked *(new)* add
+something and ask nothing of a project.
+
+### Templates
 
 - Everything Baton needs (stylesheet, script, configuration, theme) is in
   `admin/base.html`. A project's `admin/base_site.html` no longer loads
   `baton/app/dist/baton.min.js`, `baton/js_snippets/init_baton.js`, the
   Material Symbols font, the theme script or `{% baton_theme %}`: it extends
-  Baton's one and fills only the blocks it changes:
-
-  ```django
-  {% extends "admin/base_site.html" %}
-  {% block extrahead %}
-    {{ block.super }}
-    <script>/* your Baton hooks */</script>
-  {% endblock %}
-  ```
-
-  (A template can extend the template with its own name: Django resolves it to
-  the next one, Baton's.)
+  Baton's one and fills only the blocks it changes (step 2 above). Its
+  `title` and `footer` blocks come from Baton's `base_site.html`.
 - `init_baton.js` is gone: Baton starts by itself once the page is parsed.
 - The `baton-startup-overlay` and the hidden-until-ready body are gone: the page
   is styled from the first paint.
@@ -64,7 +187,7 @@ project may have to act on. It grows with the rewrite.
   type. `GetAppListJsonView` still returns the menu as JSON, built by
   `baton.menu.MenuBuilder`; its `get_menu` hook is gone.
 
-## Styles and theming
+### Styles and theming
 
 - Bootstrap is gone, and with it every Bootstrap class in Baton's markup.
 - The header is light in the light theme (it was dark): in `SITE_HEADER`, the
@@ -132,7 +255,7 @@ project may have to act on. It grows with the rewrite.
   (see the `@source inline` lines of `src/styles/baton.css`); other Tailwind
   classes exist only if Baton happens to use them.
 
-## Changelist
+### Changelist
 
 - `CHANGELIST_FILTERS_IN_MODAL`, `CHANGELIST_FILTERS_ALWAYS_OPEN` and
   `CHANGELIST_FILTERS_FORM` are gone: the filters are in a side drawer, which
@@ -151,11 +274,25 @@ project may have to act on. It grows with the rewrite.
 - `baton_cl_rows_attributes`: the `table-success`, `table-info`,
   `table-warning` and `table-danger` classes of Baton 5 still color the rows.
 
-## JavaScript
+### JavaScript
 
 - `baton.min.js` is now `baton/app/dist/baton.js`, with `baton.css` next to it.
 - `Baton.jQuery` and `window.bootstrap` are gone. Django's own jQuery is still
-  there for its widgets, as `django.jQuery`.
+  there for its widgets, as `django.jQuery`:
+
+  ```js
+  (function ($) {
+    $(document).on('change', '#id_kind', function () { /* … */ })
+  })(django.jQuery)
+  ```
+
+  - `django.jQuery` exists only where the admin loads its media (lists,
+    forms). A page of your own that needs it loads Django's two files first:
+    `{% static 'admin/js/vendor/jquery/jquery.js' %}` and
+    `{% static 'admin/js/jquery.init.js' %}`.
+  - A jQuery plugin that looks for a global `window.jQuery` when it loads (as
+    plugins hung on `Baton.jQuery` did) gets a jQuery of its own, loaded before
+    it in the `extrahead` block of `admin/base_site.html`.
 - `Baton.Dispatcher` keeps `register(event, callback)` and `emit(event, data)`,
   but a callback gets only the data of the event (`callback(data)`), no longer
   its name first (`callback(eventName, data)`). A callback registered after
@@ -187,7 +324,7 @@ project may have to act on. It grows with the rewrite.
 - Page types: `changehistory`, `delete_confirmation` and `app_index` join the
   list; `filer` (never returned) is gone.
 
-## Change form
+### Change form
 
 - The form is rendered by Baton's templates (`admin/change_form.html` extends
   Django's and redefines its blocks; `admin/includes/fieldset.html`,
@@ -211,7 +348,7 @@ project may have to act on. It grows with the rewrite.
 - After a failed save, the fields with an error are listed below Django's
   error note (`.baton-error-summary`), each a link to its tab or inline row.
 
-## Header
+### Header
 
 - The breadcrumbs are in the header, after the brand, without "Home" (the brand
   leads there) and without a slash before them.
@@ -226,7 +363,7 @@ project may have to act on. It grows with the rewrite.
 - A model voice of `MENU` without a `label` takes the name of the model (its
   `verbose_name_plural`, translated).
 
-## Command palette
+### Command palette *(new)*
 
 - Ctrl+K / Cmd+K (or the search field of the header) opens a command palette:
   the pages of the menu and of the admin, "Add …" for the models the user can
@@ -240,14 +377,14 @@ project may have to act on. It grows with the rewrite.
 - `Baton.palette.register({ label, url | action, group, detail, keywords })`
   adds items of a project; `onPaletteOpen` and `onPaletteRun` are emitted.
 
-## Login
+### Login *(new look)*
 
 - `admin/login.html` is Baton's: the brand and a title, the form in a box, a
   button to show the password; with `LOGIN_SPLASH`, its image fills the left
   half of wide screens. `#id_username`, `#id_password`, `#login-form` and the
   password reset link stay.
 
-## Pinned and recent pages
+### Pinned and recent pages *(new)*
 
 - The sidebar shows, above the menu, the pages the user pinned (the pin next
   to the title of a changelist or of a change form) and the last ones they
@@ -257,7 +394,7 @@ project may have to act on. It grows with the rewrite.
   (`{% baton_page_meta label detail as meta %}{{ meta|json_script:"baton-page" }}`),
   as Baton's changelist and change form do. `onPinnedChange` is emitted.
 
-## Sections of the sidebar
+### Sections of the sidebar *(new)*
 
 - Every titled section of the sidebar opens and closes (the titles of `MENU`,
   Pinned and Recent), and the browser remembers how the user left each one
@@ -267,8 +404,14 @@ project may have to act on. It grows with the rewrite.
 - `BATON['MENU_SECTIONS_ALWAYS_OPEN'] = True` keeps them all open, as plain
   headings.
 
-## Dashboard and secondary pages
+### Dashboard and secondary pages
 
+- A project that still overrides `admin/index.html` replaces Baton's
+  dashboard with it: the greeting, the tabs and the recent actions go. Remove
+  the override and move its content to `DASHBOARD_TABS` or
+  `baton/dashboard.html`. A tab that differs by user is a template with an
+  `{% if request.user… %}`; the inline scripts of a tab run when the tab is
+  rendered with the page, not in a `"lazy"` one (as in a modal).
 - Widgets of a project go above the apps of the dashboard, in its own
   `templates/baton/dashboard.html` (empty in Baton), instead of an override of
   `admin/index.html`.
@@ -315,7 +458,7 @@ project may have to act on. It grows with the rewrite.
 - The change history is a timeline; the password change, its confirmation and
   the logout page are in the new style (`registration/` templates).
 
-## AI tools and Baton.Modal
+### AI tools and Baton.Modal
 
 - The models of Baton AI come from the catalog of the service by default
   (`AI['DYNAMIC_MODELS']` is `True`): Baton asks it which models it offers
@@ -333,7 +476,22 @@ project may have to act on. It grows with the rewrite.
 - `title` and `subtitle` are text (or an Element), no longer html. `content`
   is still the caller's html, or an Element. Scripts inside the html loaded
   from `url` do not run (as under a Content Security Policy): use
-  `onUrlLoaded(modal)`.
+  `onUrlLoaded(modal)`. A page loaded in a modal that relied on its own
+  scripts (a map, a widget) can run them there, where no CSP forbids it:
+
+  ```js
+  new Baton.Modal({
+    url: previewUrl,
+    onUrlLoaded: (modal) => {
+      modal.body.querySelectorAll('script').forEach((old) => {
+        const script = document.createElement('script')
+        for (const { name, value } of old.attributes) script.setAttribute(name, value)
+        script.text = old.text
+        old.replaceWith(script)
+      })
+    },
+  }).open()
+  ```
 - `update(options)` replaces the body only when it gets a new `content` or
   `url`, does not add a new click handler at each call (`actionBtnCb` and
   `backBtnCb` are called with `(event, modal)`), and replaces the size instead
