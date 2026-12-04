@@ -13,7 +13,7 @@ Django Baton replaces the look and the feel of the Django admin, keeping its URL
 
        pip install --pre "django-baton==6.0.0b1"
 
-   It requires Django 6.1+ and Python 3.12+. Before upgrading, read `MIGRATION.md <https://github.com/otto-torino/django-baton/blob/baton-6/MIGRATION.md>`_: it lists every change your project may have to act on.
+   It requires Django 6.1+ and Python 3.12+. Before upgrading, read `MIGRATION.md <https://github.com/otto-torino/django-baton/blob/6.0.0b1/MIGRATION.md>`_: it lists every change your project may have to act on.
 
    **Found a problem? Please** `open an issue <https://github.com/otto-torino/django-baton/issues>`_, with your Django version and the page where it happens: the stable 6.0 comes once the beta has had some use.
 
