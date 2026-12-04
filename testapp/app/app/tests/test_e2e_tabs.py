@@ -114,3 +114,20 @@ class TestBatonTabs(PlaywrightTestCase):
         expect(page.locator("#id_title_en")).to_be_hidden()
         focused = page.evaluate("document.activeElement.id")
         self.assertTrue(focused.startswith("id_attachments-1-"), focused)
+
+
+class TestBatonTabsFromHash(PlaywrightTestCase):
+    viewport = {"width": 1280, "height": 500}
+
+    def test_the_tabs_stay_in_view(self):
+        # the panel of the hash has its id: the browser would scroll to it,
+        # past the title and the tabs
+        page = self.page
+        self.login("/admin/news/news/1/change/")
+        self.wait_baton_ready()
+        page.goto(self.url("/admin/news/news/1/change/#fs-flags"))
+        page.wait_for_load_state("load")
+        expect(page.locator(".b-underline-nav .b-tab", has_text="Flags")).to_have_attribute("aria-selected", "true")
+        page.wait_for_timeout(300)
+        self.assertEqual(page.evaluate("window.scrollY"), 0)
+        expect(page.locator(".b-underline-nav")).to_be_in_viewport()

@@ -40,8 +40,24 @@ controller('tabs', (container) => {
   const withErrors = tabs.find((tab) => panelOf(tab)?.hasAttribute('data-errors') || panelOf(tab)?.querySelector('.errorlist, .errors'))
   const initial = withErrors || fromHash
   if (initial) select(initial, { updateHash: Boolean(fromHash && !withErrors) })
+  if (fromHash && !withErrors) keepTopFromHash()
   Dispatcher.emit('onTabsReady', { tabs: tabs.map((tab) => tab.dataset.batonTab) }, { sticky: true })
 })
+
+// The panel of a tab has the id of its hash: once shown, the browser scrolls
+// to it, past the title and the tabs. Back to the top after the load, unless
+// the page has moved since that jump (a script of the project, the user).
+function keepTopFromHash () {
+  let jumpY = null
+  const onScroll = () => { if (jumpY === null) jumpY = window.scrollY }
+  window.addEventListener('scroll', onScroll, { passive: true })
+  const restore = () => requestAnimationFrame(() => {
+    window.removeEventListener('scroll', onScroll)
+    if (jumpY !== null && Math.abs(window.scrollY - jumpY) < 1) window.scrollTo(0, 0)
+  })
+  if (document.readyState === 'complete') restore()
+  else window.addEventListener('load', restore, { once: true })
+}
 
 function snapshot (form) {
   const entries = []

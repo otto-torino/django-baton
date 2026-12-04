@@ -21,6 +21,7 @@ The notes of each release of django-baton, from 5.14.0. The notes of the release
 - The cells of a list that Django marks `nowrap` (dates, times, foreign keys) stay on one line, as in Django: a date went on two or three.
 - `--baton-sidebar-active-fg` colors the current voice of the sidebar (it was declared, never used).
 - The fields of one line of a change form all take the row up to the same width: a select took the whole row, a text field of the project (a plain `TextInput`) stayed at its 20 characters.
+- A change form opened on a tab by the hash of its address (`#fs-flags`, after a "save and continue") stays at the top: the browser scrolled to the panel of the tab, which has that id, and the title and the tabs were above the window.
 - A popover taller than the room above and below its button (the switches of the breadcrumbs) is shortened, with its list scrolling, instead of covering the button.
 
 ## 6.0.0b2 (2026-12-04)
