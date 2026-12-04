@@ -2,6 +2,17 @@
 
 The notes of each release of django-baton, from 5.14.0. The notes of the releases up to 5.1.2 are on [GitHub](https://github.com/otto-torino/django-baton/releases); from 5.1.3 to 5.13.1 there are none, see the [commit history](https://github.com/otto-torino/django-baton/commits/master).
 
+## 6.0.0b3 (unreleased)
+
+### What is new
+
+- **Long selects get a search:** a select with more than 20 options (`SELECT_SEARCH_THRESHOLD`) opens the panel of the switches of the breadcrumbs: a search field, the options filtered while typing, the chosen one checked, and the panel under the field or above it, always inside the window. The select stays in the form, so Django's scripts (the links of related fields, a new object from their popup) and the project's keep working. Not for the multiple selects, Django's `autocomplete_fields` or a select with `data-baton-native-select`; `0` keeps them all native.
+
+### Fixes
+
+- The fields of one line of a change form all take the row up to the same width: a select took the whole row, a text field of the project (a plain `TextInput`) stayed at its 20 characters.
+- A popover taller than the room above and below its button (the switches of the breadcrumbs) is shortened, with its list scrolling, instead of covering the button.
+
 ## 6.0.0b2 (2026-12-04)
 
 The second beta: the fixes found migrating a real project (from Baton 4) to Baton 6, and a migration guide to follow in order.
