@@ -5,6 +5,18 @@ Django Baton
 
 Django Baton replaces the look and the feel of the Django admin, keeping its URLs, its ``ModelAdmin`` options and its templates' blocks. Baton 6 is a rewrite: the pages are rendered by the server in the new design, styled with Tailwind CSS, with Lucide icons.
 
+.. warning::
+
+   **Baton 6 is a beta.** ``pip install django-baton`` still installs Baton 5, the stable version. To try Baton 6, install the pre-release explicitly, on a staging copy of your project first:
+
+   .. code-block:: bash
+
+       pip install --pre "django-baton==6.0.0b1"
+
+   It requires Django 6.1+ and Python 3.12+. Before upgrading, read `MIGRATION.md <https://github.com/otto-torino/django-baton/blob/baton-6/MIGRATION.md>`_: it lists every change your project may have to act on.
+
+   **Found a problem? Please** `open an issue <https://github.com/otto-torino/django-baton/issues>`_, with your Django version and the page where it happens: the stable 6.0 comes once the beta has had some use.
+
 Try the live demo at `django-baton.sqrt64.it <https://django-baton.sqrt64.it/>`_, user ``demo``, password ``demo``. The code is on `GitHub <https://github.com/otto-torino/django-baton>`_.
 
 .. image:: screenshots/changelist-light.png
