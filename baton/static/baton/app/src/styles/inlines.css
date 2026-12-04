@@ -107,6 +107,10 @@
     @apply min-w-0 truncate text-xs text-fg-muted;
   }
 
+  .baton-inline-summary > * + * {
+    @apply ms-2;
+  }
+
   /* a color of the row (inlines.js): a dot, outlined for a white on a white page */
   .baton-inline-swatch {
     @apply inline-block size-2.5 rounded-full align-[-0.0625rem];

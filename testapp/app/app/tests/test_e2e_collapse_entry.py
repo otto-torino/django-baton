@@ -159,6 +159,9 @@ class TestBatonCollapseEntry(PlaywrightTestCase):
         dot = row.locator(".baton-inline-summary .baton-inline-swatch")
         expect(dot).to_have_attribute("aria-label", "#FF1897")
         self.assertEqual(dot.evaluate("e => getComputedStyle(e).backgroundColor"), "rgb(255, 24, 151)")
-        self.assertNotIn("#FF1897", row.locator(".baton-inline-summary").text_content())
+        text = row.locator(".baton-inline-summary").text_content()
+        self.assertNotIn("#FF1897", text)
+        # the parts apart by a space, no dots between them
+        self.assertNotIn("·", text)
         # not the name of the row
         self.assertNotIn("#FF1897", row.locator(".baton-inline-name").text_content())

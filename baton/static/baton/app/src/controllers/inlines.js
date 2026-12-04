@@ -302,9 +302,10 @@ class InlineGroup {
     row.querySelector('.baton-inline-name').textContent = name
     const summaries = [...new Set(values.map((value) => value === name ? '' : value.startsWith(`${name} · `) ? value.slice(name.length + 3) : value).filter(Boolean))]
     const summary = row.querySelector('.baton-inline-summary')
+    // the parts apart by a gap (inlines.css) and a space, which keeps them apart in the text read aloud
     summary.replaceChildren(...summaries.slice(0, 3).flatMap((value, index) => {
-      const part = COLOR.test(value) ? swatch(value) : value
-      return index ? [' · ', part] : [part]
+      const part = COLOR.test(value) ? swatch(value) : element('span', '', value)
+      return index ? [' ', part] : [part]
     }))
     summary.hidden = !summaries.length
   }
