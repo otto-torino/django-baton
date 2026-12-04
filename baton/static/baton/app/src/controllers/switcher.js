@@ -8,6 +8,7 @@
 import { controller } from '../core/controllers'
 import { $, $$, debounce } from '../core/dom'
 import { icon } from '../core/icons'
+import { listKeys, matches, terms } from '../core/search-list'
 
 // the crumb of the switch: the last one (the object), or the one of the model,
 // by its link (a change form, a history…) or as the current crumb (the list)
@@ -20,8 +21,6 @@ function crumbOf (panel) {
   const last = crumbs.at(-1)
   return last && last.textContent.trim() === label ? last : null
 }
-
-const normalize = (text) => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
 
 /**
  * Puts the button of a switch beside its crumb. Called by an inline script
@@ -101,8 +100,8 @@ controller('switcher', (panel) => {
       asked++
       list.replaceChildren(...initial)
     }
-    const query = normalize(raw)
-    for (const item of items()) item.parentElement.hidden = Boolean(query) && !normalize(item.textContent).includes(query)
+    const words = terms(raw)
+    for (const item of items()) item.parentElement.hidden = !matches(item.textContent, words)
     empty.hidden = visible().length > 0
   }
 
@@ -115,18 +114,5 @@ controller('switcher', (panel) => {
   })
   search.addEventListener('input', filter)
 
-  panel.addEventListener('keydown', (event) => {
-    const shown = visible()
-    if (!shown.length) return
-    const index = shown.indexOf(document.activeElement)
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      event.preventDefault()
-      const step = event.key === 'ArrowDown' ? 1 : -1
-      const next = index === -1 ? (step === 1 ? 0 : shown.length - 1) : (index + step + shown.length) % shown.length
-      shown[next].focus()
-    } else if (event.key === 'Enter' && event.target === search) {
-      event.preventDefault()
-      shown[0].click()
-    }
-  })
+  listKeys(panel, search, visible)
 })

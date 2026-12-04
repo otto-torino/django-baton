@@ -10,6 +10,7 @@ class TestBatonConfig(TestCase):
         self.assertEqual(default_config["SHOW_MULTIPART_UPLOADING"], True)
         self.assertEqual(default_config["ENABLE_IMAGES_PREVIEW"], True)
         self.assertIsNone(default_config["DASHBOARD_TABS"])
+        self.assertEqual(default_config["SELECT_SEARCH_THRESHOLD"], 20)
 
     def test_get_config(self):
         self.assertIn('alt="Baton Test App"', get_config("SITE_HEADER"))

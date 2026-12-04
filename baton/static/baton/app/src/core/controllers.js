@@ -10,11 +10,21 @@
  */
 const registry = new Map()
 const mounted = new WeakMap()
+const enhancers = []
 let context = {}
 
 export function controller (name, setup) {
   if (!registry.has(name)) registry.set(name, [])
   registry.get(name).push(setup)
+}
+
+/**
+ * A behaviour that finds its elements itself, in the markup of the server and
+ * of other apps (no data-baton-controller there): (root, context) => void, run
+ * by mount() on the same markup as the controllers.
+ */
+export function enhance (setup) {
+  enhancers.push(setup)
 }
 
 export function setContext (value) {
@@ -41,6 +51,14 @@ export function mount (root = document) {
           console.error(`Baton: the ${name} controller failed`, error)
         }
       }
+    }
+  }
+
+  for (const setup of enhancers) {
+    try {
+      setup(root, context)
+    } catch (error) {
+      console.error('Baton: an enhancement failed', error)
     }
   }
 }

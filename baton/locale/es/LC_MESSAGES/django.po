@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-baton\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 17:34+0100\n"
+"POT-Creation-Date: 2026-12-04 11:44+0100\n"
 "PO-Revision-Date: 2026-11-30 12:00+0100\n"
 "Last-Translator: \n"
 "Language-Team: es\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? "
 "1 : 2;\n"
 
-#: admin.py:225 i18n.py:61
+#: admin.py:225 i18n.py:64
 msgid "Drag to reorder; use arrow keys to move"
 msgstr "Arrastra para reordenar; usa las flechas para mover"
 
@@ -83,44 +83,44 @@ msgstr "Objeto"
 msgid "Details"
 msgstr "Detalles"
 
-#: ai_catalog.py:17 templatetags/baton_tags.py:396
-#: templatetags/baton_tags.py:505
+#: ai_catalog.py:17 templatetags/baton_tags.py:406
+#: templatetags/baton_tags.py:515
 msgid "Translations"
 msgstr "Traducciones"
 
-#: ai_catalog.py:18 templatetags/baton_tags.py:397
-#: templatetags/baton_tags.py:505
+#: ai_catalog.py:18 templatetags/baton_tags.py:407
+#: templatetags/baton_tags.py:515
 msgid "Summaries"
 msgstr "Resúmenes"
 
-#: ai_catalog.py:19 templatetags/baton_tags.py:398
-#: templatetags/baton_tags.py:505
+#: ai_catalog.py:19 templatetags/baton_tags.py:408
+#: templatetags/baton_tags.py:515
 msgid "Corrections"
 msgstr "Correcciones"
 
-#: ai_catalog.py:20 templatetags/baton_tags.py:399
-#: templatetags/baton_tags.py:506
+#: ai_catalog.py:20 templatetags/baton_tags.py:409
+#: templatetags/baton_tags.py:516
 msgid "Image alt texts"
 msgstr "Textos alternativos de las imágenes"
 
-#: ai_catalog.py:21 i18n.py:102 templatetags/baton_tags.py:506
+#: ai_catalog.py:21 i18n.py:105 templatetags/baton_tags.py:516
 msgid "Tag suggestions"
 msgstr "Sugerencias de etiquetas"
 
-#: ai_catalog.py:22 templatetags/baton_tags.py:400
-#: templatetags/baton_tags.py:506
+#: ai_catalog.py:22 templatetags/baton_tags.py:410
+#: templatetags/baton_tags.py:516
 msgid "Image generation"
 msgstr "Generación de imágenes"
 
-#: ai_catalog.py:99 templatetags/baton_tags.py:422
+#: ai_catalog.py:105 templatetags/baton_tags.py:432
 msgid "Baton AI credentials are not configured."
 msgstr "Las credenciales de Baton IA no están configuradas."
 
-#: ai_catalog.py:114
+#: ai_catalog.py:120
 msgid "The AI model catalog is temporarily unavailable."
 msgstr "El catálogo de modelos de IA no está disponible temporalmente."
 
-#: ai_catalog.py:124
+#: ai_catalog.py:130
 #, python-format
 msgid ""
 "%(feature)s: the model \"%(model)s\" is unavailable or incompatible. This AI "
@@ -130,11 +130,11 @@ msgstr ""
 "Esta función de IA no está disponible. Inténtalo más tarde o elige otro "
 "modelo en la configuración."
 
-#: ai_catalog.py:134
+#: ai_catalog.py:140
 msgid "Using the last successfully retrieved catalog."
 msgstr "Se usa el último catálogo obtenido correctamente."
 
-#: ai_catalog.py:135
+#: ai_catalog.py:141
 msgid ""
 "AI features are unavailable until the catalog can be retrieved. No model "
 "selection has been changed."
@@ -170,7 +170,7 @@ msgstr "vínculos entre %(from)s y %(to)s"
 msgid "Drag the circle or click on the image to set the image subject"
 msgstr "Arrastra el círculo o haz clic en la imagen para indicar su sujeto"
 
-#: i18n.py:13 templates/admin/change_list.html:151
+#: i18n.py:13 templates/admin/change_list.html:157
 #: templates/admin/submit_line.html:10
 msgid "Close"
 msgstr "Cerrar"
@@ -248,7 +248,7 @@ msgid "Recent"
 msgstr "Recientes"
 
 #: i18n.py:32 templates/admin/change_form.html:19
-#: templates/admin/change_list.html:38
+#: templates/admin/change_list.html:40
 msgid "Pin to the sidebar"
 msgstr "Fijar en la barra lateral"
 
@@ -286,265 +286,278 @@ msgid "No results for “%(query)s”"
 msgstr "No hay resultados para “%(query)s”"
 
 #: i18n.py:41
+msgid "Search…"
+msgstr "Buscar…"
+
+#: i18n.py:42
+msgid "No results"
+msgstr "Sin resultados"
+
+#: i18n.py:43
+#, python-format
+msgid "%(count)s more: type to narrow the list"
+msgstr "%(count)s más: escribe para acotar la lista"
+
+#: i18n.py:44
 msgid "Use the light theme"
 msgstr "Usar el tema claro"
 
-#: i18n.py:42
+#: i18n.py:45
 msgid "Use the dark theme"
 msgstr "Usar el tema oscuro"
 
-#: i18n.py:43
+#: i18n.py:46
 msgid "Use the theme of the system"
 msgstr "Usar el tema del sistema"
 
-#: i18n.py:44 templates/admin/base.html:93
+#: i18n.py:47 templates/admin/base.html:93
 msgid "View site"
 msgstr "Ver el sitio"
 
-#: i18n.py:45 templates/admin/base.html:102
+#: i18n.py:48 templates/admin/base.html:102
 msgid "Change password"
 msgstr "Cambiar contraseña"
 
-#: i18n.py:46 templates/admin/base.html:116
+#: i18n.py:49 templates/admin/base.html:116
 msgid "Log out"
 msgstr "Cerrar sesión"
 
-#: i18n.py:47
+#: i18n.py:50
 msgid "Keyboard shortcuts"
 msgstr "Atajos de teclado"
 
-#: i18n.py:48
+#: i18n.py:51
 msgid "Everywhere"
 msgstr "En todas partes"
 
-#: i18n.py:49
+#: i18n.py:52
 msgid "In the command palette"
 msgstr "En la paleta de comandos"
 
-#: i18n.py:50
+#: i18n.py:53
 msgid "In a form"
 msgstr "En un formulario"
 
-#: i18n.py:51
+#: i18n.py:54
 msgid "Open the command palette"
 msgstr "Abrir la paleta de comandos"
 
-#: i18n.py:52
+#: i18n.py:55
 msgid "Search the list, or open the palette"
 msgstr "Buscar en la lista, o abrir la paleta"
 
-#: i18n.py:53
+#: i18n.py:56
 msgid "Show these shortcuts"
 msgstr "Mostrar estos atajos"
 
-#: i18n.py:54
+#: i18n.py:57
 msgid "Close a dialog, the palette or the filters"
 msgstr "Cerrar un diálogo, la paleta o los filtros"
 
-#: i18n.py:55
+#: i18n.py:58
 msgid "Move between the results"
 msgstr "Moverse entre los resultados"
 
-#: i18n.py:56
+#: i18n.py:59
 msgid "Open the result"
 msgstr "Abrir el resultado"
 
-#: i18n.py:57 templates/admin/submit_line.html:14
+#: i18n.py:60 templates/admin/submit_line.html:14
 msgid "Save and continue editing"
 msgstr "Guardar y continuar editando"
 
-#: i18n.py:58
+#: i18n.py:61
 msgid "Move between the tabs (on a tab)"
 msgstr "Moverse entre las pestañas (sobre una pestaña)"
 
-#: i18n.py:59
+#: i18n.py:62
 msgid "click"
 msgstr "clic"
 
-#: i18n.py:60
+#: i18n.py:63
 msgid "Check the spelling of a field (Baton AI)"
 msgstr "Revisar la ortografía de un campo (Baton IA)"
 
-#: i18n.py:62
+#: i18n.py:65
 msgid "Open or close the form"
 msgstr "Abrir o cerrar el formulario"
 
-#: i18n.py:63
+#: i18n.py:66
 msgid "Other actions"
 msgstr "Otras acciones"
 
-#: i18n.py:64
+#: i18n.py:67
 msgid "Move up"
 msgstr "Subir"
 
-#: i18n.py:65
+#: i18n.py:68
 msgid "Move down"
 msgstr "Bajar"
 
-#: i18n.py:66 templates/admin/submit_line.html:6
+#: i18n.py:69 templates/admin/submit_line.html:6
 msgid "Delete"
 msgstr "Eliminar"
 
-#: i18n.py:67
+#: i18n.py:70
 msgid "Undo deletion"
 msgstr "Deshacer la eliminación"
 
-#: i18n.py:68
+#: i18n.py:71
 msgid "Rows can be dragged only when the list is ordered by"
 msgstr "Las filas solo se pueden arrastrar cuando la lista está ordenada por"
 
-#: i18n.py:69
+#: i18n.py:72
 msgid "Order by it"
 msgstr "Ordenar por este campo"
 
-#: i18n.py:70
+#: i18n.py:73
 msgid "Save the changes in the list before reordering it"
 msgstr "Guarda los cambios de la lista antes de reordenarla"
 
-#: i18n.py:71
+#: i18n.py:74
 msgid "The order could not be saved"
 msgstr "No se ha podido guardar el orden"
 
-#: i18n.py:72 templates/admin/change_list.html:137
+#: i18n.py:75 templates/admin/change_list.html:143
 #: templates/admin/submit_line.html:15
 msgid "Save"
 msgstr "Guardar"
 
-#: i18n.py:73
+#: i18n.py:76
 msgid "Back"
 msgstr "Atrás"
 
-#: i18n.py:75
+#: i18n.py:78
 msgid "There was an error while generating the AI response"
 msgstr "Se produjo un error al generar la respuesta de la IA"
 
-#: i18n.py:76
+#: i18n.py:79
 msgid "The AI returned an empty answer: the field was left as it was"
 msgstr "La IA devolvió una respuesta vacía: el campo no se ha modificado"
 
-#: i18n.py:77
+#: i18n.py:80
 msgid "Translate"
 msgstr "Traducir"
 
-#: i18n.py:78
+#: i18n.py:81
 msgid "There is nothing to translate: the translations are already filled in"
 msgstr "No hay nada que traducir: las traducciones ya están rellenadas"
 
-#: i18n.py:79
+#: i18n.py:82
 msgid "Check spelling (or Ctrl/Cmd + click on the field)"
 msgstr "Revisar la ortografía (o Ctrl/Cmd + clic en el campo)"
 
-#: i18n.py:80
+#: i18n.py:83
 msgid "No corrections needed"
 msgstr "No hace falta ninguna corrección"
 
-#: i18n.py:81
+#: i18n.py:84
 msgid "Original"
 msgstr "Original"
 
-#: i18n.py:82
+#: i18n.py:85
 msgid "Correction"
 msgstr "Corrección"
 
-#: i18n.py:83
+#: i18n.py:86
 msgid "Diff"
 msgstr "Diferencias"
 
-#: i18n.py:84
+#: i18n.py:87
 msgid "Use correction"
 msgstr "Usar la corrección"
 
-#: i18n.py:85
+#: i18n.py:88
 msgid "Summarize from"
 msgstr "Resumir desde"
 
-#: i18n.py:86
+#: i18n.py:89
 msgid "Summarize in"
 msgstr "Resumir en"
 
-#: i18n.py:87
+#: i18n.py:90
 #, python-format
 msgid "To generate “%(target)s”, fill in the field “%(source)s” first"
 msgstr "Para generar “%(target)s”, rellena primero el campo “%(source)s”"
 
-#: i18n.py:88
+#: i18n.py:91
 msgid "Words"
 msgstr "Palabras"
 
-#: i18n.py:89
+#: i18n.py:92
 msgid "Use a bulleted list"
 msgstr "Usar una lista con viñetas"
 
-#: i18n.py:90
+#: i18n.py:93
 msgid "Generate"
 msgstr "Generar"
 
-#: i18n.py:91
+#: i18n.py:94
 msgid "Generate alt text"
 msgstr "Generar el texto alternativo"
 
-#: i18n.py:92
+#: i18n.py:95
 msgid "Choose an image first"
 msgstr "Elige primero una imagen"
 
-#: i18n.py:93
+#: i18n.py:96
 #, python-format
 msgid "“%(target)s” is already filled in: empty it to generate a new text"
 msgstr "“%(target)s” ya está rellenado: vacíalo para generar un texto nuevo"
 
-#: i18n.py:94
+#: i18n.py:97
 msgid "Generate image from AI"
 msgstr "Generar una imagen con IA"
 
-#: i18n.py:95
+#: i18n.py:98
 msgid "There was an error generating the image"
 msgstr "Se produjo un error al generar la imagen"
 
-#: i18n.py:96
+#: i18n.py:99
 msgid "File name"
 msgstr "Nombre del archivo"
 
-#: i18n.py:97
+#: i18n.py:100
 msgid "Aspect ratio"
 msgstr "Relación de aspecto"
 
-#: i18n.py:98
+#: i18n.py:101
 msgid "Describe the image content"
 msgstr "Describe el contenido de la imagen"
 
-#: i18n.py:99
+#: i18n.py:102
 msgid "Use image"
 msgstr "Usar la imagen"
 
-#: i18n.py:100
+#: i18n.py:103
 msgid "Subject of the image"
 msgstr "Sujeto de la imagen"
 
-#: i18n.py:101
+#: i18n.py:104
 msgid "Suggest tags"
 msgstr "Sugerir etiquetas"
 
-#: i18n.py:103
+#: i18n.py:106
 msgid "Existing tags"
 msgstr "Etiquetas existentes"
 
-#: i18n.py:104
+#: i18n.py:107
 msgid "New tag candidates"
 msgstr "Posibles etiquetas nuevas"
 
-#: i18n.py:105
+#: i18n.py:108
 msgid "No tag suggestions found"
 msgstr "No se ha sugerido ninguna etiqueta"
 
-#: i18n.py:106
+#: i18n.py:109
 msgid "Use selected tags"
 msgstr "Usar las etiquetas seleccionadas"
 
-#: i18n.py:119
+#: i18n.py:122
 msgid "- Select an option -"
 msgstr "- Seleccione una opción -"
 
-#: i18n.py:120
+#: i18n.py:123
 #, python-format
 msgid "Add another %(verbose_name)s"
 msgstr "Agregar %(verbose_name)s adicional"
@@ -816,7 +829,7 @@ msgstr "Ver en el sitio"
 msgid "Error:"
 msgstr "Error:"
 
-#: templates/admin/change_list.html:36
+#: templates/admin/change_list.html:38
 #, python-format
 msgid "%(counter)s in total"
 msgid_plural "%(counter)s in total"
@@ -824,7 +837,7 @@ msgstr[0] "%(counter)s en total"
 msgstr[1] "%(counter)s en total"
 msgstr[2] "%(counter)s en total"
 
-#: templates/admin/change_list.html:60 templates/admin/login.html:32
+#: templates/admin/change_list.html:66 templates/admin/login.html:32
 #: templates/registration/password_change_form.html:14
 msgid "Please correct the error below."
 msgid_plural "Please correct the errors below."
@@ -832,61 +845,61 @@ msgstr[0] "Por favor, corrija el siguiente error."
 msgstr[1] "Por favor, corrija los siguientes errores."
 msgstr[2] "Por favor, corrija los siguientes errores."
 
-#: templates/admin/change_list.html:74
+#: templates/admin/change_list.html:80
 msgid "Columns"
 msgstr "Columnas"
 
-#: templates/admin/change_list.html:77
+#: templates/admin/change_list.html:83
 msgid "Visible columns"
 msgstr "Columnas visibles"
 
-#: templates/admin/change_list.html:84 templates/admin/change_list.html:150
+#: templates/admin/change_list.html:90 templates/admin/change_list.html:156
 msgid "Filter"
 msgstr "Filtro"
 
-#: templates/admin/change_list.html:94
+#: templates/admin/change_list.html:100
 msgid "Active filters"
 msgstr "Filtros activos"
 
-#: templates/admin/change_list.html:96
+#: templates/admin/change_list.html:102
 msgid "Clear search"
 msgstr "Borrar la búsqueda"
 
-#: templates/admin/change_list.html:97 templates/admin/search_form.html:18
+#: templates/admin/change_list.html:103 templates/admin/search_form.html:18
 msgid "Search"
 msgstr "Buscar"
 
-#: templates/admin/change_list.html:101
+#: templates/admin/change_list.html:107
 msgid "Remove this filter"
 msgstr "Quitar este filtro"
 
-#: templates/admin/change_list.html:106 templates/admin/change_list.html:164
+#: templates/admin/change_list.html:112 templates/admin/change_list.html:170
 msgid "Clear all filters"
 msgstr "Borrar todos los filtros"
 
-#: templates/admin/change_list.html:124 templates/baton/object_switcher.html:23
+#: templates/admin/change_list.html:130 templates/baton/object_switcher.html:23
 #, python-format
 msgid "No %(name)s match"
 msgstr "Ningún resultado en: %(name)s"
 
-#: templates/admin/change_list.html:125
+#: templates/admin/change_list.html:131
 msgid "Try another search, or remove some filters."
 msgstr "Prueba otra búsqueda o quita algunos filtros."
 
-#: templates/admin/change_list.html:126
+#: templates/admin/change_list.html:132
 msgid "Clear search and filters"
 msgstr "Borrar la búsqueda y los filtros"
 
-#: templates/admin/change_list.html:128
+#: templates/admin/change_list.html:134
 #, python-format
 msgid "No %(name)s yet"
 msgstr "Todavía no hay elementos: %(name)s"
 
-#: templates/admin/change_list.html:160
+#: templates/admin/change_list.html:166
 msgid "Hide counts"
 msgstr "Ocultar recuentos"
 
-#: templates/admin/change_list.html:161
+#: templates/admin/change_list.html:167
 msgid "Show counts"
 msgstr "Mostrar recuentos"
 
@@ -1334,7 +1347,7 @@ msgstr "Cambiar mi contraseña"
 msgid "Unknown"
 msgstr "Desconocido"
 
-#: templatetags/baton_tags.py:428 templatetags/baton_tags.py:430
+#: templatetags/baton_tags.py:438 templatetags/baton_tags.py:440
 msgid "The statistics of Baton AI are not available."
 msgstr "Las estadísticas de Baton IA no están disponibles."
 

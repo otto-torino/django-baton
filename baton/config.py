@@ -31,6 +31,8 @@ default_config: dict[str, Any] = {
     "ENABLE_IMAGES_PREVIEW": True,
     "CHANGEFORM_FIXED_SUBMIT_ROW": True,
     "GROUP_TRANSLATED_FIELDS": True,
+    # a select with more options than this becomes a field with a search; 0 keeps them all native
+    "SELECT_SEARCH_THRESHOLD": 20,
     "MENU_ALWAYS_COLLAPSED": False,
     "MENU_SECTIONS_ALWAYS_OPEN": False,
     "MESSAGES_TOASTS": False,

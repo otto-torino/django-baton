@@ -267,6 +267,7 @@ def baton_config() -> dict[str, Any]:
         "showMultipartUploading": get_config('SHOW_MULTIPART_UPLOADING'),
         "enableImagesPreview": get_config('ENABLE_IMAGES_PREVIEW'),
         "imagePreviewWidth": get_config('IMAGE_PREVIEW_WIDTH'),
+        "selectSearchThreshold": get_config('SELECT_SEARCH_THRESHOLD'),
         "menuAlwaysCollapsed": get_config('MENU_ALWAYS_COLLAPSED'),
         "menuSectionsAlwaysOpen": bool(get_config('MENU_SECTIONS_ALWAYS_OPEN')),
         "messagesToasts": get_config('MESSAGES_TOASTS'),

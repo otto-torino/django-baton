@@ -661,3 +661,39 @@
     @apply inline-flex items-center gap-1.5;
   }
 }
+
+/*
+ * Long selects with a search (controllers/select-search.js): the select stays
+ * in the form, hidden; a button with its value opens the panel of the
+ * switches of the breadcrumbs (.baton-switcher, nav.css).
+ */
+@layer components {
+  /* as wide as the other selects (#content .b-field-control > select) */
+  .b-select-search {
+    @apply flex w-full max-w-2xl flex-1 cursor-pointer items-center text-start;
+  }
+
+  .b-select-search.is-empty {
+    @apply text-fg-muted;
+  }
+
+  .related-widget-wrapper > .b-select-search {
+    @apply max-w-none min-w-0 flex-1;
+  }
+
+  /* !important: the classic selects of compat.css (#content select) are wider than this */
+  .b-select-search-native {
+    position: absolute !important;
+    width: 1px !important;
+    min-width: 0 !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+    opacity: 0;
+    pointer-events: none;
+  }
+}

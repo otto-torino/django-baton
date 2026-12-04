@@ -96,7 +96,7 @@ say, please [open an issue](https://github.com/otto-torino/django-baton/issues).
 | `SEARCH_FIELD` | its results are in the command palette | nothing |
 | `AI['DYNAMIC_MODELS']` | `True` by default: the models come from the service | `False` for the static lists of `AIModels` |
 | `AI['CORRECTION_SELECTORS']` | the default leaves out names, slugs, codes, URLs | nothing, or set your own |
-| `DASHBOARD_TABS`, `THEME`, `HISTORY`, `GROUP_TRANSLATED_FIELDS`, `MENU_SECTIONS_ALWAYS_OPEN` | new | optional, see the README |
+| `DASHBOARD_TABS`, `THEME`, `HISTORY`, `GROUP_TRANSLATED_FIELDS`, `MENU_SECTIONS_ALWAYS_OPEN`, `SELECT_SEARCH_THRESHOLD` | new | optional, see the README |
 
 ## Bootstrap in your templates
 
@@ -347,6 +347,11 @@ something and ask nothing of a project.
 - `onTabChanged` gets `{ tabId, panel }`; `onTabsReady` gets `{ tabs }`.
 - After a failed save, the fields with an error are listed below Django's
   error note (`.baton-error-summary`), each a link to its tab or inline row.
+- New: a select with more than 20 options (`SELECT_SEARCH_THRESHOLD`) opens
+  a list with a search, the panel of the switches of the breadcrumbs. The
+  `<select>` stays in the form, hidden, and is still what is submitted: a
+  script that reads it or changes it (and fires `change`) goes on working.
+  `data-baton-native-select` on a select keeps it native.
 
 ### Header
 
