@@ -9,6 +9,7 @@
 import './styles/baton.css'
 
 import AI from './ai'
+import { normalizeBreadcrumbs } from './core/breadcrumbs'
 import { controller, mount, setContext } from './core/controllers'
 import Dispatcher from './core/dispatcher'
 import { $, $$, jsonScript } from './core/dom'
@@ -72,6 +73,8 @@ const Baton = Object.assign(window.Baton || {}, {
     document.body.classList.add(`page-${page}`)
 
     theme.init(config)
+    // on a page without switches, nobody did it before
+    normalizeBreadcrumbs()
     setContext({ config, page, t, Dispatcher })
     // before the controllers: the AI image inputs use it
     try {

@@ -5,6 +5,7 @@
  * beside its crumb; the panel filters while typing (the objects: on the server,
  * when the model has search fields) and moves with the arrows.
  */
+import { normalizeBreadcrumbs } from '../core/breadcrumbs'
 import { controller } from '../core/controllers'
 import { $, $$, debounce } from '../core/dom'
 import { icon } from '../core/icons'
@@ -41,6 +42,7 @@ export function placeSwitcher (panel) {
 }
 
 export function placeSwitchers () {
+  normalizeBreadcrumbs()
   for (const panel of $$('[data-baton-switcher]')) placeSwitcher(panel)
 }
 
