@@ -158,10 +158,16 @@ function updateCounter (textarea) {
     `${characters.toLocaleString(lang)} ${t(characters === 1 ? 'countCharacter' : 'countCharacters')}`
 }
 
+// a widget that shows its own control (a rich text editor, a map) hides its
+// textarea: with style, the hidden attribute, a class of its own. Its own
+// display, not whether it is shown: the textareas of a closed tab are counted
+const replaced = (textarea) =>
+  textarea.hidden || getComputedStyle(textarea).display === 'none' || textarea.getAttribute('aria-hidden') === 'true'
+
 function addCounters (root) {
   for (const textarea of $$('textarea', root)) {
     // rich text editors hide their textarea, and count by themselves if they want
-    if (!textarea.id || textarea.style.display === 'none') continue
+    if (!textarea.id || replaced(textarea)) continue
     if (!document.getElementById(`${textarea.id}_baton_footer`)) {
       const footer = document.createElement('div')
       footer.id = `${textarea.id}_baton_footer`
@@ -187,7 +193,7 @@ controller('submit-bar', (bar) => {
   window.addEventListener('load', () => {
     for (const counter of $$('.baton-textarea-counter', form)) {
       const textarea = document.getElementById(counter.id.replace(/_baton_counter$/, ''))
-      if (textarea?.style.display !== 'none' && textarea?.getAttribute('aria-hidden') !== 'true') continue
+      if (textarea && !replaced(textarea)) continue
       const footer = counter.parentElement
       counter.remove()
       // nothing else in it (the AI buttons): the footer goes too

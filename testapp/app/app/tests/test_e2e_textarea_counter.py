@@ -50,3 +50,18 @@ class TestBatonTextareaCounter(PlaywrightTestCase):
         counter = self.page.locator(f"#{textarea.get_attribute('id')}_baton_counter")
         textarea.fill("two words")
         expect(counter).to_have_text("2 words · 9 characters")
+
+    def test_a_textarea_replaced_by_a_widget_has_no_counter(self):
+        # a map, an editor…: the hidden attribute, a class, aria-hidden; not a closed tab
+        self.page.evaluate("""() => {
+            const row = document.createElement('div')
+            row.innerHTML = '<textarea id="by-attribute" hidden></textarea>' +
+              '<style>.replaced { display: none }</style><textarea id="by-class" class="replaced"></textarea>' +
+              '<textarea id="by-aria" aria-hidden="true"></textarea>' +
+              '<div hidden><textarea id="in-a-closed-tab"></textarea></div>'
+            document.querySelector('#news_form').append(row)
+            row.dispatchEvent(new Event('formset:added', { bubbles: true }))
+        }""")
+        expect(self.page.locator("#in-a-closed-tab_baton_counter")).to_have_count(1)
+        for name in ("by-attribute", "by-class", "by-aria"):
+            expect(self.page.locator(f"#{name}_baton_counter")).to_have_count(0)
