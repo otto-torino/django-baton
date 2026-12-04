@@ -62,6 +62,11 @@
     @apply border-b border-line px-3 py-(--baton-row-py) text-start align-middle font-normal;
   }
 
+  /* Django's class for the dates, times and foreign keys: one line */
+  #result_list tbody td.nowrap {
+    @apply whitespace-nowrap;
+  }
+
   #result_list tbody tr:last-child > td,
   #result_list tbody tr:last-child > th {
     @apply border-b-0;

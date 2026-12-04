@@ -80,3 +80,16 @@ class TestBatonClStickyHeader(PlaywrightTestCase):
         page.locator("#result_list").evaluate("table => { table.style.minWidth = '3000px' }")
         expect(box).not_to_have_attribute("data-baton-sticky", "")
         self.assertEqual(box.evaluate("box => getComputedStyle(box).overflowX"), "auto")
+
+
+class TestBatonClNowrap(PlaywrightTestCase):
+    """Django's nowrap class (a date, a time, a foreign key): its cell on one line."""
+
+    viewport = {"width": 700, "height": 900}
+
+    def test_a_date_on_one_line(self):
+        self.login("/admin/news/news/")
+        self.wait_baton_ready()
+        cell = self.page.locator("#result_list tbody tr").first.locator("td.field-date")
+        expect(cell).to_have_class("field-date nowrap")
+        self.assertEqual(cell.evaluate("e => getComputedStyle(e).whiteSpace"), "nowrap")
