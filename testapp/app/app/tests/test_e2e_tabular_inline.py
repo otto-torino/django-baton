@@ -82,3 +82,17 @@ class TestBatonTabularInline(PlaywrightTestCase):
         row.locator(".baton-inline-menu").click()
         row.get_by_role("menuitem", name="Delete", exact=True).click()
         expect(total).to_have_value(str(before))
+
+    def test_a_wide_table_scrolls_in_its_box(self) -> None:
+        # narrower than the table: it scrolls in its box, the page does not
+        self.page.set_viewport_size({"width": 700, "height": 800})
+        self.open_attachments()
+        wrapper = self.page.locator("#attachments-group .wrapper")
+        expect(wrapper).to_be_visible()
+        self.assertGreater(
+            wrapper.evaluate("e => e.scrollWidth"), wrapper.evaluate("e => e.clientWidth")
+        )
+        self.assertEqual(
+            self.page.evaluate("document.documentElement.scrollWidth"),
+            self.page.evaluate("document.documentElement.clientWidth"),
+        )

@@ -231,6 +231,15 @@
     @apply b-help mt-1;
   }
 
+  /* Django's icon of the help beside a label (the headers of a tabular
+     inline): in the line of the label, not a block of its own (Tailwind's
+     preflight makes every img a block) */
+  img.help-tooltip {
+    display: inline-block;
+    margin: 0 0 0 0.25rem;
+    vertical-align: -1px;
+  }
+
   .required label,
   label.required {
     @apply font-semibold;

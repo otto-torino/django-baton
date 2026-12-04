@@ -17,7 +17,7 @@
   /* overflow here, not as a utility of the template: a utility would win
      over the sticky state below */
   .results {
-    @apply overflow-x-auto;
+    @apply relative overflow-x-auto;
   }
 
   .results[data-baton-sticky] {

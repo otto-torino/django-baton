@@ -26,6 +26,13 @@
     @apply text-link no-underline underline-offset-2 hover:underline;
   }
 
+  /* a fieldset is as wide as its content by default (min-inline-size:
+     min-content): the table of a tabular inline with many columns pushed it,
+     and the page, wider than the window instead of scrolling in its box */
+  fieldset {
+    min-inline-size: 0;
+  }
+
   code,
   kbd,
   samp,

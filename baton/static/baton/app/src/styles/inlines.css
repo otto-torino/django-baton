@@ -159,9 +159,12 @@
   }
 
   /* --- tabular --- */
-  /* the box of a tabular group: its table */
+  /* the box of a tabular group: its table, scrolling sideways when it is
+     wider. Positioned, so that it clips the absolute elements in the table
+     too (the sr-only label of the column of the actions): their box was the
+     page, which they made wider than the window */
   .baton-tabular fieldset.module .wrapper {
-    @apply b-card overflow-x-auto;
+    @apply b-card relative overflow-x-auto;
   }
 
   .baton-tabular table {

@@ -22,6 +22,8 @@ The notes of each release of django-baton, from 5.14.0. The notes of the release
 - `--baton-sidebar-active-fg` colors the current voice of the sidebar (it was declared, never used).
 - The fields of one line of a change form all take the row up to the same width: a select took the whole row, a text field of the project (a plain `TextInput`) stayed at its 20 characters.
 - A change form opened on a tab by the hash of its address (`#fs-flags`, after a "save and continue") stays at the top: the browser scrolled to the panel of the tab, which has that id, and the title and the tabs were above the window.
+- A tabular inline wider than the window scrolls sideways in its box, as it was meant to: the fieldset around it grew as wide as the table (the default of a fieldset), and the hidden label of the column of the actions, placed against the page, made the whole page scroll.
+- The icon of the help beside the header of a column of a tabular inline stays on the line of the label, with the asterisk of a required field: both went each on a line of their own.
 - A popover taller than the room above and below its button (the switches of the breadcrumbs) is shortened, with its list scrolling, instead of covering the button.
 
 ## 6.0.0b2 (2026-12-04)
