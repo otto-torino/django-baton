@@ -80,7 +80,7 @@ Baton reads the ``BATON`` dictionary of the settings. Every key is optional.
      - The save bar stays at the bottom of the window.
    * - ``GROUP_TRANSLATED_FIELDS``
      - ``True``
-     - The versions of a field in several languages (django-modeltranslation) share a row.
+     - The versions of a field in several languages (django-modeltranslation) share a row: side by side, the form taking the width there is, or one under the other when a column would be too narrow.
    * - ``SELECT_SEARCH_THRESHOLD``
      - ``20``
      - A select with more options than this opens a list with a search (the panel of the switches of the breadcrumbs), inside the window (not the multiple ones, nor Django's ``autocomplete_fields``). A select keeps its native look with ``data-baton-native-select`` among the ``attrs`` of its widget; ``0`` keeps them all.

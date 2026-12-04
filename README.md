@@ -186,7 +186,7 @@ BATON = {
 | `ENABLE_IMAGES_PREVIEW` | `True` | A preview of the uploaded images in the forms. |
 | `IMAGE_PREVIEW_WIDTH` | `200` | Its width, in pixels. |
 | `CHANGEFORM_FIXED_SUBMIT_ROW` | `True` | The save bar stays at the bottom of the window. |
-| `GROUP_TRANSLATED_FIELDS` | `True` | The versions of a field in several languages (django-modeltranslation) share a row. |
+| `GROUP_TRANSLATED_FIELDS` | `True` | The versions of a field in several languages (django-modeltranslation) share a row: side by side, the form taking the width there is, or one under the other when a column would be too narrow. |
 | `SELECT_SEARCH_THRESHOLD` | `20` | A select with more options than this opens a list with a search (the panel of the switches of the breadcrumbs), inside the window (not the multiple ones, nor Django's `autocomplete_fields`). A select keeps its native look with `data-baton-native-select` among the `attrs` of its widget; `0` keeps them all. |
 | `MENU_ALWAYS_COLLAPSED` | `False` | The sidebar starts as a rail of icons, until the user chooses. |
 | `MENU_SECTIONS_ALWAYS_OPEN` | `False` | The sections of the sidebar are plain headings, always open. |

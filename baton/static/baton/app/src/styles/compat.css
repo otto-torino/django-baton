@@ -197,6 +197,13 @@
     @apply b-input w-auto max-w-full;
   }
 
+  /* a textarea of a widget, of a page of the project: as wide as the fields
+     (form.css), widened by the user up to its box; in a table, as it is */
+  #content textarea:not([class*='b-'], .tabular *) {
+    @apply resize;
+    width: min(100%, var(--container-2xl));
+  }
+
   /* Baton's arrow, not the browser's (stuck to the border) */
   #content select:not([multiple]):not([class*='b-']) {
     @apply b-select w-auto max-w-full;

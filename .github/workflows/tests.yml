@@ -94,4 +94,4 @@ jobs:
         app.tests.test_e2e_dates
         app.tests.test_e2e_users
         app.tests.test_e2e_tinymce
-        app.tests.test_e2e_select_search
+        app.tests.test_e2e_select_search app.tests.test_e2e_translated_fields

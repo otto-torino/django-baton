@@ -9,6 +9,15 @@
     @apply max-w-5xl;
   }
 
+  /*
+   * with the versions of fields in several languages side by side, the width
+   * there is, up to a limit: a field alone keeps its own (max-w-2xl), the
+   * languages of a row get the room (see .b-translated-row)
+   */
+  .change-form #content-main:has(.b-translated-row) {
+    @apply max-w-384;
+  }
+
   /* the admin actions of a change form (Django >= 6.1) */
   .baton-form-actions {
     @apply mb-6 flex flex-wrap items-center gap-2;
@@ -61,6 +70,8 @@
 
   .b-fieldset-body {
     @apply b-card flex flex-col overflow-visible p-0;
+    /* its width decides whether the languages of a row stay side by side */
+    container: b-fieldset / inline-size;
   }
 
   /* rows: one field, or several side by side */
@@ -81,8 +92,34 @@
   }
 
   /* the versions of a field in several languages, side by side */
+  /*
+   * the versions of a field in several languages (data-count of them): side by
+   * side, or all one under the other when a column would be narrower than
+   * 18rem, 26rem for the fields of a text (a textarea, an editor), measured on
+   * the box of the fieldset. Never some side by side and the others below.
+   */
   .b-translated-row {
-    @apply grid grid-cols-[repeat(auto-fit,minmax(18rem,1fr))] border-b border-line-muted last:border-b-0;
+    @apply grid border-b border-line-muted last:border-b-0;
+  }
+
+  .b-translated-row[data-count='2'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .b-translated-row[data-count='3'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .b-translated-row[data-count='4'] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .b-translated-row[data-count='5'] {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .b-translated-row[data-count='6'] {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
   .b-fieldset .b-translated-row > .form-row {
@@ -91,6 +128,106 @@
 
   .b-translated-row > .form-row + .form-row {
     @apply border-s border-line-muted;
+  }
+
+  @container b-fieldset (width < 36rem) {
+    .b-translated-row[data-count='2'] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .b-translated-row[data-count='2'] > .form-row + .form-row {
+      @apply border-s-0 border-t;
+    }
+  }
+
+  @container b-fieldset (width < 52rem) {
+    .b-translated-row[data-count='2']:has(textarea) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .b-translated-row[data-count='2']:has(textarea) > .form-row + .form-row {
+      @apply border-s-0 border-t;
+    }
+  }
+
+  @container b-fieldset (width < 54rem) {
+    .b-translated-row[data-count='3'] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .b-translated-row[data-count='3'] > .form-row + .form-row {
+      @apply border-s-0 border-t;
+    }
+  }
+
+  @container b-fieldset (width < 78rem) {
+    .b-translated-row[data-count='3']:has(textarea) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .b-translated-row[data-count='3']:has(textarea) > .form-row + .form-row {
+      @apply border-s-0 border-t;
+    }
+  }
+
+  @container b-fieldset (width < 72rem) {
+    .b-translated-row[data-count='4'] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .b-translated-row[data-count='4'] > .form-row + .form-row {
+      @apply border-s-0 border-t;
+    }
+  }
+
+  @container b-fieldset (width < 104rem) {
+    .b-translated-row[data-count='4']:has(textarea) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .b-translated-row[data-count='4']:has(textarea) > .form-row + .form-row {
+      @apply border-s-0 border-t;
+    }
+  }
+
+  @container b-fieldset (width < 90rem) {
+    .b-translated-row[data-count='5'] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .b-translated-row[data-count='5'] > .form-row + .form-row {
+      @apply border-s-0 border-t;
+    }
+  }
+
+  @container b-fieldset (width < 130rem) {
+    .b-translated-row[data-count='5']:has(textarea) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .b-translated-row[data-count='5']:has(textarea) > .form-row + .form-row {
+      @apply border-s-0 border-t;
+    }
+  }
+
+  @container b-fieldset (width < 108rem) {
+    .b-translated-row[data-count='6'] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .b-translated-row[data-count='6'] > .form-row + .form-row {
+      @apply border-s-0 border-t;
+    }
+  }
+
+  @container b-fieldset (width < 156rem) {
+    .b-translated-row[data-count='6']:has(textarea) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .b-translated-row[data-count='6']:has(textarea) > .form-row + .form-row {
+      @apply border-s-0 border-t;
+    }
   }
 
   .b-field {
@@ -178,9 +315,20 @@
     @apply w-full max-w-2xl flex-1;
   }
 
-  .b-field-control > textarea,
-  .b-field-control > .vLargeTextField {
-    @apply w-full flex-1 basis-full;
+  /*
+   * a textarea: as wide as the other fields, and the user drags its corner to
+   * widen it up to the row, or to make it taller. A width, not a flex basis:
+   * the basis would keep it where it is. Its footer (counter, buttons) goes
+   * on the line below
+   */
+  #content .b-field-control > textarea,
+  #content .b-field-control > .vLargeTextField {
+    @apply max-w-full flex-none resize;
+    width: min(100%, var(--container-2xl));
+  }
+
+  .b-field-control > textarea + .baton-field-footer {
+    @apply basis-full;
   }
 
   .b-field-control > input.vIntegerField,

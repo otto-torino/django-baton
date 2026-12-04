@@ -18,7 +18,7 @@ unless BATON['GROUP_TRANSLATED_FIELDS'] is False.
   {% for row in rows %}
     {% if row.translated %}
       {% for line in row.lines %}{% baton_line_includes form_includes line 'above' as includes_above %}{% for template in includes_above %}<div class="baton-form-include baton-form-include-above">{% include template %}</div>{% endfor %}{% endfor %}
-      <div class="b-translated-row">
+      <div class="b-translated-row" data-count="{{ row.lines|length }}">
         {% for line in row.lines %}{% include "baton/fieldline.html" with grouped=True %}{% endfor %}
       </div>
       {% for line in row.lines %}{% baton_line_includes form_includes line 'below' as includes_below %}{% for template in includes_below %}<div class="baton-form-include baton-form-include-below">{% include template %}</div>{% endfor %}{% endfor %}

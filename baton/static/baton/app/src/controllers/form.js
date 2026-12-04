@@ -139,11 +139,12 @@ controller('submit-bar', (bar) => {
 
 // The number of words and characters under every textarea, updated while
 // writing. Its footer (#<id>_baton_footer) also takes the buttons of the
-// field (AI), on its start side; it follows the width of the textarea.
+// field (AI), on its start side; it follows the width of the textarea, also
+// when the user widens it (as a maximum: in a field it takes a line of its own).
 const footers = new ResizeObserver((entries) => {
   for (const entry of entries) {
     const footer = document.getElementById(`${entry.target.id}_baton_footer`)
-    if (footer && entry.target.offsetWidth) footer.style.width = `${entry.target.offsetWidth}px`
+    if (footer && entry.target.offsetWidth) footer.style.maxWidth = `${entry.target.offsetWidth}px`
   }
 })
 

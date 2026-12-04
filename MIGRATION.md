@@ -337,7 +337,9 @@ something and ask nothing of a project.
   the tabs (`{"main-tab": "file-text", "inline-attachments": "paperclip"}`), or
   a `tab-icon-NAME` class on the fieldset of a tab.
 - New: the versions of a field in several languages (django-modeltranslation)
-  share a row, one column per language. `BATON['GROUP_TRANSLATED_FIELDS'] =
+  share a row, one column per language, the form as wide as the screen allows;
+  when a column would be too narrow (18rem, 26rem for a textarea or an
+  editor) they all go one under the other. `BATON['GROUP_TRANSLATED_FIELDS'] =
   False` keeps one row each.
 - The form includes (`baton_form_includes`, `baton_form_object_tools_include`)
   are rendered by the templates, no longer moved by JS; object tools includes
