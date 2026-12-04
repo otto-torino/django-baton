@@ -68,6 +68,9 @@ CATALOG: dict[str, str | Promise] = {
     "inlineMoveDown": _("Move down"),
     "inlineDelete": _("Delete"),
     "inlineRestore": _("Undo deletion"),
+    # the summary of a row: a value of JSON that is a list (the points of a line on a map)
+    "inlineSummaryItem": _("%(count)s element"),
+    "inlineSummaryItems": _("%(count)s elements"),
     "sortNotOrdered": _("Rows can be dragged only when the list is ordered by"),
     "sortReset": _("Order by it"),
     "sortUnsaved": _("Save the changes in the list before reordering it"),

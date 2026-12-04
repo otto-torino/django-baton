@@ -25,11 +25,25 @@ const element = (tag, className, content) => {
   return node
 }
 
+// a value of JSON, readable in one line: a list by how many it has (the
+// points of a line on a map), an object by its plain values (a point:
+// "lat: 45,06406; lng: 7,38488"), the numbers rounded
+const readable = (data) => {
+  if (Array.isArray(data)) return data.length ? t(data.length === 1 ? 'inlineSummaryItem' : 'inlineSummaryItems', { count: data.length.toLocaleString(lang()) }) : ''
+  const number = (value) => typeof value === 'number' ? value.toLocaleString(lang(), { maximumFractionDigits: 5 }) : String(value)
+  return Object.entries(data)
+    .filter(([, value]) => value !== null && value !== '' && typeof value !== 'object')
+    .map(([key, value]) => `${key}: ${number(value)}`)
+    .join('; ')
+}
+const lang = () => document.documentElement.lang || undefined
+
 const plain = (value) => {
   if (!value) return ''
   try {
     const data = JSON.parse(value)
-    if (Array.isArray(data.blocks)) value = data.blocks.map((block) => block.data?.text || block.data?.caption || '').filter(Boolean).join(' · ')
+    if (Array.isArray(data?.blocks)) value = data.blocks.map((block) => block.data?.text || block.data?.caption || '').filter(Boolean).join(' · ')
+    else if (data && typeof data === 'object') return readable(data)
   } catch {
     // ordinary text
   }

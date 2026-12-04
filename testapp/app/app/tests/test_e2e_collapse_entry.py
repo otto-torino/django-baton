@@ -119,3 +119,27 @@ class TestBatonCollapseEntry(PlaywrightTestCase):
         # the existing video and the extra form keep their state
         expect(self.page.locator("#videos-0 > fieldset").first).to_be_visible()
         expect(self.page.locator("#videos-1 > fieldset").first).to_be_visible()
+
+    def test_the_summary_reads_a_value_of_json(self):
+        # a textarea of the row holding JSON, as the map widgets write it
+        self.login("/admin/news/news/1/change/")
+        self.wait_baton_ready()
+        self.open_tab(4)
+        row = self.page.locator("#videos-0")
+        summary = row.locator(".baton-inline-summary")
+        textarea = self.page.evaluate("""() => {
+            const textarea = document.createElement('textarea')
+            textarea.name = 'videos-0-shape'
+            document.querySelector('#videos-0 fieldset').append(textarea)
+            return true
+        }""")
+        self.assertTrue(textarea)
+        field = row.locator("textarea[name='videos-0-shape']")
+        # a list: how many elements
+        field.fill('[{"lat": 44.953015345, "lng": 6.952414512}, {"lat": 44.953956826, "lng": 6.952714920}]')
+        expect(summary).to_contain_text("2 elements")
+        self.assertNotIn("[", summary.text_content())
+        # an object: its plain values, the numbers rounded
+        field.fill('{"lat": 44.953015345236, "lng": 6.952414512634, "extra": {"skip": 1}}')
+        expect(summary).to_contain_text("lat: 44.95302; lng: 6.95241")
+        self.assertNotIn("skip", summary.text_content())

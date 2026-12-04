@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 12:48+0100\n"
+"POT-Creation-Date: 2026-12-04 14:11+0100\n"
 "PO-Revision-Date: 2024-09-12 17:00+0100\n"
 "Last-Translator: Your Name <your.email@example.com>\n"
 "Language-Team: fa\n"
@@ -105,7 +105,7 @@ msgstr "اصلاح‌ها"
 msgid "Image alt texts"
 msgstr "متن‌های جایگزین تصاویر"
 
-#: ai_catalog.py:21 i18n.py:105 templatetags/baton_tags.py:516
+#: ai_catalog.py:21 i18n.py:108 templatetags/baton_tags.py:516
 msgid "Tag suggestions"
 msgstr "پیشنهاد برچسب‌ها"
 
@@ -404,162 +404,172 @@ msgstr "حذف"
 msgid "Undo deletion"
 msgstr "لغو حذف"
 
-#: i18n.py:71
+#: i18n.py:72
+#, python-format
+msgid "%(count)s element"
+msgstr "%(count)s مورد"
+
+#: i18n.py:73
+#, python-format
+msgid "%(count)s elements"
+msgstr "%(count)s مورد"
+
+#: i18n.py:74
 msgid "Rows can be dragged only when the list is ordered by"
 msgstr "ردیف‌ها را فقط وقتی می‌توان کشید که فهرست مرتب شده باشد بر اساس"
 
-#: i18n.py:72
+#: i18n.py:75
 msgid "Order by it"
 msgstr "مرتب‌سازی بر اساس این فیلد"
 
-#: i18n.py:73
+#: i18n.py:76
 msgid "Save the changes in the list before reordering it"
 msgstr "پیش از تغییر ترتیب، تغییرات فهرست را ذخیره کنید"
 
-#: i18n.py:74
+#: i18n.py:77
 msgid "The order could not be saved"
 msgstr "ذخیرهٔ ترتیب ممکن نشد"
 
-#: i18n.py:75 templates/admin/change_list.html:143
+#: i18n.py:78 templates/admin/change_list.html:143
 #: templates/admin/submit_line.html:15
 msgid "Save"
 msgstr "ذخیره"
 
-#: i18n.py:76
+#: i18n.py:79
 msgid "Back"
 msgstr "بازگشت"
 
-#: i18n.py:78
+#: i18n.py:81
 msgid "There was an error while generating the AI response"
 msgstr "هنگام تولید پاسخ هوش مصنوعی خطایی رخ داد"
 
-#: i18n.py:79
+#: i18n.py:82
 msgid "The AI returned an empty answer: the field was left as it was"
 msgstr "هوش مصنوعی پاسخ خالی برگرداند: فیلد بدون تغییر ماند"
 
-#: i18n.py:80
+#: i18n.py:83
 msgid "Translate"
 msgstr "ترجمه"
 
-#: i18n.py:81
+#: i18n.py:84
 msgid "There is nothing to translate: the translations are already filled in"
 msgstr "چیزی برای ترجمه نیست: ترجمه‌ها از قبل پر شده‌اند"
 
-#: i18n.py:82
+#: i18n.py:85
 msgid "Check spelling (or Ctrl/Cmd + click on the field)"
 msgstr "بررسی املا (یا Ctrl/Cmd + کلیک روی فیلد)"
 
-#: i18n.py:83
+#: i18n.py:86
 msgid "No corrections needed"
 msgstr "نیازی به اصلاح نیست"
 
-#: i18n.py:84
+#: i18n.py:87
 msgid "Original"
 msgstr "متن اصلی"
 
-#: i18n.py:85
+#: i18n.py:88
 msgid "Correction"
 msgstr "اصلاح"
 
-#: i18n.py:86
+#: i18n.py:89
 msgid "Diff"
 msgstr "تفاوت‌ها"
 
-#: i18n.py:87
+#: i18n.py:90
 msgid "Use correction"
 msgstr "استفاده از اصلاح"
 
-#: i18n.py:88
+#: i18n.py:91
 msgid "Summarize from"
 msgstr "خلاصه از"
 
-#: i18n.py:89
+#: i18n.py:92
 msgid "Summarize in"
 msgstr "خلاصه در"
 
-#: i18n.py:90
+#: i18n.py:93
 #, python-format
 msgid "To generate “%(target)s”, fill in the field “%(source)s” first"
 msgstr "برای تولید «%(target)s»، ابتدا فیلد «%(source)s» را پر کنید"
 
-#: i18n.py:91
+#: i18n.py:94
 msgid "Words"
 msgstr "تعداد کلمه‌ها"
 
-#: i18n.py:92
+#: i18n.py:95
 msgid "Use a bulleted list"
 msgstr "استفاده از فهرست نشانه‌دار"
 
-#: i18n.py:93
+#: i18n.py:96
 msgid "Generate"
 msgstr "تولید"
 
-#: i18n.py:94
+#: i18n.py:97
 msgid "Generate alt text"
 msgstr "تولید متن جایگزین"
 
-#: i18n.py:95
+#: i18n.py:98
 msgid "Choose an image first"
 msgstr "ابتدا یک تصویر انتخاب کنید"
 
-#: i18n.py:96
+#: i18n.py:99
 #, python-format
 msgid "“%(target)s” is already filled in: empty it to generate a new text"
 msgstr "«%(target)s» از قبل پر شده است: برای تولید متن جدید آن را خالی کنید"
 
-#: i18n.py:97
+#: i18n.py:100
 msgid "Generate image from AI"
 msgstr "تولید تصویر با هوش مصنوعی"
 
-#: i18n.py:98
+#: i18n.py:101
 msgid "There was an error generating the image"
 msgstr "هنگام تولید تصویر خطایی رخ داد"
 
-#: i18n.py:99
+#: i18n.py:102
 msgid "File name"
 msgstr "نام فایل"
 
-#: i18n.py:100
+#: i18n.py:103
 msgid "Aspect ratio"
 msgstr "نسبت ابعاد"
 
-#: i18n.py:101
+#: i18n.py:104
 msgid "Describe the image content"
 msgstr "محتوای تصویر را توصیف کنید"
 
-#: i18n.py:102
+#: i18n.py:105
 msgid "Use image"
 msgstr "استفاده از تصویر"
 
-#: i18n.py:103
+#: i18n.py:106
 msgid "Subject of the image"
 msgstr "سوژهٔ تصویر"
 
-#: i18n.py:104
+#: i18n.py:107
 msgid "Suggest tags"
 msgstr "پیشنهاد برچسب"
 
-#: i18n.py:106
+#: i18n.py:109
 msgid "Existing tags"
 msgstr "برچسب‌های موجود"
 
-#: i18n.py:107
+#: i18n.py:110
 msgid "New tag candidates"
 msgstr "برچسب‌های جدید پیشنهادی"
 
-#: i18n.py:108
+#: i18n.py:111
 msgid "No tag suggestions found"
 msgstr "برچسبی پیشنهاد نشد"
 
-#: i18n.py:109
+#: i18n.py:112
 msgid "Use selected tags"
 msgstr "استفاده از برچسب‌های انتخاب‌شده"
 
-#: i18n.py:122
+#: i18n.py:125
 msgid "- Select an option -"
 msgstr "- یک گزینه را انتخاب کنید -"
 
-#: i18n.py:123
+#: i18n.py:126
 #, python-format
 msgid "Add another %(verbose_name)s"
 msgstr "افزودن یک %(verbose_name)s دیگر"

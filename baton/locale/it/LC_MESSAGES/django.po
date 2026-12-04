@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 12:48+0100\n"
+"POT-Creation-Date: 2026-12-04 14:11+0100\n"
 "PO-Revision-Date: 2017-02-12 17:00+0100\n"
 "Last-Translator: Stefano Contini <abidibo@gmail.com>\n"
 "Language-Team: it\n"
@@ -105,7 +105,7 @@ msgstr "Correzioni"
 msgid "Image alt texts"
 msgstr "Testi alternativi delle immagini"
 
-#: ai_catalog.py:21 i18n.py:105 templatetags/baton_tags.py:516
+#: ai_catalog.py:21 i18n.py:108 templatetags/baton_tags.py:516
 msgid "Tag suggestions"
 msgstr "Suggerimenti dei tag"
 
@@ -406,164 +406,174 @@ msgstr "Cancella"
 msgid "Undo deletion"
 msgstr "Annulla l'eliminazione"
 
-#: i18n.py:71
+#: i18n.py:72
+#, python-format
+msgid "%(count)s element"
+msgstr "%(count)s elemento"
+
+#: i18n.py:73
+#, python-format
+msgid "%(count)s elements"
+msgstr "%(count)s elementi"
+
+#: i18n.py:74
 msgid "Rows can be dragged only when the list is ordered by"
 msgstr "Le righe si possono trascinare solo quando l'elenco è ordinato per"
 
-#: i18n.py:72
+#: i18n.py:75
 msgid "Order by it"
 msgstr "Ordina per questo campo"
 
-#: i18n.py:73
+#: i18n.py:76
 msgid "Save the changes in the list before reordering it"
 msgstr "Salva le modifiche all'elenco prima di riordinarlo"
 
-#: i18n.py:74
+#: i18n.py:77
 msgid "The order could not be saved"
 msgstr "Non è stato possibile salvare l'ordine"
 
-#: i18n.py:75 templates/admin/change_list.html:143
+#: i18n.py:78 templates/admin/change_list.html:143
 #: templates/admin/submit_line.html:15
 msgid "Save"
 msgstr "Salva"
 
-#: i18n.py:76
+#: i18n.py:79
 msgid "Back"
 msgstr "Indietro"
 
-#: i18n.py:78
+#: i18n.py:81
 msgid "There was an error while generating the AI response"
 msgstr ""
 "Si è verificato un errore durante la generazione della risposta dell'AI"
 
-#: i18n.py:79
+#: i18n.py:82
 msgid "The AI returned an empty answer: the field was left as it was"
 msgstr "L'AI ha restituito una risposta vuota: il campo non è stato modificato"
 
-#: i18n.py:80
+#: i18n.py:83
 msgid "Translate"
 msgstr "Traduci"
 
-#: i18n.py:81
+#: i18n.py:84
 msgid "There is nothing to translate: the translations are already filled in"
 msgstr "Non c'è niente da tradurre: le traduzioni sono già compilate"
 
-#: i18n.py:82
+#: i18n.py:85
 msgid "Check spelling (or Ctrl/Cmd + click on the field)"
 msgstr "Controlla l'ortografia (o Ctrl/Cmd + clic sul campo)"
 
-#: i18n.py:83
+#: i18n.py:86
 msgid "No corrections needed"
 msgstr "Nessuna correzione necessaria"
 
-#: i18n.py:84
+#: i18n.py:87
 msgid "Original"
 msgstr "Originale"
 
-#: i18n.py:85
+#: i18n.py:88
 msgid "Correction"
 msgstr "Correzione"
 
-#: i18n.py:86
+#: i18n.py:89
 msgid "Diff"
 msgstr "Differenze"
 
-#: i18n.py:87
+#: i18n.py:90
 msgid "Use correction"
 msgstr "Usa la correzione"
 
-#: i18n.py:88
+#: i18n.py:91
 msgid "Summarize from"
 msgstr "Riassumi da"
 
-#: i18n.py:89
+#: i18n.py:92
 msgid "Summarize in"
 msgstr "Riassumi in"
 
-#: i18n.py:90
+#: i18n.py:93
 #, python-format
 msgid "To generate “%(target)s”, fill in the field “%(source)s” first"
 msgstr "Per generare “%(target)s”, compila prima il campo “%(source)s”"
 
-#: i18n.py:91
+#: i18n.py:94
 msgid "Words"
 msgstr "Parole"
 
-#: i18n.py:92
+#: i18n.py:95
 msgid "Use a bulleted list"
 msgstr "Usa un elenco puntato"
 
-#: i18n.py:93
+#: i18n.py:96
 msgid "Generate"
 msgstr "Genera"
 
-#: i18n.py:94
+#: i18n.py:97
 msgid "Generate alt text"
 msgstr "Genera il testo alternativo"
 
-#: i18n.py:95
+#: i18n.py:98
 msgid "Choose an image first"
 msgstr "Scegli prima un'immagine"
 
-#: i18n.py:96
+#: i18n.py:99
 #, python-format
 msgid "“%(target)s” is already filled in: empty it to generate a new text"
 msgstr "“%(target)s” è già compilato: svuotalo per generare un nuovo testo"
 
-#: i18n.py:97
+#: i18n.py:100
 msgid "Generate image from AI"
 msgstr "Genera un'immagine con l'AI"
 
-#: i18n.py:98
+#: i18n.py:101
 msgid "There was an error generating the image"
 msgstr "Si è verificato un errore durante la generazione dell'immagine"
 
-#: i18n.py:99
+#: i18n.py:102
 msgid "File name"
 msgstr "Nome del file"
 
-#: i18n.py:100
+#: i18n.py:103
 msgid "Aspect ratio"
 msgstr "Proporzioni"
 
-#: i18n.py:101
+#: i18n.py:104
 msgid "Describe the image content"
 msgstr "Descrivi il contenuto dell'immagine"
 
-#: i18n.py:102
+#: i18n.py:105
 msgid "Use image"
 msgstr "Usa l'immagine"
 
-#: i18n.py:103
+#: i18n.py:106
 msgid "Subject of the image"
 msgstr "Soggetto dell'immagine"
 
-#: i18n.py:104
+#: i18n.py:107
 msgid "Suggest tags"
 msgstr "Suggerisci tag"
 
-#: i18n.py:106
+#: i18n.py:109
 msgid "Existing tags"
 msgstr "Tag esistenti"
 
-#: i18n.py:107
+#: i18n.py:110
 msgid "New tag candidates"
 msgstr "Possibili nuovi tag"
 
-#: i18n.py:108
+#: i18n.py:111
 msgid "No tag suggestions found"
 msgstr "Nessun tag suggerito"
 
-#: i18n.py:109
+#: i18n.py:112
 msgid "Use selected tags"
 msgstr "Usa i tag selezionati"
 
-#: i18n.py:122
+#: i18n.py:125
 msgid "- Select an option -"
 msgstr "- Seleziona un'opzione -"
 
 # Neutral: «Aggiungi un altro» does not fit the feminine names (Attività).
-#: i18n.py:123
+#: i18n.py:126
 #, python-format
 msgid "Add another %(verbose_name)s"
 msgstr "Aggiungi %(verbose_name)s"

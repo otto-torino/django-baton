@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-baton\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 12:48+0100\n"
+"POT-Creation-Date: 2026-12-04 14:11+0100\n"
 "PO-Revision-Date: 2026-11-30 12:00+0100\n"
 "Last-Translator: \n"
 "Language-Team: es\n"
@@ -103,7 +103,7 @@ msgstr "Correcciones"
 msgid "Image alt texts"
 msgstr "Textos alternativos de las imágenes"
 
-#: ai_catalog.py:21 i18n.py:105 templatetags/baton_tags.py:516
+#: ai_catalog.py:21 i18n.py:108 templatetags/baton_tags.py:516
 msgid "Tag suggestions"
 msgstr "Sugerencias de etiquetas"
 
@@ -402,162 +402,172 @@ msgstr "Eliminar"
 msgid "Undo deletion"
 msgstr "Deshacer la eliminación"
 
-#: i18n.py:71
+#: i18n.py:72
+#, python-format
+msgid "%(count)s element"
+msgstr "%(count)s elemento"
+
+#: i18n.py:73
+#, python-format
+msgid "%(count)s elements"
+msgstr "%(count)s elementos"
+
+#: i18n.py:74
 msgid "Rows can be dragged only when the list is ordered by"
 msgstr "Las filas solo se pueden arrastrar cuando la lista está ordenada por"
 
-#: i18n.py:72
+#: i18n.py:75
 msgid "Order by it"
 msgstr "Ordenar por este campo"
 
-#: i18n.py:73
+#: i18n.py:76
 msgid "Save the changes in the list before reordering it"
 msgstr "Guarda los cambios de la lista antes de reordenarla"
 
-#: i18n.py:74
+#: i18n.py:77
 msgid "The order could not be saved"
 msgstr "No se ha podido guardar el orden"
 
-#: i18n.py:75 templates/admin/change_list.html:143
+#: i18n.py:78 templates/admin/change_list.html:143
 #: templates/admin/submit_line.html:15
 msgid "Save"
 msgstr "Guardar"
 
-#: i18n.py:76
+#: i18n.py:79
 msgid "Back"
 msgstr "Atrás"
 
-#: i18n.py:78
+#: i18n.py:81
 msgid "There was an error while generating the AI response"
 msgstr "Se produjo un error al generar la respuesta de la IA"
 
-#: i18n.py:79
+#: i18n.py:82
 msgid "The AI returned an empty answer: the field was left as it was"
 msgstr "La IA devolvió una respuesta vacía: el campo no se ha modificado"
 
-#: i18n.py:80
+#: i18n.py:83
 msgid "Translate"
 msgstr "Traducir"
 
-#: i18n.py:81
+#: i18n.py:84
 msgid "There is nothing to translate: the translations are already filled in"
 msgstr "No hay nada que traducir: las traducciones ya están rellenadas"
 
-#: i18n.py:82
+#: i18n.py:85
 msgid "Check spelling (or Ctrl/Cmd + click on the field)"
 msgstr "Revisar la ortografía (o Ctrl/Cmd + clic en el campo)"
 
-#: i18n.py:83
+#: i18n.py:86
 msgid "No corrections needed"
 msgstr "No hace falta ninguna corrección"
 
-#: i18n.py:84
+#: i18n.py:87
 msgid "Original"
 msgstr "Original"
 
-#: i18n.py:85
+#: i18n.py:88
 msgid "Correction"
 msgstr "Corrección"
 
-#: i18n.py:86
+#: i18n.py:89
 msgid "Diff"
 msgstr "Diferencias"
 
-#: i18n.py:87
+#: i18n.py:90
 msgid "Use correction"
 msgstr "Usar la corrección"
 
-#: i18n.py:88
+#: i18n.py:91
 msgid "Summarize from"
 msgstr "Resumir desde"
 
-#: i18n.py:89
+#: i18n.py:92
 msgid "Summarize in"
 msgstr "Resumir en"
 
-#: i18n.py:90
+#: i18n.py:93
 #, python-format
 msgid "To generate “%(target)s”, fill in the field “%(source)s” first"
 msgstr "Para generar “%(target)s”, rellena primero el campo “%(source)s”"
 
-#: i18n.py:91
+#: i18n.py:94
 msgid "Words"
 msgstr "Palabras"
 
-#: i18n.py:92
+#: i18n.py:95
 msgid "Use a bulleted list"
 msgstr "Usar una lista con viñetas"
 
-#: i18n.py:93
+#: i18n.py:96
 msgid "Generate"
 msgstr "Generar"
 
-#: i18n.py:94
+#: i18n.py:97
 msgid "Generate alt text"
 msgstr "Generar el texto alternativo"
 
-#: i18n.py:95
+#: i18n.py:98
 msgid "Choose an image first"
 msgstr "Elige primero una imagen"
 
-#: i18n.py:96
+#: i18n.py:99
 #, python-format
 msgid "“%(target)s” is already filled in: empty it to generate a new text"
 msgstr "“%(target)s” ya está rellenado: vacíalo para generar un texto nuevo"
 
-#: i18n.py:97
+#: i18n.py:100
 msgid "Generate image from AI"
 msgstr "Generar una imagen con IA"
 
-#: i18n.py:98
+#: i18n.py:101
 msgid "There was an error generating the image"
 msgstr "Se produjo un error al generar la imagen"
 
-#: i18n.py:99
+#: i18n.py:102
 msgid "File name"
 msgstr "Nombre del archivo"
 
-#: i18n.py:100
+#: i18n.py:103
 msgid "Aspect ratio"
 msgstr "Relación de aspecto"
 
-#: i18n.py:101
+#: i18n.py:104
 msgid "Describe the image content"
 msgstr "Describe el contenido de la imagen"
 
-#: i18n.py:102
+#: i18n.py:105
 msgid "Use image"
 msgstr "Usar la imagen"
 
-#: i18n.py:103
+#: i18n.py:106
 msgid "Subject of the image"
 msgstr "Sujeto de la imagen"
 
-#: i18n.py:104
+#: i18n.py:107
 msgid "Suggest tags"
 msgstr "Sugerir etiquetas"
 
-#: i18n.py:106
+#: i18n.py:109
 msgid "Existing tags"
 msgstr "Etiquetas existentes"
 
-#: i18n.py:107
+#: i18n.py:110
 msgid "New tag candidates"
 msgstr "Posibles etiquetas nuevas"
 
-#: i18n.py:108
+#: i18n.py:111
 msgid "No tag suggestions found"
 msgstr "No se ha sugerido ninguna etiqueta"
 
-#: i18n.py:109
+#: i18n.py:112
 msgid "Use selected tags"
 msgstr "Usar las etiquetas seleccionadas"
 
-#: i18n.py:122
+#: i18n.py:125
 msgid "- Select an option -"
 msgstr "- Seleccione una opción -"
 
-#: i18n.py:123
+#: i18n.py:126
 #, python-format
 msgid "Add another %(verbose_name)s"
 msgstr "Agregar %(verbose_name)s adicional"
