@@ -635,6 +635,8 @@ const modal = new Baton.Modal({
 modal.open()
 ```
 
+**The change form:** `Baton.changeForm.hasUnsavedChanges()` tells whether the form has changes not saved yet (the ones the save bar marks), `Baton.changeForm.leave(url)` goes to another page without the warning of the browser (`CONFIRM_UNSAVED_CHANGES`): for a link of your own that asks first, in a `Baton.Modal`, and then leaves.
+
 **The palette:** `Baton.palette.register({ label, url, group, detail, keywords })`, or `action: () => …` instead of `url`.
 
 **Icons:** `Baton.icon('name', 'classes')` returns the svg of a Lucide icon among the ones Baton bundles.

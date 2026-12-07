@@ -75,6 +75,25 @@ Dialogs
     })
     modal.open()
 
+Change Form
+-----------
+
+``Baton.changeForm.hasUnsavedChanges()`` tells whether the change form has changes not saved yet, the ones the save bar marks. ``Baton.changeForm.leave(url)`` goes to another page without the warning of the browser (``CONFIRM_UNSAVED_CHANGES``): for a link of your own that asks first, with words of its own, and then leaves.
+
+.. code-block:: js
+
+    link.addEventListener('click', (event) => {
+      if (!Baton.changeForm.hasUnsavedChanges()) return
+      event.preventDefault()
+      new Baton.Modal({
+        title: 'Unsaved changes',
+        content: '<p>Going on, the changes of this page are lost.</p>',
+        actionBtnLabel: 'Go on without saving',
+        actionBtnCb: () => Baton.changeForm.leave(link.href),
+        size: 'sm',
+      }).open()
+    })
+
 Command Palette
 ---------------
 

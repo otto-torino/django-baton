@@ -26,7 +26,7 @@ import { renderPersonal } from './controllers/personal'
 import './controllers/language-switcher'
 import './controllers/changelist'
 import './controllers/sortable'
-import './controllers/form'
+import { changeForm } from './controllers/form'
 import './controllers/inlines'
 import './controllers/messages'
 import './controllers/image-input'
@@ -58,6 +58,8 @@ const Baton = Object.assign(window.Baton || {}, {
   personal: { render: renderPersonal },
   // the switches in the breadcrumbs (models, objects), placed by their templates as soon as they are parsed
   switchers: { place: placeSwitchers },
+  // the change form: Baton.changeForm.hasUnsavedChanges(), Baton.changeForm.leave(url)
+  changeForm,
 
   page () {
     return detectPage()

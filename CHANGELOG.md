@@ -4,6 +4,10 @@ The notes of each release of django-baton, from 5.14.0. The notes of the release
 
 ## 6.0.0 (unreleased)
 
+### What is new
+
+- `Baton.changeForm.hasUnsavedChanges()` and `Baton.changeForm.leave(url)`: a link of a project in a change form can ask about the unsaved changes in its own words, in a `Baton.Modal`, and then leave without the warning of the browser too (see the [JavaScript docs](docs/javascript.rst)).
+
 ### Fixes
 
 - The package ships only the static files served at runtime (Django's admin files Baton overrides, the images, the compiled bundle in `app/dist`): the sources of the frontend (`app/src`, `package.json`, `vite.config.js`, …) were in it too, so `collectstatic` collected them and failed with `ManifestStaticFilesStorage` on the `@import 'tailwindcss'` of their CSS. A project that left them out of `collectstatic` (an `ignore_patterns` of its own) no longer needs it.

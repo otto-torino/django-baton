@@ -72,6 +72,24 @@ function snapshot (form) {
   return entries.join('&')
 }
 
+// The change form of the page for the scripts of a project, Baton.changeForm:
+// whether it has unsaved changes, and a way to another page without the
+// warning of the browser, for a project that asked first in its own words.
+const current = { isDirty: () => false, leaving: false }
+
+export const changeForm = {
+  hasUnsavedChanges () {
+    return current.isDirty()
+  },
+  leave (url) {
+    current.leaving = true
+    window.location.assign(url)
+  },
+}
+
+// back from the history (bfcache): the warning again
+window.addEventListener('pageshow', () => { current.leaving = false })
+
 // The save bar: shows when the form has unsaved changes, warns before leaving
 // them (CONFIRM_UNSAVED_CHANGES), saves with ⌘S / Ctrl+S.
 controller('submit-bar', (bar, { config }) => {
@@ -82,6 +100,7 @@ controller('submit-bar', (bar, { config }) => {
   let submitting = false
 
   const isDirty = () => initial !== null && snapshot(form) !== initial
+  current.isDirty = isDirty
   const update = () => {
     if (indicator) indicator.hidden = !isDirty()
   }
@@ -99,7 +118,7 @@ controller('submit-bar', (bar, { config }) => {
 
   if (config.confirmUnsavedChanges) {
     window.addEventListener('beforeunload', (event) => {
-      if (!submitting && isDirty()) event.preventDefault()
+      if (!submitting && !current.leaving && isDirty()) event.preventDefault()
     })
   }
 
