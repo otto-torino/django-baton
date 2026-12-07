@@ -1,7 +1,14 @@
 include LICENSE
 include README.md
 include CHANGELOG.md
-recursive-include baton/static *
+# the static files served at runtime only: Django's admin files Baton
+# overrides, the images and the compiled bundle. The sources of the frontend
+# (app/src, package.json, vite.config.js, …) stay out: collectstatic would
+# collect them, and ManifestStaticFilesStorage fails on the @import
+# 'tailwindcss' of the sources' CSS.
+recursive-include baton/static/admin *
+recursive-include baton/static/baton/img *
+recursive-include baton/static/baton/app/dist *
 recursive-include baton/templates *
 recursive-include baton/icons *
 recursive-include baton/locale *
@@ -9,8 +16,3 @@ recursive-include baton/migrations *
 
 recursive-exclude * __pycache__
 recursive-exclude * *.pyc
-
-# Frontend build tooling (~168M) is not needed at runtime: only the compiled
-# bundle in baton/static/baton/app/dist ships. Keep node_modules out of the
-# distribution so the wheel/sdist stay small and don't carry build-only deps.
-prune baton/static/baton/app/node_modules

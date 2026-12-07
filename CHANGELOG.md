@@ -2,6 +2,12 @@
 
 The notes of each release of django-baton, from 5.14.0. The notes of the releases up to 5.1.2 are on [GitHub](https://github.com/otto-torino/django-baton/releases); from 5.1.3 to 5.13.1 there are none, see the [commit history](https://github.com/otto-torino/django-baton/commits/master).
 
+## 6.0.0 (unreleased)
+
+### Fixes
+
+- The package ships only the static files served at runtime (Django's admin files Baton overrides, the images, the compiled bundle in `app/dist`): the sources of the frontend (`app/src`, `package.json`, `vite.config.js`, …) were in it too, so `collectstatic` collected them and failed with `ManifestStaticFilesStorage` on the `@import 'tailwindcss'` of their CSS. A project that left them out of `collectstatic` (an `ignore_patterns` of its own) no longer needs it.
+
 ## 6.0.0b3 (2026-12-04)
 
 The third beta: a search in the long selects, the color of the sidebar in the theme, templates in the fieldsets (and tabs made of one), more room for the fields in several languages, and the fixes of a second project migrated to Baton 6.
