@@ -138,7 +138,7 @@ class ObjectSwitchView(View):
         # in the language of the page that asks (outside i18n_patterns, this view has none)
         language = request.GET.get("lang", "")
         if language not in dict(settings.LANGUAGES):
-            language = translation.get_language()
+            language = translation.get_language() or settings.LANGUAGE_CODE
         with translation.override(language):
             choices = object_choices(request, model, request.GET.get("q", "").strip())
         if choices is None:
