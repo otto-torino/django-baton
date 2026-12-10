@@ -109,14 +109,15 @@ class GetAppListJsonView(View):
 class DashboardTabView(View):
     """A lazy tab of the dashboard (BATON['DASHBOARD_TABS'], baton/dashboard.py),
     loaded when it opens: its template with the context of the request and the
-    variables of the tab. Put in the page with innerHTML: its scripts do not run."""
+    variables of the tab, 404 for a user it is not for. Put in the page with
+    innerHTML: its scripts do not run."""
 
     @method_decorator(staff_member_required)
     def dispatch(self, *args: Any, **kwargs: Any) -> HttpResponseBase:
         return super().dispatch(*args, **kwargs)
 
     def get(self, request: HttpRequest, index: int) -> HttpResponse:
-        tab = dashboard_tab(index)
+        tab = dashboard_tab(index, request)
         if tab is None or tab["template"] is None:
             raise Http404
         return render(request, tab["template"], tab["context"])

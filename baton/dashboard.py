@@ -3,15 +3,19 @@ BATON['DASHBOARD_TABS'], in order, each with its label, an icon and its
 content: a template of the project, or the apps ("apps": True). Baton has no
 tab of its own and puts nothing in them. A "lazy" tab is loaded when it opens (DashboardTabView),
 so the admin home does not wait for it. Without tabs the dashboard shows the
-apps, as Django does.
+apps, as Django does. A tab can be for some users only: "perms" (one of them
+is enough, as in the MENU) and "visible" (a function of the request, or its
+dotted path); a user who may see none of the tabs gets the apps.
 """
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import Any, TypedDict
 
 from django.core.exceptions import ImproperlyConfigured
 from django.http import HttpRequest
 from django.urls import NoReverseMatch, reverse
+from django.utils.module_loading import import_string
 from django.utils.text import slugify
 from django.utils.translation import gettext as _
 
@@ -35,21 +39,29 @@ def ai_credentials_configured() -> bool:
     return bool(get_config("BATON_CLIENT_ID") and get_config("BATON_CLIENT_SECRET"))
 
 
-def dashboard_tabs() -> list[DashboardTab]:
-    """The tabs of BATON['DASHBOARD_TABS'], in their order; none, the apps."""
-    tabs: list[DashboardTab] = []
+def _all_tabs() -> list[tuple[DashboardTab, dict[str, Any]]]:
+    """Every tab of BATON['DASHBOARD_TABS'] with its configuration, in their
+    order, whoever asks: the ids do not change with the tabs a user sees."""
+    tabs: list[tuple[DashboardTab, dict[str, Any]]] = []
     ids: set[str] = set()
     for index, tab in enumerate(get_config("DASHBOARD_TABS") or []):
+        where = f"BATON['DASHBOARD_TABS'][{index}]"
         if not isinstance(tab, dict) or not tab.get("label"):
-            raise ImproperlyConfigured(f"BATON['DASHBOARD_TABS'][{index}]: a tab needs a label.")
+            raise ImproperlyConfigured(f"{where}: a tab needs a label.")
         apps = bool(tab.get("apps"))
         template = tab.get("template")
         if apps == bool(template):
-            raise ImproperlyConfigured(
-                f"BATON['DASHBOARD_TABS'][{index}]: a tab shows either a template or the apps (\"apps\": True)."
-            )
+            raise ImproperlyConfigured(f"{where}: a tab shows either a template or the apps (\"apps\": True).")
         if apps and tab.get("lazy"):
-            raise ImproperlyConfigured(f"BATON['DASHBOARD_TABS'][{index}]: the apps are in the page, not lazy.")
+            raise ImproperlyConfigured(f"{where}: the apps are in the page, not lazy.")
+        perms = tab.get("perms")
+        if perms is not None and (
+            isinstance(perms, str) or not isinstance(perms, (list, tuple)) or not all(isinstance(p, str) for p in perms)
+        ):
+            raise ImproperlyConfigured(f"{where}: \"perms\" is a list of permissions, e.g. [\"news.view_news\"].")
+        visible = tab.get("visible")
+        if visible is not None and not (callable(visible) or isinstance(visible, str)):
+            raise ImproperlyConfigured(f"{where}: \"visible\" is a function of the request, or its dotted path.")
         label = str(tab["label"])
         # unique, also when two labels give the same slug or none
         base = slugify(label) or f"tab-{index + 1}"
@@ -57,7 +69,7 @@ def dashboard_tabs() -> list[DashboardTab]:
         while tab_id in ids:
             tab_id, n = f"{base}-{n}", n + 1
         ids.add(tab_id)
-        tabs.append({
+        tabs.append(({
             "id": tab_id,
             "label": label,
             "icon": tab.get("icon"),
@@ -65,16 +77,47 @@ def dashboard_tabs() -> list[DashboardTab]:
             "apps": apps,
             "context": dict(tab.get("context") or {}),
             "url": reverse("baton-dashboard-tab", args=[index]) if tab.get("lazy") else None,
-        })
+        }, tab))
     return tabs
 
 
-def dashboard_tab(index: int) -> DashboardTab | None:
-    """The tab at that place of BATON['DASHBOARD_TABS'], when it is lazy."""
-    tabs = dashboard_tabs()
-    if not 0 <= index < len(tabs) or tabs[index]["url"] is None:
+def _visible_to(tab: dict[str, Any], request: HttpRequest | None, index: int) -> bool:
+    """Whether the user of the request may see the tab: one of its "perms", and
+    its "visible" says so. Without a request, only the tabs for everyone."""
+    perms, visible = tab.get("perms"), tab.get("visible")
+    if perms is None and visible is None:
+        return True
+    if request is None:
+        return False
+    if perms is not None and not any(request.user.has_perm(perm) for perm in perms):
+        return False
+    if visible is not None:
+        if isinstance(visible, str):
+            try:
+                visible = import_string(visible)
+            except ImportError as error:
+                raise ImproperlyConfigured(f"BATON['DASHBOARD_TABS'][{index}]: \"visible\": {error}") from error
+        check: Callable[[HttpRequest], Any] = visible
+        return bool(check(request))
+    return True
+
+
+def dashboard_tabs(request: HttpRequest | None = None) -> list[DashboardTab]:
+    """The tabs of BATON['DASHBOARD_TABS'] the user of the request may see, in
+    their order; none, the apps."""
+    return [tab for index, (tab, config) in enumerate(_all_tabs()) if _visible_to(config, request, index)]
+
+
+def dashboard_tab(index: int, request: HttpRequest | None = None) -> DashboardTab | None:
+    """The tab at that place of BATON['DASHBOARD_TABS'], when it is lazy and
+    the user of the request may see it."""
+    tabs = _all_tabs()
+    if not 0 <= index < len(tabs):
         return None
-    return tabs[index]
+    tab, config = tabs[index]
+    if tab["url"] is None or not _visible_to(config, request, index):
+        return None
+    return tab
 
 
 # the models a user added objects to lately: "Add …" on the dashboard

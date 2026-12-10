@@ -199,7 +199,7 @@ BATON = {
 | `MENU` | the apps | The sidebar, see [Menu](#menu). |
 | `BATON_CLIENT_ID`, `BATON_CLIENT_SECRET`, `AI` | `None` | Baton AI, see [Baton AI](#baton-ai). |
 | `BATON_AI_API_BASE_PATH` | `https://baton.sqrt64.it/api/v1` | The address of the Baton AI service, for a service of your own. Read when Django starts. |
-| `DASHBOARD_TABS` | `None` | The tabs of the dashboard, yours: a list of `{"label", "icon", "template"` or `"apps": True, "lazy", "context"}`, see the Dashboard in [Navigation](#navigation). |
+| `DASHBOARD_TABS` | `None` | The tabs of the dashboard, yours: a list of `{"label", "icon", "template"` or `"apps": True, "lazy", "context", "perms", "visible"}`, see the Dashboard in [Navigation](#navigation). |
 
 ### <a name="menu">Menu</a>
 
@@ -346,14 +346,17 @@ The full list, with Baton's values, is in [`theme.css`](baton/static/baton/app/s
       <div class="b-card p-4">…</div>
     </div>
     ```
-* **Dashboard tabs** (`DASHBOARD_TABS`): the tabs are yours, in your order, with your labels and contents; Baton has none of its own and puts nothing in them. Each tab has a `label`, an optional Lucide `icon`, and its content: a `template` of your project, drawn with the context of the page and the variables of its `context`, or the apps (`"apps": True`). Without a tab of the apps they are not on the dashboard (the sidebar lists them anyway). A `"lazy": True` tab loads when it opens, so the dashboard does not wait for it; the scripts in its template do not run. One tab alone shows without the bar; without tabs the dashboard shows the apps. Something embedded in a tab can follow the theme of the admin with the `baton:theme` event (see [JavaScript](#javascript)); `{% baton_ai_stats %}` fits in a tab too.
+* **Dashboard tabs** (`DASHBOARD_TABS`): the tabs are yours, in your order, with your labels and contents; Baton has none of its own and puts nothing in them. Each tab has a `label`, an optional Lucide `icon`, and its content: a `template` of your project, drawn with the context of the page and the variables of its `context`, or the apps (`"apps": True`). Without a tab of the apps they are not on the dashboard (the sidebar lists them anyway). A `"lazy": True` tab loads when it opens, so the dashboard does not wait for it; the scripts in its template do not run. A tab can be for some users only: `"perms"`, a list of permissions (one of them is enough, as in `MENU`), and `"visible"`, a function of the request or its dotted path; a user who may see none of the tabs gets the apps. One tab alone shows without the bar; without tabs the dashboard shows the apps. Something embedded in a tab can follow the theme of the admin with the `baton:theme` event (see [JavaScript](#javascript)); `{% baton_ai_stats %}` fits in a tab too.
 
     ```python
     BATON = {
         "DASHBOARD_TABS": [
             {"label": _("Traffic"), "icon": "chart-line", "template": "admin/dashboard/traffic.html",
              "context": {"report_url": os.getenv("TRAFFIC_REPORT_URL")}},
-            {"label": _("Search"), "icon": "search", "template": "search/admin/semantic_search_status.html", "lazy": True},
+            {"label": _("Search"), "icon": "search", "template": "search/admin/semantic_search_status.html", "lazy": True,
+             "perms": ["search.view_index"]},
+            {"label": "AI", "icon": "sparkles", "template": "admin/dashboard/ai.html", "lazy": True,
+             "visible": "dashboard.visibility.not_a_guest"},  # a function of the request
             {"label": _("Applications"), "icon": "layout-grid", "apps": True},
         ],
     }

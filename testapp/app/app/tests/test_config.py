@@ -51,14 +51,19 @@ class TestRetiredAIModels(TestCase):
 class TestDashboardTabs(TestCase):
     """The tabs of the admin home, as the project declares them (BATON['DASHBOARD_TABS'])."""
 
-    def tabs(self, tabs):
+    def tabs(self, tabs, user=None, request=True):
         from django.conf import settings
-        from django.test import override_settings
+        from django.contrib.auth.models import AnonymousUser
+        from django.test import RequestFactory, override_settings
 
         from baton.templatetags.baton_tags import baton_dashboard_tabs
 
+        context = {}
+        if request:
+            context["request"] = RequestFactory().get("/admin/")
+            context["request"].user = user or AnonymousUser()
         with override_settings(BATON={**settings.BATON, "DASHBOARD_TABS": tabs}):
-            return baton_dashboard_tabs()
+            return baton_dashboard_tabs(context)
 
     def test_no_tabs_by_default(self):
         self.assertIsNone(default_config["DASHBOARD_TABS"])
@@ -86,6 +91,45 @@ class TestDashboardTabs(TestCase):
             {"label": "✨", "template": "c.html"},
         ])
         self.assertEqual([tab["id"] for tab in tabs], ["stats", "stats-2", "tab-3"])
+
+    def test_a_tab_for_some_users(self):
+        from django.contrib.auth import get_user_model
+        from django.contrib.auth.models import Permission
+
+        alice = get_user_model().objects.create_user("alice", is_staff=True)
+        bob = get_user_model().objects.create_user("bob", is_staff=True)
+        bob.user_permissions.add(Permission.objects.get(codename="view_news"))
+        bob = get_user_model().objects.get(pk=bob.pk)
+        config = [
+            {"label": "Overview", "template": "a.html"},
+            # one of the permissions is enough, as in the MENU
+            {"label": "News", "template": "b.html", "perms": ["news.view_news", "news.add_news"]},
+            {"label": "Alice", "template": "c.html", "visible": lambda request: request.user.username == "alice"},
+            # both, when there are both
+            {"label": "Both", "template": "d.html", "perms": ["news.view_news"],
+             "visible": lambda request: request.user.username == "alice"},
+            {"label": "Overview", "template": "e.html"},
+        ]
+        self.assertEqual([tab["label"] for tab in self.tabs(config, alice)], ["Overview", "Alice", "Overview"])
+        bob_tabs = self.tabs(config, bob)
+        self.assertEqual([tab["label"] for tab in bob_tabs], ["Overview", "News", "Overview"])
+        # the ids are those of all the tabs: the second Overview stays overview-2
+        self.assertEqual([tab["id"] for tab in bob_tabs], ["overview", "news", "overview-2"])
+        # without a request, the tabs for everyone only
+        self.assertEqual([tab["template"] for tab in self.tabs(config, request=False)], ["a.html", "e.html"])
+
+    def test_who_sees_a_tab_is_said_right(self):
+        from django.core.exceptions import ImproperlyConfigured
+
+        for tab in (
+            {"label": "A string", "template": "a.html", "perms": "news.view_news"},
+            {"label": "Not names", "template": "a.html", "perms": [1]},
+            {"label": "Not a function", "template": "a.html", "visible": True},
+        ):
+            with self.subTest(tab=tab), self.assertRaises(ImproperlyConfigured):
+                self.tabs([tab])
+        with self.assertRaises(ImproperlyConfigured):
+            self.tabs([{"label": "Nowhere", "template": "a.html", "visible": "app.no_such_module.visible"}])
 
     def test_a_tab_needs_a_label_and_one_content(self):
         from django.core.exceptions import ImproperlyConfigured

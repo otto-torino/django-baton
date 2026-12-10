@@ -119,7 +119,7 @@ Baton reads the ``BATON`` dictionary of the settings. Every key is optional.
      - The address of the Baton AI service, for a service of your own. Read when Django starts.
    * - ``DASHBOARD_TABS``
      - ``None``
-     - The tabs of the dashboard, yours: a list of ``{"label", "icon", "template"`` or ``"apps": True, "lazy", "context"}``. See :doc:`navigation`.
+     - The tabs of the dashboard, yours: a list of ``{"label", "icon", "template"`` or ``"apps": True, "lazy", "context", "perms", "visible"}``. See :doc:`navigation`.
 
 Menu
 ----

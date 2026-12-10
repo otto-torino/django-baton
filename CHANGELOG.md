@@ -4,6 +4,10 @@ The notes of each release of django-baton, from 5.14.0. The notes of the release
 
 ## 6.0.0 (unreleased)
 
+### What is new
+
+- A tab of the dashboard can be for some users only: `"perms"` in `BATON['DASHBOARD_TABS']`, a list of permissions (one of them is enough, as in `MENU`), and `"visible"`, a function of the request or its dotted path. A user who may see none of the tabs gets the apps, and a lazy tab is not loaded for a user it is not for (404).
+
 ### Fixes
 
 - The rows of a fieldset are always drawn: Chromium sometimes drew none of the first rows of a fieldset (the fields were in the page, with no box), on a page that loaded slowly with iframes in its fields (Editor.js), when the body of the fieldset was the container of the container queries that put the languages of a field side by side. The fieldset is the container now, the width is the same.

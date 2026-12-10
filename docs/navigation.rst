@@ -84,8 +84,10 @@ Tabs
 - or ``"apps": True``: the apps as boxes. Without a tab of the apps they are not on the dashboard; the sidebar lists them anyway.
 - ``context``: optional, the variables the tab gives its template, e.g. a link from the environment.
 - ``lazy``: optional, ``True`` loads the tab when it opens, from the view ``baton-dashboard-tab`` (staff only), so the dashboard does not wait for it: for a template that asks a slow service. Its template gets the context of the request; the scripts in it do not run: put them in static files, as controllers (see :doc:`javascript`).
+- ``perms``: optional, a list of permissions: the tab shows to a user who has one of them, as a voice of ``MENU``.
+- ``visible``: optional, a function of the request, or its dotted path, that says whether its user sees the tab (with ``perms`` too, both must let them).
 
-One tab alone shows without the bar of the tabs. The tabs show to all the staff; the widgets of ``baton/dashboard.html`` stay above them.
+One tab alone shows without the bar of the tabs. Without ``perms`` and ``visible`` a tab shows to all the staff; a user who may see none of the tabs gets the apps, as without tabs, and a lazy tab is not loaded for a user it is not for (404). The widgets of ``baton/dashboard.html`` stay above the tabs.
 
 .. code-block:: python
 
@@ -99,10 +101,17 @@ One tab alone shows without the bar of the tabs. The tabs show to all the staff;
                 "template": "admin/dashboard/traffic.html",
                 "context": {"report_url": os.getenv("TRAFFIC_REPORT_URL")},
             },
-            {"label": _("Search"), "icon": "search", "template": "search/admin/semantic_search_status.html", "lazy": True},
+            {"label": _("Search"), "icon": "search", "template": "search/admin/semantic_search_status.html", "lazy": True,
+             "perms": ["search.view_index"]},
+            {"label": "AI", "icon": "sparkles", "template": "admin/dashboard/ai.html", "lazy": True,
+             "visible": "dashboard.visibility.not_a_guest"},
             {"label": _("Applications"), "icon": "layout-grid", "apps": True},
         ],
     }
+
+    # dashboard/visibility.py
+    def not_a_guest(request):
+        return not request.user.groups.filter(name="Guests").exists()
 
 Something embedded in a tab (a frame, a chart) can follow the theme of the admin with the ``baton:theme`` event (see :doc:`javascript`); with a CSP, its host goes in the policy (see :doc:`csp`). ``{% baton_ai_stats %}`` (see :doc:`ai`) fits in a tab too, better a lazy one: the stats are a request to the service.
 

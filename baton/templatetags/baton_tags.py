@@ -310,11 +310,11 @@ def baton_quick_add(context: Context) -> list[dict[str, str]]:
     return quick_add(request) if request is not None else []
 
 
-@register.simple_tag
-def baton_dashboard_tabs() -> list[DashboardTab]:
-    """The tabs of the dashboard, from BATON['DASHBOARD_TABS'] (baton/dashboard.py);
-    none, the apps."""
-    return dashboard_tabs()
+@register.simple_tag(takes_context=True)
+def baton_dashboard_tabs(context: Context) -> list[DashboardTab]:
+    """The tabs of the dashboard the user may see, from BATON['DASHBOARD_TABS']
+    (baton/dashboard.py); none, the apps."""
+    return dashboard_tabs(context.get("request"))
 
 
 @register.simple_tag(takes_context=True)

@@ -430,6 +430,11 @@ WITHOUT_TABS = {**settings.BATON, "BATON_CLIENT_ID": None, "BATON_CLIENT_SECRET"
 WITH_TABS = {**WITHOUT_TABS, "DASHBOARD_TABS": [EXAMPLE_TAB, AI_TAB, APPS_TAB]}
 
 
+def only_superusers(request):
+    """The "visible" of a tab in the tests: by its dotted path."""
+    return request.user.is_superuser
+
+
 class TestBatonDashboardTabs(TestCase):
     """The tabs of the dashboard, as the project declares them (baton/dashboard.py)."""
 
@@ -487,6 +492,38 @@ class TestBatonDashboardTabs(TestCase):
             # a tab in the page, or none: nothing to load
             for index in (0, 2, 3):
                 self.assertEqual(self.client.get(reverse("baton-dashboard-tab", args=[index])).status_code, 404)
+
+    def test_a_tab_for_some_users(self):
+        tabs = [
+            {**EXAMPLE_TAB, "perms": ["news.view_news"]},
+            {**AI_TAB, "visible": "app.tests.test_views.only_superusers"},
+            APPS_TAB,
+        ]
+        url = reverse("baton-dashboard-tab", args=[1])
+        User.objects.create_superuser("super", "super@otto.to.it", "super")
+        with self.settings(BATON={**WITHOUT_TABS, "DASHBOARD_TABS": tabs}):
+            self.client.login(username="super", password="super")
+            response = self.client.get("/admin/", follow=True)
+            self.assertContains(response, 'id="tab-dashboard-overview"')
+            self.assertContains(response, 'id="tab-dashboard-ai"')
+            self.assertEqual(self.client.get(url).status_code, 200)
+            # the staff without the permission: the apps alone, the lazy tab not even by its address
+            self.client.login(username="staff", password="staff")
+            response = self.client.get("/admin/", follow=True)
+            self.assertContains(response, "baton-dashboard-tabs")
+            self.assertContains(response, 'id="dashboard-applications"')
+            self.assertNotContains(response, 'role="tablist"')
+            self.assertNotContains(response, "From the context of the tab")
+            self.assertNotContains(response, "data-baton-src")
+            self.assertEqual(self.client.get(url).status_code, 404)
+
+    def test_a_user_who_may_see_no_tab_gets_the_apps(self):
+        self.client.login(username="staff", password="staff")
+        tabs = [{**EXAMPLE_TAB, "perms": ["news.view_news"]}]
+        with self.settings(BATON={**WITHOUT_TABS, "DASHBOARD_TABS": tabs}):
+            response = self.client.get("/admin/", follow=True)
+            self.assertNotContains(response, "baton-dashboard-tabs")
+            self.assertNotContains(response, "From the context of the tab")
 
     def test_a_lazy_tab_has_its_variables(self):
         tabs = [{**EXAMPLE_TAB, "lazy": True}]
