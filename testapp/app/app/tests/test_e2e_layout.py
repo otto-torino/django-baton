@@ -19,6 +19,16 @@ def admin_change_path():
     return f"/admin/app/user/{get_user_model().objects.get(username='admin').pk}/change/"
 
 
+# the accent of the page, as a computed background color
+ACCENT = """() => {
+  const probe = document.createElement('div')
+  probe.style.backgroundColor = 'var(--baton-accent)'
+  document.body.append(probe)
+  const color = getComputedStyle(probe).backgroundColor
+  probe.remove()
+  return color
+}"""
+
 class TestBatonLayout(PlaywrightTestCase):
     viewport = {"width": 1400, "height": 900}
 
@@ -109,6 +119,10 @@ class TestBatonLayout(PlaywrightTestCase):
         # a click on a segment chooses it; the arrows move the choice
         labels.nth(1).click()
         self.assertTrue(page.locator("#id_status_1").is_checked())
+        # the chosen one filled with the accent, the others not
+        accent = page.evaluate(ACCENT)
+        self.assertEqual(labels.nth(1).evaluate("e => getComputedStyle(e).backgroundColor"), accent)
+        self.assertNotEqual(labels.nth(2).evaluate("e => getComputedStyle(e).backgroundColor"), accent)
         page.keyboard.press("ArrowRight")
         self.assertTrue(page.locator("#id_status_2").is_checked())
         # the form as it was: no unsaved changes to stop the next page
@@ -126,6 +140,14 @@ class TestBatonLayout(PlaywrightTestCase):
         self.assertLess(label.bounding_box()["y"], box.bounding_box()["y"])
         self.assertGreater(box.bounding_box()["width"], 60)
         self.assertEqual(box.evaluate("e => getComputedStyle(e, '::after').content"), '"Yes"')
+        # the current answer filled with the accent, the other not
+        accent = page.evaluate(ACCENT)
+        segments = {
+            side: box.evaluate(f"e => getComputedStyle(e, '::{side}').backgroundColor") for side in ("before", "after")
+        }
+        chosen, other = ("after", "before") if box.is_checked() else ("before", "after")
+        self.assertEqual(segments[chosen], accent)
+        self.assertNotEqual(segments[other], accent)
         # still a checkbox: a click and the space bar change the answer
         checked = box.is_checked()
         box.click()

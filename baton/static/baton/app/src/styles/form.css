@@ -299,10 +299,10 @@
     content: var(--baton-yes, 'Yes');
   }
 
-  /* the current answer stands out */
+  /* the current answer stands out: filled with the accent, as a checked box */
   .b-field .checkbox > input[type='checkbox']:not(:checked)::before,
   .b-field .checkbox > input[type='checkbox']:checked::after {
-    @apply bg-overlay text-fg shadow-sm ring-1 ring-line;
+    @apply bg-accent text-accent-fg shadow-sm;
   }
 
   .b-field .checkbox > input[type='checkbox']:checked {
@@ -379,8 +379,9 @@
     @apply relative flex h-7 cursor-pointer items-center gap-0 rounded-[calc(var(--baton-radius)-0.125rem)] px-3 text-sm font-medium whitespace-nowrap text-fg-muted hover:text-fg;
   }
 
+  /* filled with the accent, as the answer of a yes / no field */
   :is(div, ul).radiolist label:has(input:checked) {
-    @apply bg-overlay text-fg shadow-sm ring-1 ring-line;
+    @apply bg-accent text-accent-fg shadow-sm hover:text-accent-fg;
   }
 
   :is(div, ul).radiolist label:has(input:focus-visible) {

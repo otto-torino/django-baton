@@ -9,6 +9,10 @@ The notes of each release of django-baton, from 5.14.0. The notes of the release
 - A theme sets the color of the boxes (fieldsets, lists, cards), with its dark version: their headers follow it, and without the dark version the dark theme has it darkened, as for the sidebar. `surface` and `surface_dark` in `BatonTheme`, `SURFACE` and `SURFACE_DARK` in `BATON['THEME']`.
 - A theme sets the size of the text: `small`, `medium` (the default), `large` or `x-large`, and the whole admin grows or shrinks with it. `font_size` in `BatonTheme`, `FONT_SIZE` in `BATON['THEME']`; the variable `--baton-font-size`.
 
+### Changes
+
+- The answer of a yes / no field and the option of a group of radios stand out: filled with the accent color, white text, as a checked box; they were a white segment on a gray one, hard to tell apart.
+
 ## 6.0.0b6 (2026-12-10)
 
 The sixth beta: in the collapsed sidebar a section of the menu is the icon of its title, its voices open in a panel beside it; the icon of a title stands for its voices in the expanded sidebar; a long menu in the collapsed sidebar scrolls, with the button that expands it in sight.
