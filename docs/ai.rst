@@ -470,4 +470,4 @@ An adapter for django-ckeditor (CKEditor 4), to put in a static file as above:
       })
     })()
 
-Baton 5 had ``Baton.AI.*Hook`` functions for this, defined in an inline script of ``admin/base_site.html``: they are gone, see the `migration guide <https://github.com/otto-torino/django-baton/blob/6.0.0b8/MIGRATION.md>`_ for how each one becomes a method of an adapter.
+Baton 5 had ``Baton.AI.*Hook`` functions for this, defined in an inline script of ``admin/base_site.html``: they are gone, see the `migration guide <https://github.com/otto-torino/django-baton/blob/6.0.0b9/MIGRATION.md>`_ for how each one becomes a method of an adapter.
