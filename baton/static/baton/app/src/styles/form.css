@@ -35,6 +35,13 @@
   /* not a box (Django's .module class would make it one): its body is */
   .b-fieldset {
     @apply mb-8 min-w-0 overflow-visible rounded-none border-0 bg-transparent p-0;
+    /*
+     * its width decides whether the languages of a row stay side by side.
+     * The fieldset, not its body: Chromium (159) sometimes lays out none of the
+     * rows the parser had added to the body when the body is the container,
+     * on a page that loads slowly with iframes in it (the editors)
+     */
+    container: b-fieldset / inline-size;
   }
 
   .b-fieldset-header {
@@ -70,8 +77,6 @@
 
   .b-fieldset-body {
     @apply b-card flex flex-col overflow-visible p-0;
-    /* its width decides whether the languages of a row stay side by side */
-    container: b-fieldset / inline-size;
   }
 
   /* rows: one field, or several side by side */
