@@ -5,7 +5,7 @@ from typing import Any, cast
 
 from django.conf import settings
 from django.utils.safestring import mark_safe
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _
 
 # the fields of the AI corrections (BATON['AI']['CORRECTION_SELECTORS']): the
 # textareas and the text inputs, but not the ones whose name says they are not

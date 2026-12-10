@@ -10,6 +10,7 @@ The notes of each release of django-baton, from 5.14.0. The notes of the release
 
 ### Fixes
 
+- The default title of the admin home (`INDEX_TITLE`, "Site administration") comes in the language of the page: it was translated once, at the start, in the language of `LANGUAGE_CODE`.
 - The rows of a fieldset are always drawn: Chromium sometimes drew none of the first rows of a fieldset (the fields were in the page, with no box), on a page that loaded slowly with iframes in its fields (Editor.js), when the body of the fieldset was the container of the container queries that put the languages of a field side by side. The fieldset is the container now, the width is the same.
 
 ## 6.0.0b4 (2026-12-09)
