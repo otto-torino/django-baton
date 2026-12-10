@@ -297,6 +297,18 @@
     @apply mt-6 xl:sticky xl:top-20 xl:col-start-2 xl:row-start-2 xl:mt-0;
   }
 
+  /*
+   * The warnings of the AI below the title, across the two columns: a cell
+   * beside the recent actions, they would push the content below them.
+   */
+  #content.colMS > .baton-ai-warnings {
+    @apply col-span-full;
+  }
+
+  #content.colMS:has(> .baton-ai-warnings) > #content-related {
+    @apply xl:row-start-3;
+  }
+
   /* recent actions: what was added, changed or deleted, newest first */
   #recent-actions-module > h3 {
     @apply px-4 pt-3 pb-1 text-xs font-medium text-fg-muted;
