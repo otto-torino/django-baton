@@ -111,9 +111,20 @@ class TestBatonPinnedAndRecent(PlaywrightTestCase):
             self.visit("/en/admin/news/tag/")
             self.visit("/en/admin/")
             page = self.page
-            expect(page.locator("#baton-sidebar details.baton-menu-group")).to_have_count(0)
-            expect(page.locator("#baton-sidebar h2.b-nav-heading").first).to_be_visible()
             expect(self.section("Recent").get_by_role("link", name="Tags")).to_be_visible()
+            # their titles do not close them, nor show a chevron
+            system = page.locator("details.baton-menu-group[data-baton-section=system]")
+            expect(system.locator(".b-nav-chevron")).to_have_count(0)
+            system.locator(":scope > summary").click()
+            expect(system).to_have_attribute("open", "")
+            expect(system.get_by_role("link", name="Users")).to_be_visible()
+            # in the rail they open beside it like the others
+            page.locator("[data-baton-sidebar-toggle]").click()
+            expect(system.get_by_role("link", name="Users")).to_be_hidden()
+            system.locator(":scope > summary").click()
+            expect(system.get_by_role("link", name="Users")).to_be_visible()
+            page.locator("[data-baton-sidebar-toggle]").click()
+            expect(system).to_have_attribute("open", "")
 
     def test_the_pages_follow_the_language(self):
         # stored in English, as Baton stored them before the key: the url only
@@ -173,7 +184,7 @@ class TestBatonPinnedAndRecent(PlaywrightTestCase):
         list_icon = self.page.evaluate(
             "JSON.parse(document.getElementById('baton-palette-data').textContent).items.find((item) => item.url.endsWith('/admin/baton/batontheme/')).icon"
         )
-        recent = self.section("Recent").locator(".b-nav-icon svg").first
+        recent = self.section("Recent").locator(".baton-personal-voice .b-nav-icon svg").first
         # the same drawing (the markup is serialized differently by the browser)
         paths = "(svg) => [...svg.querySelectorAll('path, circle')].map((e) => e.getAttribute('d') || e.getAttribute('cx'))"
         expected = self.page.evaluate(f"(html) => ({paths})(Object.assign(document.createElement('div'), {{innerHTML: html}}).firstChild)", list_icon)

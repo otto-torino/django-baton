@@ -129,6 +129,11 @@
     display: none;
   }
 
+  /* a section always open (MENU_SECTIONS_ALWAYS_OPEN): its title does not close it */
+  [data-baton-always-open] > summary.b-nav-heading {
+    @apply cursor-default hover:bg-transparent;
+  }
+
   /* an item of the menu */
   .b-nav-item {
     @apply relative flex w-full cursor-pointer list-none items-center gap-2 rounded-md px-2 py-1.5 text-start text-sm text-fg no-underline hover:bg-hover hover:no-underline;
@@ -236,17 +241,24 @@
       @apply px-2;
     }
 
-    :root[data-sidebar='collapsed'] .baton-sidebar .b-nav-label,
-    :root[data-sidebar='collapsed'] .baton-sidebar .b-nav-chevron {
+    /*
+     * the rail: the titles of the sections and the voices before the first
+     * title (.baton-rail-item), as icons; what they hold opens beside them
+     */
+    :root[data-sidebar='collapsed'] .baton-rail-item .b-nav-label,
+    :root[data-sidebar='collapsed'] .baton-rail-item .b-nav-chevron,
+    :root[data-sidebar='collapsed'] .baton-sidebar-footer .b-nav-label {
       @apply sr-only;
     }
 
-    :root[data-sidebar='collapsed'] .baton-sidebar .b-nav-item {
+    :root[data-sidebar='collapsed'] .baton-rail-item,
+    :root[data-sidebar='collapsed'] .baton-sidebar-footer .b-nav-item {
       @apply justify-center px-0;
     }
 
-    :root[data-sidebar='collapsed'] .baton-unpin {
-      display: none;
+    /* the title of a section: an icon like the voices */
+    :root[data-sidebar='collapsed'] summary.b-nav-heading.baton-rail-item {
+      @apply m-0 cursor-pointer py-1.5 text-sm font-normal text-fg hover:bg-hover;
     }
 
     :root[data-sidebar='collapsed'] .baton-sidebar-collapse-icon {
@@ -257,37 +269,39 @@
       display: block;
     }
 
-    /* the headings become separators */
-    :root[data-sidebar='collapsed'] .baton-sidebar .b-nav-heading {
-      @apply pointer-events-none my-2 h-px p-0 text-[0] bg-line-muted;
+    /* (the gap of the menu is a utility of its template) */
+    :root[data-sidebar='collapsed'] .baton-menu,
+    :root[data-sidebar='collapsed'] .baton-personal:not(:empty) {
+      @apply gap-px!;
     }
 
-    /* no separator before the first voice */
-    :root[data-sidebar='collapsed'] .baton-menu-section:first-child > .b-nav-heading,
-    :root[data-sidebar='collapsed'] .baton-menu-section:first-child > details > .b-nav-heading {
-      display: none;
+    :root[data-sidebar='collapsed'] .baton-personal:not(:empty) {
+      @apply mb-px;
     }
 
-    /* the children of a voice: a flyout next to the rail, placed by the
-       sidebar controller (shell.js) next to its voice */
-    :root[data-sidebar='collapsed'] .baton-menu-branch > .b-nav-children {
-      @apply b-panel fixed start-[calc(var(--baton-flyout-start,var(--spacing-rail))+0.75rem)] top-(--baton-flyout-top,var(--baton-header-h)) z-50 max-h-[calc(100dvh-1rem)] w-56 overflow-y-auto;
+    /* a flyout: fixed, placed by the sidebar controller (shell.js) next to its icon */
+    :root[data-sidebar='collapsed'] .baton-rail-item + ul {
+      @apply b-panel fixed start-[calc(var(--baton-flyout-start,var(--spacing-rail))+0.75rem)] top-(--baton-flyout-top,var(--baton-header-h)) z-50 m-0 max-h-[calc(100dvh-var(--baton-header-h)-1rem)] w-60 overflow-y-auto;
     }
 
-    :root[data-sidebar='collapsed'] .baton-menu-branch > .b-nav-children .b-nav-label {
-      @apply not-sr-only;
-    }
-
-    :root[data-sidebar='collapsed'] .baton-menu-branch > .b-nav-children .b-nav-item {
-      @apply justify-start px-2;
+    /* the children of a voice in its flyout: no indent under an icon */
+    :root[data-sidebar='collapsed'] .baton-rail-item + .b-nav-children > .baton-menu-voice > .b-nav-item,
+    :root[data-sidebar='collapsed'] .baton-rail-item + .b-nav-children > .baton-menu-voice > details > .b-nav-item {
+      @apply ps-2;
     }
 
     :root[data-sidebar='collapsed'] .b-nav-flyout-title {
       @apply block px-2 pt-1 pb-1.5 text-xs font-semibold text-fg-muted;
     }
 
-    :root[data-sidebar='collapsed'] .baton-menu-voice.is-active > details > summary {
+    /* the icon that holds the current page */
+    :root[data-sidebar='collapsed'] .baton-menu-section.is-active > details > summary.baton-rail-item,
+    :root[data-sidebar='collapsed'] .baton-menu-voice.is-active > details > summary.baton-rail-item {
       @apply bg-selected;
+    }
+
+    :root[data-sidebar='collapsed'] .baton-menu-section.is-active > details > summary.baton-rail-item .b-nav-icon {
+      color: var(--baton-sidebar-active-fg);
     }
   }
 

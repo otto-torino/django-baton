@@ -8,11 +8,11 @@ APP_MENU = app_menu()
 
 
 def long_menu() -> dict:
-    """A menu longer than a short window: many links, then an app voice."""
+    """A menu longer than a short window, with no titles: many links, then an
+    app voice, each an icon of the rail."""
     baton = app_menu()
     links = [{"type": "free", "label": f"Link {n}", "url": f"/admin/?link={n}", "icon": "link-2"} for n in range(1, 16)]
-    system = baton["MENU"][0]
-    return {**baton, "MENU": ({**system, "children": [*links, *system["children"]]},)}
+    return {**baton, "MENU": (*links, *baton["MENU"][0]["children"])}
 
 
 class TestBatonMenuCollapse(PlaywrightTestCase):
@@ -35,9 +35,13 @@ class TestBatonMenuCollapse(PlaywrightTestCase):
         expect(toggle).to_have_attribute("aria-expanded", "false")
         expect(toggle).to_have_attribute("title", "Expand sidebar")
         page.wait_for_function("document.getElementById('baton-sidebar').getBoundingClientRect().width === 56")
-        # the labels are for screen readers only, the content starts after the rail
+        # the content starts after the rail; a section is the icon of its
+        # title, its voices are hidden
         self.assertEqual(page.locator("#content-start").bounding_box()["x"], 56)
-        expect(page.locator("#baton-menu .b-nav-heading").first).to_have_css("height", "1px")
+        news = page.locator("details.baton-menu-group[data-baton-section=news]")
+        expect(news.locator(":scope > summary")).to_be_visible()
+        expect(news.locator(":scope > summary .b-nav-label")).to_have_css("width", "1px")
+        expect(news.get_by_role("link", name="Tags")).to_be_hidden()
         # the choice is remembered
         page.reload()
         self.wait_baton_ready()
@@ -46,19 +50,48 @@ class TestBatonMenuCollapse(PlaywrightTestCase):
         page.locator("[data-baton-sidebar-toggle]").click()
         page.wait_for_function("document.getElementById('baton-sidebar').getBoundingClientRect().width === 288")
 
+    def test_a_section_opens_a_flyout(self):
+        page = self.page
+        page.locator("[data-baton-sidebar-toggle]").click()
+        news = page.locator("details.baton-menu-group[data-baton-section=news]")
+        system = page.locator("details.baton-menu-group[data-baton-section=system]")
+        tags = news.get_by_role("link", name="Tags")
+        news.locator(":scope > summary").click()
+        expect(tags).to_be_visible()
+        # next to the rail, with the title of the section
+        self.assertGreater(tags.bounding_box()["x"], 56)
+        expect(news.locator(".b-nav-flyout-title")).to_have_text("News")
+        # one at a time
+        system.locator(":scope > summary").click()
+        expect(tags).to_be_hidden()
+        expect(system.get_by_role("link", name="Users")).to_be_visible()
+        # a click elsewhere closes it, Escape too
+        page.locator("#content-start").click(position={"x": 600, "y": 400})
+        expect(system.get_by_role("link", name="Users")).to_be_hidden()
+        news.locator(":scope > summary").click()
+        expect(tags).to_be_visible()
+        page.keyboard.press("Escape")
+        expect(tags).to_be_hidden()
+        # the sidebar expanded again: the sections as they were
+        page.locator("[data-baton-sidebar-toggle]").click()
+        expect(tags).to_be_visible()
+        expect(system.get_by_role("link", name="Users")).to_be_visible()
+
     @override_settings(BATON=APP_MENU)
-    def test_a_voice_with_children_opens_a_flyout(self):
+    def test_a_voice_with_children_in_a_flyout(self):
         page = self.page
         # a menu with an app voice (the testapp has none)
         page.goto(self.url("/en/admin/"))
         self.wait_baton_ready()
         page.locator("[data-baton-sidebar-toggle]").click()
+        page.locator("details.baton-menu-group[data-baton-section=system] > summary").click()
         branch = page.locator("details.baton-menu-branch", has=page.locator("summary", has_text="Authentication"))
         groups = branch.locator("a", has_text="Groups")
-        expect(groups).to_be_hidden()
-        branch.locator("summary").click()
+        # it opens inside the flyout of its section
+        expect(branch.locator("summary")).to_be_visible()
+        if not branch.evaluate("details => details.open"):
+            branch.locator("summary").click()
         expect(groups).to_be_visible()
-        # next to the rail
         self.assertGreater(groups.bounding_box()["x"], 56)
         page.keyboard.press("Escape")
         expect(groups).to_be_hidden()
@@ -95,12 +128,17 @@ class TestBatonMenuCollapse(PlaywrightTestCase):
         toggle.click()
         page.wait_for_function("document.getElementById('baton-sidebar').getBoundingClientRect().width === 288")
 
-    def test_the_active_voice_in_the_rail(self):
+    def test_the_active_section_in_the_rail(self):
         page = self.page
         page.locator("[data-baton-sidebar-toggle]").click()
-        current = page.locator('#baton-menu [aria-current="page"]')
+        current = page.locator("#baton-menu .baton-menu-section.is-active > details > summary")
         expect(current).to_be_visible()
-        expect(current).to_have_attribute("title", "Articles")
+        expect(current).to_have_attribute("title", "News")
+        expect(current).not_to_have_css("background-color", "rgba(0, 0, 0, 0)")
+        # the page itself is in its flyout
+        current.click()
+        expect(page.locator('#baton-menu [aria-current="page"]')).to_have_attribute("title", "Articles")
+        expect(page.locator('#baton-menu [aria-current="page"]')).to_be_visible()
 
     def test_menu_always_collapsed_is_the_default(self):
         baton = {**settings.BATON, "MENU_ALWAYS_COLLAPSED": True}

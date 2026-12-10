@@ -40,27 +40,30 @@ function rememberSection (key, open) {
 
 controller('sidebar', (sidebar) => {
   const toggle = $('[data-baton-sidebar-toggle]', sidebar)
+  const rail = $('.baton-sidebar-scroll', sidebar)
   // looked up each time: the pinned and recent sections are drawn by JS
   const groups = () => $$('details.baton-menu-group', sidebar)
-  const branches = () => $$('details.baton-menu-branch', sidebar)
+  // what opens beside the rail: the titled sections, and the voices with
+  // children that are not in one; the voices in a flyout open inside it
+  const flyouts = () => $$('summary.baton-rail-item', sidebar).map((summary) => summary.parentElement)
+  const alwaysOpen = (details) => 'batonAlwaysOpen' in details.dataset
 
   // the choices of the user, but the section of the current page stays open
   for (const details of groups()) {
     const key = details.dataset.batonSection
-    if (key && !details.querySelector('[aria-current="page"]')) details.open = sectionOpen(key, details.open)
+    if (key && !alwaysOpen(details) && !details.querySelector('[aria-current="page"]')) details.open = sectionOpen(key, details.open)
   }
 
   const syncRail = () => {
     if (inRail()) {
-      // in the rail every group shows its icons, and no flyout is open; the
-      // state of the expanded sidebar waits on the element
-      for (const details of [...groups(), ...branches()]) {
+      // in the rail no flyout is open; the state of the expanded sidebar
+      // waits on the element
+      for (const details of flyouts()) {
         if (!('batonExpanded' in details.dataset)) details.dataset.batonExpanded = String(details.open)
+        details.open = false
       }
-      groups().forEach((details) => { details.open = true })
-      branches().forEach((details) => { details.open = false })
     } else {
-      for (const details of [...groups(), ...branches()]) {
+      for (const details of flyouts()) {
         if (!('batonExpanded' in details.dataset)) continue
         details.open = details.dataset.batonExpanded === 'true'
         delete details.dataset.batonExpanded
@@ -86,28 +89,35 @@ controller('sidebar', (sidebar) => {
     Dispatcher.emit('onSidebarToggle', { collapsed: isCollapsed() })
   })
 
-  // a flyout of the rail is fixed (the rail scrolls, and would clip it): next
-  // to its voice, up from the bottom of the window if it would not fit
+  // a section always open does not close in the expanded sidebar (in the
+  // rail it is a flyout like the others)
+  sidebar.addEventListener('click', (event) => {
+    const summary = event.target.closest('summary')
+    if (summary && !inRail() && alwaysOpen(summary.parentElement)) event.preventDefault()
+  })
+
+  // a flyout is fixed (the rail scrolls, and would clip it): next to its
+  // icon, up from the bottom of the window if it would not fit, never under
+  // the header (its height is at most the window below the header)
   const GAP = 8
   const place = (details) => {
-    const panel = $(':scope > .b-nav-children', details)
+    const panel = $(':scope > ul', details)
     const summary = $(':scope > summary', details)
     if (!panel || !summary) return
-    const beside = (details.parentElement.closest('.b-nav-children') || sidebar).getBoundingClientRect()
+    const edge = sidebar.getBoundingClientRect()
     const rtl = getComputedStyle(sidebar).direction === 'rtl'
-    details.style.setProperty('--baton-flyout-start', `${rtl ? window.innerWidth - beside.left : beside.right}px`)
+    details.style.setProperty('--baton-flyout-start', `${rtl ? window.innerWidth - edge.left : edge.right}px`)
     const top = summary.getBoundingClientRect().top
     const bottom = window.innerHeight - GAP - panel.offsetHeight
-    details.style.setProperty('--baton-flyout-top', `${Math.max(GAP, Math.min(top, bottom))}px`)
+    details.style.setProperty('--baton-flyout-top', `${Math.max(Math.max(edge.top, 0) + GAP, Math.min(top, bottom))}px`)
   }
-  const rail = $('.baton-sidebar-scroll', sidebar)
-  // follows its voice; closed when the rail scrolls the voice out of sight
+  // follows its icon; closed when the rail scrolls the icon out of sight
   const placeOpen = () => {
     if (!inRail()) return
     const seen = rail?.getBoundingClientRect()
-    for (const details of branches().filter((branch) => branch.open)) {
-      const voice = $(':scope > summary', details)?.getBoundingClientRect()
-      if (seen && voice && (voice.bottom <= seen.top || voice.top >= seen.bottom)) details.open = false
+    for (const details of flyouts().filter((flyout) => flyout.open)) {
+      const icon = $(':scope > summary', details).getBoundingClientRect()
+      if (seen && (icon.bottom <= seen.top || icon.top >= seen.bottom)) details.open = false
       else place(details)
     }
   }
@@ -118,21 +128,26 @@ controller('sidebar', (sidebar) => {
   // toggle does not bubble: listened to in the capture phase
   sidebar.addEventListener('toggle', (event) => {
     const details = event.target
-    if (!(details instanceof HTMLDetailsElement) || inRail()) {
-      // in the rail, one flyout at a time (with the ones it is in)
-      if (details.classList?.contains('baton-menu-branch') && details.open) {
-        branches().forEach((other) => { if (!other.contains(details)) other.open = false })
+    if (!(details instanceof HTMLDetailsElement)) return
+    if (inRail()) {
+      if (details.open && flyouts().includes(details)) {
+        // one flyout at a time
+        flyouts().forEach((other) => { if (other !== details) other.open = false })
         place(details)
+      } else {
+        // a voice opened or closed inside a flyout: it may not fit any more
+        const flyout = details.parentElement.closest('details:has(> summary.baton-rail-item)')
+        if (flyout?.open) place(flyout)
       }
       return
     }
-    if (details.dataset.batonSection) rememberSection(details.dataset.batonSection, details.open)
+    if (details.dataset.batonSection && !alwaysOpen(details)) rememberSection(details.dataset.batonSection, details.open)
   }, true)
   // a click elsewhere closes the flyouts of the rail
   document.addEventListener('click', (event) => {
-    if (inRail() && !event.target.closest('.baton-menu-branch')) {
-      branches().forEach((details) => { details.open = false })
-    }
+    if (!inRail()) return
+    const inside = event.target.closest('details')
+    flyouts().forEach((details) => { if (!details.contains(inside)) details.open = false })
   })
   // the pinned and recent sections, drawn again, follow the rail too
   document.addEventListener('baton:personal-rendered', syncRail)
@@ -150,7 +165,7 @@ controller('sidebar', (sidebar) => {
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return
     if (root.dataset.sidebarMobile) closeDrawer()
-    if (isCollapsed()) branches().forEach((details) => { details.open = false })
+    if (inRail()) flyouts().forEach((details) => { details.open = false })
   })
   wide.addEventListener('change', () => {
     closeDrawer()

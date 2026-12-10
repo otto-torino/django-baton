@@ -157,28 +157,30 @@ function voice (page, { unpin = false } = {}) {
 }
 
 // a section like the ones of the menu: it opens and closes (closed at first,
-// then as the user left it), unless MENU_SECTIONS_ALWAYS_OPEN
-function section (key, label, pages, { alwaysOpen, ...options }) {
+// then as the user left it), unless MENU_SECTIONS_ALWAYS_OPEN; in the rail its
+// title is an icon, its pages a flyout
+function section (key, label, sectionIcon, pages, { alwaysOpen, ...options }) {
   const wrapper = document.createElement('div')
   wrapper.className = 'baton-menu-section'
-  const heading = document.createElement(alwaysOpen ? 'h2' : 'summary')
-  heading.className = 'b-nav-heading'
+  const details = document.createElement('details')
+  details.className = 'baton-menu-group'
+  details.dataset.batonSection = key
+  if (alwaysOpen) details.dataset.batonAlwaysOpen = ''
+  details.open = alwaysOpen || sectionOpen(key, false)
+  const heading = document.createElement('summary')
+  heading.className = 'b-nav-heading baton-rail-item'
   heading.title = label
-  heading.innerHTML = `<span class="b-nav-label"></span>${alwaysOpen ? '' : icon('chevron-down', 'b-nav-chevron size-3.5')}`
-  heading.firstChild.textContent = label
+  heading.innerHTML = `<span class="b-nav-icon">${icon(sectionIcon)}</span><span class="b-nav-label"></span>${alwaysOpen ? '' : icon('chevron-down', 'b-nav-chevron size-3.5')}`
+  heading.querySelector('.b-nav-label').textContent = label
   const list = document.createElement('ul')
   list.className = 'b-nav-list'
-  list.append(...pages.map((page) => voice(page, options)))
-  if (alwaysOpen) {
-    wrapper.append(heading, list)
-  } else {
-    const details = document.createElement('details')
-    details.className = 'baton-menu-group'
-    details.dataset.batonSection = key
-    details.open = sectionOpen(key, false)
-    details.append(heading, list)
-    wrapper.append(details)
-  }
+  const title = document.createElement('li')
+  title.className = 'b-nav-flyout-title'
+  title.setAttribute('aria-hidden', 'true')
+  title.textContent = label
+  list.append(title, ...pages.map((page) => voice(page, options)))
+  details.append(heading, list)
+  wrapper.append(details)
   return wrapper
 }
 
@@ -198,8 +200,8 @@ export function renderPersonal (container = document.getElementById('baton-perso
     .slice(0, SHOW_RECENT)
     .map(shown)
   container.replaceChildren()
-  if (pinned.length) container.append(section('pinned', t('pinned'), pinned.map(shown), { alwaysOpen, unpin: true }))
-  if (recent.length) container.append(section('recent', t('recent'), recent, { alwaysOpen }))
+  if (pinned.length) container.append(section('pinned', t('pinned'), 'pin', pinned.map(shown), { alwaysOpen, unpin: true }))
+  if (recent.length) container.append(section('recent', t('recent'), 'history', recent, { alwaysOpen }))
   document.dispatchEvent(new CustomEvent('baton:personal-rendered'))
 }
 

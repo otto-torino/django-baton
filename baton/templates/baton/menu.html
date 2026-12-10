@@ -2,21 +2,23 @@
 <nav id="baton-menu" class="baton-menu flex flex-col gap-3" aria-label="{% translate 'Main menu' %}">
   {% for section in sections %}
     <div class="baton-menu-section{% if section.active %} is-active{% endif %}">
-      {% if section.label and not always_open %}
-        {# every titled section opens and closes; the browser remembers it #}
-        <details class="baton-menu-group" data-baton-section="{{ section.key }}"{% if section.open %} open{% endif %}>
-          <summary class="b-nav-heading" title="{{ section.label }}">
+      {% if section.label %}
+        {# a titled section opens and closes (the browser remembers it), unless always open; in the rail its title is an icon, its voices a flyout #}
+        <details class="baton-menu-group" data-baton-section="{{ section.key }}"{% if always_open %} data-baton-always-open open{% elif section.open %} open{% endif %}>
+          <summary class="b-nav-heading baton-rail-item" title="{{ section.label }}">
+            <span class="b-nav-icon">{% baton_icon section.icon|default:"folder" %}</span>
             <span class="b-nav-label">{{ section.label }}</span>
-            {% baton_icon "chevron-down" "b-nav-chevron size-3.5" %}
+            {% if not always_open %}{% baton_icon "chevron-down" "b-nav-chevron size-3.5" %}{% endif %}
           </summary>
           <ul class="b-nav-list">
-            {% for voice in section.items %}{% include "baton/menu_voice.html" with voice=voice nested=False %}{% endfor %}
+            <li class="b-nav-flyout-title" aria-hidden="true">{{ section.label }}</li>
+            {% for voice in section.items %}{% include "baton/menu_voice.html" with voice=voice nested=False rail=False %}{% endfor %}
           </ul>
         </details>
       {% else %}
-        {% if section.label %}<h2 class="b-nav-heading" title="{{ section.label }}"><span class="b-nav-label">{{ section.label }}</span></h2>{% endif %}
+        {# the voices before the first title: icons of their own in the rail #}
         <ul class="b-nav-list">
-          {% for voice in section.items %}{% include "baton/menu_voice.html" with voice=voice nested=False %}{% endfor %}
+          {% for voice in section.items %}{% include "baton/menu_voice.html" with voice=voice nested=False rail=True %}{% endfor %}
         </ul>
       {% endif %}
     </div>
