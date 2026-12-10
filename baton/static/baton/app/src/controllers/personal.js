@@ -163,7 +163,7 @@ function section (key, label, sectionIcon, pages, { alwaysOpen, ...options }) {
   const wrapper = document.createElement('div')
   wrapper.className = 'baton-menu-section'
   const details = document.createElement('details')
-  details.className = 'baton-menu-group'
+  details.className = 'baton-menu-group has-icon'
   details.dataset.batonSection = key
   if (alwaysOpen) details.dataset.batonAlwaysOpen = ''
   details.open = alwaysOpen || sectionOpen(key, false)

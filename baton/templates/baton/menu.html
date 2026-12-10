@@ -4,7 +4,7 @@
     <div class="baton-menu-section{% if section.active %} is-active{% endif %}">
       {% if section.label %}
         {# a titled section opens and closes (the browser remembers it), unless always open; in the rail its title is an icon, its voices a flyout #}
-        <details class="baton-menu-group" data-baton-section="{{ section.key }}"{% if always_open %} data-baton-always-open open{% elif section.open %} open{% endif %}>
+        <details class="baton-menu-group{% if section.icon %} has-icon{% endif %}" data-baton-section="{{ section.key }}"{% if always_open %} data-baton-always-open open{% elif section.open %} open{% endif %}>
           <summary class="b-nav-heading baton-rail-item" title="{{ section.label }}">
             <span class="b-nav-icon">{% baton_icon section.icon|default:"folder" %}</span>
             <span class="b-nav-label">{{ section.label }}</span>

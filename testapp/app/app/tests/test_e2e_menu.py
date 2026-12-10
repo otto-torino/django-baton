@@ -25,6 +25,35 @@ class TestBatonMenu(PlaywrightTestCase):
         for item in page.locator("#baton-menu .b-nav-list > li > a, #baton-menu .b-nav-list > li > details > summary").all():
             expect(item.locator(".b-nav-icon svg")).to_have_count(1)
 
+    def test_the_icon_of_a_title_stands_for_its_voices(self):
+        page = self.page
+        news = self.section("News")
+        # the title has an icon of its own: its voices show none
+        expect(news.locator("summary .b-nav-icon")).to_be_visible()
+        expect(news.get_by_role("link", name="Articles").locator(".b-nav-icon")).to_be_hidden()
+        # in the rail its flyout shows them
+        page.locator("[data-baton-sidebar-toggle]").click()
+        news.locator("summary").click()
+        expect(news.get_by_role("link", name="Articles").locator(".b-nav-icon")).to_be_visible()
+
+    @override_settings(BATON=APP_MENU)
+    def test_a_title_without_icon(self):
+        page = self.page
+        page.goto(self.url("/en/admin/"))
+        self.wait_baton_ready()
+        system = self.section("System")
+        auth = page.locator("details.baton-menu-branch", has=page.locator("summary", has_text="Authentication"))
+        # no icon of its own: its voices keep theirs, the children of a voice none
+        expect(system.locator(":scope details.baton-menu-group > summary .b-nav-icon")).to_be_hidden()
+        expect(auth.locator(":scope > summary .b-nav-icon")).to_be_visible()
+        if not auth.evaluate("details => details.open"):
+            auth.locator(":scope > summary").click()
+        expect(auth.locator("a", has_text="Groups")).to_be_visible()
+        expect(auth.locator("a", has_text="Groups").locator(".b-nav-icon")).to_be_hidden()
+        # in the rail the title is a folder
+        page.locator("[data-baton-sidebar-toggle]").click()
+        expect(system.locator(":scope details.baton-menu-group > summary .b-nav-icon")).to_be_visible()
+
     @override_settings(BATON=APP_MENU)
     def test_an_app_opens_its_models(self):
         page = self.page

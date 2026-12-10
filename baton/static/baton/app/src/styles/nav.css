@@ -152,6 +152,23 @@
     @apply min-w-0 flex-1 truncate;
   }
 
+  /*
+   * the icons in the sidebar: a title with an icon of its own (.has-icon)
+   * shows it, and its voices show none; a voice with children shows its own,
+   * its children none. A title without one shows it in the rail only.
+   */
+  .baton-sidebar .baton-menu-group:not(.has-icon) > summary .b-nav-icon,
+  .baton-sidebar .baton-menu-group.has-icon > .b-nav-list .b-nav-icon,
+  .baton-sidebar .b-nav-children .b-nav-icon {
+    display: none;
+  }
+
+  /* with no icon before them, the children of a voice are indented less */
+  .baton-sidebar .baton-menu-group.has-icon .b-nav-children > .baton-menu-voice > .b-nav-item,
+  .baton-sidebar .baton-menu-group.has-icon .b-nav-children > .baton-menu-voice > details > .b-nav-item {
+    @apply ps-5;
+  }
+
   .b-nav-chevron {
     @apply shrink-0 text-fg-muted transition-transform duration-150;
   }
@@ -288,6 +305,18 @@
     :root[data-sidebar='collapsed'] .baton-rail-item + .b-nav-children > .baton-menu-voice > .b-nav-item,
     :root[data-sidebar='collapsed'] .baton-rail-item + .b-nav-children > .baton-menu-voice > details > .b-nav-item {
       @apply ps-2;
+    }
+
+    /* in a flyout the voice shows its icon: its children under its label */
+    :root[data-sidebar='collapsed'] .baton-sidebar .baton-menu-group.has-icon .b-nav-children > .baton-menu-voice > .b-nav-item,
+    :root[data-sidebar='collapsed'] .baton-sidebar .baton-menu-group.has-icon .b-nav-children > .baton-menu-voice > details > .b-nav-item {
+      @apply ps-9;
+    }
+
+    /* the rail and its flyouts: every icon */
+    :root[data-sidebar='collapsed'] .baton-sidebar .baton-menu-group > summary.baton-rail-item .b-nav-icon,
+    :root[data-sidebar='collapsed'] .baton-sidebar .baton-rail-item + ul .b-nav-icon {
+      display: grid;
     }
 
     :root[data-sidebar='collapsed'] .b-nav-flyout-title {

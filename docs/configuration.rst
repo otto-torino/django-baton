@@ -181,6 +181,7 @@ Without ``MENU``, the sidebar lists the apps and their models. ``MENU`` makes it
 - The menu is built by the server (``baton.menu.MenuBuilder``), only with what the user may see, and marks the current voice.
 - Every titled section opens and closes, and the browser remembers it; the section of the current page is open. ``MENU_SECTIONS_ALWAYS_OPEN`` keeps them open.
 - On wide screens the sidebar collapses to a rail of icons (the button at its bottom): a titled section is the icon of its title (``icon``, else a folder), and its voices open in a panel beside it; so do the pinned and recent pages. The voices before the first title keep an icon each, and those with children open in a panel too.
+- In the expanded sidebar a title with an ``icon`` shows it and its voices show none; a title without one shows none and its voices keep theirs. The children of a voice show no icon there.
 
 Search Field
 ------------

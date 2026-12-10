@@ -6,7 +6,7 @@ The notes of each release of django-baton, from 5.14.0. The notes of the release
 
 ### What is new
 
-- In the collapsed sidebar (the rail of icons) a titled section of the menu is one icon, the one of its title (`icon` in `MENU`, else a folder), and its voices open in a panel beside it, as the pinned and recent pages do: the rail no longer lists every voice of every section. The titles show their icons in the expanded sidebar too.
+- In the collapsed sidebar (the rail of icons) a titled section of the menu is one icon, the one of its title (`icon` in `MENU`, else a folder), and its voices open in a panel beside it, as the pinned and recent pages do: the rail no longer lists every voice of every section. In the expanded sidebar a title with an icon of its own shows it, and its voices show none; a title without one shows none, and its voices keep theirs.
 
 ### Fixes
 
