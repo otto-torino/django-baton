@@ -1,5 +1,5 @@
-"""The theme of the admin: a few values (colors, radius, density, font) and some
-extra CSS, from BATON['THEME'] and from the active BatonTheme.
+"""The theme of the admin: a few values (colors, radius, density, font, text
+size) and some extra CSS, from BATON['THEME'] and from the active BatonTheme.
 
 The values become CSS variables in a <style> of admin/base.html; the shades of
 the colors (hover, subtle backgrounds, the text of links in the dark theme) are
@@ -16,12 +16,17 @@ from django.utils.translation import gettext_lazy as _
 from .config import get_config
 
 # the *_dark: the colors of the dark theme (empty: derived from the light ones)
-KEYS = ("primary", "accent", "primary_dark", "accent_dark", "sidebar", "sidebar_dark", "radius", "density", "font", "css")
+KEYS = (
+    "primary", "accent", "primary_dark", "accent_dark", "sidebar", "sidebar_dark", "surface", "surface_dark",
+    "radius", "density", "font", "font_size", "css",
+)
 # the colors with a version for the dark theme
-COLORS = ("primary", "accent", "sidebar")
+COLORS = ("primary", "accent", "sidebar", "surface")
 
 RADIUS = {"none": "0", "small": "0.25rem", "medium": "0.375rem", "large": "0.75rem"}
 DENSITY = ("comfortable", "compact")
+# the size of the text, of the root: everything in rem follows (spacing, fields)
+FONT_SIZE = {"small": "93.75%", "medium": "100%", "large": "106.25%", "x-large": "112.5%"}
 
 # a CSS color: a hex, a name, or a function of numbers (rgb, hsl, oklch…);
 # nothing that could end the declaration or the <style>
@@ -58,6 +63,8 @@ def clean(values: dict[str, Any]) -> dict[str, str]:
         theme["radius"] = ""
     if theme["density"] not in DENSITY:
         theme["density"] = ""
+    if theme["font_size"] not in FONT_SIZE:
+        theme["font_size"] = ""
     return theme
 
 
@@ -94,7 +101,7 @@ def theme_extra_css(theme: dict[str, str]) -> str:
 
 
 def theme_variables_css(theme: dict[str, str]) -> str:
-    """The variables of a theme (its colors, radius, font), as CSS."""
+    """The variables of a theme (its colors, radius, font, text size), as CSS."""
     variables = []
     if theme["primary"]:
         variables.append(f"--baton-theme-primary: {theme['primary']};")
@@ -105,10 +112,17 @@ def theme_variables_css(theme: dict[str, str]) -> str:
         variables.append(f"--baton-theme-sidebar: {theme['sidebar']};")
     if theme["sidebar_dark"]:
         variables.append(f"--baton-theme-sidebar-dark: {theme['sidebar_dark']};")
+    # the boxes: the same, theme.css darkens the light one for the dark theme
+    if theme["surface"]:
+        variables.append(f"--baton-theme-surface: {theme['surface']};")
+    if theme["surface_dark"]:
+        variables.append(f"--baton-theme-surface-dark: {theme['surface_dark']};")
     if theme["radius"]:
         variables.append(f"--baton-radius: {RADIUS[theme['radius']]};")
     if theme["font"]:
         variables.append(f"--baton-font-sans: {theme['font']};")
+    if theme["font_size"]:
+        variables.append(f"--baton-font-size: {FONT_SIZE[theme['font_size']]};")
     css = f":root {{ {' '.join(variables)} }}\n" if variables else ""
     # the colors of the dark theme, when given: theme.css derives their shades the same way
     dark = [f"--baton-theme-{color}: {theme[f'{color}_dark']};" for color in ("primary", "accent") if theme[f"{color}_dark"]]

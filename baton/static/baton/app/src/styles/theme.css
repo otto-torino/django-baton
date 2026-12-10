@@ -206,6 +206,23 @@
   --baton-sidebar-bg: var(--baton-theme-sidebar-dark, oklch(from var(--baton-theme-sidebar) min(l, 0.3) min(c, 0.08) h));
 }
 
+/*
+ * The color of the boxes (--baton-theme-surface): fieldsets, lists, cards;
+ * their headers (--baton-muted) a step darker, a step lighter in the dark
+ * theme, as Baton's. In the dark theme its own (--baton-theme-surface-dark) or
+ * else the same one darkened to the lightness of Baton's dark boxes, with
+ * little of its color. :where(), as for the sidebar.
+ */
+:root:where([data-baton-surface]) {
+  --baton-surface: var(--baton-theme-surface);
+  --baton-muted: oklch(from var(--baton-surface) calc(l - 0.023) c h);
+}
+
+:root:where([data-baton-surface])[data-theme='dark'] {
+  --baton-surface: var(--baton-theme-surface-dark, oklch(from var(--baton-theme-surface) 0.27 min(c, 0.03) h));
+  --baton-muted: oklch(from var(--baton-surface) calc(l + 0.02) c h);
+}
+
 /* Tailwind utilities (bg-surface, text-fg-muted, border-line, rounded-md…) */
 @theme inline {
   --color-canvas: var(--baton-canvas);

@@ -36,7 +36,7 @@ Django Baton replaces the look and the feel of the Django admin, keeping its URL
 * **Pinned and recent pages** at the top of the sidebar.
 * **History** of every action of the admin, for the superusers, with filters by user and model.
 * **Modern lists and forms**: filters in a drawer with removable chips, a bar for the bulk actions, a save bar that knows about unsaved changes, tabs with icons, the translations of a field side by side, segmented controls for yes / no fields and groups of radios.
-* **Themes of your colors**: `BatonTheme` and `BATON['THEME']` set the primary and accent colors (for light and dark), the radius, the density and the font, with a live preview.
+* **Themes of your colors**: `BatonTheme` and `BATON['THEME']` set the primary and accent colors, the sidebar and the boxes (for light and dark), the radius, the density, the font and the size of the text, with a live preview.
 * **Accessible**: AA contrast in both themes, keyboard navigation, ARIA on tabs, menus and dialogs, right-to-left languages.
 * **Content Security Policy** ready: no inline styles or scripts without a nonce.
 * Translations in Italian, Spanish and Persian.
@@ -286,18 +286,20 @@ Baton has a light and a dark theme; the user picks light, dark or the one of the
 | Primary color (and its dark version) | The main buttons (Save, Add). |
 | Accent color (and its dark version) | Links, focus, selection, the current voice. |
 | Sidebar color (and its dark version) | The background of the sidebar; its text, borders, hover and current voice follow. |
+| Surface color (and its dark version) | The background of the boxes (fieldsets, lists, cards); their headers follow. |
 | Corner radius | `none`, `small`, `medium` (the default) or `large`. |
 | Density | `comfortable` or `compact` (lower fields, buttons and rows). |
 | Font | A font family list (the project loads the font). |
+| Text size | `small`, `medium` (the default), `large` or `x-large`: the whole admin grows or shrinks with it (15, 16, 17 or 18px with the browser's default). |
 | Extra CSS | Anything else, with the `--baton-*` variables below. |
 
-Baton derives the shades of the colors (hover, subtle backgrounds, lighter links on a dark background), so one color works in both themes; the dark versions, when given, replace them in the dark theme. The sidebar takes light text on a dark color and dark text on a light one; without its dark version, the dark theme has the same color darkened.
+Baton derives the shades of the colors (hover, subtle backgrounds, lighter links on a dark background), so one color works in both themes; the dark versions, when given, replace them in the dark theme. The sidebar takes light text on a dark color and dark text on a light one; without its dark version, the dark theme has the same color darkened. So do the boxes: give them a light color, their headers follow it a step darker (a step lighter in the dark theme).
 
 **In the admin:** *Baton → Admin themes* (`BatonTheme`). The active one applies to every page. Its change form shows the whole page in the theme being edited, and previews every value, the extra CSS too, while it changes.
 
 ![A theme being edited, light and dark](docs/screenshots/theme.png)
 
-**In the settings:** `BATON["THEME"]`, with the keys `PRIMARY`, `ACCENT`, `PRIMARY_DARK`, `ACCENT_DARK`, `SIDEBAR`, `SIDEBAR_DARK`, `RADIUS`, `DENSITY`, `FONT` and `CSS`. An active `BatonTheme` replaces each value it has. Invalid colors and fonts are ignored.
+**In the settings:** `BATON["THEME"]`, with the keys `PRIMARY`, `ACCENT`, `PRIMARY_DARK`, `ACCENT_DARK`, `SIDEBAR`, `SIDEBAR_DARK`, `SURFACE`, `SURFACE_DARK`, `RADIUS`, `DENSITY`, `FONT`, `FONT_SIZE` and `CSS`. An active `BatonTheme` replaces each value it has. Invalid colors and fonts are ignored.
 
 ```python
 "THEME": {
@@ -322,7 +324,7 @@ Baton derives the shades of the colors (hover, subtle backgrounds, lighter links
 | `--baton-hover`, `--baton-selected`, `--baton-counter-bg` | hover, selection, counters |
 | `--baton-sidebar-bg`, `--baton-sidebar-fg`, `--baton-sidebar-fg-muted`, `--baton-sidebar-border`, `--baton-sidebar-hover`, `--baton-sidebar-active-bg`, `--baton-sidebar-active-fg`, `--baton-sidebar-overlay` | the sidebar: its own colors, which replace the ones of the page inside it (the sidebar color of the theme sets them all) |
 | `--baton-success`, `--baton-warning`, `--baton-danger`, `--baton-info` | status colors |
-| `--baton-radius`, `--baton-font-sans`, `--baton-font-mono` | the radius scale, the fonts |
+| `--baton-radius`, `--baton-font-sans`, `--baton-font-mono`, `--baton-font-size` | the radius scale, the fonts, the size of the text (of the root: everything in rem follows) |
 
 The full list, with Baton's values, is in [`theme.css`](baton/static/baton/app/src/styles/theme.css).
 

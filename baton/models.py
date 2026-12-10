@@ -24,6 +24,12 @@ class BatonTheme(models.Model):
         ("comfortable", _("comfortable")),
         ("compact", _("compact")),
     ]
+    FONT_SIZE_CHOICES = [
+        ("small", _("small")),
+        ("medium", _("medium")),
+        ("large", _("large")),
+        ("x-large", _("extra large")),
+    ]
 
     id = models.AutoField(primary_key=True, verbose_name=_("id"))
     name = models.CharField(_("name"), max_length=255)
@@ -51,6 +57,14 @@ class BatonTheme(models.Model):
         _("sidebar color (dark)"), max_length=64, blank=True, validators=[validate_color],
         help_text=_("The sidebar in the dark theme; empty for the one above, darkened."),
     )
+    surface = models.CharField(
+        _("surface color"), max_length=64, blank=True, validators=[validate_color],
+        help_text=_("The background of the boxes (fieldsets, lists, cards); their headers follow. A light CSS color, e.g. #fbf8f1."),
+    )
+    surface_dark = models.CharField(
+        _("surface color (dark)"), max_length=64, blank=True, validators=[validate_color],
+        help_text=_("The boxes in the dark theme; empty for the one above, darkened."),
+    )
     radius = models.CharField(
         _("corner radius"), max_length=16, blank=True, choices=RADIUS_CHOICES,
         help_text=_("Of buttons, fields and cards; empty for the default (medium)."),
@@ -62,6 +76,10 @@ class BatonTheme(models.Model):
     font = models.CharField(
         _("font"), max_length=255, blank=True, validators=[validate_font],
         help_text=_("A list of font families, e.g. Inter, sans-serif; the project loads the font."),
+    )
+    font_size = models.CharField(
+        _("text size"), max_length=16, blank=True, choices=FONT_SIZE_CHOICES,
+        help_text=_("Of the whole admin, which grows or shrinks with it; empty for the default (medium)."),
     )
     css = models.TextField(
         _("extra CSS"), blank=True,
@@ -79,7 +97,7 @@ class BatonTheme(models.Model):
         # a color of the dark theme needs its light one: the light theme would have none
         errors = {
             f"{color}_dark": _("Give the color of the light theme too.")
-            for color in ("primary", "accent", "sidebar")
+            for color in ("primary", "accent", "sidebar", "surface")
             if getattr(self, f"{color}_dark") and not getattr(self, color)
         }
         if errors:

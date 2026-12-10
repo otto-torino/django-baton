@@ -15,16 +15,20 @@ Baton has a light and a dark theme; the user picks light, dark or the one of the
      - Links, focus, selection, the current voice.
    * - Sidebar color (and its dark version)
      - The background of the sidebar; its text, borders, hover and current voice follow.
+   * - Surface color (and its dark version)
+     - The background of the boxes (fieldsets, lists, cards); their headers follow.
    * - Corner radius
      - ``none``, ``small``, ``medium`` (the default) or ``large``.
    * - Density
      - ``comfortable`` or ``compact`` (lower fields, buttons and rows).
    * - Font
      - A font family list (the project loads the font).
+   * - Text size
+     - ``small``, ``medium`` (the default), ``large`` or ``x-large``: the whole admin grows or shrinks with it (15, 16, 17 or 18px with the browser's default).
    * - Extra CSS
      - Anything else, with the ``--baton-*`` variables below.
 
-Baton derives the shades of the colors (hover, subtle backgrounds, lighter links on a dark background), so one color works in both themes; the dark versions, when given, replace them in the dark theme. The sidebar takes light text on a dark color and dark text on a light one; without its dark version, the dark theme has the same color darkened.
+Baton derives the shades of the colors (hover, subtle backgrounds, lighter links on a dark background), so one color works in both themes; the dark versions, when given, replace them in the dark theme. The sidebar takes light text on a dark color and dark text on a light one; without its dark version, the dark theme has the same color darkened. So do the boxes: give them a light color, their headers follow it a step darker (a step lighter in the dark theme).
 
 In the admin
 ------------
@@ -37,7 +41,7 @@ In the admin
 In the settings
 ---------------
 
-``BATON["THEME"]``, with the keys ``PRIMARY``, ``ACCENT``, ``PRIMARY_DARK``, ``ACCENT_DARK``, ``SIDEBAR``, ``SIDEBAR_DARK``, ``RADIUS``, ``DENSITY``, ``FONT`` and ``CSS``. An active ``BatonTheme`` replaces each value it has. Invalid colors and fonts are ignored.
+``BATON["THEME"]``, with the keys ``PRIMARY``, ``ACCENT``, ``PRIMARY_DARK``, ``ACCENT_DARK``, ``SIDEBAR``, ``SIDEBAR_DARK``, ``SURFACE``, ``SURFACE_DARK``, ``RADIUS``, ``DENSITY``, ``FONT``, ``FONT_SIZE`` and ``CSS``. An active ``BatonTheme`` replaces each value it has. Invalid colors and fonts are ignored.
 
 .. code-block:: python
 
@@ -78,8 +82,8 @@ The extra CSS (or a stylesheet of the project) redefines these variables, under 
      - the sidebar: its own colors, which replace the ones of the page inside it (the sidebar color of the theme sets them all)
    * - ``--baton-success``, ``--baton-warning``, ``--baton-danger``, ``--baton-info``
      - status colors
-   * - ``--baton-radius``, ``--baton-font-sans``, ``--baton-font-mono``
-     - the radius scale, the fonts
+   * - ``--baton-radius``, ``--baton-font-sans``, ``--baton-font-mono``, ``--baton-font-size``
+     - the radius scale, the fonts, the size of the text (of the root: everything in rem follows)
 
 The full list, with Baton's values, is in `theme.css <https://github.com/otto-torino/django-baton/blob/master/baton/static/baton/app/src/styles/theme.css>`_.
 

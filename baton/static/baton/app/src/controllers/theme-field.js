@@ -2,16 +2,21 @@
  * The fields of a BatonTheme: the page previews their values while they change,
  * through the same variables and attributes as baton/theme.html (set with the
  * CSSOM, which a Content Security Policy allows). In the dark theme the colors
- * are the dark ones when given, else the light ones (the sidebar: theme.css
- * darkens it, as on the other pages). The color fields get a picker beside them.
+ * are the dark ones when given, else the light ones (the sidebar and the
+ * surface: theme.css darkens them, as on the other pages). The color fields get
+ * a picker beside them.
  */
 import { controller } from '../core/controllers'
 
 // as RADIUS in baton/theme.py
 const RADIUS = { none: '0', small: '0.25rem', medium: '0.375rem', large: '0.75rem' }
+// as FONT_SIZE in baton/theme.py
+const FONT_SIZE = { small: '93.75%', medium: '100%', large: '106.25%', 'x-large': '112.5%' }
 const HEX6 = /^#[0-9a-f]{6}$/i
 const COLORS = ['primary', 'accent']
-const COLOR_FIELDS = /^(primary|accent|sidebar)(_dark)?$/
+const COLOR_FIELDS = /^(primary|accent|sidebar|surface)(_dark)?$/
+// the colors whose dark version theme.css derives: both given as variables
+const PAIRED = ['sidebar', 'surface']
 
 const root = document.documentElement
 // the values of the fields of the form, by name
@@ -29,26 +34,26 @@ function previewColors () {
     if (valid) root.setAttribute(`data-baton-${name}`, '')
     else if (!light) root.removeAttribute(`data-baton-${name}`)
   }
-  previewSidebar()
+  PAIRED.forEach(previewPaired)
 }
 
 // as on the page: both colors as variables, theme.css picks the one of the theme
-function previewSidebar () {
-  const light = values.sidebar || ''
-  const dark = values.sidebar_dark || ''
+function previewPaired (name) {
+  const light = values[name] || ''
+  const dark = values[`${name}_dark`] || ''
   if (!light) {
-    root.removeAttribute('data-baton-sidebar')
-    root.style.removeProperty('--baton-theme-sidebar')
-    root.style.removeProperty('--baton-theme-sidebar-dark')
+    root.removeAttribute(`data-baton-${name}`)
+    root.style.removeProperty(`--baton-theme-${name}`)
+    root.style.removeProperty(`--baton-theme-${name}-dark`)
     return
   }
   // an invalid value while typing: the last valid one stays
   if (CSS.supports('color', light)) {
-    root.style.setProperty('--baton-theme-sidebar', light)
-    root.setAttribute('data-baton-sidebar', '')
+    root.style.setProperty(`--baton-theme-${name}`, light)
+    root.setAttribute(`data-baton-${name}`, '')
   }
-  if (!dark) root.style.removeProperty('--baton-theme-sidebar-dark')
-  else if (CSS.supports('color', dark)) root.style.setProperty('--baton-theme-sidebar-dark', dark)
+  if (!dark) root.style.removeProperty(`--baton-theme-${name}-dark`)
+  else if (CSS.supports('color', dark)) root.style.setProperty(`--baton-theme-${name}-dark`, dark)
 }
 
 function preview (name, value) {
@@ -63,6 +68,9 @@ function preview (name, value) {
   } else if (name === 'font') {
     if (value) style.setProperty('--baton-font-sans', value)
     else style.removeProperty('--baton-font-sans')
+  } else if (name === 'font_size') {
+    if (FONT_SIZE[value]) style.setProperty('--baton-font-size', FONT_SIZE[value])
+    else style.removeProperty('--baton-font-size')
   } else if (name === 'css') {
     // the extra CSS, in its <style> of the page (baton/theme.html, with its nonce)
     const extra = document.getElementById('baton-theme-extra')

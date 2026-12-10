@@ -21,7 +21,10 @@ class TestBatonTheme(TestCase):
 
     def test_invalid_values_are_dropped(self):
         theme = clean({"primary": "red;}", "accent": "#0969da", "radius": "huge", "density": "compact", "font": "Inter; x{"})
-        self.assertEqual(theme, {"primary": "", "accent": "#0969da", "primary_dark": "", "accent_dark": "", "sidebar": "", "sidebar_dark": "", "radius": "", "density": "compact", "font": "", "css": ""})
+        self.assertEqual(theme, {
+            "primary": "", "accent": "#0969da", "primary_dark": "", "accent_dark": "", "sidebar": "", "sidebar_dark": "",
+            "surface": "", "surface_dark": "", "radius": "", "density": "compact", "font": "", "font_size": "", "css": "",
+        })
 
     def test_the_style_of_a_theme(self):
         css = theme_css(clean({"accent": "#8250df", "radius": "large", "font": "Inter, sans-serif", "css": "a { color: red } </style>"}))
@@ -102,6 +105,29 @@ class TestBatonTheme(TestCase):
         self.assertEqual(clean({"sidebar": "red;}"})["sidebar"], "")
         with self.assertRaises(ValidationError):
             BatonTheme(name="Dark only", sidebar_dark="#082a34").full_clean()
+
+    def test_the_color_of_the_boxes(self):
+        css = theme_css(clean({"surface": "#fbf8f1"}))
+        self.assertIn("--baton-theme-surface: #fbf8f1;", css)
+        self.assertNotIn("--baton-theme-surface-dark", css)
+        css = theme_css(clean({"surface": "#fbf8f1", "surface_dark": "#1c1917"}))
+        self.assertIn("--baton-theme-surface-dark: #1c1917;", css)
+        self.assertEqual(clean({"surface_dark": "#1c1917"})["surface_dark"], "")
+        self.assertEqual(clean({"surface": "red;}"})["surface"], "")
+        with self.assertRaises(ValidationError):
+            BatonTheme(name="Dark only", surface_dark="#1c1917").full_clean()
+
+    def test_the_text_size(self):
+        self.assertIn("--baton-font-size: 106.25%;", theme_css(clean({"font_size": "large"})))
+        self.assertEqual(clean({"font_size": "huge"})["font_size"], "")
+        self.assertEqual(theme_css(clean({})), "")
+
+    @override_settings(BATON={**settings.BATON, "THEME": {"SURFACE": "#fbf8f1", "FONT_SIZE": "small"}})
+    def test_the_page_carries_the_boxes_and_the_text_size(self):
+        response = self.client.get("/admin/", follow=True)
+        self.assertContains(response, " data-baton-surface")
+        self.assertContains(response, "--baton-theme-surface: #fbf8f1;")
+        self.assertContains(response, "--baton-font-size: 93.75%;")
 
     @override_settings(BATON={**settings.BATON, "THEME": {"SIDEBAR": "#0b3a46"}})
     def test_the_page_carries_the_color_of_the_sidebar(self):

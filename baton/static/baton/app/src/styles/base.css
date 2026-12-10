@@ -1,5 +1,7 @@
 @layer base {
   html {
+    /* the text size of a theme (baton/theme.py): everything in rem follows */
+    font-size: var(--baton-font-size, 100%);
     font-family: var(--baton-font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

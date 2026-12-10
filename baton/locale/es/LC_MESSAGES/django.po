@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-baton\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 14:11+0100\n"
+"POT-Creation-Date: 2026-12-10 15:01+0100\n"
 "PO-Revision-Date: 2026-11-30 12:00+0100\n"
 "Last-Translator: \n"
 "Language-Team: es\n"
@@ -31,11 +31,11 @@ msgstr "Mientras tanto la lista ha cambiado: recarga la página."
 msgid "The order has been saved."
 msgstr "El orden se ha guardado."
 
-#: admin.py:406
+#: admin.py:409
 msgid "Look"
 msgstr "Apariencia"
 
-#: admin.py:408
+#: admin.py:414
 msgid ""
 "The page shows the values while you change them. The empty ones keep the "
 "ones of the settings (BATON[\"THEME\"]) or of Baton."
@@ -43,43 +43,43 @@ msgstr ""
 "La página muestra los valores mientras los cambias. Los vacíos mantienen los "
 "de los settings (BATON[\"THEME\"]) o los de Baton."
 
-#: admin.py:410
+#: admin.py:416
 msgid "Extra CSS"
 msgstr "CSS adicional"
 
-#: admin.py:428
+#: admin.py:434
 msgid "App"
 msgstr "Aplicación"
 
-#: admin.py:455 admin.py:516
+#: admin.py:461 admin.py:522
 msgid "Model"
 msgstr "Modelo"
 
-#: admin.py:479 admin.py:511
+#: admin.py:485 admin.py:517
 msgid "Action"
 msgstr "Acción"
 
-#: admin.py:480
+#: admin.py:486
 msgid "User"
 msgstr "Usuario"
 
-#: admin.py:483
+#: admin.py:489
 msgid "Date/time"
 msgstr "Fecha/hora"
 
-#: admin.py:489 models.py:105
+#: admin.py:495 models.py:123
 msgid "action"
 msgstr "acción"
 
-#: admin.py:489
+#: admin.py:495
 msgid "actions"
 msgstr "acciones"
 
-#: admin.py:520
+#: admin.py:526
 msgid "Object"
 msgstr "Objeto"
 
-#: admin.py:525
+#: admin.py:531
 msgid "Details"
 msgstr "Detalles"
 
@@ -146,7 +146,7 @@ msgstr ""
 msgid "Site administration"
 msgstr "Sitio administrativo"
 
-#: dashboard.py:116 palette.py:85 templates/admin/change_form.html:17
+#: dashboard.py:159 palette.py:85 templates/admin/change_form.html:17
 #: templates/admin/change_list_object_tools.html:12
 #, python-format
 msgid "Add %(name)s"
@@ -576,15 +576,15 @@ msgstr "Agregar %(verbose_name)s adicional"
 msgid "none"
 msgstr "ninguno"
 
-#: models.py:19
+#: models.py:19 models.py:28
 msgid "small"
 msgstr "pequeño"
 
-#: models.py:20
+#: models.py:20 models.py:29
 msgid "medium"
 msgstr "mediano"
 
-#: models.py:21
+#: models.py:21 models.py:30
 msgid "large"
 msgstr "grande"
 
@@ -596,52 +596,56 @@ msgstr "cómoda"
 msgid "compact"
 msgstr "compacta"
 
-#: models.py:28
+#: models.py:31
+msgid "extra large"
+msgstr "muy grande"
+
+#: models.py:34
 msgid "id"
 msgstr "id"
 
-#: models.py:29
+#: models.py:35
 msgid "name"
 msgstr "nombre"
 
-#: models.py:31
+#: models.py:37
 msgid "primary color"
 msgstr "color primario"
 
-#: models.py:32
+#: models.py:38
 msgid "The main buttons (Save, Add). A CSS color, e.g. #1f883d."
 msgstr ""
 "Los botones principales (Guardar, Añadir). Un color CSS, por ejemplo #1f883d."
 
-#: models.py:35
+#: models.py:41
 msgid "accent color"
 msgstr "color de acento"
 
-#: models.py:36
+#: models.py:42
 msgid "Links, focus and selection. A CSS color, e.g. #0969da."
 msgstr "Enlaces, foco y selección. Un color CSS, por ejemplo #0969da."
 
-#: models.py:39
+#: models.py:45
 msgid "primary color (dark)"
 msgstr "color primario (oscuro)"
 
-#: models.py:40
+#: models.py:46
 msgid "The primary color in the dark theme; empty for the one above."
 msgstr "El color primario en el tema oscuro; vacío para usar el de arriba."
 
-#: models.py:43
+#: models.py:49
 msgid "accent color (dark)"
 msgstr "color de acento (oscuro)"
 
-#: models.py:44
+#: models.py:50
 msgid "The accent color in the dark theme; empty for the one above."
 msgstr "El color de acento en el tema oscuro; vacío para usar el de arriba."
 
-#: models.py:47
+#: models.py:53
 msgid "sidebar color"
 msgstr "color de la barra lateral"
 
-#: models.py:48
+#: models.py:54
 msgid ""
 "The background of the sidebar; its text, borders and hover follow. A CSS "
 "color, e.g. #0b3a46."
@@ -649,50 +653,82 @@ msgstr ""
 "El fondo de la barra lateral; el texto, los bordes y el hover se adaptan. Un "
 "color CSS, p. ej. #0b3a46."
 
-#: models.py:51
+#: models.py:57
 msgid "sidebar color (dark)"
 msgstr "color de la barra lateral (oscuro)"
 
-#: models.py:52
+#: models.py:58
 msgid "The sidebar in the dark theme; empty for the one above, darkened."
 msgstr ""
 "La barra lateral en el tema oscuro; vacío para el de arriba, oscurecido."
 
-#: models.py:55
+#: models.py:61
+msgid "surface color"
+msgstr "color de las superficies"
+
+#: models.py:62
+msgid ""
+"The background of the boxes (fieldsets, lists, cards); their headers follow. "
+"A light CSS color, e.g. #fbf8f1."
+msgstr ""
+"El fondo de los recuadros (fieldsets, listas, tarjetas); sus encabezados se "
+"adaptan. Un color CSS claro, p. ej. #fbf8f1."
+
+#: models.py:65
+msgid "surface color (dark)"
+msgstr "color de las superficies (oscuro)"
+
+#: models.py:66
+msgid "The boxes in the dark theme; empty for the one above, darkened."
+msgstr "Los recuadros en el tema oscuro; vacío para el de arriba, oscurecido."
+
+#: models.py:69
 msgid "corner radius"
 msgstr "radio de las esquinas"
 
-#: models.py:56
+#: models.py:70
 msgid "Of buttons, fields and cards; empty for the default (medium)."
 msgstr ""
 "De botones, campos y tarjetas; vacío para el valor predeterminado (mediano)."
 
-#: models.py:59
+#: models.py:73
 msgid "density"
 msgstr "densidad"
 
-#: models.py:60
+#: models.py:74
 msgid "Compact lowers the fields, the buttons and the rows of the lists."
 msgstr ""
 "Compacta reduce la altura de los campos, los botones y las filas de las "
 "listas."
 
-#: models.py:63
+#: models.py:77
 msgid "font"
 msgstr "fuente"
 
-#: models.py:64
+#: models.py:78
 msgid ""
 "A list of font families, e.g. Inter, sans-serif; the project loads the font."
 msgstr ""
 "Una lista de familias tipográficas, por ejemplo Inter, sans-serif; el "
 "proyecto carga la fuente."
 
-#: models.py:67
+#: models.py:81
+msgid "text size"
+msgstr "tamaño del texto"
+
+#: models.py:82
+msgid ""
+"Of the whole admin, which grows or shrinks with it; empty for the default "
+"(medium)."
+msgstr ""
+"De todo el admin, que crece o se reduce con él; vacío para el valor "
+"predeterminado (mediano)."
+
+#: models.py:85
 msgid "extra CSS"
 msgstr "CSS adicional"
 
-#: models.py:69
+#: models.py:87
 msgid ""
 "Added after the values above, for the rest: other --baton-* variables, also "
 "only in the dark theme (:root[data-theme='dark'])."
@@ -701,23 +737,23 @@ msgstr ""
 "variables --baton-*, también solo en el tema oscuro (:root[data-"
 "theme='dark'])."
 
-#: models.py:73
+#: models.py:91
 msgid "active"
 msgstr "activo"
 
-#: models.py:81
+#: models.py:99
 msgid "Give the color of the light theme too."
 msgstr "Indica también el color del tema claro."
 
-#: models.py:95
+#: models.py:113
 msgid "admin theme"
 msgstr "tema del admin"
 
-#: models.py:96
+#: models.py:114
 msgid "admin themes"
 msgstr "temas del admin"
 
-#: models.py:106 templates/admin/app_index.html:19
+#: models.py:124 templates/admin/app_index.html:19
 #: templates/admin/change_list_object_tools.html:6
 msgid "history"
 msgstr "historial"
@@ -1329,7 +1365,7 @@ msgstr "Desarrollado por %(powered_by)s"
 msgid "Main menu"
 msgstr "Menú principal"
 
-#: templates/baton/menu.html:24
+#: templates/baton/menu.html:26
 msgid "Nothing to show here."
 msgstr "No hay nada que mostrar aquí."
 
@@ -1387,11 +1423,11 @@ msgstr "Las estadísticas de Baton IA no están disponibles."
 msgid "The %(name)s “%(obj)s” was deleted successfully."
 msgstr "El%(name)s “%(obj)s” fue eliminado con éxito."
 
-#: theme.py:35
+#: theme.py:40
 msgid "Enter a CSS color, e.g. #0969da or rgb(9 105 218)."
 msgstr "Introduce un color CSS, por ejemplo #0969da o rgb(9 105 218)."
 
-#: theme.py:40
+#: theme.py:45
 msgid "Enter a list of font families, e.g. Inter, sans-serif."
 msgstr ""
 "Introduce una lista de familias tipográficas, por ejemplo Inter, sans-serif."

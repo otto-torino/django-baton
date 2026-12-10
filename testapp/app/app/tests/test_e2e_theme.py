@@ -234,3 +234,67 @@ class TestBatonThemeSidebar(PlaywrightTestCase):
         page.fill("#id_sidebar", "")
         self.assertEqual(self.colors(page)["bg"], [255, 255, 255])
         context.close()
+
+
+class TestBatonThemeSurfaceAndText(TestBatonThemeSidebar):
+    def tokens(self, page):
+        """The color of the boxes and of their headers, as RGB."""
+        resolve = """(name) => {
+          const probe = document.createElement('div')
+          probe.style.color = `var(${name})`
+          document.body.append(probe)
+          const color = getComputedStyle(probe).color
+          probe.remove()
+          return color
+        }"""
+        return {name: page.evaluate(RGB, page.evaluate(resolve, f"--baton-{name}")) for name in ("surface", "muted")}
+
+    def test_the_color_of_the_boxes(self):
+        BatonTheme.objects.create(name="Paper", surface="#fbf8f1", active=True)
+        context, page = self.open("light")
+        tokens = self.tokens(page)
+        self.assertEqual(tokens["surface"], [251, 248, 241])
+        # their headers a step darker, with the same color
+        self.assertLess(luminance(tokens["muted"]), luminance(tokens["surface"]))
+        self.assertGreater(tokens["muted"][0], tokens["muted"][2])
+        self.assertEqual(self.tokens(page)["surface"], page.evaluate(RGB, page.locator(".b-card, .module").first.evaluate("e => getComputedStyle(e).backgroundColor")))
+        context.close()
+        # the dark theme: the same color darkened, the headers a step lighter
+        context, page = self.open("dark")
+        tokens = self.tokens(page)
+        self.assertLess(luminance(tokens["surface"]), 0.03)
+        self.assertGreater(luminance(tokens["muted"]), luminance(tokens["surface"]))
+        context.close()
+
+    def test_the_boxes_of_the_dark_theme_when_given(self):
+        BatonTheme.objects.create(name="Paper", surface="#fbf8f1", surface_dark="#1c1917", active=True)
+        context, page = self.open("dark")
+        self.assertEqual(self.tokens(page)["surface"], [28, 25, 23])
+        context.close()
+
+    def test_the_text_size(self):
+        BatonTheme.objects.create(name="Large", font_size="large", active=True)
+        context, page = self.open("light")
+        self.assertEqual(page.evaluate("getComputedStyle(document.documentElement).fontSize"), "17px")
+        # everything in rem follows: the header
+        self.assertEqual(page.locator("header").first.bounding_box()["height"], 68)
+        context.close()
+
+    def test_the_form_of_a_theme_previews_the_boxes_and_the_text_size(self):
+        context, page = self.open("light")
+        page.goto(self.url("/admin/baton/batontheme/add/"))
+        page.wait_for_selector("body.baton-ready")
+        page.fill("#id_surface", "#fbf8f1")
+        self.assertEqual(self.tokens(page)["surface"], [251, 248, 241])
+        page.evaluate("document.documentElement.setAttribute('data-theme', 'dark')")
+        self.assertLess(luminance(self.tokens(page)["surface"]), 0.03)
+        page.fill("#id_surface_dark", "#1c1917")
+        self.assertEqual(self.tokens(page)["surface"], [28, 25, 23])
+        page.evaluate("document.documentElement.setAttribute('data-theme', 'light')")
+        page.fill("#id_surface", "")
+        self.assertEqual(self.tokens(page)["surface"], [255, 255, 255])
+        page.select_option("#id_font_size", "small")
+        self.assertEqual(page.evaluate("getComputedStyle(document.documentElement).fontSize"), "15px")
+        page.select_option("#id_font_size", "")
+        self.assertEqual(page.evaluate("getComputedStyle(document.documentElement).fontSize"), "16px")
+        context.close()
