@@ -227,8 +227,9 @@
       @apply w-(--spacing-rail);
     }
 
+    /* the rail scrolls; its flyouts are fixed, so it does not clip them */
     :root[data-sidebar='collapsed'] .baton-sidebar-scroll {
-      @apply overflow-visible px-2;
+      @apply overflow-x-hidden px-2 [scrollbar-width:thin];
     }
 
     :root[data-sidebar='collapsed'] .baton-sidebar-footer {
@@ -267,13 +268,10 @@
       display: none;
     }
 
-    /* the children of a voice: a flyout next to the rail */
-    :root[data-sidebar='collapsed'] .baton-menu-branch {
-      @apply relative;
-    }
-
+    /* the children of a voice: a flyout next to the rail, placed by the
+       sidebar controller (shell.js) next to its voice */
     :root[data-sidebar='collapsed'] .baton-menu-branch > .b-nav-children {
-      @apply b-panel absolute start-[calc(100%+0.75rem)] top-0 z-50 w-56;
+      @apply b-panel fixed start-[calc(var(--baton-flyout-start,var(--spacing-rail))+0.75rem)] top-(--baton-flyout-top,var(--baton-header-h)) z-50 max-h-[calc(100dvh-1rem)] w-56 overflow-y-auto;
     }
 
     :root[data-sidebar='collapsed'] .baton-menu-branch > .b-nav-children .b-nav-label {

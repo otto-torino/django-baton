@@ -86,13 +86,43 @@ controller('sidebar', (sidebar) => {
     Dispatcher.emit('onSidebarToggle', { collapsed: isCollapsed() })
   })
 
+  // a flyout of the rail is fixed (the rail scrolls, and would clip it): next
+  // to its voice, up from the bottom of the window if it would not fit
+  const GAP = 8
+  const place = (details) => {
+    const panel = $(':scope > .b-nav-children', details)
+    const summary = $(':scope > summary', details)
+    if (!panel || !summary) return
+    const beside = (details.parentElement.closest('.b-nav-children') || sidebar).getBoundingClientRect()
+    const rtl = getComputedStyle(sidebar).direction === 'rtl'
+    details.style.setProperty('--baton-flyout-start', `${rtl ? window.innerWidth - beside.left : beside.right}px`)
+    const top = summary.getBoundingClientRect().top
+    const bottom = window.innerHeight - GAP - panel.offsetHeight
+    details.style.setProperty('--baton-flyout-top', `${Math.max(GAP, Math.min(top, bottom))}px`)
+  }
+  const rail = $('.baton-sidebar-scroll', sidebar)
+  // follows its voice; closed when the rail scrolls the voice out of sight
+  const placeOpen = () => {
+    if (!inRail()) return
+    const seen = rail?.getBoundingClientRect()
+    for (const details of branches().filter((branch) => branch.open)) {
+      const voice = $(':scope > summary', details)?.getBoundingClientRect()
+      if (seen && voice && (voice.bottom <= seen.top || voice.top >= seen.bottom)) details.open = false
+      else place(details)
+    }
+  }
+  rail?.addEventListener('scroll', placeOpen, { passive: true })
+  window.addEventListener('scroll', placeOpen, { passive: true })
+  window.addEventListener('resize', placeOpen)
+
   // toggle does not bubble: listened to in the capture phase
   sidebar.addEventListener('toggle', (event) => {
     const details = event.target
     if (!(details instanceof HTMLDetailsElement) || inRail()) {
-      // in the rail, one flyout at a time
+      // in the rail, one flyout at a time (with the ones it is in)
       if (details.classList?.contains('baton-menu-branch') && details.open) {
-        branches().forEach((other) => { if (other !== details) other.open = false })
+        branches().forEach((other) => { if (!other.contains(details)) other.open = false })
+        place(details)
       }
       return
     }

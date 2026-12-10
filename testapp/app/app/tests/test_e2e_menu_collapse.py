@@ -7,6 +7,14 @@ from .utils import PlaywrightTestCase, app_menu
 APP_MENU = app_menu()
 
 
+def long_menu() -> dict:
+    """A menu longer than a short window: many links, then an app voice."""
+    baton = app_menu()
+    links = [{"type": "free", "label": f"Link {n}", "url": f"/admin/?link={n}", "icon": "link-2"} for n in range(1, 16)]
+    system = baton["MENU"][0]
+    return {**baton, "MENU": ({**system, "children": [*links, *system["children"]]},)}
+
+
 class TestBatonMenuCollapse(PlaywrightTestCase):
     viewport = {"width": 1400, "height": 900}
 
@@ -54,6 +62,38 @@ class TestBatonMenuCollapse(PlaywrightTestCase):
         self.assertGreater(groups.bounding_box()["x"], 56)
         page.keyboard.press("Escape")
         expect(groups).to_be_hidden()
+
+    @override_settings(BATON=long_menu())
+    def test_a_long_menu_in_the_rail(self):
+        page = self.page
+        page.set_viewport_size({"width": 1400, "height": 400})
+        page.goto(self.url("/en/admin/"))
+        self.wait_baton_ready()
+        toggle = page.locator("[data-baton-sidebar-toggle]")
+        toggle.click()
+        page.wait_for_function("document.getElementById('baton-sidebar').getBoundingClientRect().width === 56")
+        # the rail scrolls, below it the toggle can still be clicked
+        self.assertTrue(page.evaluate("""() => {
+          const scroll = document.querySelector('.baton-sidebar-scroll')
+          const box = document.querySelector('[data-baton-sidebar-toggle]').getBoundingClientRect()
+          const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
+          return scroll.scrollHeight > scroll.clientHeight && box.bottom <= innerHeight
+            && Boolean(hit?.closest('[data-baton-sidebar-toggle]'))
+        }"""))
+        # the last voice: its flyout is next to it, in the window
+        branch = page.locator("details.baton-menu-branch", has=page.locator("summary", has_text="Authentication"))
+        branch.locator("summary").scroll_into_view_if_needed()
+        branch.locator("summary").click()
+        groups = branch.locator("a", has_text="Groups")
+        expect(groups).to_be_visible()
+        box = groups.bounding_box()
+        self.assertGreater(box["x"], 56)
+        self.assertLessEqual(box["y"] + box["height"], 400)
+        # the rail scrolls its voice out of sight: the flyout closes
+        page.evaluate("document.querySelector('.baton-sidebar-scroll').scrollTop = 0")
+        expect(groups).to_be_hidden()
+        toggle.click()
+        page.wait_for_function("document.getElementById('baton-sidebar').getBoundingClientRect().width === 288")
 
     def test_the_active_voice_in_the_rail(self):
         page = self.page
