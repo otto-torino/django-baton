@@ -132,7 +132,7 @@
     <aside id="baton-sidebar" class="baton-sidebar" aria-label="{% translate 'Sidebar' %}" data-baton-controller="sidebar">
       <div class="baton-sidebar-scroll">
         {# the pages the user pinned and the last ones visited: kept by the browser #}
-        <div id="baton-personal" class="baton-personal" data-baton-controller="personal"></div>
+        <div id="baton-personal" class="baton-personal" data-baton-controller="personal" data-baton-user="{{ user.pk }}"></div>
         {# drawn now, from the browser's storage, before the menu below is painted: the menu does not jump down on load #}
         <script{% if csp_nonce is not None %} nonce="{{ csp_nonce }}"{% endif %}>window.Baton.personal.render()</script>
         {% block baton_menu %}{% baton_menu %}{% endblock %}

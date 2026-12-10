@@ -4,7 +4,8 @@
  * A changelist or a change form describes itself in json_script#baton-page
  * (url, label, detail, icon). Visiting it adds it to the recent pages; its
  * pin button ([data-baton-pin], next to the title) pins it. Both lists live
- * in the browser (localStorage), and the other tabs follow the changes.
+ * in the browser (localStorage), and the other tabs follow the changes. Each
+ * user has their own, also on a browser where several log in.
  */
 import { controller } from '../core/controllers'
 import Dispatcher from '../core/dispatcher'
@@ -13,8 +14,24 @@ import { t } from '../core/i18n'
 import { icon } from '../core/icons'
 import { sectionOpen } from './shell'
 
+// the keys of the lists: by user, with the id on the container (admin/base.html)
 const PINNED = 'baton-pinned'
 const RECENT = 'baton-recent'
+let user = null
+function keyFor (list) {
+  if (user === null) {
+    user = document.getElementById('baton-personal')?.dataset.batonUser || ''
+    // the lists of the betas up to 6.0.0b4, one for the whole browser: whose
+    // they were is not known, they could be of another user
+    try {
+      localStorage.removeItem(PINNED)
+      localStorage.removeItem(RECENT)
+    } catch {
+      // no storage
+    }
+  }
+  return `${list}:${user}`
+}
 const KEEP_RECENT = 12
 const SHOW_RECENT = 5
 const KEEP_PINNED = 30
@@ -53,7 +70,7 @@ const keyOf = (url) => siteData().keyOf(url)
 
 function read (key) {
   try {
-    const list = JSON.parse(localStorage.getItem(key))
+    const list = JSON.parse(localStorage.getItem(keyFor(key)))
     // the pages stored before the key: it comes from their url
     return Array.isArray(list) ? list.filter(valid).map((page) => ({ ...page, key: isPath(page.key) ? page.key : keyOf(page.url) })) : []
   } catch {
@@ -88,7 +105,7 @@ function shown (page) {
 
 function write (key, list) {
   try {
-    localStorage.setItem(key, JSON.stringify(list))
+    localStorage.setItem(keyFor(key), JSON.stringify(list))
   } catch {
     // no storage: the lists last for this page
   }
@@ -223,7 +240,7 @@ controller('personal', (container) => {
   document.addEventListener('baton:pinned', render)
   // the other tabs
   window.addEventListener('storage', (event) => {
-    if (event.key === PINNED || event.key === RECENT) render()
+    if (event.key === keyFor(PINNED) || event.key === keyFor(RECENT)) render()
   })
   render()
 })

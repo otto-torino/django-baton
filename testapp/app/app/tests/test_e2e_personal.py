@@ -79,7 +79,7 @@ class TestBatonPinnedAndRecent(PlaywrightTestCase):
         page = self.page
         # something else on the page wrote the list: its markup is not trusted
         page.evaluate(
-            """localStorage.setItem('baton-pinned', JSON.stringify([
+            """localStorage.setItem(`baton-pinned:${document.getElementById('baton-personal').dataset.batonUser}`, JSON.stringify([
                 // an object, not a page of the menu: its stored name is shown
                 {url: '/en/admin/news/tag/1/change/', label: '<b>Tags</b>', icon: '<img src=x onerror="window.hacked=1">'},
                 {url: 'javascript:alert(1)', label: 'bad'},
@@ -119,8 +119,8 @@ class TestBatonPinnedAndRecent(PlaywrightTestCase):
         # stored in English, as Baton stored them before the key: the url only
         self.page.evaluate(
             """() => {
-                localStorage.setItem('baton-pinned', JSON.stringify([{url: '/en/admin/news/category/', label: 'Categories', detail: 'News', icon: ''}]))
-                localStorage.setItem('baton-recent', JSON.stringify([{url: '/en/admin/news/news/1/change/', label: 'Glen Hansard', detail: 'Article', icon: ''}]))
+                localStorage.setItem(`baton-pinned:${document.getElementById('baton-personal').dataset.batonUser}`, JSON.stringify([{url: '/en/admin/news/category/', label: 'Categories', detail: 'News', icon: ''}]))
+                localStorage.setItem(`baton-recent:${document.getElementById('baton-personal').dataset.batonUser}`, JSON.stringify([{url: '/en/admin/news/news/1/change/', label: 'Glen Hansard', detail: 'Article', icon: ''}]))
                 localStorage.setItem('baton-sections', JSON.stringify({pinned: true, recent: true}))
             }"""
         )
@@ -135,14 +135,37 @@ class TestBatonPinnedAndRecent(PlaywrightTestCase):
         expect(recent).to_have_attribute("href", "/it/admin/news/news/1/change/")
         # the page itself is one entry, whatever the language it was visited in
         self.visit("/it/admin/news/news/1/change/")
-        keys = self.page.evaluate("JSON.parse(localStorage.getItem('baton-recent')).map((page) => page.key)")
+        keys = self.page.evaluate("JSON.parse(localStorage.getItem(`baton-recent:${document.getElementById('baton-personal').dataset.batonUser}`)).map((page) => page.key)")
         self.assertEqual(keys.count("/admin/news/news/1/change/"), 1)
+
+    def test_each_user_has_their_own_pages(self):
+        from django.contrib.auth import get_user_model
+
+        get_user_model().objects.create_superuser("other", "other@otto.to.it", "other")
+        # the lists of the betas, one for the whole browser: whose they were is not known
+        self.page.evaluate("localStorage.setItem('baton-recent', JSON.stringify([{url: '/en/admin/news/tag/', label: 'Tags', icon: ''}]))")
+        self.visit("/en/admin/news/news/")
+        self.visit("/en/admin/")
+        self.assertIsNone(self.page.evaluate("localStorage.getItem('baton-recent')"))
+        expect(self.section("Recent").locator(".b-nav-list .b-nav-label")).to_have_text(["Articles"])
+        # another user on the same browser: not the pages of the first one
+        self.page.goto(self.url("/en/admin/logout/"))
+        self.page.context.clear_cookies()
+        self.page.goto(self.url("/en/admin/"))
+        self.page.fill("#id_username", "other")
+        self.page.fill("#id_password", "other")
+        self.page.click("input[type=submit]")
+        self.wait_baton_ready()
+        expect(self.section("Recent")).to_have_count(0)
+        self.visit("/en/admin/news/tag/")
+        self.visit("/en/admin/")
+        expect(self.section("Recent").locator(".b-nav-list .b-nav-label")).to_have_text(["Tags"])
 
     def test_an_object_takes_the_icon_of_its_list(self):
         # stored with no icon (or an old one): the one of the list it belongs to
         self.page.evaluate(
             """() => {
-                localStorage.setItem('baton-recent', JSON.stringify([{url: '/en/admin/baton/batontheme/1/change/', label: 'Violet', detail: 'Theme', icon: ''}]))
+                localStorage.setItem(`baton-recent:${document.getElementById('baton-personal').dataset.batonUser}`, JSON.stringify([{url: '/en/admin/baton/batontheme/1/change/', label: 'Violet', detail: 'Theme', icon: ''}]))
                 localStorage.setItem('baton-sections', JSON.stringify({recent: true}))
             }"""
         )
