@@ -3,8 +3,9 @@
  * through the same variables and attributes as baton/theme.html (set with the
  * CSSOM, which a Content Security Policy allows). In the dark theme the colors
  * are the dark ones when given, else the light ones (the sidebar and the
- * surface: theme.css darkens them, as on the other pages). The color fields get
- * a picker beside them.
+ * surface: theme.css darkens them, as on the other pages). An empty field
+ * previews the value of BATON['THEME'] (data-baton-theme-default, from the
+ * form), else the one of Baton. The color fields get a picker beside them.
  */
 import { controller } from '../core/controllers'
 
@@ -90,7 +91,9 @@ function watchTheme () {
 
 controller('theme-field', (field) => {
   const name = field.dataset.batonThemeField
-  const update = () => preview(name, field.value.trim())
+  // empty, the field keeps the value of BATON['THEME'], as the saved theme will
+  const fallback = field.dataset.batonThemeDefault || ''
+  const update = () => preview(name, field.value.trim() || fallback)
   field.addEventListener('input', update)
   field.addEventListener('change', update)
   // the page shows the theme being edited from the start, not the active one

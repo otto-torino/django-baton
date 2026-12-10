@@ -7,6 +7,7 @@ The notes of each release of django-baton, from 5.14.0. The notes of the release
 ### Fixes
 
 - The warnings of the AI on the dashboard and on the other two-column pages span both columns, below the title: they were a cell beside the recent actions, which pushed the content below them, after a tall empty space.
+- The form of a theme previews an empty field with the value of `BATON['THEME']`, as the theme will be once saved, and shows it as the placeholder and in the swatch: it showed the colors of Baton instead, and the sidebar lost the color of the settings.
 
 ## 6.0.0b7 (2026-12-10)
 

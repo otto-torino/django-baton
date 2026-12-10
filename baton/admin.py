@@ -33,6 +33,7 @@ from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 from .icons import render_icon
 from .models import BatonTheme
+from .theme import clean as clean_theme, settings_theme
 
 if TYPE_CHECKING:
     from django_stubs_ext import StrOrPromise
@@ -397,6 +398,18 @@ class BatonThemeForm(forms.ModelForm):
             'font_size': forms.Select(attrs=_theme_field('font_size')),
             'css': forms.Textarea(attrs={**_theme_field('css'), 'rows': 12, 'spellcheck': 'false', 'class': 'vLargeTextField font-mono'}),
         }
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        # an empty field keeps the value of BATON['THEME']: the placeholder shows
+        # it in place of the one of Baton, the preview of the page uses it
+        for name, value in clean_theme(settings_theme()).items():
+            field = self.fields.get(name)
+            if name == 'css' or not value or field is None:
+                continue
+            field.widget.attrs['data-baton-theme-default'] = value
+            if isinstance(field.widget, forms.TextInput):
+                field.widget.attrs['placeholder'] = value
 
 
 @admin.register(BatonTheme)

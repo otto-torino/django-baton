@@ -1,3 +1,6 @@
+from django.conf import settings
+from django.test import override_settings
+
 from baton.models import BatonTheme
 
 from .utils import PlaywrightTestCase
@@ -235,6 +238,34 @@ class TestBatonThemeSidebar(PlaywrightTestCase):
         self.assertEqual(self.colors(page)["bg"], [255, 255, 255])
         context.close()
 
+
+
+@override_settings(BATON={**settings.BATON, "THEME": {"PRIMARY": "#127f51", "SIDEBAR": "#0075ae", "DENSITY": "compact"}})
+class TestBatonThemeFormWithSettings(PlaywrightTestCase):
+    viewport = TestBatonThemeSidebar.viewport
+    open = TestBatonThemeSidebar.open
+    colors = TestBatonThemeSidebar.colors
+
+    def test_an_empty_field_previews_the_value_of_the_settings(self):
+        context, page = self.open("light")
+        page.goto(self.url("/admin/baton/batontheme/add/"))
+        page.wait_for_selector("body.baton-ready")
+        # a new theme has no values: the page keeps the ones of BATON['THEME'],
+        # as it will once the theme is saved, not the colors of Baton
+        self.assertEqual(self.colors(page)["bg"], [0, 117, 174])
+        primary = page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--baton-primary').trim()")
+        self.assertEqual(primary, "#127f51")
+        self.assertEqual(page.locator("html").get_attribute("data-density"), "compact")
+        # the placeholders and the swatches show them too
+        self.assertEqual(page.get_attribute("#id_sidebar", "placeholder"), "#0075ae")
+        self.assertEqual(page.locator("#id_sidebar + .baton-color-picker").input_value(), "#0075ae")
+        self.assertEqual(page.locator("#id_primary + .baton-color-picker").input_value(), "#127f51")
+        # a color of the theme, then erased: back to the one of the settings
+        page.fill("#id_sidebar", "#2e1065")
+        self.assertEqual(self.colors(page)["bg"], [46, 16, 101])
+        page.fill("#id_sidebar", "")
+        self.assertEqual(self.colors(page)["bg"], [0, 117, 174])
+        context.close()
 
 class TestBatonThemeSurfaceAndText(TestBatonThemeSidebar):
     def tokens(self, page):
