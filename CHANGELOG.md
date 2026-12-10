@@ -2,6 +2,12 @@
 
 The notes of each release of django-baton, from 5.14.0. The notes of the releases up to 5.1.2 are on [GitHub](https://github.com/otto-torino/django-baton/releases); from 5.1.3 to 5.13.1 there are none, see the [commit history](https://github.com/otto-torino/django-baton/commits/master).
 
+## 6.0.0 (unreleased)
+
+### Fixes
+
+- The "Add …" shortcuts of the dashboard leave out the models that the admin index hides (`get_model_perms` all `False`, as Django's index reads it): their add form is reached from elsewhere, e.g. a popup or a page of the project, and alone it may be of no use.
+
 ## 6.0.0b8 (2026-12-10)
 
 The eighth beta: the warnings of the AI no longer push the dashboard down, and the form of a theme previews the colors of the settings for its empty fields.

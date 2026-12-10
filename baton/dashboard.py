@@ -128,7 +128,7 @@ QUICK_ADD_SCAN = 50
 def quick_add(request: HttpRequest) -> list[dict[str, str]]:
     """Up to QUICK_ADD models the user added objects to lately (Django's log),
     most recent first, with the url of their add form: only the models of the
-    admin the user may still add to."""
+    admin the user may still add to, and that the index shows."""
     from django.contrib.admin.models import ADDITION, LogEntry
 
     from .menu import model_icon
@@ -149,6 +149,10 @@ def quick_add(request: HttpRequest) -> list[dict[str, str]]:
         model = content_type.model_class()
         model_admin = model_admin_of(model) if model is not None else None
         if model is None or model_admin is None or not model_admin.has_add_permission(request):
+            continue
+        # not a model the index hides (get_model_perms all False, as Django's
+        # index reads it): its add form is reached from elsewhere, e.g. a popup
+        if not any(model_admin.get_model_perms(request).values()):
             continue
         opts = model._meta
         try:

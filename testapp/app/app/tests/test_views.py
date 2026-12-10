@@ -563,6 +563,22 @@ class TestBatonQuickAdd(TestCase):
         self.assertEqual(chips, ["/en/admin/news/category/add/", "/en/admin/auth/group/add/"])
         self.assertNotIn("/tag/add/", response.content.decode())
 
+    def test_not_the_models_hidden_from_the_index(self):
+        # a model whose admin hides it from the index (get_model_perms all
+        # False, as Django's index reads it) has no shortcut: its add form is
+        # reached from elsewhere, e.g. a popup
+        import re
+        from unittest.mock import patch
+
+        from django.contrib import admin
+        from news.models import Category
+
+        hidden = {"add": False, "change": False, "delete": False, "view": False}
+        with patch.object(admin.site.get_model_admin(Category), "get_model_perms", return_value=hidden):
+            response = self.client.get("/admin/", follow=True)
+        chips = re.findall(r'class="b-chip baton-quick-add" href="([^"]+)"', response.content.decode())
+        self.assertEqual(chips, ["/en/admin/auth/group/add/"])
+
     def test_no_bar_without_additions(self):
         from django.contrib.admin.models import LogEntry
 
