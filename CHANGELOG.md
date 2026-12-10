@@ -2,6 +2,12 @@
 
 The notes of each release of django-baton, from 5.14.0. The notes of the releases up to 5.1.2 are on [GitHub](https://github.com/otto-torino/django-baton/releases); from 5.1.3 to 5.13.1 there are none, see the [commit history](https://github.com/otto-torino/django-baton/commits/master).
 
+## 5.15.1 (unreleased)
+
+### Fixes
+
+- The default title of the admin home (`INDEX_TITLE`, "Site administration") comes in the language of the page: it was translated once, at the start, in the language of `LANGUAGE_CODE`.
+
 ## 5.15.0 (2026-12-03)
 
 The tabs of the admin home are now the project's. If you configured the Analytics or AI tab of 5.14, read **Removed** below before upgrading.

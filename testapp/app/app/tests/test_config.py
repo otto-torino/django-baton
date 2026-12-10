@@ -11,6 +11,17 @@ class TestBatonConfig(TestCase):
         self.assertEqual(default_config["ENABLE_IMAGES_PREVIEW"], True)
         self.assertEqual(default_config["CHANGELIST_FILTERS_IN_MODAL"], True)
 
+    def test_the_default_index_title_follows_the_language(self):
+        # translated when it is shown, not once at the import in the language of LANGUAGE_CODE
+        from django.utils import translation
+
+        with translation.override("en"):
+            self.assertEqual(str(default_config["INDEX_TITLE"]), "Site administration")
+        with translation.override("it"):
+            self.assertEqual(str(default_config["INDEX_TITLE"]), "Amministrazione sito")
+        with translation.override("fr"):
+            self.assertEqual(str(default_config["INDEX_TITLE"]), "Site d’administration")
+
     def test_get_config(self):
         self.assertEqual(get_config("SITE_HEADER"), "Baton Test App")
         self.assertEqual(get_config("SITE_TITLE"), "Baton Test App")

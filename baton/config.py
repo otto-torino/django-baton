@@ -5,7 +5,7 @@ from typing import Any, cast
 
 from django.conf import settings
 from django.utils.safestring import mark_safe
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _
 
 default_config: dict[str, Any] = {
     "SITE_TITLE": "Baton",
