@@ -28,25 +28,25 @@ Corrections
 -----------
 
 In the configuration section you can specify if you want to enable the corrections feature. If you enable it, the functionality will be activated sitewide.
-In every add/change form page which contains text fields (also CKEditor and Editor.js), an icon will appear near the label to trigger the AI correction.
+In every add/change form page which contains text fields (also CKEditor and Editor.js), a button will appear on the right of the field (or of the whole editor) to trigger the AI correction.
 See the Editor Adapters section below if you need to support other wysiwyg editors.
 
 When triggering the correction there are two possible results:
 
-- the corrected text is the same as the original one: nothing happens, only a green check icon appears near the field
+- the corrected text is the same as the original one: nothing happens, only a green check icon appears next to the correction button
 - the corrected text is different from the original one: a modal is shown with the diff between the original and the corrected text, and the user can decide to use the corrected text.
 
-The default selectors are `textarea` and `input[type=text]:not(.vDateField):not([name=username]):not([name*=subject_location])`, you can change them in the configuration:::
+The default selectors are `textarea` and `input[type=text]:not(.vDateField):not(.vTimeField):not([name=username]):not([name*=subject_location])`, you can change them in the configuration:::
 
     ...
     'AI': {
         'ENABLE_CORRECTIONS': True,
-        'CORRECTION_SELECTORS': ["textarea", "input[type=text]:not(.vDateField):not([name=username]):not([name*=subject_location])"],
+        'CORRECTION_SELECTORS': ["textarea", "input[type=text]:not(.vDateField):not(.vTimeField):not([name=username]):not([name*=subject_location])"],
     },
     ...
 
 
-There is another way to trigger the correction in cases the label is not visible: ctrl + left mouse click on the field.
+There is another way to trigger the correction in cases the button is not visible: ctrl + left mouse click on the field.
 
 Text Summarization
 ------------------
@@ -228,7 +228,8 @@ An adapter is a plain object implementing the following contract:::
         inst.setContent(value)
         return true
       },
-      // Render the "correct" checkmark icon near the field; return true if handled
+      // Render the "correct" checkmark icon near the field; return true if handled.
+      // Used only when getWidget does not tell the widget: else the icon goes after the correction button
       setCorrect(fieldId, icon) {
         const inst = window.MyEditor.instances[fieldId]
         if (!inst) return false
@@ -236,7 +237,7 @@ An adapter is a plain object implementing the following contract:::
         return true
       },
       // Optional: the element wrapping the editor, or null if not owned.
-      // The AI buttons of the field (e.g. "Summarize from") go after it
+      // The AI buttons of the field (e.g. "Summarize from") go after it, the correction button on its right
       getWidget(fieldId) {
         return window.MyEditor.instances[fieldId]?.container || null
       },

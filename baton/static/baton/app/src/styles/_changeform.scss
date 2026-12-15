@@ -57,6 +57,31 @@
     margin-right: auto;
   }
 
+  // the AI correction button, on the right of its field as the object tools: the field, or the
+  // editor that fills the row, leaves it the room
+  .baton-correction-target {
+    vertical-align: top;
+    // over the widths of the inputs of the form
+    max-width: calc(100% - 3.25rem) !important;
+
+    &:not(input):not(textarea) {
+      display: inline-block;
+      width: calc(100% - 3.25rem) !important;
+    }
+  }
+
+  .baton-correction-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: top;
+    // as tall as the inputs: the icons have no line height
+    height: $input-height;
+    margin-left: 0.5rem;
+    padding-right: 0.5rem;
+    padding-left: 0.5rem;
+  }
+
   // Django gives every textarea 10 rows: those left at that default have 3,
   // the rows a project sets stay. As specific as the minimum height of
   // Bootstrap on the textareas of the form

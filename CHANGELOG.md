@@ -4,8 +4,14 @@ The notes of each release of django-baton, from 5.14.0. The notes of the release
 
 ## 5.15.1 (unreleased)
 
+### Changes
+
+- **AI corrections**: the button is on the right of the field, or of the whole editor, styled as the object tools (`btn btn-primary`, the `spellcheck` icon, "Correct the text" as its tooltip), no longer an icon in the label. The green check of a text already correct comes after the button, once. An editor adapter without `getWidget` keeps the button in the label, since its field is hidden.
+- The default `CORRECTION_SELECTORS` leave out the time of the date-time fields (`.vTimeField`), as they did the date.
+
 ### Fixes
 
+- The correction button of a row added to an inline corrects its field: Django clones the row from the empty form, handlers included, and the button corrected the empty field of the template, so nothing happened.
 - The default title of the admin home (`INDEX_TITLE`, "Site administration") comes in the language of the page: it was translated once, at the start, in the language of `LANGUAGE_CODE`.
 
 ## 5.15.0 (2026-12-03)

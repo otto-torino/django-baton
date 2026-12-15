@@ -15,9 +15,9 @@ const Diff = require('diff')
  *   getFields()              -> array of field ids owned by the editor
  *   getValue(fieldId)        -> field value, or undefined if not owned
  *   setValue(fieldId, value) -> true if handled, false if not owned
- *   setCorrect(fieldId, icon)-> true if handled, false if not owned
+ *   setCorrect(fieldId, icon)-> true if handled, false if not owned; asked only without getWidget
  *   getWidget(fieldId)       -> optional, the element wrapping the editor, or null if not owned:
- *                               the buttons of the field go after it
+ *                               the buttons of the field go after it, the correction one on its right
  *   getFooter(fieldId)       -> optional, a row under the editor, or null if not owned: the buttons
  *                               of the field go at its start, before getWidget is asked
  */
@@ -971,11 +971,16 @@ const AI = {
           alert(self.t.get('aiEmptyAnswer'))
         } else if (data.data.text.trim() === text.trim()) {
           const checkIcon = $('<i />', {
-            class: 'material-symbols-outlined',
+            class: 'material-symbols-outlined baton-correction-ok',
           })
             .text('check')
             .css({ color: 'green', marginTop: '8px', marginLeft: '6px' })
-          if (!self.setEditorFieldCorrect($(field).attr('id'), checkIcon)) {
+          // after the correction button, once
+          const button = $(`[data-baton-correction="${$(field).attr('id')}"]`)
+          if (button.length) {
+            button.siblings('.baton-correction-ok').remove()
+            button.after(checkIcon)
+          } else if (!self.setEditorFieldCorrect($(field).attr('id'), checkIcon)) {
             $(field).after(checkIcon)
           }
         } else {
@@ -1050,6 +1055,31 @@ const AI = {
     })
     return locale
   },
+  // the correction button goes on the right of the field, or of the whole editor; an editor that
+  // does not tell its widget keeps it in the label, since its field is hidden
+  placeCorrectionButton: function (fieldId, field, label, button) {
+    const editor = this.editorFields.includes(fieldId)
+    const target = editor ? $(this.getEditorFieldWidget(fieldId) || []) : field
+    if (target.length) {
+      target.addClass('baton-correction-target').after(button)
+    } else {
+      label.prepend(button.addClass('btn-sm me-2'))
+    }
+  },
+  // the field of a correction button: the one on its left, or the editor whose widget is there;
+  // in the label, the field of the label. Django renumbers the ids and the labels of an added row
+  correctionFieldId: function (button) {
+    const target = button.prev('.baton-correction-target')
+    if (!target.length) {
+      return button.closest('label').attr('for')
+    }
+    if (target.is('input, textarea')) {
+      return target.attr('id')
+    }
+    // an added row brings its editors
+    this.editorFields = this.getEditorFields()
+    return this.editorFields.find((fieldId) => this.getEditorFieldWidget(fieldId) === target[0])
+  },
   isEnabledCorrectionField: function (field) {
     for (const selector of this.config.ai.correctionSelectors) {
       if ($(field).is(selector)) {
@@ -1066,19 +1096,38 @@ const AI = {
       const field = $(`#${fieldId}`)
 
       if (self.editorFields.includes(fieldId) || self.isEnabledCorrectionField(field)) {
-        const icon = $('<a class="material-symbols-outlined" href="#" role="button" data-baton-button>spellcheck</a>')
-        icon.on('click', function () {
-          let text
-          if (self.editorFields.includes(fieldId)) {
-            text = self.decodeHtml(self.getEditorFieldValue(fieldId))
-          } else if (field.attr('type') === 'text' || field.prop('tagName') === 'TEXTAREA') {
-            text = $(field).val()
-          }
-          if (text) {
-            self.correct($(field), text)
-          }
-        })
-        $(this).prepend(icon)
+        // a button as the object tools, beside the field
+        const button = $('<a />', {
+          class: 'btn btn-primary baton-correction-button',
+          href: '#',
+          role: 'button',
+          'data-baton-button': '',
+          'data-baton-correction': fieldId,
+          title: self.t.get('correctText'),
+          'aria-label': self.t.get('correctText'),
+        }).append($('<span class="material-symbols-outlined" aria-hidden="true">spellcheck</span>'))
+        self.placeCorrectionButton(fieldId, field, $(this), button)
+      }
+    })
+    // one handler for all the buttons, those of the rows added to the inlines too: Django clones them,
+    // with their handlers, from the empty form, so the field is found at the click, beside the button
+    $(document).on('click', '.baton-correction-button', function () {
+      const button = $(this)
+      const fieldId = self.correctionFieldId(button)
+      if (!fieldId) {
+        return
+      }
+      // the check of a correct text goes after the button of this field
+      button.attr('data-baton-correction', fieldId)
+      const field = $(`#${fieldId}`)
+      let text
+      if (self.editorFields.includes(fieldId)) {
+        text = self.decodeHtml(self.getEditorFieldValue(fieldId))
+      } else if (field.attr('type') === 'text' || field.prop('tagName') === 'TEXTAREA') {
+        text = field.val()
+      }
+      if (text) {
+        self.correct(field, text)
       }
     })
     $(this.config.ai.correctionSelectors.join(', ')).on('click', function (evt) {

@@ -28,7 +28,9 @@ class TestBatonAiSummary(PlaywrightTestCase):
     def test_the_target_keeps_its_correction_button(self):
         self.login("/admin/news/news/2/change/")
         self.wait_baton_ready()
-        expect(self.page.locator('label[for="id_body_summary"] a[data-baton-button]', has_text="spellcheck")).to_have_count(1)
+        # on the right of the editor, not in the label
+        expect(self.page.locator('#id_body_summary_wrapper + a.baton-correction-button')).to_have_count(1)
+        expect(self.page.locator('label[for="id_body_summary"] a[data-baton-button]')).to_have_count(0)
 
     def test_a_source_opens_the_dialog(self):
         self.login("/admin/news/news/2/change/")

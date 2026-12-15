@@ -61,6 +61,11 @@ export const messages = {
     it: 'Correzione',
     es: 'Corrección',
   },
+  correctText: {
+    en: 'Correct the text',
+    it: 'Correggi il testo',
+    es: 'Corregir el texto',
+  },
   Cost: {
     en: 'Cost',
     it: 'Costo',
