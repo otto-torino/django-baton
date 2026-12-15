@@ -20,8 +20,11 @@ class TestBatonAiCorrection(PlaywrightTestCase):
         self.wait_baton_ready()
 
     def assert_on_the_right(self, field, button):
-        field_box = field.bounding_box()
-        button_box = button.bounding_box()
+        # both read at once: the editors above grow when they load, and move the page between two reads
+        field_box, button_box = field.evaluate(
+            "(field, button) => [field, button].map((el) => el.getBoundingClientRect().toJSON())",
+            button.element_handle(),
+        )
         self.assertGreaterEqual(button_box["x"], field_box["x"] + field_box["width"])
         self.assertEqual(round(button_box["y"]), round(field_box["y"]))
 
@@ -38,7 +41,6 @@ class TestBatonAiCorrection(PlaywrightTestCase):
     def test_the_button_sits_on_the_right_of_an_editor(self):
         button = self.page.locator("#id_body_summary_wrapper + button.baton-ai-correct")
         expect(button).to_have_count(1)
-        button.scroll_into_view_if_needed()
         self.assert_on_the_right(self.page.locator("#id_body_summary_wrapper"), button)
 
     def test_the_counter_of_a_textarea_stays_under_it(self):
@@ -46,8 +48,11 @@ class TestBatonAiCorrection(PlaywrightTestCase):
         textarea = self.page.locator("#id_videos_summary_en")
         # the counter may come before the button in the page: it shows under both
         self.assert_on_the_right(textarea, self.page.locator("#id_videos_summary_en ~ button.baton-ai-correct"))
-        counter = self.page.locator("#id_videos_summary_en_baton_counter")
-        self.assertGreater(counter.bounding_box()["y"], textarea.bounding_box()["y"] + textarea.bounding_box()["height"])
+        counter_box, textarea_box = self.page.locator("#id_videos_summary_en_baton_counter").evaluate(
+            "(counter, textarea) => [counter, textarea].map((el) => el.getBoundingClientRect().toJSON())",
+            textarea.element_handle(),
+        )
+        self.assertGreater(counter_box["y"], textarea_box["y"] + textarea_box["height"])
 
     def test_a_correct_text_gets_a_check_after_the_button(self):
         page = self.page
