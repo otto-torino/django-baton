@@ -332,7 +332,7 @@
     width: min(100%, var(--container-2xl));
   }
 
-  .b-field-control > textarea + .baton-field-footer {
+  .b-field-control > textarea ~ .baton-field-footer {
     @apply basis-full;
   }
 

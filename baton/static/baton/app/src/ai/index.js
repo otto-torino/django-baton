@@ -861,7 +861,7 @@ const AI = {
     })
   },
 
-  /** The spell check buttons, beside the labels of the fields under root. */
+  /** The spell check buttons, on the right of the fields under root. */
   activateCorrections (root = document) {
     const scope = root === document ? byId('content-main') || document : root
     if (!(scope instanceof Element || scope instanceof Document)) return
@@ -875,21 +875,36 @@ const AI = {
         id: `correct-${fieldId}`,
         iconName: 'spell-check',
         label: t('checkSpelling'),
-        className: 'b-btn b-btn-ghost b-btn-icon b-btn-sm baton-ai-correct',
+        className: 'b-btn b-btn-icon baton-ai-correct',
         iconOnly: true,
       })
       button.addEventListener('click', () => this.handleCorrection(fieldId, button))
-      // the label and its tools on a row, the button outside the label (it would
-      // be part of the name of the field)
-      let row = label.parentElement
-      if (!row.classList.contains('baton-field-label-row')) {
-        row = document.createElement('div')
-        row.className = 'baton-field-label-row'
-        label.before(row)
-        row.append(label)
-      }
-      row.append(button)
+      this.placeCorrectionButton(label, editorFields.includes(fieldId) ? this.getEditorFieldWidget(fieldId) : field, button)
     }
+  },
+
+  /**
+   * A correction button, as the tools at the top of the page, on the right of its field or of the
+   * whole editor. An editor that does not tell its widget keeps a small one beside the label, as
+   * its field is hidden.
+   */
+  placeCorrectionButton (label, target, button) {
+    if (target) {
+      target.classList.add('baton-ai-correct-target')
+      target.after(button)
+      return
+    }
+    button.classList.add('b-btn-ghost', 'b-btn-sm')
+    // the label and its tools on a row, the button outside the label (it would
+    // be part of the name of the field)
+    let row = label.parentElement
+    if (!row.classList.contains('baton-field-label-row')) {
+      row = document.createElement('div')
+      row.className = 'baton-field-label-row'
+      label.before(row)
+      row.append(label)
+    }
+    row.append(button)
   },
 
   /** Ctrl + click (Cmd + click) on a field checks its spelling too. */
@@ -945,9 +960,10 @@ const AI = {
     mark.className = 'baton-ai-correct-ok'
     mark.title = t('noCorrections')
     mark.innerHTML = icon('check')
-    if (!this.setEditorFieldCorrect(fieldId, mark)) {
-      const anchor = byId(`correct-${fieldId}`) || byId(fieldId)
-      anchor?.after(mark)
+    // after the correction button, else where the editor puts it, else after the field
+    const button = byId(`correct-${fieldId}`)
+    if (button || !this.setEditorFieldCorrect(fieldId, mark)) {
+      ;(button || byId(fieldId))?.after(mark)
       // gone at the next change
       byId(fieldId)?.addEventListener('input', () => mark.remove(), { once: true })
     }
@@ -1013,9 +1029,10 @@ const AI = {
    *   getFields()              -> array of field ids owned by the editor
    *   getValue(fieldId)        -> field value, or undefined if not owned
    *   setValue(fieldId, value) -> true if handled, false if not owned
-   *   setCorrect(fieldId, icon)-> true if handled, false if not owned; icon is an Element
+   *   setCorrect(fieldId, icon)-> true if handled, false if not owned; icon is an Element; asked only
+   *                               without getWidget
    *   getWidget(fieldId)       -> optional, the element wrapping the editor, or null if not owned:
-   *                               the buttons of the field go after it
+   *                               the buttons of the field go after it, the correction one on its right
    *   getFooter(fieldId)       -> optional, a row under the editor, or null if not owned: the buttons
    *                               of the field go at its start, before getWidget is asked
    */

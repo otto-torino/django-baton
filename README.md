@@ -568,7 +568,7 @@ class NewsAdmin(admin.ModelAdmin):
 Baton AI (a subscription of [baton.sqrt64.it](https://baton.sqrt64.it)) adds to the forms:
 
 * **Translations** of the fields of django-modeltranslation: the button "Translate" fills the empty languages.
-* **Corrections:** a button beside the label of the text fields (or Ctrl/Cmd + click on the field) proposes a corrected text, with the differences.
+* **Corrections:** a button on the right of the text fields (or Ctrl/Cmd + click on the field) proposes a corrected text, with the differences.
 * **Summaries** of a field into another (`baton_summarize_fields`).
 * **Tag suggestions** for a tag field from the other fields (`baton_tag_suggestion_fields`).
 * **Images:** generation, and alt text from the image (`BatonAiImageField`, with a subject to crop around).

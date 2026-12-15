@@ -83,7 +83,27 @@
     @apply flex basis-full flex-wrap items-center gap-1.5;
   }
 
-  /* the label of a field and its tools (the spell check) on a row */
+  /* the correction button, as the tools at the top of the page, on the right of its field */
+  .b-field-control > .baton-ai-correct {
+    @apply self-start;
+  }
+
+  /* under the field and its button, whatever their order: the counter, the other AI buttons */
+  .b-field-control > :is(.baton-field-footer, .baton-ai-actions) {
+    @apply order-1;
+  }
+
+  /* an editor fills the row: from a basis of its own it leaves the button the room */
+  .b-field-control > .baton-ai-correct-target:not(input, textarea) {
+    @apply min-w-0 flex-1 basis-0;
+  }
+
+  /* a textarea keeps its width, less the button */
+  #content .b-field-control > textarea.baton-ai-correct-target {
+    width: min(100% - var(--spacing-control) - --spacing(2), var(--container-2xl));
+  }
+
+  /* an editor that does not tell its widget: the label and the spell check on a row */
   .baton-field-label-row {
     @apply flex min-w-0 items-center gap-1;
   }

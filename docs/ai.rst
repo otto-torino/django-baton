@@ -4,7 +4,7 @@ AI
 Baton AI (a subscription of `baton.sqrt64.it <https://baton.sqrt64.it>`_) adds to the forms:
 
 - **Translations** of the fields of django-modeltranslation: the button "Translate" fills the empty languages.
-- **Corrections:** a button beside the label of the text fields (or Ctrl/Cmd + click on the field) proposes a corrected text, with the differences.
+- **Corrections:** a button on the right of the text fields (or Ctrl/Cmd + click on the field) proposes a corrected text, with the differences.
 - **Summaries** of a field into another (``baton_summarize_fields``).
 - **Tag suggestions** for a tag field from the other fields (``baton_tag_suggestion_fields``).
 - **Images:** generation, and alt text from the image (``BatonAiImageField``, with a subject to crop around).
@@ -144,7 +144,7 @@ Native fields need nothing; rich text editors take part through an adapter (djan
 Corrections
 -----------
 
-With ``ENABLE_CORRECTIONS``, every add and change form with text fields (rich text editors included) gets a button beside the label of each one, to ask the AI for a correction. A Ctrl + click (Cmd + click on macOS) on the field does the same, useful when the label is not visible.
+With ``ENABLE_CORRECTIONS``, every add and change form with text fields (rich text editors included) gets a button on the right of each one (of the whole editor, for a rich text editor), as the tools at the top of the page, to ask the AI for a correction. A Ctrl + click (Cmd + click on macOS) on the field does the same.
 
 When the correction is asked there are two possible results:
 
@@ -364,9 +364,11 @@ An adapter is a plain object::
       getValue: (fieldId) => undefined,
       // sets the content: true if the editor manages the field, false otherwise
       setValue: (fieldId, value) => false,
-      // shows the check mark (an Element) of a field found correct: true if handled
+      // shows the check mark (an Element) of a field found correct: true if handled; asked only
+      // when the correction button is not there, without getWidget
       setCorrect: (fieldId, mark) => false,
-      // optional: the element wrapping the editor, or null; the AI buttons of the field go after it
+      // optional: the element wrapping the editor, or null; the AI buttons of the field go after it,
+      // the correction button on its right
       getWidget: (fieldId) => null,
       // optional: a row under the editor, or null; the AI buttons of the field go at its start
       getFooter: (fieldId) => null,
