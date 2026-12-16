@@ -186,6 +186,10 @@ msgstr "Viene usata l'ultima copia del catalogo recuperata correttamente."
 msgid "%(feature)s: the model \"%(model)s\" is unavailable or incompatible. This AI feature is unavailable. Retry later or choose another model in settings."
 msgstr "%(feature)s: il modello «%(model)s» non è disponibile o non è compatibile. Questa funzionalità IA non è disponibile. Riprova più tardi oppure scegli un altro modello nelle impostazioni."
 
+#, python-format
+msgid "%(feature)s: no AI model is selected, so this AI feature is off. Choose a model in settings."
+msgstr "%(feature)s: nessun modello IA è selezionato, quindi questa funzionalità IA è disattivata. Scegli un modello nelle impostazioni."
+
 msgid "The selected AI model could not complete the request. Retry later. No other model was used."
 msgstr "Il modello IA selezionato non ha potuto completare la richiesta. Riprova più tardi. Non è stato usato un altro modello."
 

@@ -335,10 +335,9 @@ Then use an ``EditorJSField`` on your model (translatable via ``django-modeltran
 Dynamic model catalog
 ---------------------
 
-Set ``BATON["AI"]["DYNAMIC_MODELS"] = True`` to discover models configured on
-the Baton service instead of using the built-in lists. Deploy the service's
-``GET /api/v1/models/`` endpoint before enabling this option. Discovery uses
-Baton subscription credentials, never provider credentials, and needs no credit.
+Baton discovers the models configured on the Baton service
+(``GET /api/v1/models/``): they are the only models of Baton AI. Discovery uses Baton
+subscription credentials, never provider credentials, and needs no credit.
 
 Use ``baton.ai_catalog.get_model_catalog().choices("TRANSLATIONS")`` in a form's
 ``__init__`` to obtain ``(value, label)`` pairs. Supported features are

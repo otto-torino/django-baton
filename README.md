@@ -195,7 +195,6 @@ Define the `BATON` dictionary in your `settings.py` to customize various aspects
 
 ```python
 # settings.py
-from baton.ai import AIModels # If using AI features
 
 BATON = {
     'SITE_HEADER': 'Baton Administration',
@@ -224,10 +223,10 @@ BATON = {
     'IMAGE_PREVIEW_WIDTH': 200,
     'AI': {
         # "MODELS": "myapp.utils.get_ai_models_config", # Path to a function
-        "IMAGES_MODEL": AIModels.BATON_GPT_IMAGE_1_5,
-        "VISION_MODEL": AIModels.BATON_GPT_4O_MINI,
-        "SUMMARIZATIONS_MODEL": AIModels.BATON_GPT_4O_MINI,
-        "TRANSLATIONS_MODEL": AIModels.BATON_GPT_4O,
+        "IMAGES_MODEL": "openai:image-model",
+        "VISION_MODEL": "infomaniak:vendor/model",
+        "SUMMARIZATIONS_MODEL": "infomaniak:vendor/model",
+        "TRANSLATIONS_MODEL": "infomaniak:vendor/model",
         'ENABLE_TRANSLATIONS': True,
         'ENABLE_CORRECTIONS': True,
         'ENABLE_IMAGE_GENERATION': True,
@@ -235,7 +234,7 @@ BATON = {
             "textarea",
             "input[type=text]:not(.vDateField):not(.vTimeField):not([name=username]):not([name*=subject_location])"
         ],
-        "CORRECTIONS_MODEL": AIModels.BATON_GPT_4O,
+        "CORRECTIONS_MODEL": "infomaniak:vendor/model",
     },
     'DASHBOARD_TABS': [ # The tabs of the admin home, see Dashboard tabs
         {'label': 'AI', 'template': 'myapp/admin/ai_status.html'},
@@ -297,21 +296,18 @@ BATON = {
 
 Django Baton integrates AI to assist with content creation and management.
 
-**Available Models (in `baton.ai.AIModels`):**
+The models come only from the catalog of the Baton service, the ones configured in its admin (see [Dynamic Model Catalog](#dynamic-model-catalog)): ids with their provider, `provider:model`, or a code that works when one provider alone has it. A model removed from the catalog stays selected: the affected feature is reported as unavailable, with an admin warning, and Baton never selects a replacement on its own.
 
-* `BATON_GPT_4O`, `BATON_GPT_5_4`: For translations, summarizations, corrections, tag suggestions.
-* `BATON_GPT_4O_MINI`: Default for non-image text tasks (including tag suggestions) and image vision.
-* `BATON_GPT_3_5_TURBO`, `BATON_GPT_4_TURBO`: Retired by the provider. A configuration that still selects them keeps its choice and the affected features are reported as unavailable, with an admin warning: Baton never selects a replacement on its own.
-* `BATON_GPT_IMAGE_1_5`: Default for image generation.
+There is no default model: a feature whose model is not set is off, its buttons are not shown.
 
 **Configuration:**
 Set preferred models in `BATON['AI']`:
 
 ```python
 "AI": {
-    "IMAGES_MODEL": AIModels.BATON_GPT_IMAGE_1_5,
-    "VISION_MODEL": AIModels.BATON_GPT_4O_MINI,
-    "TAG_SUGGESTIONS_MODEL": AIModels.BATON_GPT_4O_MINI,
+    "IMAGES_MODEL": "openai:image-model",
+    "VISION_MODEL": "infomaniak:vendor/model",
+    "TAG_SUGGESTIONS_MODEL": "infomaniak:vendor/model",
     # ... etc.
 }
 ```
@@ -320,7 +316,6 @@ Or use a function path via `"MODELS": "myapp.utils.get_ai_models_config"`.
 
 **Other `AI` settings:**
 
-* `DYNAMIC_MODELS` (Default: `False`): Discover the models configured on the Baton service instead of using the lists above, see [Dynamic Model Catalog](#dynamic-model-catalog).
 * `CATALOG_TIMEOUT` (Default: `3`) and `CATALOG_CACHE_TIMEOUT` (Default: `900`): Seconds allowed to the request of the catalog, and seconds it is cached.
 * `REQUEST_TIMEOUT` (Default: `120`): Seconds allowed to an AI request. A request that fails is reported, never retried with another model.
 * `STATS_TIMEOUT` (Default: `5`): Seconds the AI tab of the admin home waits for the stats of the service.
@@ -333,7 +328,7 @@ Requires `django-modeltranslation`. Enable and set model:
 'BATON_CLIENT_SECRET': 'your_client_secret',
 'AI': {
     'ENABLE_TRANSLATIONS': True,
-    'TRANSLATIONS_MODEL': AIModels.BATON_GPT_4O,
+    'TRANSLATIONS_MODEL': "infomaniak:vendor/model",
     # ...
 },
 ```
@@ -345,7 +340,7 @@ Requires `django-modeltranslation`. Enable and set model:
 ```python
 'AI': {
     'ENABLE_CORRECTIONS': True,
-    'CORRECTIONS_MODEL': AIModels.BATON_GPT_4O,
+    'CORRECTIONS_MODEL': "infomaniak:vendor/model",
     'CORRECTION_SELECTORS': [
         "textarea",
         "input[type=text]:not(.vDateField):not(.vTimeField):not([name=username]):not([name*=subject_location])"
@@ -773,7 +768,7 @@ Then use an `EditorJSField` on your model (translatable via `django-modeltransla
 
 ### <a name="dynamic-model-catalog">Dynamic Model Catalog</a>
 
-Set `BATON["AI"]["DYNAMIC_MODELS"] = True` to discover the models configured on the Baton service instead of using the built-in lists. The service must expose `GET /api/v1/models/` before you enable it. Discovery uses the Baton subscription credentials, never the provider ones, and needs no credit.
+Baton discovers the models configured on the Baton service (`GET /api/v1/models/`): they are the only models of Baton AI. Discovery uses the Baton subscription credentials, never the provider ones, and needs no credit.
 
 Use `baton.ai_catalog.get_model_catalog().choices("TRANSLATIONS")` in the `__init__` of a form to get the `(value, label)` pairs of a feature. The features are `TRANSLATIONS`, `SUMMARIZATIONS`, `CORRECTIONS`, `VISION`, `TAG_SUGGESTIONS` and `IMAGES`: tag suggestions need text and JSON, vision and image generation have their own capabilities. The values are qualified IDs such as `infomaniak:vendor/model`, the labels include the provider; legacy bare codes are accepted only when unambiguous. The `MODELS` function keeps working, and should return the stored choice without substituting a default.
 

@@ -149,6 +149,10 @@ BATON = {
     "AI": {
         "ENABLE_TRANSLATIONS": True,
         "ENABLE_CORRECTIONS": True,
+        # the models are ids of the catalog of the service (provider:model),
+        # from the environment: without one a feature is off
+        **{f"{feature}_MODEL": os.getenv(f"BATON_AI_{feature}_MODEL") for feature in (
+            "TRANSLATIONS", "SUMMARIZATIONS", "CORRECTIONS", "VISION", "TAG_SUGGESTIONS", "IMAGES")},
     },
     "SITE_HEADER": "Baton Test App",
     "SITE_TITLE": "Baton Test App",

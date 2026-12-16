@@ -4,12 +4,14 @@ from django.conf import settings
 from django.test import override_settings
 from playwright.sync_api import expect
 
-from .utils import PlaywrightTestCase
+from .utils import FakeAICatalogMixin, PlaywrightTestCase, TEST_AI_MODELS
 
 
 # the buttons show up only with the credentials, which the CI does not have: none of these tests reaches the API
-@override_settings(BATON={**settings.BATON, "BATON_CLIENT_ID": "e2e", "BATON_CLIENT_SECRET": "e2e"})
-class TestBatonAiCorrection(PlaywrightTestCase):
+# fake credentials: a made-up catalog of the service (FakeAICatalogMixin), no request to it
+@override_settings(BATON={**settings.BATON, "BATON_CLIENT_ID": "e2e", "BATON_CLIENT_SECRET": "e2e",
+                         "AI": {**settings.BATON["AI"], **TEST_AI_MODELS}})
+class TestBatonAiCorrection(FakeAICatalogMixin, PlaywrightTestCase):
     viewport = {"width": 1400, "height": 900}
 
     def assert_on_the_right(self, field, button):

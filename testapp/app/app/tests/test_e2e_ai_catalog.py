@@ -11,7 +11,7 @@ from .utils import PlaywrightTestCase
 
 MODEL = {"id": "infomaniak:working", "provider": "infomaniak", "code": "working",
          "label": "Working model", "capabilities": ["text", "vision", "json", "image_generation"]}
-AI = {**settings.BATON["AI"], "DYNAMIC_MODELS": True,
+AI = {**settings.BATON["AI"],
       **{f"{feature}_MODEL": MODEL["id"] for feature in
          ("TRANSLATIONS", "CORRECTIONS", "SUMMARIZATIONS", "VISION", "TAG_SUGGESTIONS", "IMAGES")}}
 

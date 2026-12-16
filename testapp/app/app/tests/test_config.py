@@ -42,21 +42,19 @@ class TestBatonConfig(TestCase):
 
 class TestRetiredAIModels(TestCase):
     def test_a_retired_model_is_preserved_without_switching_providers(self):
-        from baton.ai import AIModels
         from baton.templatetags.baton_tags import get_ai_models
 
         config = {
-            "SUMMARIZATIONS_MODEL": AIModels.BATON_GPT_3_5_TURBO,
-            "CORRECTIONS_MODEL": AIModels.BATON_GPT_4_TURBO,
-            "TRANSLATIONS_MODEL": AIModels.BATON_GPT_4O,
+            "SUMMARIZATIONS_MODEL": "openai:retired",
+            "CORRECTIONS_MODEL": "retired",
+            "TRANSLATIONS_MODEL": "infomaniak:vendor/model",
         }
 
         models = get_ai_models(config)
 
-        self.assertEqual(models["SUMMARIZATIONS_MODEL"], AIModels.BATON_GPT_3_5_TURBO)
-        self.assertEqual(models["CORRECTIONS_MODEL"], AIModels.BATON_GPT_4_TURBO)
-        self.assertEqual(models["TRANSLATIONS_MODEL"], AIModels.BATON_GPT_4O)
-        self.assertNotIn(AIModels.BATON_GPT_3_5_TURBO, AIModels.text_models)
+        self.assertEqual(models["SUMMARIZATIONS_MODEL"], "openai:retired")
+        self.assertEqual(models["CORRECTIONS_MODEL"], "retired")
+        self.assertEqual(models["TRANSLATIONS_MODEL"], "infomaniak:vendor/model")
 
 
 class TestDashboardTabs(TestCase):

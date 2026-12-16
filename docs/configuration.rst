@@ -8,7 +8,6 @@ Example
 
 This is an example of configuration::
 
-    from baton.ai import AIModels
 
     BATON = {
         'SITE_HEADER': 'Baton',
@@ -41,16 +40,16 @@ This is an example of configuration::
         'IMAGE_PREVIEW_WIDTH': 200,
         'AI': {
             'MODELS': "myapp.foo.bar", # alternative to the below for lines, a function which returns the models dictionary
-            'IMAGES_MODEL': AIModels.BATON_GPT_IMAGE_1_5,
-            'VISION_MODEL': AIModels.BATON_GPT_4O_MINI,
-            'SUMMARIZATIONS_MODEL': AIModels.BATON_GPT_4O_MINI,
-            'TRANSLATIONS_MODEL': AIModels.BATON_GPT_4O,
-            'TAG_SUGGESTIONS_MODEL': AIModels.BATON_GPT_4O_MINI,
+            'IMAGES_MODEL': "openai:image-model",
+            'VISION_MODEL': "infomaniak:vendor/model",
+            'SUMMARIZATIONS_MODEL': "infomaniak:vendor/model",
+            'TRANSLATIONS_MODEL': "infomaniak:vendor/model",
+            'TAG_SUGGESTIONS_MODEL': "infomaniak:vendor/model",
             'ENABLE_TRANSLATIONS': True,
             'ENABLE_CORRECTIONS': True,
             'ENABLE_IMAGE_GENERATION': True,
             'CORRECTION_SELECTORS': ["textarea", "input[type=text]:not(.vDateField):not(.vTimeField):not([name=username]):not([name*=subject_location])"],
-            'CORRECTIONS_MODEL': AIModels.BATON_GPT_4O,
+            'CORRECTIONS_MODEL': "infomaniak:vendor/model",
         },
         'DASHBOARD_TABS': [
             {'label': 'AI', 'template': 'myapp/admin/ai_status.html'},
@@ -277,27 +276,17 @@ Django Baton supports native fields (input, textarea) and ckeditor (django-ckedi
 Available models
 ^^^^^^^^^^^^^^^^^
 
-You can configure your preferred model for each functionality, you may choose between the following:::
-
-    class AIModels:
-        BATON_GPT_4O = 'gpt-4o' # translations, summarizations and corrections
-        BATON_GPT_4O_MINI = 'gpt-4o-mini' # translations, summarizations, corrections and image vision
-        BATON_GPT_5_4 = 'gpt-5.4' # translations, summarizations, corrections and image vision
-        BATON_GPT_IMAGE_1_5 = 'gpt-image-1.5' # images
-
-``BATON_GPT_3_5_TURBO`` and ``BATON_GPT_4_TURBO`` were retired by the provider. A configuration that still selects them keeps its choice and reports the affected features as unavailable. Baton never selects a replacement automatically. Enable ``AI["DYNAMIC_MODELS"]`` to discover models from the service; see the dynamic model catalog section in :doc:`ai`.
-
-We currently use ``gpt-image-1.5`` as the default model for image generation.
+You configure the model of each functionality. The models come only from the catalog of the Baton service, the ones configured in its admin: ids with their provider, ``provider:model``, or a code that works when one provider alone has it; see the dynamic model catalog section in :doc:`ai`. A model removed from the catalog stays selected and reports the affected feature as unavailable. Baton never selects a replacement automatically.
 
 You can set the models used with  a simple configuration:::
 
     'AI': {
         # ...
-        "VISION_MODEL": AIModels.BATON_GPT_4O_MINI,
-        "IMAGES_MODEL": AIModels.BATON_GPT_IMAGE_1_5,
-        "SUMMARIZATIONS_MODEL": AIModels.BATON_GPT_4O_MINI,
-        "TRANSLATIONS_MODEL": AIModels.BATON_GPT_4O,
-        "TAG_SUGGESTIONS_MODEL": AIModels.BATON_GPT_4O_MINI,
+        "VISION_MODEL": "infomaniak:vendor/model",
+        "IMAGES_MODEL": "openai:image-model",
+        "SUMMARIZATIONS_MODEL": "infomaniak:vendor/model",
+        "TRANSLATIONS_MODEL": "infomaniak:vendor/model",
+        "TAG_SUGGESTIONS_MODEL": "infomaniak:vendor/model",
         # ...
     },
 
@@ -311,22 +300,20 @@ Or you can set the path to the function which returns the models dictionary:::
     },
 
     # myapp/foo.py
-    from baton.ai import AIModels
     def bar():
         return {
-            "VISION_MODEL": AIModels.BATON_GPT_4O_MINI,
-            "IMAGES_MODEL": AIModels.BATON_GPT_IMAGE_1_5,
-            "SUMMARIZATIONS_MODEL": AIModels.BATON_GPT_4O_MINI,
-            "TRANSLATIONS_MODEL": AIModels.BATON_GPT_4O,
-            "TAG_SUGGESTIONS_MODEL": AIModels.BATON_GPT_4O_MINI,
+            "VISION_MODEL": "infomaniak:vendor/model",
+            "IMAGES_MODEL": "openai:image-model",
+            "SUMMARIZATIONS_MODEL": "infomaniak:vendor/model",
+            "TRANSLATIONS_MODEL": "infomaniak:vendor/model",
+            "TAG_SUGGESTIONS_MODEL": "infomaniak:vendor/model",
         }
 
-If you don't set any of the models, the default models (`BATON_GPT_4O_MINI` and `BATON_GPT_IMAGE_1_5`) will be used.
+There is no default model: a feature whose model is not set is off, its buttons are not shown.
 
 Other settings
 ^^^^^^^^^^^^^^
 
-- ``DYNAMIC_MODELS`` (default ``False``): discover the models configured on the Baton service instead of using the lists above, see the dynamic model catalog section in :doc:`ai`.
 - ``CATALOG_TIMEOUT`` (default ``3``) and ``CATALOG_CACHE_TIMEOUT`` (default ``900``): seconds allowed to the request of the catalog, and seconds it is cached.
 - ``REQUEST_TIMEOUT`` (default ``120``): seconds allowed to an AI request. A request that fails is reported, never retried with another model.
 - ``STATS_TIMEOUT`` (default ``5``): seconds the AI tab of the admin home waits for the stats of the service.
@@ -355,7 +342,7 @@ In order to use this feature, you need to set the ``BATON_CLIENT_ID`` and ``BATO
     'BATON_CLIENT_SECRET': 'xxxxxxxxxxxxxxxxxx',
     'AI': {
         'ENABLE_TRANSLATIONS': True,
-        'TRANSLATIONS_MODEL': AIModels.BATON_GPT_4O, # default AIModels.BATON_GPT_4O_MINI
+        'TRANSLATIONS_MODEL': "infomaniak:vendor/model",
     },
     # ...
 
@@ -368,7 +355,7 @@ You can also enable the AI corrections feature:::
     # ...
     'AI': {
         'ENABLE_CORRECTIONS': True,
-        'CORRECTIONS_MODEL': AIModels.BATON_GPT_4O, # default AIModels.BATON_GPT_4O_MINI
+        'CORRECTIONS_MODEL': "infomaniak:vendor/model",
         'CORRECTION_SELECTORS': ["textarea", "input[type=text]:not(.vDateField):not(.vTimeField):not([name=username]):not([name*=subject_location])"],
     },
     # ...

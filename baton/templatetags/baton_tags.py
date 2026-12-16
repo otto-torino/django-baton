@@ -23,7 +23,6 @@ from django.utils.translation import gettext as _
 from baton.models import BatonTheme
 
 from ..config import get_config
-from ..ai import AIModels
 from ..ai_catalog import configured_models, model_status
 
 register = template.Library()
@@ -83,12 +82,12 @@ def baton_config() -> dict[str, Any]:
             "gravatar": reverse('baton-gravatar-json'),
         },
         "ai": {
-            "translationsModel": ai_models.get('TRANSLATIONS_MODEL', AIModels.BATON_GPT_4O_MINI),
-            "correctionsModel": ai_models.get('CORRECTIONS_MODEL', AIModels.BATON_GPT_4O_MINI),
-            "summarizationsModel": ai_models.get('SUMMARIZATIONS_MODEL', AIModels.BATON_GPT_4O_MINI),
-            "imagesModel": ai_models.get('IMAGES_MODEL', AIModels.BATON_GPT_IMAGE_1_5),
-            "visionModel": ai_models.get('VISION_MODEL', AIModels.BATON_GPT_4O_MINI),
-            "tagSuggestionsModel": ai_models.get('TAG_SUGGESTIONS_MODEL', AIModels.BATON_GPT_4O_MINI),
+            "translationsModel": ai_models['TRANSLATIONS_MODEL'],
+            "correctionsModel": ai_models['CORRECTIONS_MODEL'],
+            "summarizationsModel": ai_models['SUMMARIZATIONS_MODEL'],
+            "imagesModel": ai_models['IMAGES_MODEL'],
+            "visionModel": ai_models['VISION_MODEL'],
+            "tagSuggestionsModel": ai_models['TAG_SUGGESTIONS_MODEL'],
             "enableTranslations": ai_config.get('ENABLE_TRANSLATIONS', False) if (get_config('BATON_CLIENT_ID') and get_config('BATON_CLIENT_SECRET')) else False,
             "enableCorrections": ai_config.get('ENABLE_CORRECTIONS', False) if (get_config('BATON_CLIENT_ID') and get_config('BATON_CLIENT_SECRET')) else False,
             "enableImageGeneration": ai_config.get('ENABLE_IMAGE_GENERATION', True),
@@ -330,9 +329,9 @@ def baton_ai_stats(context: Context) -> dict[str, Any]:
         'corrections': corrections,
         'vision': vision,
         'images': images,
-        'translations_model': ai_models.get('TRANSLATIONS_MODEL', AIModels.BATON_GPT_4O_MINI),
-        'corrections_model': ai_models.get('CORRECTIONS_MODEL', AIModels.BATON_GPT_4O_MINI),
-        'summarizations_model': ai_models.get('SUMMARIZATIONS_MODEL', AIModels.BATON_GPT_4O_MINI),
-        'images_model': ai_models.get('IMAGES_MODEL', AIModels.BATON_GPT_IMAGE_1_5),
-        'vision_model': ai_models.get('VISION_MODEL', AIModels.BATON_GPT_4O_MINI),
+        'translations_model': ai_models['TRANSLATIONS_MODEL'],
+        'corrections_model': ai_models['CORRECTIONS_MODEL'],
+        'summarizations_model': ai_models['SUMMARIZATIONS_MODEL'],
+        'images_model': ai_models['IMAGES_MODEL'],
+        'vision_model': ai_models['VISION_MODEL'],
     }
