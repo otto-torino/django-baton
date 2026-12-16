@@ -63,6 +63,19 @@ class TestBatonTabs(PlaywrightTestCase):
         add_button.click()
         expect(rows).to_have_count(3)
 
+    def test_the_tabs_have_their_roles_on_every_load(self):
+        # Bootstrap sets the roles by itself only on window load, which often
+        # comes before Baton builds the tabs: a reload, from the cache, showed it
+        page = self.page
+        for _ in range(3):
+            page.reload()
+            self.wait_baton_ready()
+            expect(page.get_by_role("tablist")).to_have_count(1)
+            expect(page.get_by_role("tab")).to_have_count(6)
+            expect(page.get_by_role("tab", selected=True)).to_have_count(1)
+            page.get_by_role("tab", name="Videos").click()
+            expect(page.get_by_role("tab", name="Videos")).to_have_attribute("aria-selected", "true")
+
     def test_detect_tab_error(self):
         page = self.page
 

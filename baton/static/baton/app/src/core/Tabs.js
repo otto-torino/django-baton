@@ -12,6 +12,7 @@ const Tabs = {
             this.main.attr('data-baton-tab', 'main-tab')
             this.createNav()
             this.createPanes()
+            this.initTabs()
             this.checkHash()
             this.showErrors()
             this.Dispatcher.emit('onTabsReady')
@@ -160,7 +161,7 @@ const Tabs = {
         for (let i = 0, len = els.length; i < len; i++) {
             const el = els[i]
             if (el.find('.form-row.errors, .errorlist').length) {
-                const tab = new bootstrap.Tab(this.nav.find('a[data-bs-target="#' + el.attr('data-baton-tab') + '"]')[0])
+                const tab = bootstrap.Tab.getOrCreateInstance(this.nav.find('a[data-bs-target="#' + el.attr('data-baton-tab') + '"]')[0])
                 tab.show()
                 break
             }
@@ -169,9 +170,18 @@ const Tabs = {
         // move nonfield errors outside of tabs
         $('.errornote').after($('.errorlist.nonfield'))
     },
+    initTabs: function() {
+        // the Bootstrap tab of every link, once the panes exist: it sets the
+        // ARIA roles (tablist, tab, tabpanel) and the keyboard navigation.
+        // Bootstrap does it by itself only on window load, for the active link,
+        // and Baton builds the tabs on document ready: often after that load.
+        this.nav.find('a[data-bs-toggle="tab"]').each(function(_, el) {
+            bootstrap.Tab.getOrCreateInstance(el)
+        })
+    },
     checkHash: function() {
         if (location.hash && this.nav.find('a[data-bs-target="' + location.hash + '"]').length) {
-            const tab = new bootstrap.Tab(this.nav.find('a[data-bs-target="' + location.hash + '"]')[0])
+            const tab = bootstrap.Tab.getOrCreateInstance(this.nav.find('a[data-bs-target="' + location.hash + '"]')[0])
             tab.show()
         }
     },
