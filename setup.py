@@ -2,7 +2,7 @@ import os
 import re
 from setuptools import setup
 
-VERSION = "5.15.1"
+VERSION = "5.16.0"
 REPO_URL = "http://github.com/otto-torino/django-baton"
 
 
