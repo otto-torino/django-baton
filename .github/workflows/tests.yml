@@ -38,6 +38,8 @@ jobs:
 
   e2e:
     runs-on: ubuntu-latest
+    # an install of the browser that hangs fails the job instead of holding it for 6 hours
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
