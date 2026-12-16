@@ -17,8 +17,31 @@ import os
 # do around it. This is the approach documented by Django for Playwright.
 os.environ.setdefault("DJANGO_ALLOW_ASYNC_UNSAFE", "true")
 
+from unittest.mock import patch
+
 from django.contrib.staticfiles.testing import StaticLiveServerTestCase
 from playwright.sync_api import Page, sync_playwright
+
+from baton.ai_catalog import FEATURES, ModelCatalog
+
+# A made-up catalog of the Baton AI service, one model for every feature: the
+# models of Baton AI come only from the catalog, and no test asks the service.
+TEST_AI_MODEL = {"id": "test:model", "provider": "test", "code": "model", "label": "Test model",
+                 "capabilities": ["text", "vision", "json", "image_generation"]}
+TEST_AI_MODELS = {f"{feature}_MODEL": TEST_AI_MODEL["id"] for feature in FEATURES}
+
+
+class FakeAICatalogMixin:
+    """The catalog of the service is TEST_AI_MODEL alone, for the tests with
+    fake credentials (their AI settings choose it with TEST_AI_MODELS)."""
+
+    def setUp(self) -> None:
+        super().setUp()  # type: ignore[misc]
+        catalog = ModelCatalog((TEST_AI_MODEL,))
+        for target in ("baton.ai_catalog.get_model_catalog", "baton.views.get_model_catalog"):
+            patcher = patch(target, return_value=catalog)
+            patcher.start()
+            self.addCleanup(patcher.stop)  # type: ignore[attr-defined]
 
 
 class PlaywrightTestCase(StaticLiveServerTestCase):

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 15:01+0100\n"
+"POT-Creation-Date: 2026-12-16 12:27+0100\n"
 "PO-Revision-Date: 2017-02-12 17:00+0100\n"
 "Last-Translator: Stefano Contini <abidibo@gmail.com>\n"
 "Language-Team: it\n"
@@ -17,27 +17,27 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: admin.py:225 i18n.py:64
+#: admin.py:226 i18n.py:64
 msgid "Drag to reorder; use arrow keys to move"
 msgstr "Trascina per riordinare; usa i tasti freccia per spostare"
 
-#: admin.py:317 admin.py:319 admin.py:322
+#: admin.py:318 admin.py:320 admin.py:323
 msgid "The order is not valid."
 msgstr "L'ordine non è valido."
 
-#: admin.py:334
+#: admin.py:335
 msgid "The list has changed in the meantime: reload the page."
 msgstr "Nel frattempo la lista è cambiata: ricarica la pagina."
 
-#: admin.py:346
+#: admin.py:347
 msgid "The order has been saved."
 msgstr "Ordine salvato."
 
-#: admin.py:409
+#: admin.py:422
 msgid "Look"
 msgstr "Aspetto"
 
-#: admin.py:414
+#: admin.py:427
 msgid ""
 "The page shows the values while you change them. The empty ones keep the "
 "ones of the settings (BATON[\"THEME\"]) or of Baton."
@@ -45,84 +45,91 @@ msgstr ""
 "La pagina mostra i valori mentre li cambi. Quelli vuoti mantengono quelli "
 "dei settings (BATON[\"THEME\"]) o di Baton."
 
-#: admin.py:416
+#: admin.py:429
 msgid "Extra CSS"
 msgstr "CSS aggiuntivo"
 
-#: admin.py:434
+#: admin.py:447
 msgid "App"
 msgstr "App"
 
-#: admin.py:461 admin.py:522
+#: admin.py:474 admin.py:535
 msgid "Model"
 msgstr "Modello"
 
-#: admin.py:485 admin.py:517
+#: admin.py:498 admin.py:530
 msgid "Action"
 msgstr "Azione"
 
-#: admin.py:486
+#: admin.py:499
 msgid "User"
 msgstr "Utente"
 
-#: admin.py:489
+#: admin.py:502
 msgid "Date/time"
 msgstr "Data/ora"
 
-#: admin.py:495 models.py:123
+#: admin.py:508 models.py:123
 msgid "action"
 msgstr "azione"
 
-#: admin.py:495
+#: admin.py:508
 msgid "actions"
 msgstr "azioni"
 
-#: admin.py:526
+#: admin.py:539
 msgid "Object"
 msgstr "Oggetto"
 
-#: admin.py:531
+#: admin.py:544
 msgid "Details"
 msgstr "Dettagli"
 
-#: ai_catalog.py:17 templatetags/baton_tags.py:406
-#: templatetags/baton_tags.py:515
+#: ai_catalog.py:17 templatetags/baton_tags.py:405
+#: templatetags/baton_tags.py:514
 msgid "Translations"
 msgstr "Traduzioni"
 
-#: ai_catalog.py:18 templatetags/baton_tags.py:407
-#: templatetags/baton_tags.py:515
+#: ai_catalog.py:18 templatetags/baton_tags.py:406
+#: templatetags/baton_tags.py:514
 msgid "Summaries"
 msgstr "Riassunti"
 
-#: ai_catalog.py:19 templatetags/baton_tags.py:408
-#: templatetags/baton_tags.py:515
+#: ai_catalog.py:19 templatetags/baton_tags.py:407
+#: templatetags/baton_tags.py:514
 msgid "Corrections"
 msgstr "Correzioni"
 
-#: ai_catalog.py:20 templatetags/baton_tags.py:409
-#: templatetags/baton_tags.py:516
+#: ai_catalog.py:20 templatetags/baton_tags.py:408
+#: templatetags/baton_tags.py:515
 msgid "Image alt texts"
 msgstr "Testi alternativi delle immagini"
 
-#: ai_catalog.py:21 i18n.py:108 templatetags/baton_tags.py:516
+#: ai_catalog.py:21 i18n.py:108 templatetags/baton_tags.py:515
 msgid "Tag suggestions"
 msgstr "Suggerimenti dei tag"
 
-#: ai_catalog.py:22 templatetags/baton_tags.py:410
-#: templatetags/baton_tags.py:516
+#: ai_catalog.py:22 templatetags/baton_tags.py:409
+#: templatetags/baton_tags.py:515
 msgid "Image generation"
 msgstr "Generazione di immagini"
 
-#: ai_catalog.py:105 templatetags/baton_tags.py:432
+#: ai_catalog.py:106 templatetags/baton_tags.py:431
 msgid "Baton AI credentials are not configured."
 msgstr "Le credenziali di Baton IA non sono configurate."
 
-#: ai_catalog.py:120
+#: ai_catalog.py:121
 msgid "The AI model catalog is temporarily unavailable."
 msgstr "Il catalogo dei modelli IA è temporaneamente non disponibile."
 
-#: ai_catalog.py:130
+#: ai_catalog.py:132
+#, python-format
+msgid ""
+"%(feature)s: no AI model is selected, so this AI feature is off. Choose a "
+"model in settings."
+msgstr "%(feature)s: nessun modello IA è selezionato, quindi questa funzionalità IA è disattivata. Scegli un modello nelle impostazioni."
+
+#: ai_catalog.py:135
 #, python-format
 msgid ""
 "%(feature)s: the model \"%(model)s\" is unavailable or incompatible. This AI "
@@ -132,11 +139,11 @@ msgstr ""
 "Questa funzionalità IA non è disponibile. Riprova più tardi oppure scegli un "
 "altro modello nelle impostazioni."
 
-#: ai_catalog.py:140
+#: ai_catalog.py:145
 msgid "Using the last successfully retrieved catalog."
 msgstr "Viene usata l'ultima copia del catalogo recuperata correttamente."
 
-#: ai_catalog.py:141
+#: ai_catalog.py:146
 msgid ""
 "AI features are unavailable until the catalog can be retrieved. No model "
 "selection has been changed."
@@ -148,7 +155,7 @@ msgstr ""
 msgid "Site administration"
 msgstr "Amministrazione sito"
 
-#: dashboard.py:159 palette.py:85 templates/admin/change_form.html:17
+#: dashboard.py:163 palette.py:85 templates/admin/change_form.html:17
 #: templates/admin/change_list_object_tools.html:12
 #, python-format
 msgid "Add %(name)s"
@@ -1410,7 +1417,7 @@ msgstr "Modifica la mia password"
 msgid "Unknown"
 msgstr "Sconosciuto"
 
-#: templatetags/baton_tags.py:438 templatetags/baton_tags.py:440
+#: templatetags/baton_tags.py:437 templatetags/baton_tags.py:439
 msgid "The statistics of Baton AI are not available."
 msgstr "Le statistiche di Baton IA non sono disponibili."
 
@@ -1428,7 +1435,7 @@ msgid "Enter a list of font families, e.g. Inter, sans-serif."
 msgstr ""
 "Inserisci un elenco di famiglie di font, per esempio Inter, sans-serif."
 
-#: views.py:94
+#: views.py:97
 msgid ""
 "The selected AI model could not complete the request. Retry later. No other "
 "model was used."

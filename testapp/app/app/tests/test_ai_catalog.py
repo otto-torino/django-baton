@@ -6,7 +6,7 @@ import requests
 from django.core.cache import cache
 from django.test import RequestFactory, SimpleTestCase, override_settings
 
-from baton.ai_catalog import ModelCatalog, get_model_catalog, model_status
+from baton.ai_catalog import ModelCatalog, configured_models, get_model_catalog, model_status
 from baton.views import TranslateView
 
 
@@ -15,7 +15,7 @@ TEXT = {"id": "infomaniak:vendor/model", "provider": "infomaniak", "code": "vend
 VISION = {"id": "openai:vision", "provider": "openai", "code": "vision",
           "label": "Vision", "capabilities": ["text", "vision", "json"]}
 CONFIG = {"BATON_CLIENT_ID": "catalog-test", "BATON_CLIENT_SECRET": "secret",
-          "AI": {"DYNAMIC_MODELS": True, "ENABLE_TRANSLATIONS": True,
+          "AI": {"ENABLE_TRANSLATIONS": True,
                  "ENABLE_CORRECTIONS": True, "ENABLE_IMAGE_GENERATION": False}}
 
 
@@ -88,25 +88,16 @@ class CatalogTests(SimpleTestCase):
         self.assertFalse(catalog.models)
 
     @patch("baton.ai_catalog.requests.get")
-    def test_the_catalog_of_the_service_by_default(self, get):
-        from baton.ai_catalog import dynamic_models
-
+    def test_the_models_come_only_from_the_catalog_of_the_service(self, get):
         get.return_value = self.response([TEXT])
-        with override_settings(BATON={**CONFIG, "AI": {"ENABLE_TRANSLATIONS": True}}):
-            self.assertTrue(dynamic_models())
+        # the setting of the static lists, removed, changes nothing
+        with override_settings(BATON={**CONFIG, "AI": {"DYNAMIC_MODELS": False}}):
             self.assertEqual(get_model_catalog().models, (TEXT,))
         get.assert_called_once()
-        # the static lists of AIModels, without a request
-        get.reset_mock()
-        with override_settings(BATON={**CONFIG, "AI": {"DYNAMIC_MODELS": False}}):
-            self.assertFalse(dynamic_models())
-            self.assertTrue(get_model_catalog().models)
-            self.assertTrue(all(model["provider"] == "openai" for model in get_model_catalog().models))
-        get.assert_not_called()
 
     @patch("baton.ai_catalog.requests.get")
     def test_missing_credentials_do_not_make_network_requests(self, get):
-        with override_settings(BATON={"AI": {"DYNAMIC_MODELS": True}}):
+        with override_settings(BATON={"AI": {}}):
             self.assertTrue(get_model_catalog().error)
         get.assert_not_called()
 
@@ -118,6 +109,20 @@ class CatalogTests(SimpleTestCase):
         unavailable, warnings = model_status(models)
         self.assertEqual(unavailable, ["TRANSLATIONS"])
         self.assertIn("infomaniak:removed", warnings[0])
+
+    def test_there_is_no_default_model(self):
+        models = configured_models({"TRANSLATIONS_MODEL": VISION["id"]})
+        self.assertEqual(models["TRANSLATIONS_MODEL"], VISION["id"])
+        self.assertEqual({key: value for key, value in models.items() if key != "TRANSLATIONS_MODEL"},
+                         {f"{key}_MODEL": "" for key in
+                          ("SUMMARIZATIONS", "CORRECTIONS", "VISION", "TAG_SUGGESTIONS", "IMAGES")})
+
+    @patch("baton.ai_catalog.get_model_catalog", return_value=ModelCatalog((TEXT, VISION)))
+    def test_a_feature_without_a_model_is_off_without_a_warning(self, _catalog):
+        models = configured_models({"TRANSLATIONS_MODEL": VISION["id"], "CORRECTIONS_MODEL": VISION["id"]})
+        unavailable, warnings = model_status(models)
+        self.assertEqual(unavailable, ["SUMMARIZATIONS", "VISION", "TAG_SUGGESTIONS"])
+        self.assertEqual(warnings, [])
 
     @patch("baton.ai_catalog.get_model_catalog", return_value=ModelCatalog(error="Catalog unavailable"))
     def test_missing_catalog_uses_one_warning_without_declaring_each_model_incompatible(self, _catalog):
@@ -144,6 +149,13 @@ class AIRequestTests(SimpleTestCase):
         response = TranslateView.as_view()(self.request())
         self.assertEqual(response.status_code, 503)
         self.assertIn(TEXT["id"], json.loads(response.content)["data"]["message"])
+        post.assert_not_called()
+
+    @patch("baton.views.requests.post")
+    def test_a_request_without_a_model_never_reaches_the_service(self, post):
+        response = TranslateView.as_view()(self.request(""))
+        self.assertEqual(response.status_code, 503)
+        self.assertIn("no AI model is selected", json.loads(response.content)["data"]["message"])
         post.assert_not_called()
 
     @patch("baton.views.requests.post", side_effect=requests.Timeout())

@@ -10,7 +10,6 @@ from django.core.cache import cache
 from django.utils.module_loading import import_string
 from django.utils.translation import gettext as _, gettext_noop
 
-from .ai import AIModels
 from .config import get_config
 
 FEATURES: dict[str, tuple[str, tuple[str, ...]]] = {
@@ -51,23 +50,11 @@ class ModelCatalog:
 
 
 def configured_models(ai_config: dict[str, Any] | None = None) -> dict[str, str]:
+    """The model of each feature, empty when none is chosen: there is no
+    default model, a feature without one is off."""
     config = (get_config("AI") or {}) if ai_config is None else ai_config
     chosen = import_string(config["MODELS"])() if config.get("MODELS") else config
-    return {f"{feature}_MODEL": chosen.get(f"{feature}_MODEL", AIModels.BATON_GPT_IMAGE_1_5
-            if feature == "IMAGES" else AIModels.BATON_GPT_4O_MINI) for feature in FEATURES}
-
-
-def _static_catalog() -> ModelCatalog:
-    models = []
-    for code in sorted(set(AIModels.text_models + AIModels.vision_models + AIModels.image_models)):
-        capabilities = []
-        for capability, codes in (("text", AIModels.text_models), ("vision", AIModels.vision_models),
-                                  ("json", AIModels.tag_suggestion_models), ("image_generation", AIModels.image_models)):
-            if code in codes:
-                capabilities.append(capability)
-        models.append({"id": f"openai:{code}", "provider": "openai", "code": code,
-                       "label": code, "capabilities": capabilities})
-    return ModelCatalog(tuple(models))
+    return {f"{feature}_MODEL": chosen.get(f"{feature}_MODEL") or "" for feature in FEATURES}
 
 
 def _validate_catalog(payload: Any) -> tuple[dict[str, Any], ...]:
@@ -87,16 +74,10 @@ def _validate_catalog(payload: Any) -> tuple[dict[str, Any], ...]:
     return tuple(models)
 
 
-def dynamic_models() -> bool:
-    """Whether the models come from the catalog of the service (the default),
-    or from the static lists of AIModels with AI['DYNAMIC_MODELS'] False."""
-    return bool((get_config("AI") or {}).get("DYNAMIC_MODELS", True))
-
-
 def get_model_catalog() -> ModelCatalog:
+    """The models of the catalog of the service, the ones configured in its
+    admin: the only source of the models of Baton AI."""
     config = get_config("AI") or {}
-    if not dynamic_models():
-        return _static_catalog()
     # Import lazily: views also use the catalog to validate outgoing requests.
     from .views import BATON_AI_API_BASE_PATH, get_baton_ai_headers
 
@@ -127,6 +108,10 @@ def get_model_catalog() -> ModelCatalog:
 
 
 def model_problem(identifier: str, feature: str) -> str:
+    if not identifier:
+        return _('%(feature)s: no AI model is selected, so this AI feature is off. Choose a model in settings.') % {
+            "feature": _(FEATURES[feature][0]),
+        }
     return _('%(feature)s: the model "%(model)s" is unavailable or incompatible. This AI feature is unavailable. Retry later or choose another model in settings.') % {
         "feature": _(FEATURES[feature][0]), "model": identifier,
     }
@@ -146,6 +131,10 @@ def model_status(models: dict[str, str]) -> tuple[list[str], list[str]]:
         if feature == "IMAGES" and not config.get("ENABLE_IMAGE_GENERATION", True):
             continue
         identifier = models[f"{feature}_MODEL"]
+        if not identifier:
+            # No model chosen: the feature is off, as the project wants.
+            unavailable.append(feature)
+            continue
         if not catalog.resolve(identifier, feature):
             unavailable.append(feature)
             # Without a successful catalog we cannot claim that any specific

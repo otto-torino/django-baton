@@ -27,7 +27,6 @@ from ..dashboard import (
     dashboard_tabs,
     quick_add,
 )
-from ..ai import AIModels
 from ..ai_catalog import configured_models, model_status
 from ..i18n import js_catalog
 from ..icons import render_icon
@@ -243,12 +242,12 @@ def baton_config() -> dict[str, Any]:
             "app_list": reverse('baton-app-list-json'),
         },
         "ai": {
-            "translationsModel": ai_models.get('TRANSLATIONS_MODEL', AIModels.BATON_GPT_4O_MINI),
-            "correctionsModel": ai_models.get('CORRECTIONS_MODEL', AIModels.BATON_GPT_4O_MINI),
-            "summarizationsModel": ai_models.get('SUMMARIZATIONS_MODEL', AIModels.BATON_GPT_4O_MINI),
-            "imagesModel": ai_models.get('IMAGES_MODEL', AIModels.BATON_GPT_IMAGE_1_5),
-            "visionModel": ai_models.get('VISION_MODEL', AIModels.BATON_GPT_4O_MINI),
-            "tagSuggestionsModel": ai_models.get('TAG_SUGGESTIONS_MODEL', AIModels.BATON_GPT_4O_MINI),
+            "translationsModel": ai_models['TRANSLATIONS_MODEL'],
+            "correctionsModel": ai_models['CORRECTIONS_MODEL'],
+            "summarizationsModel": ai_models['SUMMARIZATIONS_MODEL'],
+            "imagesModel": ai_models['IMAGES_MODEL'],
+            "visionModel": ai_models['VISION_MODEL'],
+            "tagSuggestionsModel": ai_models['TAG_SUGGESTIONS_MODEL'],
             "enableTranslations": ai_config.get('ENABLE_TRANSLATIONS', False) if (get_config('BATON_CLIENT_ID') and get_config('BATON_CLIENT_SECRET')) else False,
             "enableCorrections": ai_config.get('ENABLE_CORRECTIONS', False) if (get_config('BATON_CLIENT_ID') and get_config('BATON_CLIENT_SECRET')) else False,
             "enableImageGeneration": ai_config.get('ENABLE_IMAGE_GENERATION', True) if (get_config('BATON_CLIENT_ID') and get_config('BATON_CLIENT_SECRET')) else False,

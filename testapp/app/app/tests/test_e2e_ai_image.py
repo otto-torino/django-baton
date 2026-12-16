@@ -7,16 +7,16 @@ from django.conf import settings
 from django.test import override_settings
 from playwright.sync_api import expect
 
-from .utils import PlaywrightTestCase
+from .utils import FakeAICatalogMixin, PlaywrightTestCase, TEST_AI_MODELS
 
 
 # the buttons need the credentials of Baton AI (never used: the requests are routed)
-# fake credentials: the static catalog of the models, no request to the service
-CREDENTIALS = {"BATON_CLIENT_ID": "e2e", "BATON_CLIENT_SECRET": "e2e", "AI": {**settings.BATON["AI"], "DYNAMIC_MODELS": False}}
+# fake credentials: a made-up catalog of the service (FakeAICatalogMixin), no request to it
+CREDENTIALS = {"BATON_CLIENT_ID": "e2e", "BATON_CLIENT_SECRET": "e2e", "AI": {**settings.BATON["AI"], **TEST_AI_MODELS}}
 
 
 @override_settings(BATON={**settings.BATON, **CREDENTIALS})
-class TestBatonAiImageInput(PlaywrightTestCase):
+class TestBatonAiImageInput(FakeAICatalogMixin, PlaywrightTestCase):
     viewport = {"width": 1400, "height": 900}
 
     def setUp(self):
@@ -141,7 +141,7 @@ class TestBatonAiImageInput(PlaywrightTestCase):
 
 
 @override_settings(BATON={**settings.BATON, **CREDENTIALS, "AI": {**CREDENTIALS["AI"], "ENABLE_IMAGE_GENERATION": False}})
-class TestBatonAiImageInputWithoutGeneration(PlaywrightTestCase):
+class TestBatonAiImageInputWithoutGeneration(FakeAICatalogMixin, PlaywrightTestCase):
     viewport = {"width": 1400, "height": 900}
 
     def test_no_generation_buttons_but_the_vision_one(self):

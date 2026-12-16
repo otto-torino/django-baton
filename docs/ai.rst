@@ -46,16 +46,17 @@ Baton uses the ``baton.sqrt64.it`` APIs to generate the answers, but the base pa
 Models
 ^^^^^^
 
-Each feature has its model: ``TRANSLATIONS_MODEL``, ``SUMMARIZATIONS_MODEL``, ``CORRECTIONS_MODEL``, ``VISION_MODEL``, ``TAG_SUGGESTIONS_MODEL`` and ``IMAGES_MODEL`` in the ``AI`` settings. The models are the ones of the catalog of the service: Baton asks it which models it offers (``GET /models/`` of ``BATON_AI_API_BASE_PATH``, with the credentials of your subscription; it costs no credit). Different models have different prices, see the `Baton site <https://baton.sqrt64.it>`_.
+Each feature has its model: ``TRANSLATIONS_MODEL``, ``SUMMARIZATIONS_MODEL``, ``CORRECTIONS_MODEL``, ``VISION_MODEL``, ``TAG_SUGGESTIONS_MODEL`` and ``IMAGES_MODEL`` in the ``AI`` settings. The models are only the ones of the catalog of the service, configured in its admin: Baton asks it which models it offers (``GET /models/`` of ``BATON_AI_API_BASE_PATH``, with the credentials of your subscription; it costs no credit). Different models have different prices, see the `Baton site <https://baton.sqrt64.it>`_.
 
-A model is an id with its provider, as ``infomaniak:vendor/model``; a bare code (``gpt-4o-mini``) works when only one provider has it. A model that is not set is ``gpt-4o-mini``, or ``gpt-image-1.5`` for the images.
+A model is an id with its provider, as ``infomaniak:vendor/model``; a bare code (``vendor/model``) works when only one provider has it. There is no default model: a feature whose model is not set is off, its buttons are not shown, without a warning.
 
 .. code-block:: python
 
     "AI": {
         # ...
         "TRANSLATIONS_MODEL": "infomaniak:vendor/model",
-        "CORRECTIONS_MODEL": "gpt-4o-mini",
+        "CORRECTIONS_MODEL": "infomaniak:vendor/model",
+        "IMAGES_MODEL": "openai:image-model",
         # ...
     },
 
@@ -98,35 +99,6 @@ A model that cannot be used, retired or unknown to the service, stays chosen: Ba
 - When the service does not answer, Baton keeps using the last catalog it got, with a warning, and asks again after 30 seconds; without any catalog, the AI features are off until it answers. With several workers, a shared cache (Redis, the database…) shares that last catalog among them.
 - An empty catalog is an answer, not an outage: no model can be used.
 - Before calling the service, Baton checks that the model of the request is in the catalog and has the capability of the feature. A request waits 120 seconds at most (``"REQUEST_TIMEOUT"``), and is never retried with another model.
-
-Static models
-^^^^^^^^^^^^^
-
-With ``"DYNAMIC_MODELS": False`` in the ``AI`` settings Baton does not ask the service: the models are the ones of the static lists of ``baton.ai.AIModels``, as in Baton 5 by default.
-
-.. code-block:: python
-
-    from baton.ai import AIModels
-
-    "AI": {
-        # ...
-        "DYNAMIC_MODELS": False,
-        "TRANSLATIONS_MODEL": AIModels.BATON_GPT_4O,
-        "CORRECTIONS_MODEL": AIModels.BATON_GPT_4O_MINI,
-        # ...
-    },
-
-The models of ``AIModels``:
-
-.. code-block:: python
-
-    class AIModels:
-        BATON_GPT_4O = 'gpt-4o'  # translations, summarizations and corrections
-        BATON_GPT_4O_MINI = 'gpt-4o-mini'  # translations, summarizations, corrections and image vision
-        BATON_GPT_5_4 = 'gpt-5.4'  # translations, summarizations, corrections and image vision
-        BATON_GPT_IMAGE_1_5 = 'gpt-image-1.5'  # images
-
-``BATON_GPT_3_5_TURBO`` and ``BATON_GPT_4_TURBO`` were retired by the provider: a configuration that still asks for them keeps them, and their features are unavailable.
 
 The AI features need ``BATON_CLIENT_ID`` and ``BATON_CLIENT_SECRET``: without them the AI buttons are not shown at all (translations, corrections, summaries, alt texts, image generation and tag suggestions; the subject of a ``BatonAiImageField`` still works). The views behind the buttons answer only to staff members.
 

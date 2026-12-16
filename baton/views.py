@@ -26,7 +26,7 @@ from django.utils.text import slugify
 from django.utils import translation
 from django.utils.translation import gettext as _
 
-from .ai_catalog import AIModelUnavailable, dynamic_models, get_model_catalog, model_problem
+from .ai_catalog import AIModelUnavailable, get_model_catalog, model_problem
 from .config import get_config
 from .dashboard import dashboard_tab
 from .menu import MenuBuilder
@@ -79,12 +79,14 @@ def post_ai_request(url: str, *, json: dict[str, Any], headers: dict[str, str] |
     features = {"translate": "TRANSLATIONS", "summarize": "SUMMARIZATIONS", "correct": "CORRECTIONS",
                 "vision": "VISION", "image": "IMAGES", "tag-suggestions": "TAG_SUGGESTIONS"}
     feature = features[url.rstrip('/').rsplit('/', 1)[-1]]
-    if dynamic_models():
-        identifier = json.get("model") or ""
-        model = get_model_catalog().resolve(identifier, feature)
-        if model is None:
-            raise AIModelUnavailable(model_problem(identifier, feature))
-        json = {**json, "model": model["id"]}
+    identifier = json.get("model") or ""
+    if not identifier:
+        # No model chosen: the feature is off, never a model picked for it.
+        raise AIModelUnavailable(model_problem(identifier, feature))
+    model = get_model_catalog().resolve(identifier, feature)
+    if model is None:
+        raise AIModelUnavailable(model_problem(identifier, feature))
+    json = {**json, "model": model["id"]}
     try:
         response = requests.post(url, json=json, headers=headers,
                                  timeout=(get_config("AI") or {}).get("REQUEST_TIMEOUT", 120))

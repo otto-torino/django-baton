@@ -94,7 +94,7 @@ say, please [open an issue](https://github.com/otto-torino/django-baton/issues).
 | `CHANGELIST_FILTERS_IN_MODAL`, `CHANGELIST_FILTERS_ALWAYS_OPEN`, `CHANGELIST_FILTERS_FORM` | gone | remove: the filters are in a drawer |
 | `ANALYTICS`, `AI['DASHBOARD_TEMPLATES']` | gone (from 5.14) | `DASHBOARD_TABS` |
 | `SEARCH_FIELD` | its results are in the command palette | nothing |
-| `AI['DYNAMIC_MODELS']` | `True` by default: the models come from the service | `False` for the static lists of `AIModels` |
+| `AI['DYNAMIC_MODELS']`, `baton.ai.AIModels` | gone: the models come only from the catalog of the service | remove them; the `*_MODEL` are ids of the catalog |
 | `AI['CORRECTION_SELECTORS']` | the default leaves out names, slugs, codes, URLs | nothing, or set your own |
 | `DASHBOARD_TABS`, `THEME`, `HISTORY`, `GROUP_TRANSLATED_FIELDS`, `MENU_SECTIONS_ALWAYS_OPEN`, `SELECT_SEARCH_THRESHOLD` | new | optional, see the README |
 
@@ -472,12 +472,16 @@ something and ask nothing of a project.
 
 ### AI tools and Baton.Modal
 
-- The models of Baton AI come from the catalog of the service by default
-  (`AI['DYNAMIC_MODELS']` is `True`): Baton asks it which models it offers
-  (cached, it costs no credit), and a model is an id with its provider,
-  `provider:model`. The codes of `AIModels` (`gpt-4o-mini`…) still work when
-  one provider alone has them. To keep the static lists of `AIModels` without
-  asking the service, as in Baton 5, set `"DYNAMIC_MODELS": False`.
+- The models of Baton AI come only from the catalog of the service, the ones
+  configured in its admin: Baton asks it which models it offers (cached, it
+  costs no credit), and a model is an id with its provider, `provider:model`,
+  or a code that works when one provider alone has it. The static lists are
+  gone: `AI['DYNAMIC_MODELS']` and `baton.ai.AIModels` no longer exist, an
+  import of `baton.ai` fails. Write the ids of the catalog in the `*_MODEL`
+  settings (or return them from `MODELS`).
+- There is no default model: a feature whose `*_MODEL` is not set is off (its
+  buttons are not shown), where Baton 5 used a model of its own. Set the
+  model of every feature you use.
 - `Baton.Modal` keeps its options (`title`, `subtitle`, `content`, `url`,
   `hideFooter`, `showBackBtn`, `backBtnCb`, `actionBtnLabel`, `actionBtnCb`,
   `onUrlLoaded`, `size`, `onClose`) and methods (`open`, `close`, `toggle`,

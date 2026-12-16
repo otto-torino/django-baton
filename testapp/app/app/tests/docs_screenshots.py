@@ -19,17 +19,17 @@ from pathlib import Path
 from django.conf import settings
 from django.test import override_settings
 
-from .utils import PlaywrightTestCase
+from .utils import FakeAICatalogMixin, PlaywrightTestCase, TEST_AI_MODELS
 
 DEFAULT_DIR = Path(__file__).resolve().parents[4] / "docs" / "screenshots"
 
 # Baton AI on (its buttons in the forms) with credentials that are never used:
-# the static catalog of the models needs no request. No tabs on the dashboard.
+# a made-up catalog of the service (FakeAICatalogMixin). No tabs on the dashboard.
 BATON = {
     **settings.BATON,
     "BATON_CLIENT_ID": "docs",
     "BATON_CLIENT_SECRET": "docs",
-    "AI": {**settings.BATON.get("AI", {}), "DYNAMIC_MODELS": False},
+    "AI": {**settings.BATON.get("AI", {}), **TEST_AI_MODELS},
     "DASHBOARD_TABS": None,
 }
 # the dashboard as a project without Baton AI
@@ -58,7 +58,7 @@ THEME_CSS = """:root {
 
 
 @override_settings(BATON=BATON)
-class DocsScreenshots(PlaywrightTestCase):
+class DocsScreenshots(FakeAICatalogMixin, PlaywrightTestCase):
     viewport = {"width": 1440, "height": 860}
 
     def setUp(self) -> None:

@@ -5,13 +5,13 @@ from django.test import override_settings
 from playwright.sync_api import expect
 
 from .test_e2e_ai_tools import answer
-from .utils import PlaywrightTestCase
+from .utils import FakeAICatalogMixin, PlaywrightTestCase, TEST_AI_MODELS
 
 
-# fake credentials: the static catalog of the models, no request to the service
+# fake credentials: a made-up catalog of the service (FakeAICatalogMixin), no request to it
 @override_settings(BATON={**settings.BATON, "BATON_CLIENT_ID": "e2e", "BATON_CLIENT_SECRET": "e2e",
-                         "AI": {**settings.BATON["AI"], "DYNAMIC_MODELS": False}})
-class TestBatonAiCorrection(PlaywrightTestCase):
+                         "AI": {**settings.BATON["AI"], **TEST_AI_MODELS}})
+class TestBatonAiCorrection(FakeAICatalogMixin, PlaywrightTestCase):
     viewport = {"width": 1400, "height": 900}
 
     def setUp(self):
