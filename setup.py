@@ -24,7 +24,7 @@ def absolute_links(markdown: str, version: str) -> str:
     return re.sub(r"(!?)\[([^\]]*)\]\((?!https?:|mailto:|#|/)([^)\s]+)\)", replace, markdown)
 
 
-with open(os.path.join(os.path.dirname(__file__), "README.md")) as readme:
+with open(os.path.join(os.path.dirname(__file__), "README.md"), encoding="utf-8") as readme:
     README = absolute_links(readme.read(), VERSION)
 
 # allow setup.py to be run from any path
