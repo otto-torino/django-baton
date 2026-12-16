@@ -51,7 +51,7 @@ const ChangeList = {
     let fields
     try {
       fields = JSON.parse(fieldsEl.textContent)
-    } catch (e) {
+    } catch {
       return
     }
     if (!Array.isArray(fields) || !fields.length) return
@@ -114,7 +114,7 @@ const ChangeList = {
       current = JSON.parse(currentEl.textContent)
       canShowAll = JSON.parse(canShowAllEl.textContent)
       showAll = JSON.parse(showAllEl.textContent)
-    } catch (e) {
+    } catch {
       return
     }
 
@@ -171,7 +171,7 @@ const ChangeList = {
     let choices
     try {
       choices = JSON.parse(localStorage.getItem(storageKey)) || {}
-    } catch (e) {
+    } catch {
       choices = {}
     }
     if (Array.isArray(choices)) {
@@ -184,7 +184,7 @@ const ChangeList = {
     if (defaultHiddenEl) {
       try {
         defaultHidden = JSON.parse(defaultHiddenEl.textContent)
-      } catch (e) {
+      } catch {
         defaultHidden = []
       }
     }

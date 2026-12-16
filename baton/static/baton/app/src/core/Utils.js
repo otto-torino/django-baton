@@ -50,7 +50,7 @@ export function copyTextToClipboard(text) {
     const successful = document.execCommand('copy')
     const msg = successful ? 'successful' : 'unsuccessful'
     console.log('Copying text command was ' + msg)
-  } catch (err) {
+  } catch {
     window.prompt(t.get('cannotCopyToClipboardMessage'), text)
   }
 

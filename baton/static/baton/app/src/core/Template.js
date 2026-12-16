@@ -26,7 +26,6 @@
       Node.prototype.cloneNode = function cloneNode(deep) {
         const newDom = origCloneNode.call(this, deep)
         if (this instanceof DocumentFragment) {
-          // eslint-disable-next-line no-proto
           newDom.__proto__ = DocumentFragment.prototype
         }
         return newDom
@@ -98,7 +97,6 @@
 
       Document.prototype.createDocumentFragment = function createDocumentFragment() {
         const frag = this.createElement('df')
-        // eslint-disable-next-line no-proto
         frag.__proto__ = DocumentFragment.prototype
         return frag
       }
@@ -211,7 +209,7 @@
 
     // if elements do not have `innerHTML` on instances, then
     // templates can be patched by swizzling their prototypes.
-    var canProtoPatch = !document.createElement('div').hasOwnProperty('innerHTML')
+    var canProtoPatch = !Object.prototype.hasOwnProperty.call(document.createElement('div'), 'innerHTML')
 
     /**
       The `decorate` method moves element children to the template's `content`.
@@ -242,7 +240,7 @@
           try {
             defineInnerHTML(template)
             defineOuterHTML(template)
-          } catch (err) {
+          } catch {
             canDecorate = false
           }
         }

@@ -133,7 +133,7 @@ const Menu = {
         tooltip.dispose()
       }
       if (collapsed) {
-        new bootstrap.Tooltip(el, { title: $(el).attr('data-label'), placement: 'right', trigger: 'hover' }) // eslint-disable-line no-new
+        new bootstrap.Tooltip(el, { title: $(el).attr('data-label'), placement: 'right', trigger: 'hover' })
       }
     })
   },
@@ -345,7 +345,6 @@ const Menu = {
       .appendTo(container)
     // gravatar
     if (this.gravatarEnabled) {
-      // eslint-disable-next-line max-len
       const gravatarSpinner = $('<div class="spinner-border text-primary" role="status"></div>')
       userInfo.prepend(gravatarSpinner)
       $.getJSON(this.gravatarUrl, function (data) {
@@ -590,7 +589,7 @@ const Menu = {
         const justText = $(this).clone()
         justText.find('i').remove()
         const back = $(
-          '<li class="nav-item nav-back"><a href="#"><i class="material-symbols-outlined">keyboard_double_arrow_left</i> ' + // eslint-disable-line
+          '<li class="nav-item nav-back"><a href="#"><i class="material-symbols-outlined">keyboard_double_arrow_left</i> ' +
             justText.text() +
             '</a></li>',
         )

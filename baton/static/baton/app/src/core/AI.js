@@ -250,7 +250,7 @@ const AI = {
 
     fields.each(function (_, f) {
       const field = $(f)
-      let target = null
+      let target
       const id = field.attr('id')
       // inline?
       const lastDash = id.lastIndexOf('-')
@@ -291,7 +291,7 @@ const AI = {
     }
 
     const field = $(f)
-    let target = null
+    let target
     const id = field.attr('id')
     // inline?
     const lastDash = id.lastIndexOf('-')
@@ -560,7 +560,7 @@ const AI = {
             myModal.modalObj.find('#ai-image-preview').append(imageEl)
             myModal.modalObj.find('.btn-action').text(self.t.get('useImage'))
             myModal.modalObj.find('.btn-action').off('click')
-            myModal.modalObj.find('.btn-action').on('click', function (evt) {
+            myModal.modalObj.find('.btn-action').on('click', function () {
               // base64 data
               const data = `data:image/png;base64,${image}`
               // create a blob object
@@ -657,7 +657,7 @@ const AI = {
 
     field.after($('<div />', { class: 'baton-tag-suggestions' }).append(suggestButton))
   },
-  getTagSuggestionSourceFieldId: function (sourceField, conf) {
+  getTagSuggestionSourceFieldId: function (sourceField) {
     const languages = [
       this.config.defaultLanguage,
       ...(this.config.otherLanguages || []),
@@ -680,7 +680,7 @@ const AI = {
     const sourceFields = conf.source_fields || []
     const content = {}
     sourceFields.forEach(function (sourceField) {
-      const fieldId = self.getTagSuggestionSourceFieldId(sourceField, conf)
+      const fieldId = self.getTagSuggestionSourceFieldId(sourceField)
       if (!fieldId) {
         return
       }
