@@ -10,7 +10,7 @@
     "dev:baton": "BATON_REVISION=$(git rev-parse HEAD) webpack serve --host 0.0.0.0 --progress --config ./webpack.dev.js",
     "dev:django": "cd ../../../../testapp/app && ../../.virtualenv/bin/python manage.py runserver",
     "dev": "concurrently \"npm run dev:baton\" \"npm run dev:django\"",
-    "lint": "./node_modules/eslint/bin/eslint.js ."
+    "lint": "eslint ."
   },
   "author": "abidibo",
   "license": "MIT",
@@ -40,14 +40,10 @@
     "webpack-dev-server": "^6.1.0"
   },
   "devDependencies": {
-    "babel-eslint": "^10.1.0",
+    "@eslint/js": "^10.0.1",
     "concurrently": "^9.1.0",
-    "eslint": "^7.27.0",
-    "eslint-config-standard": "^16.0.3",
-    "eslint-plugin-babel": "^5.3.1",
-    "eslint-plugin-flow-vars": "^0.5.0",
-    "eslint-plugin-promise": "^5.1.0",
-    "eslint-plugin-standard": "^5.0.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
     "webpack-bundle-analyzer": "^4.4.2",
     "webpack-cli": "^6.0.1",
     "webpack-merge": "^5.7.3"
