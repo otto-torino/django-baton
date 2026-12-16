@@ -2,6 +2,19 @@
 
 The notes of each release of django-baton, from 5.14.0. The notes of the releases up to 5.1.2 are on [GitHub](https://github.com/otto-torino/django-baton/releases); from 5.1.3 to 5.13.1 there are none, see the [commit history](https://github.com/otto-torino/django-baton/commits/master).
 
+## 6.0.0b11 (2026-12-16)
+
+The eleventh beta: the models of Baton AI come only from the catalog of the Baton service, and there is no default model any more.
+
+```bash
+pip install --pre "django-baton==6.0.0b11"
+```
+
+### Changes
+
+- **Models from the catalog of the service only**: the models are the ones configured on the Baton service, which Baton asks for (cached, free of credit). The static lists are gone: `baton.ai.AIModels` and `AI["DYNAMIC_MODELS"]` no longer exist, an import of `baton.ai` fails. Write the ids of the catalog, `provider:model`, in the `*_MODEL` settings (or return them from `MODELS`); see [MIGRATION.md](https://github.com/otto-torino/django-baton/blob/6.0.0b11/MIGRATION.md).
+- **No default model**: a feature whose `*_MODEL` is not set is off, its buttons are not shown, without a warning. A request without a model is refused before it reaches the service.
+
 ## 6.0.0b10 (2026-12-15)
 
 The tenth beta: the button of the AI corrections moves on the right of its field.
